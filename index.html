@@ -1937,6 +1937,51 @@ if (copyLinkBtn) {
   });
 }
 </script>
+<script>
+/* 일일 조회수(PV)·방문자(UV)·기사별 클릭 수 집계 — HTTPS 웹에서 열렸을 때만 동작 */
+(function () {
+  try {
+    if (!window.location || !String(window.location.protocol || "").startsWith("http")) return;
+    var COUNTER_BASE = "https://abacus.jasoncameron.dev";
+    var COUNTER_NS = "b2tech-brief";
+    function kstDate() {
+      return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    }
+    function hitCounter(key) {
+      try {
+        var url = COUNTER_BASE + "/hit/" + COUNTER_NS + "/" + encodeURIComponent(key);
+        if (typeof window.fetch === "function") {
+          window.fetch(url, { mode: "cors", cache: "no-store", keepalive: true }).catch(function () {});
+        }
+      } catch (_) {}
+    }
+    var today = kstDate();
+    /* 일일 페이지뷰(PV) */
+    hitCounter("pv-" + today);
+    /* 일일 방문자(UV) — 이 브라우저에서 오늘 처음 열었을 때만 */
+    try {
+      var uvKey = "b2tech-brief-uv-" + today;
+      if (!window.localStorage.getItem(uvKey)) {
+        window.localStorage.setItem(uvKey, "1");
+        hitCounter("uv-" + today);
+      }
+    } catch (_) {}
+    /* 일일 기사별 클릭 수 — 원문 보기 링크 클릭 시 */
+    document.addEventListener("click", function (e) {
+      try {
+        var t = e.target;
+        var a = t && t.closest ? t.closest("a.link-btn") : null;
+        if (!a) return;
+        var card = a.closest ? a.closest(".article-card") : null;
+        if (!card) return;
+        var id = card.getAttribute("data-id");
+        if (!id) return;
+        hitCounter("click-" + today + "-" + id);
+      } catch (_) {}
+    }, true);
+  } catch (_) {}
+})();
+</script>
 <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
