@@ -242,12 +242,13 @@ body {
   gap: 14px 16px;
   align-items: center;
   margin-top: 4px;
+  padding-left: 10px;
 }
 
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px 10px;
+  gap: 16px 12px;
   min-width: 0;
 }
 
@@ -256,6 +257,8 @@ body {
   flex-direction: column;
   gap: 8px;
   min-width: 0;
+  justify-self: end;
+  margin-right: -8px;
 }
 
 .hero-link {
@@ -292,13 +295,14 @@ body {
 
 @media (max-width: 520px) {
   .hero-stats-wrap {
-    grid-template-columns: minmax(0, 1fr) minmax(120px, 46%);
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding-left: 8px;
   }
 
   .hero-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 8px;
+    gap: 12px 10px;
   }
 
   .hero-links {
