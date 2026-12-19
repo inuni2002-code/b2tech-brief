@@ -4,7 +4,10 @@
 
 - 아침 브리핑: https://inuni2002-code.github.io/b2tech-brief/
   - `index.html`, `b2tech-logo.png`, `images/` (부동산·재개발·KODA·토목 뉴스 40건과 이미지 41개)
+  - PWA: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`
+  - 지난호 아카이브: `archive/dates.json`, `archive/YYYY-MM-DD.html` (표지 아래 `지난호 보기` 버튼 → `▼ 날짜별 뉴스 브리핑`)
 - 스마트송장 입찰·연락처 보드: https://inuni2002-code.github.io/b2tech-brief/bid/
   - `bid/index.html`, `bid/b2tech-logo.png`, `bid/cover.png` (14개 발주처·현장 21건, 발주처·시공사 연락처)
+  - PWA: `bid/manifest.webmanifest`, `bid/sw.js`, `bid/icon-192.png`, `bid/icon-512.png`, `bid/icon-maskable-512.png`
 
-두 페이지 모두 외부 스크립트 없이 단일 HTML이며, 표지 오른쪽 위 "주소 복사" 버튼과 카톡 미리보기용 Open Graph 메타를 포함합니다.
+두 페이지 모두 외부 스크립트 없이 단일 HTML이며, 표지 오른쪽 위 `📲 설치 안내`·`주소 복사` 버튼과 카톡 미리보기용 Open Graph 메타를 포함합니다. `sw.js`는 설치 요건만 충족하는 캐시 없는 네트워크 우선 패스스루입니다.

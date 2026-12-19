@@ -19,6 +19,13 @@
 <meta name="twitter:description" content="부동산 주요뉴스 · 재개발·재건축 · KODA 일일동향 · 토목·건설 뉴스">
 <meta name="twitter:image" content="https://inuni2002-code.github.io/b2tech-brief/images/cover.jpg">
 <link rel="icon" type="image/png" href="b2tech-logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0E1A29">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="비투텍 아침 브리핑">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root {
   --ground: #F6F7F9;
@@ -794,6 +801,296 @@ body {
   height: 20px;
   flex-shrink: 0;
 }
+
+/* ───────────── 표지 우측 버튼 묶음 (설치 안내 · 주소 복사) ───────────── */
+.hero-cover-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+@media (max-width: 420px) {
+  .hero-cover {
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .hero-cover-actions {
+    gap: 5px;
+  }
+
+  .hero-cover-actions .share-copy-btn {
+    padding: 0 9px;
+    font-size: 12.5px;
+    gap: 4px;
+  }
+
+  .logo-pill {
+    padding: 4px 8px;
+    height: 32px;
+  }
+
+  .logo-pill img {
+    height: 19px;
+  }
+}
+
+@media (max-width: 380px) {
+  #copyLinkBtn svg {
+    display: none;
+  }
+}
+
+/* ───────────── 지난호 보기 (아카이브) ───────────── */
+.archive-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.archive-toggle-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: 1px solid rgb(128 128 128 / .3);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background-color 120ms ease-out;
+}
+
+.archive-toggle-btn:active {
+  transform: scale(.97);
+  background: var(--fill);
+}
+
+.archive-toggle-btn.open {
+  background: var(--key);
+  color: var(--on-key);
+  border-color: var(--key);
+}
+
+.archive-panel {
+  width: 100%;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px 18px 8px;
+  box-shadow: 0 14px 34px -24px rgb(0 0 0 / .4);
+}
+
+.archive-panel[hidden] {
+  display: none;
+}
+
+.archive-panel-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgb(128 128 128 / .22);
+}
+
+.archive-panel-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-item {
+  border-bottom: 1px solid rgb(128 128 128 / .16);
+}
+
+.archive-item:last-child {
+  border-bottom: 0;
+}
+
+.archive-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 2px;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.archive-link:active {
+  opacity: .68;
+}
+
+.archive-link-main {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.archive-link-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.archive-link-count {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+
+.archive-empty {
+  padding: 14px 2px 16px;
+  font-size: 14px;
+  color: var(--quiet);
+  line-height: 1.55;
+}
+
+/* ───────────── 앱 설치 안내 ───────────── */
+.install-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(8 12 20 / .58);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.install-modal.show {
+  display: flex;
+}
+
+.install-sheet {
+  width: min(100%, 460px);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--text);
+  border-radius: 22px;
+  padding: 20px 18px 18px;
+  box-shadow: 0 24px 60px -18px rgb(0 0 0 / .5);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 560px) {
+  .install-modal {
+    align-items: flex-end;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  }
+}
+
+.install-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.install-sheet-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.install-sheet-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+
+.install-close {
+  appearance: none;
+  border: 0;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.install-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.install-step {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: inset 0 0 0 1px transparent;
+}
+
+.install-step.recommended {
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--key);
+}
+
+.install-step-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.install-step-body {
+  font-size: 13.5px;
+  color: var(--quiet);
+  line-height: 1.55;
+}
+
+.install-step-body b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.install-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--faint);
+  line-height: 1.5;
+}
 </style>
 </head>
 <body>
@@ -803,10 +1100,13 @@ body {
       <div class="logo-pill">
         <img src="b2tech-logo.png" alt="주식회사 비투텍">
       </div>
-      <button id="copyLinkBtn" class="share-copy-btn" type="button" aria-label="브리핑 주소 복사">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-        주소 복사
-      </button>
+      <div class="hero-cover-actions">
+        <button id="installAppBtn" class="share-copy-btn" type="button" aria-label="앱 설치 안내">📲 설치 안내</button>
+        <button id="copyLinkBtn" class="share-copy-btn" type="button" aria-label="브리핑 주소 복사">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          주소 복사
+        </button>
+      </div>
     </div>
     <div class="hero-body">
       <div class="hero-date-row">
@@ -866,6 +1166,17 @@ body {
       <button class="chip" data-cat="rd" type="button">재개발·재건축 <span class="chip-count">11</span></button>
       <button class="chip" data-cat="cv" type="button">토목·건설 <span class="chip-count">17</span></button>
       <button class="chip" data-cat="koda" type="button">KODA 뉴스 <span class="chip-count">0</span></button>
+    </div>
+  </section>
+
+  <section class="archive-bar" aria-label="지난호 보기">
+    <button id="archiveBtn" class="archive-toggle-btn" type="button" aria-expanded="false" aria-controls="archivePanel">지난호 보기 ▾</button>
+    <div id="archivePanel" class="archive-panel" hidden>
+      <div class="archive-panel-head">
+        <span class="archive-panel-title">▼ 날짜별 뉴스 브리핑</span>
+      </div>
+      <ul id="archiveList" class="archive-list"></ul>
+      <div id="archiveEmpty" class="archive-empty">불러오는 중…</div>
     </div>
   </section>
 
@@ -2022,6 +2333,247 @@ if (copyLinkBtn) {
       } catch (_) {}
     }, true);
   } catch (_) {}
+})();
+</script>
+<div class="install-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" aria-hidden="true">
+  <div class="install-sheet">
+    <div class="install-sheet-head">
+      <div>
+        <h2 class="install-sheet-title" id="installModalTitle">📲 홈 화면에 앱 설치</h2>
+        <p class="install-sheet-sub" id="installModalSub">홈 화면에 추가하면 앱처럼 한 번에 열려요.</p>
+      </div>
+      <button class="install-close" id="installCloseBtn" type="button" aria-label="설치 안내 닫기">✕</button>
+    </div>
+    <ul class="install-steps">
+      <li class="install-step" id="installStepAndroid">
+        <span class="install-step-title">갤럭시 · 크롬 / 삼성 인터넷</span>
+        <span class="install-step-body">오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → <b>추가</b>를 누르세요.</span>
+      </li>
+      <li class="install-step" id="installStepIos">
+        <span class="install-step-title">아이폰 · 사파리</span>
+        <span class="install-step-body">하단 <b>공유(□↑)</b> → <b>홈 화면에 추가</b> → <b>추가</b>를 누르세요.</span>
+      </li>
+      <li class="install-step" id="installStepKakao">
+        <span class="install-step-title">카카오톡 안에서 열었을 때</span>
+        <span class="install-step-body">오른쪽 위(또는 아래) <b>⋮</b> → <b>다른 브라우저로 열기</b>로 크롬·삼성 인터넷·사파리에서 연 뒤 위 방법을 따라 하세요.</span>
+      </li>
+    </ul>
+    <p class="install-note" id="installNote">이미 설치되어 있다면 홈 화면의 <b>비투텍 아침 브리핑</b> 아이콘으로 여세요.</p>
+  </div>
+</div>
+<script>
+/* ───────────── PWA: 앱 설치 버튼·안내 모달 · 서비스 워커 등록 ───────────── */
+(function () {
+  try {
+    if ("serviceWorker" in navigator && /^https?:$/.test(String(window.location.protocol || ""))) {
+      window.addEventListener("load", function () {
+        try {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        } catch (_) {}
+      });
+    }
+  } catch (_) {}
+
+  var installBtn = document.getElementById("installAppBtn");
+  var modal = document.getElementById("installModal");
+  if (!installBtn || !modal) return;
+  var closeBtn = document.getElementById("installCloseBtn");
+  var subText = document.getElementById("installModalSub");
+  var deferredPrompt = null;
+
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    } catch (_) { return false; }
+  }
+
+  function detectPlatform() {
+    var ua = String(navigator.userAgent || "");
+    if (/KAKAOTALK/i.test(ua)) return "kakao";
+    if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+    if (/android/i.test(ua)) return "android";
+    return "";
+  }
+
+  function openModal() {
+    var p = detectPlatform();
+    var map = { android: "installStepAndroid", ios: "installStepIos", kakao: "installStepKakao" };
+    Object.keys(map).forEach(function (k) {
+      var el = document.getElementById(map[k]);
+      if (el) el.classList.toggle("recommended", p === k);
+    });
+    if (subText) {
+      if (isStandalone()) {
+        subText.textContent = "이미 홈 화면에 앱으로 설치되어 있어요. 홈 화면 아이콘으로 바로 열 수 있습니다.";
+      } else if (p === "ios") {
+        subText.textContent = "사파리 하단 공유 버튼을 눌러 홈 화면에 추가하세요.";
+      } else if (p === "kakao") {
+        subText.textContent = "카카오톡 밖의 브라우저로 열면 홈 화면에 설치할 수 있어요.";
+      } else {
+        subText.textContent = "홈 화면에 추가하면 앱처럼 한 번에 열려요.";
+      }
+    }
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeModal() {
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  window.addEventListener("appinstalled", function () {
+    deferredPrompt = null;
+  });
+
+  installBtn.addEventListener("click", function () {
+    if (deferredPrompt) {
+      var ev = deferredPrompt;
+      deferredPrompt = null;
+      try {
+        ev.prompt();
+        if (ev.userChoice && typeof ev.userChoice.then === "function") {
+          ev.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") {
+              showToast("앱 설치를 시작했어요. 홈 화면에서 바로 열 수 있습니다.");
+            } else {
+              openModal();
+            }
+          }).catch(function () { openModal(); });
+        }
+      } catch (_) {
+        openModal();
+      }
+      return;
+    }
+    openModal();
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeModal();
+  });
+})();
+
+/* ───────────── 지난호 보기 (날짜별 아카이브) ───────────── */
+(function () {
+  var btn = document.getElementById("archiveBtn");
+  var panel = document.getElementById("archivePanel");
+  var list = document.getElementById("archiveList");
+  var empty = document.getElementById("archiveEmpty");
+  if (!btn || !panel || !list) return;
+  var loaded = false;
+
+  function formatTitle(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
+    if (!m) return String(dateStr || "");
+    return Number(m[2]) + "월 " + Number(m[3]) + "일 비투텍 아침 브리핑";
+  }
+
+  function showNotice(msg) {
+    list.innerHTML = "";
+    if (empty) {
+      empty.textContent = msg;
+      empty.style.display = "block";
+    }
+  }
+
+  function renderItems(arr) {
+    list.innerHTML = "";
+    if (!arr.length) {
+      showNotice("아직 저장된 지난 브리핑이 없습니다. 내일부터 이곳에 쌓입니다.");
+      return;
+    }
+    if (empty) empty.style.display = "none";
+    arr.forEach(function (it) {
+      if (!it || !it.file) return;
+      var li = document.createElement("li");
+      li.className = "archive-item";
+      var a = document.createElement("a");
+      a.className = "archive-link";
+      a.href = String(it.file);
+      var left = document.createElement("span");
+      var main = document.createElement("span");
+      main.className = "archive-link-main";
+      main.textContent = formatTitle(it.date);
+      left.appendChild(main);
+      if (it.label) {
+        var sub = document.createElement("span");
+        sub.className = "archive-link-sub";
+        sub.textContent = String(it.label);
+        left.appendChild(sub);
+      }
+      a.appendChild(left);
+      if (typeof it.count === "number" && it.count > 0) {
+        var cnt = document.createElement("span");
+        cnt.className = "archive-link-count";
+        cnt.textContent = it.count.toLocaleString("ko-KR") + "건";
+        a.appendChild(cnt);
+      }
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  }
+
+  function loadArchive() {
+    if (loaded) return;
+    var proto = String((window.location && window.location.protocol) || "");
+    if (proto !== "http:" && proto !== "https:") {
+      showNotice("웹 주소에서 지난 날짜별 브리핑을 모두 보실 수 있어요.");
+      return;
+    }
+    if (typeof window.fetch !== "function") {
+      showNotice("웹 주소에서 지난 날짜별 브리핑을 모두 보실 수 있어요.");
+      return;
+    }
+    if (empty) {
+      empty.textContent = "불러오는 중…";
+      empty.style.display = "block";
+    }
+    window.fetch("archive/dates.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data)) throw new Error("bad archive list");
+        data.sort(function (a, b) {
+          return String((b && b.date) || "").localeCompare(String((a && a.date) || ""));
+        });
+        loaded = true;
+        renderItems(data);
+      })
+      .catch(function () {
+        showNotice("웹 주소에서 지난 날짜별 브리핑을 모두 보실 수 있어요.");
+      });
+  }
+
+  function setOpen(open) {
+    if (open) {
+      panel.removeAttribute("hidden");
+      panel.classList.add("show");
+    } else {
+      panel.setAttribute("hidden", "");
+      panel.classList.remove("show");
+    }
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.classList.toggle("open", open);
+    btn.textContent = open ? "지난호 보기 ▴" : "지난호 보기 ▾";
+    if (open) loadArchive();
+  }
+
+  btn.addEventListener("click", function () {
+    setOpen(!panel.classList.contains("show"));
+  });
+  setOpen(false);
 })();
 </script>
 <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
