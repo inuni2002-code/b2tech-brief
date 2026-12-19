@@ -1,1 +1,10 @@
-# b2tech-brief
+# b2tech-brief — 비투텍 아침 브리핑 · 스마트송장 입찰 보드
+
+비투텍 임직원용 정적 웹 페이지 두 개를 GitHub Pages로 서비스합니다.
+
+- 아침 브리핑: https://inuni2002-code.github.io/b2tech-brief/
+  - `index.html`, `b2tech-logo.png`, `images/` (부동산·재개발·KODA·토목 뉴스 40건과 이미지 41개)
+- 스마트송장 입찰·연락처 보드: https://inuni2002-code.github.io/b2tech-brief/bid/
+  - `bid/index.html`, `bid/b2tech-logo.png`, `bid/cover.png` (14개 발주처·현장 21건, 발주처·시공사 연락처)
+
+두 페이지 모두 외부 스크립트 없이 단일 HTML이며, 표지 오른쪽 위 "주소 복사" 버튼과 카톡 미리보기용 Open Graph 메타를 포함합니다.

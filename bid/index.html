@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>스마트송장 입찰·연락처 보드</title>
+<meta name="description" content="스마트송장 입찰·연락처 보드 — 비투텍 스마트 송장 14개 발주처·현장군의 토사·암·폐기물·오염토 운반 입찰 현황과 발주처·시공사 연락처.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스마트송장 입찰·연락처 보드">
+<meta property="og:title" content="스마트송장 입찰·연락처 보드">
+<meta property="og:description" content="14개 발주처·현장군의 대규모 토사·암·폐기물·오염토 운반 입찰 현황과 발주처·시공사 연락처">
+<meta property="og:url" content="https://inuni2002-code.github.io/b2tech-brief/bid/">
+<meta property="og:image" content="https://inuni2002-code.github.io/b2tech-brief/bid/cover.png">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="스마트송장 입찰·연락처 보드">
+<meta name="twitter:description" content="14개 발주처·현장군의 대규모 토사·암·폐기물·오염토 운반 입찰 현황과 발주처·시공사 연락처">
+<meta name="twitter:image" content="https://inuni2002-code.github.io/b2tech-brief/bid/cover.png">
+<link rel="icon" type="image/png" href="b2tech-logo.png">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #5C616A;
+  --faint: #8D939C;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #15803D;
+  --amber: #B45309;
+  --red: #B91C1C;
+  --blue: #1D4ED8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --amber: #FBBF24;
+    --red: #F87171;
+    --blue: #60A5FA;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: #0E121A;
+  border-radius: 22px;
+  padding: clamp(18px, 2.8vw, 28px);
+  min-height: clamp(310px, 38vw, 420px);
+  color: #FFFFFF;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / .08),
+    0 24px 48px -30px rgb(14 18 26 / .6);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url(cover.png) 55% 40% / cover no-repeat;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(14, 18, 26, 0.35) 0%, rgba(14, 18, 26, 0.88) 100%),
+    radial-gradient(120% 75% at 50% 100%, rgba(14, 18, 26, 0.32) 0%, rgba(14, 18, 26, 0) 62%);
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.hero-top-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.share-copy-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgb(14 26 41 / .72);
+  border: 1px solid rgb(255 255 255 / .28);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 120ms ease-out, background-color 120ms ease-out;
+}
+
+.share-copy-btn:active {
+  transform: scale(.97);
+  background: rgb(14 26 41 / .88);
+}
+
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  background: rgb(17 18 20 / .92);
+  color: #FFFFFF;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  max-width: min(90vw, 360px);
+  text-align: center;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .24);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 999;
+}
+
+.copy-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.logo-pill {
+  background: rgb(255 255 255 / .95);
+  border-radius: 12px;
+  padding: 7px 12px;
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / .45);
+}
+
+.logo-pill img {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
+.hero-date {
+  margin-left: auto;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: rgb(255 255 255 / .86);
+  text-align: right;
+  text-shadow: 0 1px 10px rgb(8 12 20 / .55);
+}
+
+.hero-top-side .hero-date {
+  margin-left: 0;
+}
+
+.hero-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.4vw, 24px);
+}
+
+.hero-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.hero-title {
+  margin: 0;
+  min-width: 0;
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  text-shadow: 0 2px 22px rgb(8 12 20 / .4);
+}
+
+.hero-total {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-left: auto;
+  padding-left: 16px;
+  border-left: 1px solid rgb(255 255 255 / .22);
+  white-space: nowrap;
+}
+
+.hero-total-num {
+  font-family: "Bodoni Moda", Pretendard, serif;
+  font-size: clamp(36px, 4.4vw, 54px);
+  font-weight: 600;
+  line-height: .92;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.hero-total-unit {
+  font-size: 15px;
+  font-weight: 500;
+  color: rgb(255 255 255 / .72);
+  margin-left: 2px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-box {
+  background: rgb(255 255 255 / .09);
+  border: 1px solid rgb(255 255 255 / .14);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  -webkit-backdrop-filter: blur(12px) saturate(115%);
+  backdrop-filter: blur(12px) saturate(115%);
+}
+
+.stat-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: rgb(255 255 255 / .7);
+}
+
+.stat-val {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+@media (max-width: 560px) {
+  .hero { min-height: 340px; }
+  .hero::before { background-position: 58% 42%; }
+  .hero-date { font-size: 12.5px; }
+  .logo-pill { height: 36px; padding: 6px 11px; }
+}
+
+.controls {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.search-select-row {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .search-select-row { grid-template-columns: 1fr; }
+}
+
+.search-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--quiet);
+  pointer-events: none;
+  display: flex;
+}
+
+.search-input {
+  appearance: none;
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  padding: 10px 44px 10px 42px;
+  outline: none;
+}
+
+.search-input::placeholder { color: var(--faint); }
+.search-input:focus { box-shadow: 0 0 0 2px var(--key); }
+
+.clear-btn {
+  appearance: none;
+  position: absolute;
+  right: 4px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--quiet);
+  border-radius: 10px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.clear-btn.show { display: flex; }
+.clear-btn:active { transform: scale(.97); }
+
+.select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cat-select {
+  appearance: none;
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 38px 10px 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.cat-select:focus { box-shadow: 0 0 0 2px var(--key); }
+
+.select-chevron {
+  position: absolute;
+  right: 12px;
+  color: var(--quiet);
+  pointer-events: none;
+  display: flex;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+  padding-bottom: 2px;
+}
+
+.chips::-webkit-scrollbar { display: none; }
+
+.chip {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 120ms ease-out;
+}
+
+.chip:active { transform: scale(.97); }
+.chip.active { background: var(--key); color: var(--on-key); }
+
+.cat-note-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px 18px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cat-note-card.show { display: flex; }
+.cat-note-title { font-size: 16px; font-weight: 700; margin: 0; }
+.cat-note-body { font-size: 14px; color: var(--quiet); margin: 0; line-height: 1.55; }
+
+.sites-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 780px) {
+  .sites-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.site-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity 150ms ease-out;
+}
+
+.site-card.is-checked { opacity: .72; }
+
+.site-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+  white-space: nowrap;
+}
+
+.stage-gong { color: var(--green); }
+.stage-ye { color: var(--amber); }
+.stage-gae { color: var(--blue); }
+.stage-nak { color: var(--blue); }
+
+.site-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--quiet);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+
+.icon-btn:active { transform: scale(.97); }
+.icon-btn.active-bm { background: var(--key); color: var(--on-key); }
+.icon-btn.active-ck { color: var(--green); }
+
+.site-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kv-row {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.kv-k { color: var(--quiet); font-weight: 600; }
+.kv-v { color: var(--text); }
+
+.contact-box {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-box.open { display: flex; }
+
+.contact-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-head {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.contact-line {
+  font-size: 13.5px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+
+.contact-line strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tel-link {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-bottom {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toggle-contact-btn {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+
+.toggle-contact-btn:active { transform: scale(.97); }
+
+.link-btn {
+  text-decoration: none;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: transform 120ms ease-out;
+}
+
+.link-btn:active { transform: scale(.97); }
+
+.footer-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primary-link {
+  text-decoration: none;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 120ms ease-out;
+}
+
+.primary-link:active { transform: scale(.97); }
+
+.secondary-link {
+  text-decoration: none;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 120ms ease-out;
+}
+
+.secondary-link:active { transform: scale(.97); }
+
+.empty-state {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--quiet);
+  font-size: 15px;
+  display: none;
+}
+
+.empty-state.show { display: block; }
+
+.glyph {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div class="logo-pill">
+        <img src="b2tech-logo.png" alt="주식회사 비투텍">
+      </div>
+      <div class="hero-top-side">
+        <div class="hero-date">2026.12.19 토요일 · 사토·암 10만㎥ / 폐기물 8만t 이상</div>
+        <button id="copyLinkBtn" class="share-copy-btn" type="button" aria-label="보드 주소 복사">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          주소 복사
+        </button>
+      </div>
+    </div>
+    <div class="hero-body">
+      <div class="hero-title-row">
+        <h1 class="hero-title">스마트송장 입찰·연락처 보드</h1>
+        <div class="hero-total" aria-label="총 21건"><span class="hero-total-num">21</span><span class="hero-total-unit">건</span></div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-label">진행 공고</span>
+          <span class="stat-val" id="stat-gong">5건</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">개찰·낙찰</span>
+          <span class="stat-val" id="stat-nak">10건</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">예정·계획</span>
+          <span class="stat-val" id="stat-ye">6건</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="search-select-row">
+      <div class="search-row">
+        <span class="search-icon">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        </span>
+        <input id="searchInput" class="search-input" type="search" placeholder="현장명, 발주처, 시공사, 공고번호, 품목 검색" autocomplete="off">
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="select-wrap">
+        <select id="catSelect" class="cat-select" aria-label="발주처 분류 선택">
+          <option value="0">14개 발주처 전체 (21건)</option>
+          <option value="1">01. 국가철도공단 (0건)</option>
+          <option value="2">02. 한국도로공사 (4건)</option>
+          <option value="3">03. GTX·광역철도 (0건)</option>
+          <option value="4">04. 항만공사 (2건)</option>
+          <option value="5">05. 한국수자원공사 (3건)</option>
+          <option value="6">06. LH·GH·iH (3건)</option>
+          <option value="7">07. 대규모 공동주택단지 (1건)</option>
+          <option value="8">08. 부산도시공사·광역 개발공사 (0건)</option>
+          <option value="9">09. 지방국토관리청 (2건)</option>
+          <option value="10">10. 광역지자체 도로·건축 (1건)</option>
+          <option value="11">11. 새만금개발청·새만금 (1건)</option>
+          <option value="12">12. 광주·전남 반도체 단지 (1건)</option>
+          <option value="13">13. 대규모 국책사업 (3건)</option>
+          <option value="14">14. 민간시행 대규모 토목·건축 (0건)</option>
+        </select>
+        <span class="select-chevron">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </div>
+    </div>
+    <div class="chips" id="stageChips">
+      <button class="chip active" data-stage="all" type="button">전체</button>
+      <button class="chip" data-stage="공고중" type="button">진행 공고</button>
+      <button class="chip" data-stage="개찰낙찰" type="button">개찰·낙찰</button>
+      <button class="chip" data-stage="예정·계획" type="button">예정·계획</button>
+    </div>
+  </section>
+
+  <section class="cat-note-card" id="catNoteCard">
+    <h2 class="cat-note-title" id="catNoteTitle"></h2>
+    <p class="cat-note-body" id="catNoteBody"></p>
+  </section>
+
+  <div class="empty-state" id="emptyState">조건에 맞는 현장이 없습니다.</div>
+  <section class="sites-grid" id="sitesGrid">
+      <article class="site-card" data-id="C11" data-cat="2" data-stage="공고중" data-search="c11 고속국도 제50호 영동선(서창~안산) 확장공사 제1공구 (국제입찰) 한국도로공사 202609489-00 / 제2026-09489호 기초 2,543.08억 / 추정 2,311.89억원 공고 10/14 → pq 11/3 → 입찰 12/9~12/22 10:00 → 개찰 12/22 14:00 인천 남동구 만수동~시흥 월곶동, 6→8차로 4.20km, 1,500일 (절·성토 노반) 토사·암 한국도로공사 공고 원문 미기재 공고 원문 미기재 미정 — 입찰 전 (공고중) 한국도로공사 사토·암 10만㎥ 이상 6→8차로 4.20km 확장 절·성토 노반, 기초 2,543억·1,500일">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C11 · 한국도로공사</span>
+            <span class="pill stage-gong">공고중</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">고속국도 제50호 영동선(서창~안산) 확장공사 제1공구 (국제입찰)</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국도로공사</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">기초 2,543.08억 / 추정 2,311.89억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">공고 10/14 → PQ 11/3 → 입찰 12/9~12/22 10:00 → 개찰 12/22 14:00</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">인천 남동구 만수동~시흥 월곶동, 6→8차로 4.20km, 1,500일 (절·성토 노반)</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 6→8차로 4.20km 확장 절·성토 노반, 기초 2,543억·1,500일</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">202609489-00 / 제2026-09489호</span></div>
+        </div>
+        <div class="contact-box" id="contact-C11">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 한국도로공사</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> 1588-2504 (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 경상북도 김천시 혁신8로 77 (율곡동 941, 39660)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 미정 — 입찰 전 (공고중)</div>
+            <div class="contact-line"><strong>전화</strong> 미정</div>
+            <div class="contact-line"><strong>본사</strong> 미정</div>
+            <div class="contact-line"><strong>현장</strong> 미개설(입찰 전)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C11">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://www.bidpro.co.kr/n0_ipchal/konggo/sisul/konggo_view.asp?num=3837788">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C12" data-cat="2" data-stage="개찰낙찰" data-search="c12 함양~울산 고속도로 지선 2공구 건설공사 한국도로공사 실시설계 기술제안입찰 약 3,900억원 설계평가회의 12/17~12/18 → 가격평가 예정 울산 울주 두동면~범서읍 6.24km, 장대터널 토사·암 한국도로공사 공고 원문 미기재 공고 원문 미기재 kcc건설 컨소시엄 — 설계평가 적격자(95.88점, 가격평가 남음) 한국도로공사 사토·암 10만㎥ 이상 6.24km 고속도로 신설, 장대터널, 약 3,900억">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C12 · 한국도로공사</span>
+            <span class="pill stage-nak">개찰·평가</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">함양~울산 고속도로 지선 2공구 건설공사</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국도로공사</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">약 3,900억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">설계평가회의 12/17~12/18 → 가격평가 예정</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">울산 울주 두동면~범서읍 6.24km, 장대터널</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 6.24km 고속도로 신설, 장대터널, 약 3,900억</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">실시설계 기술제안입찰</span></div>
+        </div>
+        <div class="contact-box" id="contact-C12">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 한국도로공사</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> 1588-2504 (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 경상북도 김천시 혁신8로 77 (율곡동 941, 39660)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> KCC건설 컨소시엄 — 설계평가 적격자(95.88점, 가격평가 남음)</div>
+            <div class="contact-line"><strong>전화</strong> <span>02-513-5500</span></div>
+            <div class="contact-line"><strong>본사</strong> KCC건설(주): 서울특별시 서초구 강남대로 587 (잠원동)</div>
+            <div class="contact-line"><strong>현장</strong> 미공개(본사 기준 안내)</div>
+            
+            <div class="contact-line"><strong>비고</strong> 컨소시엄: KCC건설·대상건설·대득건설·성안건설 / 설계 한국종합기술·일신이앤씨. 경쟁: 코오롱글로벌 컨소시엄(88.71점) — 경기도 과천시 코오롱로 11 · 02-3677-3114</div>
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C12">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://news.mtn.co.kr/article/2026121813290246009">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C13" data-cat="2" data-stage="예정·계획" data-search="c13 칠원~창원 고속도로 확장공사 1·2공구 한국도로공사 발주계획(12월) 1공구 1,862.92억 / 2공구 1,480.13억원 12월 일반경쟁 발주계획 남해고속도로 확장, 기존 도로 교통 유지·노반·절성토 토사·암 한국도로공사 공고 원문 미기재 공고 원문 미기재 미정 — 발주 전 (예정·계획) 한국도로공사 사토·암 10만㎥ 이상 남해고속도로 확장 1·2공구(1,863억+1,480억), 노반·절성토">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C13 · 한국도로공사</span>
+            <span class="pill stage-ye">예정·계획</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">칠원~창원 고속도로 확장공사 1·2공구</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국도로공사</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">1공구 1,862.92억 / 2공구 1,480.13억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">12월 일반경쟁 발주계획</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">남해고속도로 확장, 기존 도로 교통 유지·노반·절성토</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 남해고속도로 확장 1·2공구(1,863억+1,480억), 노반·절성토</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">발주계획(12월)</span></div>
+        </div>
+        <div class="contact-box" id="contact-C13">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 한국도로공사</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> 1588-2504 (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 경상북도 김천시 혁신8로 77 (율곡동 941, 39660)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 미정 — 발주 전 (예정·계획)</div>
+            <div class="contact-line"><strong>전화</strong> 미정</div>
+            <div class="contact-line"><strong>본사</strong> 미정</div>
+            <div class="contact-line"><strong>현장</strong> 미개설(발주 전)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C13">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://www.cenews.co.kr/news/articleView.html?idxno=19911">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C14" data-cat="2" data-stage="공고중" data-search="c14 세종~청주 고속도로 2공구 한국도로공사 실시설계 기술제안입찰 설계금액 3,180억원 10월 공고 → 본입찰 2027년 3월 세종 연서면~청주 서원구 남이면 19.4km 신설 토사·암 한국도로공사 공고 원문 미기재 공고 원문 미기재 dl건설 · 계룡건설산업 — pq 통과 2개사 (본입찰 2027년 3월) 한국도로공사 사토·암 10만㎥ 이상 19.4km 고속도로 신설, 설계 3,180억">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C14 · 한국도로공사</span>
+            <span class="pill stage-gong">공고중</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">세종~청주 고속도로 2공구</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국도로공사</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">설계금액 3,180억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">10월 공고 → 본입찰 2027년 3월</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">세종 연서면~청주 서원구 남이면 19.4km 신설</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 19.4km 고속도로 신설, 설계 3,180억</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">실시설계 기술제안입찰</span></div>
+        </div>
+        <div class="contact-box" id="contact-C14">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 한국도로공사</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> 1588-2504 (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 경상북도 김천시 혁신8로 77 (율곡동 941, 39660)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> DL건설 · 계룡건설산업 — PQ 통과 2개사 (본입찰 2027년 3월)</div>
+            <div class="contact-line"><strong>전화</strong> DL건설 <span>032-518-3535</span> / 계룡건설산업 <span>042-480-7114</span></div>
+            <div class="contact-line"><strong>본사</strong> DL건설(주): 인천광역시 남동구 미래로 14 (구월동) / 계룡건설산업(주): 대전광역시 서구 문정로 48번길 48 (탄방동)</div>
+            <div class="contact-line"><strong>현장</strong> 미개설(본입찰 전)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C14">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://www.cenews.co.kr/news/articleView.html?idxno=19967">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C31" data-cat="4" data-stage="개찰낙찰" data-search="c31 인천항 내항 1·8부두 재개발사업 부지조성공사 인천항만공사 (공고 조달청) r26bk01790338 추정 800.53억 / 기초 898.53억 / 배정 990.74억원 공고 10/26 → 마감 12/4 10:00 → 개찰 12/4 11:00 내항 1·8부두 43만6,694㎡ 항만재개발 부지조성, 1,080일, 종심제 토사·암 인천항만공사 (공고: 조달청) 공고 원문 미기재 공고 원문 미기재 (주)신성건설 — 1순위 (766억 8,056만원 · 투찰률 86.082%) 항만공사 사토·암 10만㎥ 이상 내항 1·8부두 43만6,694㎡ 항만재개발 부지조성, 800.5억·1,080일">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C31 · 항만공사</span>
+            <span class="pill stage-nak">개찰·평가</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">인천항 내항 1·8부두 재개발사업 부지조성공사</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">인천항만공사 (공고 조달청)</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">추정 800.53억 / 기초 898.53억 / 배정 990.74억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">공고 10/26 → 마감 12/4 10:00 → 개찰 12/4 11:00</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">내항 1·8부두 43만6,694㎡ 항만재개발 부지조성, 1,080일, 종심제</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 내항 1·8부두 43만6,694㎡ 항만재개발 부지조성, 800.5억·1,080일</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">R26BK01790338</span></div>
+        </div>
+        <div class="contact-box" id="contact-C31">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 인천항만공사 (공고: 조달청)</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>032-890-8000</span> (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 인천광역시 연수구 센트럴로 263 IBS타워 31~35층 (22006)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> (주)신성건설 — 1순위 (766억 8,056만원 · 투찰률 86.082%)</div>
+            <div class="contact-line"><strong>전화</strong> <span>063-232-2244</span></div>
+            <div class="contact-line"><strong>본사</strong> 전북특별자치도 전주시 덕진구 전주천동로 473 (금암동, 르네블루빌딩, 54932)</div>
+            <div class="contact-line"><strong>현장</strong> 미공개(본사 기준 안내)</div>
+            
+            <div class="contact-line"><strong>비고</strong> 2순위 흥우건설(주) — 부산광역시 중구 중앙대로 96 (흥우빌딩) · 051-462-0161</div>
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C31">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://bidmap.co.kr/bid/R26BK01790338-000">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C32" data-cat="4" data-stage="개찰낙찰" data-search="c32 부산항 진해신항 서컨 2단계 항만배후단지 및 항만시설용 부지 조성공사 부산항만공사 부산항만공사 공고(2026) 3,187.6억원 개찰 12/1 (2개사) 진해신항 서컨 2단계 항만배후단지·항만시설용 부지 조성 토사·암 부산항만공사 공고 원문 미기재 공고 원문 미기재 현대건설(주) — 낙찰 (3,187.6억원 · 낙찰가율 97.94%) 항만공사 사토·암 10만㎥ 이상 진해신항 서컨 2단계 항만배후단지 부지조성, 3,187.6억">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C32 · 항만공사</span>
+            <span class="pill stage-nak">낙찰·계약</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">부산항 진해신항 서컨 2단계 항만배후단지 및 항만시설용 부지 조성공사</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">부산항만공사</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">3,187.6억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">개찰 12/1 (2개사)</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">진해신항 서컨 2단계 항만배후단지·항만시설용 부지 조성</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 진해신항 서컨 2단계 항만배후단지 부지조성, 3,187.6억</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">부산항만공사 공고(2026)</span></div>
+        </div>
+        <div class="contact-box" id="contact-C32">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 부산항만공사</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>051-999-3000</span> (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 부산광역시 중구 대교로 122 (중앙동6가, 48943)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 현대건설(주) — 낙찰 (3,187.6억원 · 낙찰가율 97.94%)</div>
+            <div class="contact-line"><strong>전화</strong> 1577-7755</div>
+            <div class="contact-line"><strong>본사</strong> 서울특별시 종로구 율곡로 75 현대빌딩 (03058)</div>
+            <div class="contact-line"><strong>현장</strong> 미공개(본사 기준 안내)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C32">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://bid.scpark.org/org?nm=%EB%B6%80%EC%82%B0%ED%95%AD%EB%A7%8C%EA%B3%B5%EC%82%AC">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C41" data-cat="5" data-stage="개찰낙찰" data-search="c41 용인 반도체 산업단지 통합용수공급사업(1단계) 시설공사 3공구 한국수자원공사 b3202603643 추정 2,686.62억원 공고 10/14 → 마감 11/18 10:00 → 개찰 11/18 11:00 경기 용인 3공구 용수관로·통합가압장, 1,308일 토사·암 한국수자원공사 공고 원문 미기재 공고 원문 미기재 쌍용건설 — 적격자 (mtn 보도, 낙찰률 75.07%) 한국수자원공사 사토·암 10만㎥ 이상 용수관로 17.4km(D2,000~1,650) 터파기, 추정 2,686.62억·1,308일">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C41 · 한국수자원공사</span>
+            <span class="pill stage-nak">개찰·평가</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">용인 반도체 산업단지 통합용수공급사업(1단계) 시설공사 3공구</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국수자원공사</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">추정 2,686.62억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">공고 10/14 → 마감 11/18 10:00 → 개찰 11/18 11:00</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">경기 용인 3공구 용수관로 17.4km(D2,000~1,650)·통합가압장, 1,308일</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 용수관로 17.4km(D2,000~1,650) 터파기, 추정 2,686.62억·1,308일</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">B3202603643</span></div>
+        </div>
+        <div class="contact-box" id="contact-C41">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 한국수자원공사</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>042-629-3114</span> (대표) · 고객센터 1577-0600</div>
+            <div class="contact-line"><strong>주소</strong> 대전광역시 대덕구 신탄진로 200 (34350)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 쌍용건설 — 적격자 (MTN 보도, 낙찰률 75.07%)</div>
+            <div class="contact-line"><strong>전화</strong> <span>02-3433-7114</span></div>
+            <div class="contact-line"><strong>본사</strong> 서울특별시 송파구 올림픽로 299 (신천동, 05510)</div>
+            <div class="contact-line"><strong>현장</strong> 미공개(본사 기준 안내)</div>
+            <div class="contact-line"><strong>메일</strong> ssyenc@ssyenc.com</div>
+            <div class="contact-line"><strong>비고</strong> 12/10 종합심사 결과 게시(B3202603643) — 최종 낙찰자·계약은 공고 원문 확인 필요</div>
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C41">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://www.modoobid.co.kr/result/2610143202603643/2026/cns">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C42" data-cat="5" data-stage="개찰낙찰" data-search="c42 용인 반도체 산업단지 통합용수공급사업(1단계) 시설공사 1공구 한국수자원공사 b3202603641 추정금액 2,756억원 공고 10/14 → 개찰 11/24 11:00 경기 광주·하남 1공구 용수공급 시설, 1,308일 토사·암 한국수자원공사 공고 원문 미기재 공고 원문 미기재 동양건설산업 — 1순위 (mtn 보도, 1,879억원) 한국수자원공사 사토·암 10만㎥ 이상 관로 10.7km(D1,800~1,650)+도수터널 2개소 6.1km 굴착, 2,756억·1,308일">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C42 · 한국수자원공사</span>
+            <span class="pill stage-nak">개찰·평가</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">용인 반도체 산업단지 통합용수공급사업(1단계) 시설공사 1공구</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국수자원공사</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">추정금액 2,756억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">공고 10/14 → 개찰 11/24 11:00</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">경기 광주·하남 1공구 관로 10.7km(D1,800~1,650)+도수터널 2개소 6.1km, 1,308일</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 관로 10.7km(D1,800~1,650)+도수터널 2개소 6.1km 굴착, 2,756억·1,308일</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">B3202603641</span></div>
+        </div>
+        <div class="contact-box" id="contact-C42">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 한국수자원공사</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>042-629-3114</span> (대표) · 고객센터 1577-0600</div>
+            <div class="contact-line"><strong>주소</strong> 대전광역시 대덕구 신탄진로 200 (34350)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 동양건설산업 — 1순위 (MTN 보도, 1,879억원)</div>
+            <div class="contact-line"><strong>전화</strong> <span>02-3420-8000</span></div>
+            <div class="contact-line"><strong>본사</strong> 경기도 하남시 미사강변동로 100-1, 2074호 (망월동, 미사역 파라곤 스퀘어, 12912)</div>
+            <div class="contact-line"><strong>현장</strong> 미공개(본사 기준 안내)</div>
+            
+            <div class="contact-line"><strong>비고</strong> 낙찰금액 1,866.65억원(낙찰률 75.61%) — 최종 낙찰자·계약은 공고 원문 확인 필요</div>
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C42">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://www.modoobid.co.kr/result/2610143202603641/2026/cns">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C43" data-cat="5" data-stage="개찰낙찰" data-search="c43 용인 반도체 산업단지 통합용수공급사업(1단계) 시설공사 2공구 한국수자원공사 2공구 1,265억원 (코오롱글로벌) 7월 계약 확정 → 착공 도수관로 12.8km, 통합가압장 1개소 (광주·용인) 토사·암 한국수자원공사 공고 원문 미기재 공고 원문 미기재 코오롱글로벌(주) — 확정 (계약금액 1,265억원) 한국수자원공사 사토·암 10만㎥ 이상 도수관로 12.8km+통합가압장 1개소, 1,265억">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C43 · 한국수자원공사</span>
+            <span class="pill stage-nak">낙찰·계약</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">용인 반도체 산업단지 통합용수공급사업(1단계) 시설공사 2공구</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국수자원공사</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">1,265억원 (코오롱글로벌)</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">7월 계약 확정 → 착공</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">도수관로 12.8km, 통합가압장 1개소 (광주·용인)</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 도수관로 12.8km+통합가압장 1개소, 1,265억</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">2공구</span></div>
+        </div>
+        <div class="contact-box" id="contact-C43">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 한국수자원공사</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>042-629-3114</span> (대표) · 고객센터 1577-0600</div>
+            <div class="contact-line"><strong>주소</strong> 대전광역시 대덕구 신탄진로 200 (34350)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 코오롱글로벌(주) — 확정 (계약금액 1,265억원)</div>
+            <div class="contact-line"><strong>전화</strong> <span>02-3677-3114</span></div>
+            <div class="contact-line"><strong>본사</strong> 경기도 과천시 코오롱로 11</div>
+            <div class="contact-line"><strong>현장</strong> 미공개(본사 기준 안내)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C43">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://news.mtn.co.kr/news-detail/2026101418442156694">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C51" data-cat="6" data-stage="공고중" data-search="c51 세종 스마트 국가산업단지 조성공사 1공구 한국토지주택공사(lh) lh2604396-001 추정 1,237.30억 / 기초 1,361.03억원 공고 12/8(정정) → pq 12/22~1/5 → 입찰 2/15~2/17 → 개찰 2/17 13:30 세종 연서면 와촌리 2,422,106㎡(73만평), 58개월, 부지조성 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 미정 — 입찰 전 (공고중) lh·gh·ih 사토·암 10만㎥ 이상 세종 연서면 와촌리 2,422,106㎡(73만평) 부지조성, 1,237억·58개월">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C51 · LH·GH·iH</span>
+            <span class="pill stage-gong">공고중</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">세종 스마트 국가산업단지 조성공사 1공구</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국토지주택공사(LH)</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">추정 1,237.30억 / 기초 1,361.03억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">공고 12/8(정정) → PQ 12/22~1/5 → 입찰 2/15~2/17 → 개찰 2/17 13:30</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">세종 연서면 와촌리 2,422,106㎡(73만평), 58개월, 부지조성</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 세종 연서면 와촌리 2,422,106㎡(73만평) 부지조성, 1,237억·58개월</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">LH2604396-001</span></div>
+        </div>
+        <div class="contact-box" id="contact-C51">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 한국토지주택공사(LH)</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> 1600-1004 (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 경상남도 진주시 충의로 19 (52852)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 미정 — 입찰 전 (공고중)</div>
+            <div class="contact-line"><strong>전화</strong> 미정</div>
+            <div class="contact-line"><strong>본사</strong> 미정</div>
+            <div class="contact-line"><strong>현장</strong> 미개설(입찰 전)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C51">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://work.00data.kr/projects/LH2604396">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C52" data-cat="6" data-stage="공고중" data-search="c52 과천주암 조성공사 매립폐기물[건설폐기물(폐토석)] 위탁처리용역 lh 경기남부지역본부 2604544-00 추정 91.89억 / 기초 101.08억원 공고 12/15 → 협정 12/22 18:00 → 마감 12/23 10:00 과천주암 조성공사 매립 폐토석 위탁처리 (분담이행) 폐기물 lh 경기남부지역본부 공고 원문 미기재 공고 원문 미기재 미정 — 입찰 전 (공고중) lh·gh·ih 폐기물 8만 톤 이상 건설폐토석 224,089톤(터파기 추정량) 수집·운반·중간처리, 18개월·1일 587톤">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C52 · LH·GH·iH</span>
+            <span class="pill stage-gong">공고중</span>
+            <span class="pill">폐기물</span>
+          </div>
+        </div>
+        <h3 class="site-title">과천주암 조성공사 매립폐기물[건설폐기물(폐토석)] 위탁처리용역</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">LH 경기남부지역본부</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">추정 91.89억 / 기초 101.08억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">공고 12/15 → 협정 12/22 18:00 → 마감 12/23 10:00</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">과천주암 조성공사 매립 폐토석(건설폐토석 224,089톤) 수집·운반·중간처리, 18개월 (분담이행)</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">폐기물 8만 톤 이상 — 건설폐토석 224,089톤(터파기 추정량) 수집·운반·중간처리, 18개월·1일 587톤</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">2604544-00</span></div>
+        </div>
+        <div class="contact-box" id="contact-C52">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> LH 경기남부지역본부</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>031-250-8258</span> · 평일 1600-1004</div>
+            <div class="contact-line"><strong>주소</strong> 경기도 성남시 분당구 성남대로 54번길 3 (구미동 175, 13637)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 미정 — 입찰 전 (공고중)</div>
+            <div class="contact-line"><strong>전화</strong> 미정</div>
+            <div class="contact-line"><strong>본사</strong> 미정</div>
+            <div class="contact-line"><strong>현장</strong> 미개설(입찰 전)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C52">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://ebid.lh.or.kr/ebid.et.tp.cmd.BidsrvcsDetailListCmd.dev?bidDegree=00&amp;bidNum=2604544">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C57" data-cat="6" data-stage="예정·계획" data-search="c57 lh 12월 토목 발주계획 — 고양창릉 5공구·충주 바이오헬스 산단 lh 발주계획(12월) 고양창릉 5공구 1,452억 / 충주 바이오헬스 2,087억원 12월 발주계획 (종심제·적격심사) 고양창릉 조성공사 5공구(종심제), 충주 바이오헬스 국가산단 조성(적격심사) 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 미정 — 발주 전 (예정·계획) lh·gh·ih 사토·암 10만㎥ 이상 고양창릉 5공구 1,452억·충주 바이오헬스 국가산단 2,087억 조성">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C57 · LH·GH·iH</span>
+            <span class="pill stage-ye">예정·계획</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">LH 12월 토목 발주계획 — 고양창릉 5공구·충주 바이오헬스 산단</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">LH</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">고양창릉 5공구 1,452억 / 충주 바이오헬스 2,087억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">12월 발주계획 (종심제·적격심사)</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">고양창릉 조성공사 5공구(종심제), 충주 바이오헬스 국가산단 조성(적격심사)</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 고양창릉 5공구 1,452억·충주 바이오헬스 국가산단 2,087억 조성</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">발주계획(12월)</span></div>
+        </div>
+        <div class="contact-box" id="contact-C57">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 한국토지주택공사(LH)</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> 1600-1004 (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 경상남도 진주시 충의로 19 (52852)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 미정 — 발주 전 (예정·계획)</div>
+            <div class="contact-line"><strong>전화</strong> 미정</div>
+            <div class="contact-line"><strong>본사</strong> 미정</div>
+            <div class="contact-line"><strong>현장</strong> 미개설(발주 전)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C57">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://www.cenews.co.kr/news/articleView.html?idxno=19908">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C61" data-cat="7" data-stage="공고중" data-search="c61 파주금촌새말지구 주택재개발 구역 내 토사반출 파주금촌새말지구 주택재개발정비사업조합 r26bk01904890 / 7218151 공고서 확인 (구역 158,068㎡·2,563세대) 공고 12/15 11:00 → 마감 12/31 10:00 → 개찰 12/31 11:00 사업시행인가 승인 아파트 레벨까지 구역 내 토사 반출 (덤프 운반·차량 통행 관리·수량 확인) 토사·암 파주금촌새말지구 주택재개발정비사업조합 공고 원문 미기재 공고 원문 미기재 미정 — 입찰 전 (공고중) 대규모 공동주택단지 사토·암 10만㎥ 이상 구역 158,068㎡ 아파트 레벨까지 토사 반출(2,563세대, 완수 2027-04-30)">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C61 · 대규모 공동주택단지</span>
+            <span class="pill stage-gong">공고중</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">파주금촌새말지구 주택재개발 구역 내 토사반출</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">파주금촌새말지구 주택재개발정비사업조합</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">공고서 확인 (구역 158,068㎡·2,563세대)</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">공고 12/15 11:00 → 마감 12/31 10:00 → 개찰 12/31 11:00</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">사업시행인가 승인 아파트 레벨까지 구역 내 토사 반출 (덤프 운반·차량 통행 관리·수량 확인)</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 구역 158,068㎡ 아파트 레벨까지 토사 반출(2,563세대, 완수 2027-04-30)</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">R26BK01904890 / 7218151</span></div>
+        </div>
+        <div class="contact-box" id="contact-C61">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 파주금촌새말지구 주택재개발정비사업조합</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>031-949-0801</span></div>
+            <div class="contact-line"><strong>주소</strong> 경기도 파주시 정담길 17 보광빌딩 (아동동 297)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 미정 — 입찰 전 (공고중)</div>
+            <div class="contact-line"><strong>전화</strong> 미정</div>
+            <div class="contact-line"><strong>본사</strong> 미정</div>
+            <div class="contact-line"><strong>현장</strong> 미개설(입찰 전)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C61">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://work.00data.kr/projects/R26BK01904890">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C82" data-cat="9" data-stage="예정·계획" data-search="c82 신안 비금~암태 도로건설공사 국토교통부 익산지방국토관리청 기본설계 기술제안입찰 4,119억원 (총사업비 5,157억원) 12월 말 공고 예정 비금도~추포도 10.41km 왕복 2차로, 해상교량·접속도로, 2,520일 토사·암 국토교통부 익산지방국토관리청 공고 원문 미기재 공고 원문 미기재 미정 — 발주 전 (예정·계획) 지방국토관리청 사토·암 10만㎥ 이상 비금도~추포도 10.41km 도로 신설(해상교량·접속도로), 4,119억·2,520일">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C82 · 지방국토관리청</span>
+            <span class="pill stage-ye">예정·계획</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">신안 비금~암태 도로건설공사</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">국토교통부 익산지방국토관리청</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">4,119억원 (총사업비 5,157억원)</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">12월 말 공고 예정</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">비금도~추포도 10.41km 왕복 2차로, 해상교량·접속도로, 2,520일</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 비금도~추포도 10.41km 도로 신설(해상교량·접속도로), 4,119억·2,520일</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">기본설계 기술제안입찰</span></div>
+        </div>
+        <div class="contact-box" id="contact-C82">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 국토교통부 익산지방국토관리청</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>063-850-9114</span> (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 전북특별자치도 익산시 익산대로52길 27 (남중동, 54619)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 미정 — 발주 전 (예정·계획)</div>
+            <div class="contact-line"><strong>전화</strong> 미정</div>
+            <div class="contact-line"><strong>본사</strong> 미정</div>
+            <div class="contact-line"><strong>현장</strong> 미개설(발주 전)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C82">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://www.cenews.co.kr/news/articleView.html?idxno=20029">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C85" data-cat="9" data-stage="개찰낙찰" data-search="c85 청주 남이 부용외천~양촌 도로건설공사 8.03km 27m 4→6차로 r26bk01778310 국토교통부 대전지방국토관리청 종심제 / 12-3 입찰 추정 691.54억원 입찰 12/3 (종합심사낙찰제) 청주시 남이면 부용외천~양촌 도로건설 토사·암 국토교통부 대전지방국토관리청 공고 원문 미기재 공고 원문 미기재 미확인 — 개찰·평가 진행 중 (업체명 공고 원문 미확인) 지방국토관리청 사토·암 10만㎥ 이상 도로 8.03km·B=27m 4→6차로 확장, 교량 5개소 146.6m, 691.54억">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C85 · 지방국토관리청</span>
+            <span class="pill stage-nak">개찰·평가</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">청주 남이 부용외천~양촌 도로건설공사</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">국토교통부 대전지방국토관리청</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">추정 691.54억원 (예산 1,083.71억)</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">입찰 12/3 (종합심사낙찰제)</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">청주시 남이면 부용외천~양촌 도로 L=8.03km·B=27m(4→6차로 확장), 교량 5개소</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 도로 8.03km·B=27m 4→6차로 확장, 교량 5개소 146.6m, 691.54억</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">R26BK01778310 / 2026-12-03 입찰</span></div>
+        </div>
+        <div class="contact-box" id="contact-C85">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 국토교통부 대전지방국토관리청</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>042-670-3214</span> (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 대전광역시 동구 계족로 447 (34546)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 미확인 — 개찰·평가 진행 중 (업체명 공고 원문 미확인)</div>
+            <div class="contact-line"><strong>전화</strong> 공고 원문 미기재</div>
+            <div class="contact-line"><strong>본사</strong> 공고 원문 미기재</div>
+            <div class="contact-line"><strong>현장</strong> 공고 원문 미기재</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C85">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://www.jodaleconomy.com/news/articleView.html?idxno=3663">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C96" data-cat="10" data-stage="개찰낙찰" data-search="c96 국지도82호선 영월 주천~판운 도로건설공사 8.61km 터널 620m r26bk01776407(전체분·1차분) 강원특별자치도 종평제 / 12-1 입찰 추정 562.80억원 입찰 12/1 (종합평가낙찰제) 영월 주천~판운 도로건설 토사·암 강원특별자치도 공고 원문 미기재 공고 원문 미기재 미확인 — 개찰·평가 진행 중 (업체명 공고 원문 미확인) 광역지자체 도로·건축 사토·암 10만㎥ 이상 도로 8.61km·B=10m 확포장, 터널 620m·교량 4개소 210m, 562.80억">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C96 · 광역지자체 도로·건축</span>
+            <span class="pill stage-nak">개찰·평가</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">국지도82호선 영월 주천~판운 도로건설공사(전체분·1차분)</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">강원특별자치도</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">추정 562.80억원 (예산 737.90억)</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">입찰 12/1 (종합평가낙찰제)</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">영월 주천~판운 도로 L=8.61km·B=10m 확포장, 터널 620m·교량 4개소 210m</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 도로 8.61km·B=10m 확포장, 터널 620m·교량 4개소 210m, 562.80억</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">R26BK01776407 / 2026-12-01 입찰</span></div>
+        </div>
+        <div class="contact-box" id="contact-C96">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 강원특별자치도</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>033-254-2011</span> (대표) · 033-120</div>
+            <div class="contact-line"><strong>주소</strong> 강원특별자치도 춘천시 중앙로 1 (24266)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 미확인 — 개찰·평가 진행 중 (업체명 공고 원문 미확인)</div>
+            <div class="contact-line"><strong>전화</strong> 공고 원문 미기재</div>
+            <div class="contact-line"><strong>본사</strong> 공고 원문 미기재</div>
+            <div class="contact-line"><strong>현장</strong> 공고 원문 미기재</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C96">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://www.jodaleconomy.com/news/articleView.html?idxno=3663">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C102" data-cat="11" data-stage="예정·계획" data-search="c102 새만금지구 국가산업단지 개발사업 3공구 조성공사 한국농어촌공사 새만금산업단지사업단 r26dd20539347 971.9억원 (도급 696.7 + 관급 261.9억원) 2026-11 발주 예정 (일반경쟁·종심제) 새만금 국가산단 3공구 조성 (매립) 준설·매립 한국농어촌공사 새만금산업단지사업단 공고 원문 미기재 공고 원문 미기재 미정 — 발주 전 (예정·계획) 새만금개발청·새만금 사토·암(매립) 10만㎥ 이상 새만금 국가산단 3공구 조성(매립), 971.9억">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C102 · 새만금개발청·새만금</span>
+            <span class="pill stage-ye">예정·계획</span>
+            <span class="pill">준설·매립</span>
+          </div>
+        </div>
+        <h3 class="site-title">새만금지구 국가산업단지 개발사업 3공구 조성공사</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국농어촌공사 새만금산업단지사업단</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">971.9억원 (도급 696.7 + 관급 261.9억원)</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">2026-11 발주 예정 (일반경쟁·종심제)</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">새만금 국가산단 3공구 조성 (매립)</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암(매립) 10만㎥ 이상 — 새만금 국가산단 3공구 조성(매립), 971.9억</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">R26DD20539347</span></div>
+        </div>
+        <div class="contact-box" id="contact-C102">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 한국농어촌공사 새만금산업단지사업단</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>063-450-9000</span></div>
+            <div class="contact-line"><strong>주소</strong> 전북특별자치도 군산시 궁포1로 24-9 (엔비빌딩 5층, 54072)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 미정 — 발주 전 (예정·계획)</div>
+            <div class="contact-line"><strong>전화</strong> 미정</div>
+            <div class="contact-line"><strong>본사</strong> 미정</div>
+            <div class="contact-line"><strong>현장</strong> 미개설(발주 전)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C102">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://works.dima.tools/plans/R26DD20539347">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C114" data-cat="12" data-stage="예정·계획" data-search="c114 호남권 반도체 첨단 국가산업단지 조성공사 한국토지주택공사(lh) 조사설계용역 389억(2026) 공사비 4,455억원 / 820.1만㎡ / 46개월 조사설계·토질조사(30개월) → 팹 부지 우선 착공 광주 군공항 부지 250만평, 연약층 평균 2m·최대 6.5m, 성토재 사전 확보(11/13) 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 미정 — 발주 전 (예정·계획) 광주·전남 반도체 단지 사토·암 10만㎥ 이상 820.1만㎡(250만평) 국가산단 조성, 공사비 4,455억·46개월">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C114 · 광주·전남 반도체 단지</span>
+            <span class="pill stage-ye">예정·계획</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">호남권 반도체 첨단 국가산업단지 조성공사</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국토지주택공사(LH)</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">공사비 4,455억원 / 820.1만㎡ / 46개월</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">조사설계·토질조사(30개월) → 팹 부지 우선 착공</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">광주 군공항 부지 250만평, 연약층 평균 2m·최대 6.5m, 성토재 사전 확보(11/13)</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 820.1만㎡(250만평) 국가산단 조성, 공사비 4,455억·46개월</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">조사설계용역 389억(2026)</span></div>
+        </div>
+        <div class="contact-box" id="contact-C114">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 한국토지주택공사(LH)</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> 1600-1004 (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 경상남도 진주시 충의로 19 (52852)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 미정 — 발주 전 (예정·계획)</div>
+            <div class="contact-line"><strong>전화</strong> 미정</div>
+            <div class="contact-line"><strong>본사</strong> 미정</div>
+            <div class="contact-line"><strong>현장</strong> 미개설(발주 전)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C114">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://www.yna.co.kr/view/AKR20260825086600054">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C121" data-cat="13" data-stage="개찰낙찰" data-search="c121 가덕도신공항 부지조성공사 (우선시공분) 가덕도신공항건설공단 (공고 조달청) r26bk01888699 추정 9조 7,431억 / 배정 10조 7,174억원 공고 12/8 18:03 → 마감 12/10 14:00 (수의계약) 가덕도 부지조성 우선시공분 — 토목 95.2%, 106개월 토사·암 가덕도신공항건설공단 (공고: 조달청) 공고 원문 미기재 공고 원문 미기재 대우건설 컨소시엄(19개사) — 단독 응찰 (지분 55%) 대규모 국책사업 사토·암 10만㎥ 이상 가덕도 부지조성 우선시공분, 추정 9조 7,431억·106개월(토목 95.2%)">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C121 · 대규모 국책사업</span>
+            <span class="pill stage-nak">개찰·평가</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">가덕도신공항 부지조성공사 (우선시공분)</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">가덕도신공항건설공단 (공고 조달청)</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">추정 9조 7,431억 / 배정 10조 7,174억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">공고 12/8 18:03 → 마감 12/10 14:00 (수의계약)</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">가덕도 부지조성 우선시공분 — 토목 95.2%, 106개월</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 가덕도 부지조성 우선시공분, 추정 9조 7,431억·106개월(토목 95.2%)</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">R26BK01888699</span></div>
+        </div>
+        <div class="contact-box" id="contact-C121">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 가덕도신공항건설공단 (공고: 조달청)</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>051-601-3800</span> (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 부산광역시 강서구 에코2로 127 반도아이비플래닛 A-2동 6~7층</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 대우건설 컨소시엄(19개사) — 단독 응찰 (지분 55%)</div>
+            <div class="contact-line"><strong>전화</strong> <span>02-2288-3114</span></div>
+            <div class="contact-line"><strong>본사</strong> 서울특별시 중구 을지로 170 을지트윈타워 (04548)</div>
+            <div class="contact-line"><strong>현장</strong> 미공개(본사 기준 안내)</div>
+            
+            <div class="contact-line"><strong>비고</strong> 컨소시엄: HJ중공업·중흥토건 각 9%, 동부건설·BS한양 각 5%, 두산에너빌리티 4%, 부산·경남 13개사 13% (BS한양 탈퇴분 5% 안분). 12월 중 수의계약·연내 착공 목표</div>
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C121">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0200&amp;key=20261209.99099002936">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C122" data-cat="13" data-stage="예정·계획" data-search="c122 가덕도신공항 접근도로 공사 가덕도신공항건설공단 유찰·수의계약 전환 약 5,899억원 단독 응찰·유찰 → 수의계약 전환 가덕도신공항 접근도로 토사·암 가덕도신공항건설공단 공고 원문 미기재 공고 원문 미기재 한신공영 컨소시엄 — 단독 응찰 (유찰 후 수의계약 전환) 대규모 국책사업 사토·암 10만㎥ 이상 가덕도신공항 접근도로, 약 5,899억">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C122 · 대규모 국책사업</span>
+            <span class="pill stage-ye">예정·계획</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">가덕도신공항 접근도로 공사</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">가덕도신공항건설공단</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">약 5,899억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">단독 응찰·유찰 → 수의계약 전환</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">가덕도신공항 접근도로</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 가덕도신공항 접근도로, 약 5,899억</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">유찰·수의계약 전환</span></div>
+        </div>
+        <div class="contact-box" id="contact-C122">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 가덕도신공항건설공단</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> <span>051-601-3800</span> (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 부산광역시 강서구 에코2로 127 반도아이비플래닛 A-2동 6~7층</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 한신공영 컨소시엄 — 단독 응찰 (유찰 후 수의계약 전환)</div>
+            <div class="contact-line"><strong>전화</strong> <span>031-334-5344</span></div>
+            <div class="contact-line"><strong>본사</strong> 경기도 용인시 처인구 백암면 덕평로 82 (17172)</div>
+            <div class="contact-line"><strong>현장</strong> 미공개(본사 기준 안내)</div>
+            
+            <div class="contact-line"><strong>비고</strong> 서울사무소: 서울특별시 서초구 잠원로 94 한신공영빌딩 · 02-3393-3114</div>
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C122">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://www.greenkorea.org/activity/general-green/121494/">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="site-card" data-id="C123" data-cat="13" data-stage="개찰낙찰" data-search="c123 용인 첨단시스템반도체 클러스터 국가산업단지 조성공사 1·2공구 한국토지주택공사(lh) 2602580(1공구) 1공구 기초 1조 859.6억 / 추정 9,872.4억원, 2공구 약 8,000억원 1공구 공고 7/16 → 개찰 11/2 / 2공구 발주방식(cmr vs 종심제) 검토, 발주 내년 초 용인 남사·원삼 일원 반도체 산단 1공구 부지조성, 2공구 cmr·종심제 기로 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 대우건설(주) — 1공구 선정 (기초 1조 859.6억원 · 추정 9,872.4억원) 대규모 국책사업 사토·암 10만㎥ 이상 용인 남사·원삼 반도체 산단 1·2공구 부지조성(1공구 1조 859.6억, 2공구 약 8,000억)">
+        <div class="site-top">
+          <div class="badges">
+            <span class="pill">C123 · 대규모 국책사업</span>
+            <span class="pill stage-nak">낙찰·계약</span>
+            <span class="pill">토사·암</span>
+          </div>
+        </div>
+        <h3 class="site-title">용인 첨단시스템반도체 클러스터 국가산업단지 조성공사 1·2공구</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국토지주택공사(LH)</span></div>
+          <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">1공구 기초 1조 859.6억 / 추정 9,872.4억원, 2공구 약 8,000억원</span></div>
+          <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">1공구 공고 7/16 → 개찰 11/2 / 2공구 발주방식(CMR vs 종심제) 검토, 발주 내년 초</span></div>
+          <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">용인 남사·원삼 일원 반도체 산단 1공구 부지조성, 2공구 CMR·종심제 기로</span></div>
+          <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 용인 남사·원삼 반도체 산단 1·2공구 부지조성(1공구 1조 859.6억, 2공구 약 8,000억)</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">2602580(1공구)</span></div>
+        </div>
+        <div class="contact-box" id="contact-C123">
+          <div class="contact-group">
+            <div class="contact-head">발주처 상세</div>
+            <div class="contact-line"><strong>기관</strong> 한국토지주택공사(LH)</div>
+            <div class="contact-line"><strong>담당</strong> 공고 원문 미기재 / 공고 원문 미기재</div>
+            <div class="contact-line"><strong>전화</strong> 1600-1004 (대표)</div>
+            <div class="contact-line"><strong>주소</strong> 경상남도 진주시 충의로 19 (52852)</div>
+            <div class="contact-line"><strong>메일</strong> 공고 원문 미기재</div>
+          </div>
+          <div class="contact-group">
+            <div class="contact-head">낙찰자 · 시공사 상세</div>
+            <div class="contact-line"><strong>회사명</strong> 대우건설(주) — 1공구 선정 (기초 1조 859.6억원 · 추정 9,872.4억원)</div>
+            <div class="contact-line"><strong>전화</strong> <span>02-2288-3114</span></div>
+            <div class="contact-line"><strong>본사</strong> 서울특별시 중구 을지로 170 을지트윈타워 (04548)</div>
+            <div class="contact-line"><strong>현장</strong> 미공개(본사 기준 안내)</div>
+            
+            
+          </div>
+        </div>
+        <div class="site-bottom">
+          <button class="toggle-contact-btn" type="button" data-toggle-contact="C123">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+            <span class="toggle-label">발주처·시공사 연락처</span>
+          </button>
+          <a class="link-btn" href="https://bidinsight.co.kr/lh/bid-view/2602580-00?bid_type=con">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+        </div>
+      </article>
+  </section>
+
+  <section class="footer-card">
+    <div class="footer-row">
+      <a class="secondary-link" href="https://www.b2tech.co.kr">
+        비투텍 홈페이지
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+      </a>
+    </div>
+  </section>
+</div>
+
+<script>
+const CAT_MAP = {"1": {"name": "국가철도공단", "desc": "철도 노반·터널·궤도 공사", "note": "현재 10만㎥·8만t 기준에 맞는 현장이 없습니다(남부내륙철도 노반 폐아스콘 처리용역 5건은 0.9~6.3억원 소규모로 제외)."}, "2": {"name": "한국도로공사", "desc": "고속도로 신설·확장", "note": "서창~안산 영동선 1공구(기초 2,543억, 12/22 개찰)가 최대어. 함양~울산 지선 2공구는 KCC건설 컨소시엄 적격자, 칠원~창원 1·2공구(1,863억+1,480억)·세종~청주 2공구(3,180억) — 4건 모두 10만㎥ 이상 토공."}, "3": {"name": "GTX·광역철도", "desc": "GTX-A~F, 위례~과천선, CTX", "note": "현재 10만㎥·8만t 기준에 맞는 현장이 없습니다(안전점검·레미콘·설계용역·민투심·국가철도망 계획은 제외)."}, "4": {"name": "항만공사", "desc": "인천·부산·울산·평택항 부지조성·준설", "note": "인천항 내항 1·8부두 부지조성 800.5억(43만6,694㎡, 12/4 개찰, 신성건설 1순위), 진해신항 서컨 2단계 부지조성 3,187.6억(현대건설) 2건. 부산항 북항·신항 유지준설 6.3억은 10만㎥ 미만으로 제외."}, "5": {"name": "한국수자원공사", "desc": "송산그린시티 등 매립·단지·용수", "note": "용인 반도체 통합용수 1·2·3공구 — 관로 10.7~17.4km·도수터널 6.1km 굴착으로 10만㎥ 이상(3공구 2,218억·1공구 1,867억·2공구 1,265억)."}, "6": {"name": "LH·GH·iH", "desc": "신도시·택지·산업단지 조성", "note": "LH 세종 스마트 국가산단 1공구(1,237억·73만평), 과천주암 매립폐기물(폐토석) 위탁처리(91.89억·건설폐토석 224,089톤), LH 12월 토목 발주계획(고양창릉 5공구 1,452억·충주 바이오헬스 2,087억). 고양창릉 건설폐기물 3건(6~36억)·하남교산 송전선로 지중화(3,306억, 전력구)·검암 조경(230억)·인천청라 오수관로(300억)는 기준 미달·공종 불명으로 제외."}, "7": {"name": "대규모 공동주택단지", "desc": "재개발·재건축 해체·토사반출", "note": "파주금촌새말지구 구역 내 토사반출(158,068㎡, 12/31 마감) 1건. 이문4구역 해체·하수암거 철거(10억대)는 8만 톤 미만으로 제외."}, "8": {"name": "부산도시공사·광역 개발공사", "desc": "SH·대구도시개발공사 등", "note": "현재 10만㎥·8만t 기준에 맞는 현장이 없습니다(SH 방배동 해체 40억·에코델타 조경 41~47억·대구 오염토 정화 1.58억은 소규모로 제외)."}, "9": {"name": "지방국토관리청", "desc": "국도·하천·터널 정비", "note": "신안 비금~암태 4,119억(10.41km, 12월 말 공고), 청주 남이~양촌 691.54억(8.03km 4→6차로 확장). 광주국토 폐토사 처리(3,588만)·영암 율리육교(2.58억)·안동 광음교차로(15.83억)는 소규모로 제외."}, "10": {"name": "광역지자체 도로·건축", "desc": "시·도 도로공사·건설폐기물", "note": "영월 주천~판운 도로건설 562.80억(8.61km·터널 620m) 1건. 인천대로·신법~동산 건설폐기물 처리(15억대), 신북 위험도로(8억), 고현항 토사처리(28,641㎥), 진도 지방도(1.38km·210억)는 기준 미달로 제외."}, "11": {"name": "새만금개발청·새만금", "desc": "국가산단 매립·수변도시", "note": "새만금 국가산단 3공구 조성 971.9억(매립) 1건. 7공구 조성공사 건설폐기물 처리(9,548만원)는 소규모로 제외."}, "12": {"name": "광주·전남 반도체 단지", "desc": "호남 반도체 국가산단 기반시설", "note": "LH 호남권 반도체 첨단 국가산업단지 조성공사 4,455억·820.1만㎡(46개월) — 조사설계·토질조사 후 팹 부지 우선 착공."}, "13": {"name": "대규모 국책사업", "desc": "가덕도신공항·용인 반도체 등", "note": "가덕도신공항 부지조성(10.7조) 대우건설 단독 응찰·수의계약 임박, 가덕도 접근도로 5,899억 유찰·수의계약 전환, 용인 반도체 1공구 대우건설·2공구 발주방식 검토."}, "14": {"name": "민간시행 대규모 토목·건축", "desc": "민간 산단·공장 기반시설·민투", "note": "현재 10만㎥·8만t 기준에 맞는 현장이 없습니다(SK하이닉스 청주 공업용수 3단계 3공구 620억은 배수지·가압장·송배수관로 1.2km 시설공사로 사토·암 덤프 물량 10만㎥ 미확인으로 제외)."}};
+let activeStage = "all";
+let activeCat = 0;
+let queryText = "";
+
+function applyFilter() {
+  const noteCard = document.getElementById("catNoteCard");
+  if (activeCat > 0 && CAT_MAP[activeCat]) {
+    const c = CAT_MAP[activeCat];
+    document.getElementById("catNoteTitle").textContent = `${c.name} — ${c.desc}`;
+    document.getElementById("catNoteBody").textContent = c.note;
+    noteCard.classList.add("show");
+  } else {
+    noteCard.classList.remove("show");
+  }
+
+  const q = queryText.trim().toLowerCase();
+  let visibleCount = 0;
+  document.querySelectorAll("#sitesGrid .site-card").forEach(card => {
+    const cat = Number(card.dataset.cat);
+    const stage = card.dataset.stage;
+    const hay = card.dataset.search || "";
+    let show = true;
+    if (activeCat > 0 && cat !== activeCat) show = false;
+    if (activeStage !== "all" && stage !== activeStage) show = false;
+    if (q && !hay.includes(q)) show = false;
+    card.style.display = show ? "flex" : "none";
+    if (show) visibleCount++;
+  });
+
+  document.getElementById("emptyState").classList.toggle("show", visibleCount === 0);
+}
+
+document.getElementById("stageChips").addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#stageChips .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  activeStage = btn.dataset.stage;
+  applyFilter();
+});
+
+document.getElementById("catSelect").addEventListener("change", (e) => {
+  activeCat = Number(e.target.value) || 0;
+  applyFilter();
+});
+
+const searchInput = document.getElementById("searchInput");
+const clearBtn = document.getElementById("clearBtn");
+searchInput.addEventListener("input", () => {
+  queryText = searchInput.value;
+  clearBtn.classList.toggle("show", queryText.length > 0);
+  applyFilter();
+});
+clearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  queryText = "";
+  clearBtn.classList.remove("show");
+  applyFilter();
+  searchInput.focus();
+});
+
+document.getElementById("sitesGrid").addEventListener("click", (e) => {
+  const tg = e.target.closest("[data-toggle-contact]");
+  if (!tg) return;
+  const id = tg.dataset.toggleContact;
+  const box = document.getElementById("contact-" + id);
+  if (!box) return;
+  const open = box.classList.toggle("open");
+  const lbl = tg.querySelector(".toggle-label");
+  if (lbl) lbl.textContent = open ? "연락처 닫기" : "발주처·시공사 연락처";
+});
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("copyToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+function copyText(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch (_) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+const copyLinkBtn = document.getElementById("copyLinkBtn");
+if (copyLinkBtn) {
+  copyLinkBtn.addEventListener("click", async () => {
+    const url = window.location.href || "";
+    if (!/^https?:\/\//i.test(url)) {
+      showToast("피클 앱에서는 우측 상단 ⋯ → 공유 → 보기 전용 링크를 켜면 전달용 웹 주소가 만들어져요.");
+      return;
+    }
+    const ok = copyText(url);
+    if (ok) {
+      showToast("보드 주소가 복사되었습니다! 카톡·문자로 바로 붙여넣어 보내세요.");
+    } else if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url });
+      } catch (_) {
+        showToast("브라우저 주소창을 길게 눌러 주소를 복사해 주세요.");
+      }
+    } else {
+      showToast("브라우저 주소창을 길게 눌러 주소를 복사해 주세요.");
+    }
+  });
+}
+</script>
+<div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
