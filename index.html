@@ -193,11 +193,33 @@ body {
   gap: 14px;
 }
 
+.hero-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .hero-date {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: .015em;
   color: rgb(255 255 255 / .64);
+}
+
+.hero-views {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(255 255 255 / .58);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  display: none;
+}
+
+.hero-views.show {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .hero-title-row {
@@ -787,7 +809,10 @@ body {
       </button>
     </div>
     <div class="hero-body">
-      <div class="hero-date">2026.12.19 토요일</div>
+      <div class="hero-date-row">
+        <div class="hero-date">2026.12.19 토요일</div>
+        <div id="liveViews" class="hero-views" aria-label="오늘 조회수"></div>
+      </div>
       <div class="hero-title-row">
         <h1 class="hero-title">비투텍 아침 브리핑</h1>
         <div class="hero-total">40<span>건</span></div>
@@ -1951,17 +1976,30 @@ if (copyLinkBtn) {
     function kstDate() {
       return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
     }
-    function hitCounter(key) {
+    function hitCounter(key, onResult) {
       try {
         var url = COUNTER_BASE + "/hit/" + COUNTER_NS + "/" + encodeURIComponent(key);
         if (typeof window.fetch === "function") {
-          window.fetch(url, { mode: "cors", cache: "no-store", keepalive: true }).catch(function () {});
+          window.fetch(url, { mode: "cors", cache: "no-store", keepalive: true })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) { if (onResult && data) onResult(data); })
+            .catch(function () {});
         }
       } catch (_) {}
     }
     var today = kstDate();
-    /* 일일 페이지뷰(PV) */
-    hitCounter("pv-" + today);
+    /* 일일 페이지뷰(PV) + 표지 상단 표시 */
+    hitCounter("pv-" + today, function (data) {
+      try {
+        if (typeof data.value === "number") {
+          var el = document.getElementById("liveViews");
+          if (el) {
+            el.textContent = "오늘 조회 " + data.value.toLocaleString("ko-KR");
+            el.classList.add("show");
+          }
+        }
+      } catch (_) {}
+    });
     /* 일일 방문자(UV) — 이 브라우저에서 오늘 처음 열었을 때만 */
     try {
       var uvKey = "b2tech-brief-uv-" + today;
