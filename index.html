@@ -850,8 +850,22 @@ body {
 .archive-bar {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+}
+
+.archive-bar-top {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
+  padding: 2px 4px;
+}
+
+.archive-section-caption {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--quiet);
+  letter-spacing: -0.01em;
 }
 
 .archive-toggle-btn {
@@ -859,18 +873,19 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 12px;
-  border: 1px solid rgb(128 128 128 / .3);
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(128 128 128 / .24);
   background: var(--card);
   color: var(--text);
   font-family: inherit;
-  font-size: 14.5px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 600;
   letter-spacing: -0.01em;
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 120ms ease-out, background-color 120ms ease-out;
 }
 
@@ -1150,27 +1165,14 @@ body {
     </div>
   </section>
 
-  <section class="controls">
-    <div class="search-row">
-      <span class="search-icon">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
-      </span>
-      <input id="searchInput" class="search-input" type="search" placeholder="현장명, 시공사, 지역, 발주처 검색" autocomplete="off">
-      <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+  <section class="archive-bar" aria-label="지난호 보기">
+    <div class="archive-bar-top">
+      <span class="archive-section-caption">오늘의 주요 기사</span>
+      <button id="archiveBtn" class="archive-toggle-btn" type="button" aria-expanded="false" aria-controls="archivePanel">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        지난호 보기 ▾
       </button>
     </div>
-    <div class="chips" id="filterChips" role="tablist" aria-label="브리핑 분류">
-      <button class="chip active" data-cat="all" type="button">전체 <span class="chip-count">40</span></button>
-      <button class="chip" data-cat="re" type="button">부동산 <span class="chip-count">12</span></button>
-      <button class="chip" data-cat="rd" type="button">재개발·재건축 <span class="chip-count">11</span></button>
-      <button class="chip" data-cat="cv" type="button">토목·건설 <span class="chip-count">17</span></button>
-      <button class="chip" data-cat="koda" type="button">KODA 뉴스 <span class="chip-count">0</span></button>
-    </div>
-  </section>
-
-  <section class="archive-bar" aria-label="지난호 보기">
-    <button id="archiveBtn" class="archive-toggle-btn" type="button" aria-expanded="false" aria-controls="archivePanel">지난호 보기 ▾</button>
     <div id="archivePanel" class="archive-panel" hidden>
       <div class="archive-panel-head">
         <span class="archive-panel-title">▼ 날짜별 뉴스 브리핑</span>
@@ -2199,31 +2201,36 @@ function render() {
   emptyState.classList.toggle("show", visible === 0);
 }
 
-document.getElementById("filterChips").addEventListener("click", (e) => {
-  const btn = e.target.closest(".chip");
-  if (!btn) return;
-  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-  btn.classList.add("active");
-  activeCat = btn.dataset.cat;
-  render();
-});
+const filterChips = document.getElementById("filterChips");
+if (filterChips) {
+  filterChips.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    activeCat = btn.dataset.cat;
+    render();
+  });
+}
 
 const searchInput = document.getElementById("searchInput");
 const clearBtn = document.getElementById("clearBtn");
 
-searchInput.addEventListener("input", () => {
-  queryText = searchInput.value;
-  clearBtn.classList.toggle("show", queryText.length > 0);
-  render();
-});
+if (searchInput && clearBtn) {
+  searchInput.addEventListener("input", () => {
+    queryText = searchInput.value;
+    clearBtn.classList.toggle("show", queryText.length > 0);
+    render();
+  });
 
-clearBtn.addEventListener("click", () => {
-  searchInput.value = "";
-  queryText = "";
-  clearBtn.classList.remove("show");
-  render();
-  searchInput.focus();
-});
+  clearBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    queryText = "";
+    clearBtn.classList.remove("show");
+    render();
+    searchInput.focus();
+  });
+}
 
 render();
 
