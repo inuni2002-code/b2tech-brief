@@ -5225,11 +5225,18 @@ function copyText(text) {
 const copyLinkBtn = document.getElementById("copyLinkBtn");
 if (copyLinkBtn) {
   copyLinkBtn.addEventListener("click", async () => {
-    const url = window.location.href || "";
-    if (!/^https?:\/\//i.test(url)) {
+    const rawUrl = window.location.href || "";
+    if (!/^https?:\/\//i.test(rawUrl)) {
       showToast("피클 앱에서는 우측 상단 ⋯ → 공유 → 보기 전용 링크를 켜면 전달용 웹 주소가 만들어져요.");
       return;
     }
+    let url = rawUrl;
+    try {
+      const u = new URL(rawUrl);
+      u.hash = "";
+      u.searchParams.set("v", "2");
+      url = u.toString();
+    } catch (_) {}
     const ok = copyText(url);
     if (ok) {
       showToast("상황판 주소가 복사되었습니다! 카톡·문자로 바로 붙여넣어 보내세요.");
