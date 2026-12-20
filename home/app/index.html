@@ -996,6 +996,52 @@ a { color: inherit; text-decoration: none; }
   .vg-grid, .sh-vid-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
+
+.saligo-tech-banner {
+  margin: 14px 0 18px; border-radius: 20px; overflow: hidden; border: 1px solid #FECDD3;
+  background: linear-gradient(135deg, #FFF1F2 0%, #FFFBEB 55%, #EFF6FF 100%);
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: 16px; align-items: center; padding: 16px 18px;
+}
+.saligo-tech-banner img { border-radius: 14px; width: 100%; aspect-ratio: 16/9; object-fit: cover; box-shadow: 0 10px 22px -12px rgba(159,18,57,.3); }
+.saligo-tech-banner h4 { margin: 6px 0 0; font-size: 17px; font-weight: 900; color: #0F172A; word-break: keep-all; }
+.saligo-tech-banner p { margin: 5px 0 0; font-size: 13px; color: #334155; word-break: keep-all; line-height: 1.5; }
+.saligo-tech-banner .st-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #9F1239; color: #fff; }
+
+.saligo-mid-band {
+  margin: 16px 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
+  background: #0F172A; color: #fff; display: grid; grid-template-columns: .95fr 1.05fr; align-items: center;
+}
+.saligo-mid-band img { width: 100%; height: 100%; max-height: 200px; object-fit: cover; }
+.saligo-mid-band .sm-copy { padding: 16px 18px; }
+.saligo-mid-band .sm-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(251,191,36,.2); color: #FBBF24; }
+.saligo-mid-band h4 { margin: 7px 0 0; font-size: 16px; font-weight: 900; word-break: keep-all; }
+.saligo-mid-band p { margin: 5px 0 0; font-size: 12.8px; color: #CBD5E1; word-break: keep-all; line-height: 1.5; }
+
+/* 살리고 카드 간격·폭 대폭 컴팩트화 */
+#saligo .mt-44 { margin-top: 22px !important; }
+#saligo .sub-head { margin-bottom: 10px !important; font-size: 18px !important; }
+#saligo .cert-grid, #saligo .feat-grid, #saligo .sh-cert-grid, #saligo .sh-feat-grid { gap: 8px !important; margin-top: 10px !important; }
+#saligo .cert-card, #saligo .feat-card, #saligo .sh-card, #saligo .sh-cert {
+  padding: 12px 14px !important; border-radius: 14px !important; margin: 0 !important;
+}
+#saligo .cert-card p, #saligo .feat-card p, #saligo .sh-card p { margin-top: 4px !important; font-size: 13px !important; line-height: 1.45 !important; }
+#saligo .cert-card .ci, #saligo .feat-card .fi { width: 34px !important; height: 34px !important; margin-bottom: 6px !important; }
+
+/* 동영상 8편 규격 16:9 통일 & 가로 튀어나옴 방지 */
+#saligo .vg-grid { gap: 12px !important; }
+#saligo .vg-card { border-radius: 16px !important; padding: 10px !important; background: #fff; border: 1px solid var(--line); }
+#saligo .vg-frame {
+  position: relative; width: 100% !important; aspect-ratio: 16 / 9 !important;
+  border-radius: 12px !important; overflow: hidden !important; background: #0F172A;
+}
+#saligo .vg-frame video {
+  width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important;
+}
+
+@media (max-width: 820px) {
+  .saligo-tech-banner, .saligo-mid-band { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
 </style>
 </head>
 <body class="is-app">
@@ -1337,6 +1383,16 @@ a { color: inherit; text-decoration: none; }
 
       
 
+      
+      <div class="saligo-mid-band">
+        <img src="assets/saligo/tech-lift.webp" alt="살리고 무동력 7초 하강 3D 단면 비주얼">
+        <div class="sm-copy">
+          <span class="sm-tag">NON-POWERED 7-SEC DESCENT</span>
+          <h4>전원 차단 시에도 7초 안전 하강 · 피난약자 맞춤 설계</h4>
+          <p>기계식 속도 조절 와이어·에어스프링 시스템으로 고령자·임산부·어린이·반려동물까지 페달 한 번으로 안전하게 내려갑니다.</p>
+        </div>
+      </div>
+
       <h3 class="sub-head mt-44">살리고 공통 특장점</h3>
 
       <div class="sh-bens">
@@ -1362,84 +1418,7 @@ a { color: inherit; text-decoration: none; }
         </div>
       </div>
 
-      <h3 class="sub-head mt-44">살리고 피난기구 자세히 보기</h3>
-
-      <p class="sub-lead">기존 비투텍 홈페이지에 소개된 살리고 승강기·고정형 사다리의 작동 원리, 구조와 재질, 성능시험, 안전장치, 법적 효과까지 빠짐없이 정리했습니다. 항목을 눌러 펼쳐 보세요.</p>
-
-      <div class="sh-detail">
-        <article class="sh-dcard">
-          <div class="sh-dcard-head">
-            <span class="sh-dcard-no"><svg class="si" aria-hidden="true"><use href="#si-lift"/></svg></span>
-            <div><span class="sh-dcard-tag">살리고 승강기 · 국토교통부 인정 제8호</span><h4>무동력·무전원 승강식 피난기</h4><p class="sh-dcard-sub">덮개 열고 페달만 밟으면 7초 — 정전에도 작동</p></div>
-          </div>
-          <details class="sh-acc" open>
-            <summary><span class="sh-acc-t">법적 지위</span><span class="sh-acc-ttl">국가 인정 법정 화재 대피시설</span></summary>
-            <div class="sh-acc-body"><p>아파트 및 고층건물 화재 시 고령자·장애인·노약자·임산부·어린이·반려동물까지 누구나 안전하게 대피할 수 있는 국가 인정 법정 화재 대피시설입니다. <b>(건축법 시행령 제46조 제5항 제3호·제4호, 소방 피난기구 화재안전기준 NFSC 301)</b></p></div>
-          </details>
-          <details class="sh-acc">
-            <summary><span class="sh-acc-t">작동 원리</span><span class="sh-acc-ttl">덮개 열고 페달만 밟으면 7초 하강</span></summary>
-            <div class="sh-acc-body"><p>보호덮개를 열고 승강판에 올라 안전손잡이를 잡은 뒤 누름페달을 밟으면 아래층으로 하강합니다. <b>와이어-에어스프링</b> 방식으로 설치 환경에 맞춰 속도를 조절하고 소음·진동·충격을 완화합니다.</p></div>
-          </details>
-          <details class="sh-acc">
-            <summary><span class="sh-acc-t">대피 성능</span><span class="sh-acc-ttl">1인 7초 이내 · 정전에도 작동</span></summary>
-            <div class="sh-acc-body"><p>한 사람당 <b>7초 이내</b>, 1분이면 한 가족이 모두 대피합니다. 무동력·무전원이라 <b>정전 시에도 작동</b>합니다.</p></div>
-          </details>
-          <details class="sh-acc">
-            <summary><span class="sh-acc-t">구조·재질</span><span class="sh-acc-ttl">STS 304 · 알루미늄 · POSMAC 고내식</span></summary>
-            <div class="sh-acc-body"><p>주요 구조부는 스테인리스(STS 304)·알루미늄·포스맥(POSMAC)·GIX 등 고내식성 소재입니다. 슬림 가이드레일의 콤팩트 디자인으로 조망·미관 훼손을 최소화했으며, 내화성능 1,500℃ 이상, POSCO 녹 방지 25년 보증서를 제공합니다.</p></div>
-          </details>
-          <details class="sh-acc">
-            <summary><span class="sh-acc-t">안전장치</span><span class="sh-acc-ttl">내화 보호덮개 · 안전손잡이 · 방화문</span></summary>
-            <div class="sh-acc-body"><p>1시간 비차열 내화시험을 통과한 <b>층간 내화 보호덮개</b>, 추락방지 겸용 안전손잡이, 안전한 발 위치를 유도하는 승강판과 빨간색 누름페달, 내화구조 벽체와 <b>방화문</b>, 무단 개방 시 경보(외부에서는 열 수 없고 내부에서만 개방)로 안전을 지킵니다.</p></div>
-          </details>
-          <details class="sh-acc">
-            <summary><span class="sh-acc-t">성능시험</span><span class="sh-acc-ttl">150kg · KFI 5,000회 왕복시험</span></summary>
-            <div class="sh-acc-body"><p>150kg 탑재 기준 KFI 연속동작 <b>5,000회 왕복시험</b>을 비롯해 충격·부식·인장강도 시험을 통과했습니다.</p></div>
-          </details>
-          <details class="sh-acc">
-            <summary><span class="sh-acc-t">이용 대상</span><span class="sh-acc-ttl">20~150kg · 유니버설 디자인</span></summary>
-            <div class="sh-acc-body"><p>유니버설 디자인(Barrier Free)으로 고령자·어린이·임산부·장애인·반려동물까지 이용할 수 있습니다. 규정상 20~150kg까지 이용 가능하며, 체구가 크신 분은 60×60cm 개구부를 통과합니다.</p></div>
-          </details>
-          <details class="sh-acc">
-            <summary><span class="sh-acc-t">유지관리</span><span class="sh-acc-ttl">3년 무상수리 · 즉시 교체</span></summary>
-            <div class="sh-acc-body"><p>3년 무상수리, 4년 차부터 유상점검입니다. 제품 자체 문제는 기한 없이 즉시 교체해 드립니다.</p></div>
-          </details>
-        </article>
-        <article class="sh-dcard ladder">
-          <div class="sh-dcard-head">
-            <span class="sh-dcard-no"><svg class="si" aria-hidden="true"><use href="#si-ladder"/></svg></span>
-            <div><span class="sh-dcard-tag">살리고 고정형 사다리 · 국토교통부 인정 제3호</span><h4>아파트 외벽 바닥일체형 고정형 사다리</h4><p class="sh-dcard-sub">흔들림 ZERO, 위험성 ZERO — 슬라이딩 전개 방식</p></div>
-          </div>
-          <details class="sh-acc ladder" open>
-            <summary><span class="sh-acc-t">제품 유형</span><span class="sh-acc-ttl">외벽 바닥일체형 고정형 피난사다리</span></summary>
-            <div class="sh-acc-body"><p>아파트 외벽 바닥일체형(바닥고정형) 본체틀에 탑재되는 고정형 피난사다리입니다. 국토교통부 인정 탈출형 제품 중 <b>대한민국 7년 연속 1위</b>입니다.</p></div>
-          </details>
-          <details class="sh-acc ladder">
-            <summary><span class="sh-acc-t">작동 원리</span><span class="sh-acc-ttl">슬라이딩 전개 · 경사식 고정</span></summary>
-            <div class="sh-acc-body"><p>내림 사다리의 <b>슬라이딩 전개 방식</b>으로 덮개를 열면 사다리가 부드럽게 펼쳐져 흔들림이 없습니다. <b>경사식 고정</b>으로 사용성·안전성을 높이고, 사용자 몸무게로 바닥에 완전히 접지됩니다.</p></div>
-          </details>
-          <details class="sh-acc ladder">
-            <summary><span class="sh-acc-t">구조·재질</span><span class="sh-acc-ttl">POSMAC 고내식강 · 개구부 620×750</span></summary>
-            <div class="sh-acc-body"><p>알루미늄, 포스맥(내화덮개, 함) 등으로 구성됩니다. <b>POSMAC 고내식강</b> 본체, <b>실외기일체형</b> 포함. 개구부 620×750mm · 8단 · 층고 3.2m 이하 · 경사 전개 각도 조절이 가능합니다.</p></div>
-          </details>
-          <details class="sh-acc ladder">
-            <summary><span class="sh-acc-t">안전장치</span><span class="sh-acc-ttl">내화덮개 + 방화문 이중 보호</span></summary>
-            <div class="sh-acc-body"><p><b>층간 내화덮개</b>와 <b>방화문</b> 이중 보호, 무단 개방 시 경보, 경사식 고정과 슬라이딩 전개로 흔들림을 없앴습니다.</p></div>
-          </details>
-          <details class="sh-acc ladder">
-            <summary><span class="sh-acc-t">사용 대상</span><span class="sh-acc-ttl">고령자·임산부·어린이도 안전</span></summary>
-            <div class="sh-acc-body"><p>고령자·어린이·임산부·신체 허약자도 안전하게 이용할 수 있는 합리적인 피난사다리입니다.</p></div>
-          </details>
-          <details class="sh-acc ladder">
-            <summary><span class="sh-acc-t">공간 활용</span><span class="sh-acc-ttl">세대별 3㎡ 바닥면적 제외</span></summary>
-            <div class="sh-acc-body"><p>대피공간 내 설치 시 각 세대 <b>3㎡ 바닥면적 제외</b>로 발코니 확장·방 확장 등이 가능합니다.</p></div>
-          </details>
-          <details class="sh-acc ladder">
-            <summary><span class="sh-acc-t">적용 유형</span><span class="sh-acc-ttl">외부형·내부형 · 신축·리모델링</span></summary>
-            <div class="sh-acc-body"><p>외부형·내부형 Type 모두 대응하며 신축·재건축·리모델링 현장에 적용합니다.</p></div>
-          </details>
-        </article>
-      </div>
+      
 
       <h3 class="sub-head mt-44">인증 · 수상 · 법적 효과</h3>
 
@@ -1551,9 +1530,17 @@ a { color: inherit; text-decoration: none; }
         </div>
       </div>
 
-      <h3 class="sub-head mt-44">함께하는 기업 — 참여 주요 건설사</h3>
+      
+      <div class="saligo-mid-band">
+        <img src="assets/saligo/tech-alarm.webp" alt="내화덮개 방화문 이중보호 및 스마트 IoT 경보">
+        <div class="sm-copy">
+          <span class="sm-tag">DUAL FIREPROOF &amp; IOT ALERT</span>
+          <h4>내화덮개·방화문 이중 보호 &amp; 무단 개방 스마트 경보</h4>
+          <p>평상시 내화덮개와 방화문으로 완벽히 밀폐되고, 비인가 개방 시 즉시 경보를 울려 범죄·추락 사고까지 차단합니다.</p>
+        </div>
+      </div>
 
-      <p class="sub-lead">삼성물산·현대건설·GS건설·대우건설·롯데건설·HDC현대산업개발·SK건설·두산건설·DL건설 등 국내외 최고의 기업들이 ‘살리고’와 함께합니다. (그 외 다수 건설사 참여)</p>
+      <h3 class="sub-head mt-44">함께하는 기업 — 참여 주요 건설사</h3>
 
       <div class="sh-partners">
         <figure class="sh-board">
