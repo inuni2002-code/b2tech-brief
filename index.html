@@ -1179,6 +1179,30 @@ body {
   line-height: 1.5;
 }
 
+/* 설치 안내 맨 앞줄 강조 문구 */
+.install-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: -4px;
+}
+
+.install-lead {
+  margin: 0;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.install-intro .install-sheet-sub {
+  margin: 0;
+}
+
 .install-close {
   appearance: none;
   border: 0;
@@ -3624,11 +3648,12 @@ if (copyLinkBtn) {
 <div class="install-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" aria-hidden="true">
   <div class="install-sheet">
     <div class="install-sheet-head">
-      <div>
-        <h2 class="install-sheet-title" id="installModalTitle">📲 홈 화면에 앱 설치</h2>
-        <p class="install-sheet-sub" id="installModalSub">아래 화면 순서대로만 누르면 홈 화면에 앱처럼 설치됩니다.</p>
-      </div>
+      <h2 class="install-sheet-title" id="installModalTitle">📲 홈 화면에 앱 설치</h2>
       <button class="install-close" id="installCloseBtn" type="button" aria-label="설치 안내 닫기">✕</button>
+    </div>
+    <div class="install-intro">
+      <p class="install-lead" id="installLead">'비투텍 아침브리핑 앱'을 설치하면 설치된 앱만 열면 매일 업데이트된 신선한 뉴스를 제공받습니다.</p>
+      <p class="install-sheet-sub" id="installModalSub">아래 화면 순서대로만 누르면 홈 화면에 앱처럼 설치됩니다.</p>
     </div>
     <button class="install-quick-btn" id="installQuickBtn" type="button" hidden>⚡ 지금 바로 설치하기</button>
     <div class="install-tabs" role="tablist" aria-label="기기별 설치 방법">
