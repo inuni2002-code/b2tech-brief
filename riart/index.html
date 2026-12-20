@@ -1247,7 +1247,6 @@ ul{margin:0;padding:0;list-style:none}
     highlightNav();
   }
   window.addEventListener("scroll", onScroll, {passive:true});
-  onScroll();
 
   /* Mobile menu */
   function closeMenu(){
@@ -1458,6 +1457,9 @@ ul{margin:0;padding:0;list-style:none}
 
   /* Back to top */
   topBtn.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+
+  /* 초기 상태 (navLinks·sections 준비 후 호출) */
+  onScroll();
 })();
 </script>
 </body>
