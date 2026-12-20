@@ -91,6 +91,18 @@ button { font-family: inherit; }
 .abtn:hover, .abtn:active { text-decoration: none; background: var(--blue-soft-2); }
 .abtn.install:hover, .abtn.install:active { background: #DCE8FB; }
 
+/* ───────────── 상단 사업 전환 바 ───────────── */
+.switchbar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 14px 10px; }
+.switchbtn {
+  appearance: none; min-height: 44px; padding: 8px 12px; border-radius: 12px;
+  border: 1px solid var(--line); background: #fff; color: var(--navy);
+  font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.switchbtn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.switchbtn:active { transform: scale(.99); }
+
 /* ───────────── 본문 · 패널 ───────────── */
 .app-main { padding: 14px 14px 18px; }
 .panel { display: flex; flex-direction: column; gap: 12px; }
@@ -355,7 +367,7 @@ button { font-family: inherit; }
   border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
 }
-.tabbar-in { display: grid; grid-template-columns: repeat(4, 1fr); }
+.tabbar-in { display: grid; grid-template-columns: repeat(3, 1fr); }
 .tab {
   appearance: none; border: 0; background: transparent; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 6px 2px 8px;
@@ -1969,6 +1981,19 @@ button { font-family: inherit; }
 .sm-badges .glass { background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .3); color: #fff; }
 .sm-badge-ic { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: rgb(0 0 0 / .14); font-size: 14px; }
 .sm-badges .glass .sm-badge-ic { background: rgb(255 255 255 / .2); }
+.sm-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sm-quick-btn {
+  appearance: none; flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; padding: 10px 16px; border-radius: 14px; border: 1.5px solid #fff;
+  background: #fff; color: var(--sm-navy); font: inherit; font-size: 15px; font-weight: 800; letter-spacing: -.01em;
+  text-decoration: none; cursor: pointer; box-shadow: 0 10px 22px -14px rgb(0 0 0 / .55);
+  transition: transform .12s ease, background-color .15s ease;
+}
+.sm-quick-btn:nth-child(2) { background: #FFE27A; border-color: #FFD43B; color: #3A2800; }
+.sm-quick-btn .sm-ic { font-size: 18px; }
+.sm-quick-btn:hover { background: #E7F1FF; }
+.sm-quick-btn:nth-child(2):hover { background: #FFD43B; }
+.sm-quick-btn:active { transform: translateY(1px); }
 .sm-hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .sm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 50px; padding: 11px 20px; border-radius: 13px; font: inherit; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, transform .12s ease; }
 .sm-btn:hover { text-decoration: none; }
@@ -2386,7 +2411,10 @@ button { font-family: inherit; }
 #panel-invoice .sm-badges { margin-top: 14px; gap: 6px; }
 #panel-invoice .sm-badges li { font-size: 12.5px; padding: 6px 11px 6px 7px; }
 #panel-invoice .sm-badge-ic { width: 21px; height: 21px; font-size: 12px; }
+#panel-invoice .sm-quick { margin-top: 12px; gap: 6px; }
+#panel-invoice .sm-quick-btn { min-height: 48px; padding: 9px 10px; font-size: 14.5px; border-radius: 12px; }
 #panel-invoice .sm-hero-cta { margin-top: 16px; gap: 8px; }
+#panel-invoice #si-features, #panel-invoice #track { scroll-margin-top: 112px; }
 #panel-invoice .sm-hero-cta .sm-btn { flex: 1 1 auto; min-height: 46px; padding: 9px 12px; font-size: 13.5px; border-radius: 12px; }
 #panel-invoice .sm-hero-poster { max-width: none; }
 #panel-invoice .sm-hero-poster img { border-radius: 18px; border-width: 2px; }
@@ -2518,7 +2546,7 @@ button { font-family: inherit; }
 
   <header class="appbar">
     <div class="appbar-in">
-      <a class="appbrand" href="#home" data-goto="home" aria-label="비투텍 홈페이지 홈으로">
+      <a class="appbrand" href="#invoice" data-goto="invoice" aria-label="비투텍 홈페이지 스마트송장으로">
         <img src="b2tech-logo.png" alt="주식회사 비투텍 B2TECH" width="960" height="240">
       </a>
       <div class="appbar-actions">
@@ -2526,53 +2554,16 @@ button { font-family: inherit; }
         <a class="abtn" href="https://inuni2002-code.github.io/b2tech-brief/home/" aria-label="웹 전용 버전 보기">웹 버전 보기</a>
       </div>
     </div>
+    <div class="switchbar" role="group" aria-label="사업 전환">
+      <button class="switchbtn" type="button" id="switch-invoice" data-goto="invoice" aria-controls="panel-invoice" aria-pressed="true">스마트송장</button>
+      <button class="switchbtn" type="button" id="switch-saligo" data-goto="saligo" aria-controls="panel-saligo" aria-pressed="false">살리고</button>
+    </div>
   </header>
 
   <main id="appMain" class="app-main">
 
-    <!-- ═══════════ 홈 ═══════════ -->
-    <section class="panel" id="panel-home" data-panel="home" aria-labelledby="home-title">
-      <div class="hero-card">
-        <span class="hero-kicker">건설물류 · 공동주택 방재 피난</span>
-        <h1 id="home-title">건설의 흐름을 디지털로,<br><span>피난의 안전</span>을 가깝게.</h1>
-        <p>(주)비투텍은 건설현장 토사·폐기물 운반 관제 <b>스마트송장</b>과 국토교통부 인정 공동주택 피난시설 <b>살리고(SALIGO)</b>를 운영합니다.</p>
-        <div class="hero-btns">
-          <button class="hbtn solid" type="button" data-goto="invoice">스마트송장</button>
-          <button class="hbtn" type="button" data-goto="saligo">살리고</button>
-        </div>
-      </div>
-
-      <div class="kpi2">
-        <div class="kcard"><b>1,100<em>+</em></b><span>도입 현장</span><small>전국 누적</small></div>
-        <div class="kcard"><b>2,000만㎥<em>+</em></b><span>누적 반출</span><small>토사·폐기물·오염토</small></div>
-        <div class="kcard"><b>0<em>건</em></b><span>불법투기</span><small>서울시 도기본 도입 후</small></div>
-        <div class="kcard"><b>2만<em>+</em></b><span>가구 수주</span><small>살리고 피난시설</small></div>
-      </div>
-
-      <h2 class="pt">주력 사업</h2>
-      <button class="jump-card" type="button" data-goto="invoice">
-        <span class="jc-no">사업 ①</span>
-        <strong>스마트송장</strong>
-        <span class="jc-desc">건설현장 토사·폐기물 덤프 운송 관제 플랫폼</span>
-        <span class="jc-go">자세히 보기 →</span>
-      </button>
-      <button class="jump-card" type="button" data-goto="saligo">
-        <span class="jc-no">사업 ②</span>
-        <strong>살리고 (SALIGO)</strong>
-        <span class="jc-desc">국토교통부 인정 공동주택 방재 피난시설</span>
-        <span class="jc-go">자세히 보기 →</span>
-      </button>
-
-      <div class="qrow">
-        <button class="qbtn" type="button" data-goto="track">📊 주요 실적</button>
-        <button class="qbtn" type="button" data-goto="contact">☎️ 도입문의</button>
-      </div>
-
-      <p class="afoot">2013년 설립 · 대표이사 이봉운<br>서울시 금천구 가산디지털1로 145, 408호</p>
-    </section>
-
     <!-- ═══════════ 스마트송장 ═══════════ -->
-    <section class="panel" id="panel-invoice" data-panel="invoice" aria-labelledby="invoice-title" hidden>
+    <section class="panel" id="panel-invoice" data-panel="invoice" aria-labelledby="invoice-title">
       <svg class="sm-sprite" aria-hidden="true" focusable="false" width="0" height="0">
       <defs>
         <symbol id="sm-s-site" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l6-4v17"/><path d="M11 21V10l6 3v8"/><path d="M8 11.5v.01M8 15v.01M8 18v.01M14 15.5v.01M14 18v.01"/></symbol>
@@ -2625,10 +2616,11 @@ button { font-family: inherit; }
           <p class="sm-hero-quote">“상차부터 정산까지, 사람의 입력 없이 자동으로 기록·검증·정산되는 건설물류의 표준” — GPS·지오펜싱·LPR·AI로 전국 1,102개소 현장을 하나로 관제합니다.</p>
           <ul class="sm-badges" aria-label="스마트송장 핵심 인증·특허">
             <li class="gold"><span class="sm-badge-ic"><svg class="sm-ic" aria-hidden="true"><use href="#sm-s-medal"/></svg></span>특허 3건 · 서울시 공동특허(2016)</li>
-            <li class="glass"><span class="sm-badge-ic"><svg class="sm-ic" aria-hidden="true"><use href="#sm-s-pin"/></svg></span>위치기반서비스사업자 등록</li>
-            <li class="glass"><span class="sm-badge-ic"><svg class="sm-ic" aria-hidden="true"><use href="#sm-s-ribbon"/></svg></span>'B2T 스마트송장' 상표 등록</li>
-            <li class="glass"><span class="sm-badge-ic"><svg class="sm-ic" aria-hidden="true"><use href="#sm-s-leaf"/></svg></span>한국환경공단 올바로(Allbaro) 모바일 과제 수주</li>
           </ul>
+          <nav class="sm-quick" aria-label="스마트송장 퀵메뉴">
+            <button type="button" class="sm-quick-btn" data-scroll-to="si-features"><svg class="sm-ic" aria-hidden="true"><use href="#sm-s-check"/></svg>주요기능</button>
+            <button type="button" class="sm-quick-btn" data-scroll-to="track"><svg class="sm-ic" aria-hidden="true"><use href="#sm-s-chart"/></svg>주요실적</button>
+          </nav>
           <div class="sm-hero-cta">
             <button type="button" class="sm-btn white" onclick="var e=document.getElementById('si-process');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});">4단계 프로세스 보기</button>
             <button type="button" class="sm-btn gold" onclick="var e=document.getElementById('si-console');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});">관제 화면 미리보기</button>
@@ -2852,7 +2844,7 @@ button { font-family: inherit; }
       </ol>
       <p class="sm-note">※ 첫 실행 시 위치정보 관련 개인정보보호 동의 후 사용합니다. 다른 앱을 사용 중이어도 상·하차지 도착 알림이 화면 위에 표시됩니다.</p>
 
-      <div class="sm-sub">
+      <div class="sm-sub" id="si-features">
         <span class="sm-kicker">KEY FEATURE · 4대 핵심 기능</span>
         <h3>4대 핵심 기능</h3>
       </div>
@@ -3193,6 +3185,7 @@ button { font-family: inherit; }
         </div>
       </div>
 
+      <span id="track" aria-hidden="true"></span>
       <div class="perf-head" id="si-perf">
         <span class="pbadge blue">스마트송장 주요 실적</span>
         <h2 id="track-title">전국 1,100+ 현장, 누적 반출 2,000만㎥+</h2>
@@ -3345,7 +3338,7 @@ button { font-family: inherit; }
       </article>
 
       <div class="nextrow">
-        <button class="nextbtn ghost" type="button" data-goto="home">← 홈</button>
+        <button class="nextbtn ghost" type="button" data-goto="invoice">↑ 맨 위로</button>
         <button class="nextbtn" type="button" data-goto="saligo">다음 · 살리고 →</button>
       </div>
       <p class="afoot">스마트송장 · 건설현장 토사·폐기물 운반 관제</p>
@@ -4015,7 +4008,7 @@ button { font-family: inherit; }
 
       <div class="nextrow">
         <button class="nextbtn ghost" type="button" data-goto="saligo">← 살리고</button>
-        <button class="nextbtn" type="button" data-goto="home">홈으로 →</button>
+        <button class="nextbtn" type="button" data-goto="invoice">스마트송장 →</button>
       </div>
       <p class="afoot">© 2026 B2TECH. All rights reserved.</p>
     </section>
@@ -4057,11 +4050,7 @@ button { font-family: inherit; }
 
   <nav class="tabbar" aria-label="주요 메뉴">
     <div class="tabbar-in" role="tablist" aria-label="화면 전환">
-      <button class="tab" type="button" role="tab" id="tab-home" data-goto="home" aria-selected="true" aria-controls="panel-home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v7.4A1.6 1.6 0 0 1 18.4 20H5.6A1.6 1.6 0 0 1 4 18.4z"/></svg>
-        <span>홈</span>
-      </button>
-      <button class="tab" type="button" role="tab" id="tab-invoice" data-goto="invoice" aria-selected="false" aria-controls="panel-invoice" tabindex="-1">
+      <button class="tab" type="button" role="tab" id="tab-invoice" data-goto="invoice" aria-selected="true" aria-controls="panel-invoice">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
         <span>스마트송장</span>
       </button>
@@ -4158,15 +4147,17 @@ button { font-family: inherit; }
   var panels = {};
   Array.prototype.slice.call(document.querySelectorAll(".panel[data-panel]")).forEach(function (p) { panels[p.getAttribute("data-panel")] = p; });
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab[data-goto]"));
-  var NAMES = ["home", "invoice", "saligo", "contact"];
+  var switches = Array.prototype.slice.call(document.querySelectorAll(".switchbtn[data-goto]"));
+  var NAMES = ["invoice", "saligo", "contact"];
   function pauseIn(el) {
     if (!el) return;
     Array.prototype.slice.call(el.querySelectorAll("video")).forEach(function (v) { try { v.pause(); } catch (_) {} });
   }
   function activate(name, keepScroll) {
     var aliasScroll = null;
+    if (name === "home") name = "invoice";
     if (!panels[name] && (name === "track" || name === "performance")) { aliasScroll = "si-perf"; name = "invoice"; }
-    if (!panels[name]) name = "home";
+    if (!panels[name]) name = "invoice";
     Object.keys(panels).forEach(function (k) {
       var on = k === name;
       if (!on) pauseIn(panels[k]);
@@ -4176,6 +4167,10 @@ button { font-family: inherit; }
       var on = t.getAttribute("data-goto") === name;
       t.setAttribute("aria-selected", on ? "true" : "false");
       t.tabIndex = on ? 0 : -1;
+    });
+    switches.forEach(function (b) {
+      var on = b.getAttribute("data-goto") === name;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     if (!keepScroll) { try { window.scrollTo(0, 0); } catch (_) {} }
     try { history.replaceState(null, "", "#" + name); } catch (_) {}
@@ -4191,6 +4186,18 @@ button { font-family: inherit; }
     while (t && t !== document) {
       if (t.getAttribute && t.getAttribute("data-goto") !== null && !(t.classList && t.classList.contains("tab"))) {
         activate(t.getAttribute("data-goto"));
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.getAttribute && t.getAttribute("data-scroll-to") !== null) {
+        e.preventDefault();
+        var el = document.getElementById(t.getAttribute("data-scroll-to"));
+        if (el) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (_) { el.scrollIntoView(); } }
         return;
       }
       t = t.parentNode;
@@ -4212,10 +4219,12 @@ button { font-family: inherit; }
   });
   window.addEventListener("hashchange", function () {
     var h = String(location.hash || "").replace("#", "");
+    if (h === "home") h = "invoice";
     if (panels[h] || h === "track" || h === "performance") activate(h, true);
   });
   var startHash = String(location.hash || "").replace("#", "");
-  activate((panels[startHash] || startHash === "track" || startHash === "performance") ? startHash : "home", true);
+  if (startHash === "home") startHash = "invoice";
+  activate((panels[startHash] || startHash === "track" || startHash === "performance") ? startHash : "invoice", true);
 
   /* ───── 동시에 영상 하나만 재생 ───── */
   var allVideos = Array.prototype.slice.call(document.querySelectorAll("video"));
