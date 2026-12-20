@@ -3394,9 +3394,17 @@ if (copyLinkBtn) {
 }
 </script>
 <script id="b2techStats">
-/* 조회수 집계 — 누적 조회수(pv-total) · 오늘 조회수(pv-YYYY-MM-DD) · 방문자(UV) · 기사별 클릭 수. HTTPS 웹에서 열렸을 때만 동작 */
+/* 조회수 집계 — 누적 조회수(pv-total) · 오늘/그날 조회수(pv-YYYY-MM-DD) · 방문자(UV) · 기사별 클릭 수. HTTPS 웹에서 열렸을 때만 동작
+   집계 규칙(2026-12-20 대표님 정의):
+     · 누적 조회수(pv-total) = 지난호 보기 + 오늘 보기의 모든 조회수 총합
+     · 오늘 조회수(pv-오늘)   = 오늘 뉴스에 쌓인 조회수
+     · 페이지 열기(오늘 호)    → pv-total +1, pv-오늘 +1
+     · 인라인 지난호 열람       → pv-total +1, pv-그 지난호 날짜 +1 (pv-오늘은 올리지 않음)
+     · 오늘 호로 복귀           → 추가 hit 없이 최신 값 get */
 (function () {
+  var api = { hitPastIssue: function () {}, showToday: function () {} };
   try {
+    window.__b2techBriefViews = api;
     if (!window.location || !String(window.location.protocol || "").startsWith("http")) return;
     var COUNTER_BASE = "https://abacus.jasoncameron.dev";
     var COUNTER_NS = "b2tech-brief";
@@ -3416,6 +3424,20 @@ if (copyLinkBtn) {
         }
       } catch (_) {}
     }
+    function getCounter(key, onResult) {
+      try {
+        if (typeof window.fetch === "function") {
+          window.fetch(counterUrl("get", key), { mode: "cors", cache: "no-store" })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) {
+              if (!onResult) return;
+              var v = data && typeof data.value === "number" ? data.value : null;
+              onResult(v);
+            })
+            .catch(function () { if (onResult) onResult(null); });
+        }
+      } catch (_) {}
+    }
     function showViews(kind, value) {
       try {
         if (typeof value !== "number" || !isFinite(value)) return;
@@ -3429,15 +3451,40 @@ if (copyLinkBtn) {
         box.classList.add("show");
       } catch (_) {}
     }
+    function setTodayLabel(text) {
+      try {
+        var lbl = document.getElementById("viewsTodayLabel");
+        if (lbl) lbl.textContent = text;
+        var box = document.getElementById("liveViews");
+        if (box) box.setAttribute("aria-label", "누적 조회수와 " + text);
+      } catch (_) {}
+    }
     var today = kstDate();
-    /* 누적 조회수 — 모든 날짜를 합산한 페이지뷰(pv-total) */
+    /* 오늘 호(page load) — 누적 조회수 +1, 오늘 조회수 +1 */
+    setTodayLabel("오늘 조회수");
     hitCounter("pv-total", function (data) {
       if (typeof data.value === "number") showViews("total", data.value);
     });
-    /* 오늘 조회수 — 오늘 날짜의 하루치 페이지뷰(pv-YYYY-MM-DD) */
     hitCounter("pv-" + today, function (data) {
       if (typeof data.value === "number") showViews("today", data.value);
     });
+    /* 인라인 지난호 열람 — 누적 조회수 +1, 그 지난호 날짜 +1 (오늘 날짜 pv-오늘은 올리지 않음) */
+    api.hitPastIssue = function (date) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) return;
+      setTodayLabel("그날 조회수");
+      hitCounter("pv-total", function (data) {
+        if (typeof data.value === "number") showViews("total", data.value);
+      });
+      hitCounter("pv-" + date, function (data) {
+        if (typeof data.value === "number") showViews("today", data.value);
+      });
+    };
+    /* 오늘 호로 복귀 — 추가 hit 없이 최신 값 get (누적 조회수 + 오늘 조회수) */
+    api.showToday = function () {
+      setTodayLabel("오늘 조회수");
+      getCounter("pv-total", function (v) { if (v !== null) showViews("total", v); });
+      getCounter("pv-" + today, function (v) { if (v !== null) showViews("today", v); });
+    };
     /* 일일 방문자(UV) — 이 브라우저에서 오늘 처음 열었을 때만 */
     try {
       var uvKey = "b2tech-brief-uv-" + today;
@@ -3929,7 +3976,8 @@ if (copyLinkBtn) {
       var v = inToday ? today.statsNums[i] : (meta ? meta.stats[i] : today.statsNums[i]);
       heroStatVals[i].innerHTML = v + '<span class="unit">건</span>';
     }
-    if (liveViews) liveViews.style.display = inToday ? "" : "none";
+    /* 지난호 뷰에서도 표지 조회수 박스는 숨기지 않는다 — 위 누적 조회수, 아래 그날 조회수 */
+    if (liveViews) liveViews.style.display = "";
     if (caption) caption.textContent = inToday ? "오늘의 주요 기사" : ("지난호 · " + (meta ? meta.label : activeIssue));
     if (backBtn) backBtn.hidden = inToday;
     document.title = inToday ? today.title : ("비투텍 아침 브리핑 · " + dateShort(activeIssue));
@@ -3937,8 +3985,17 @@ if (copyLinkBtn) {
   }
 
   function switchIssue(date) {
+    var wasToday = !activeIssue;
     activeIssue = date || null;
     applyIssueView();
+    /* 지난호를 열면 pv-total +1, 그 지난호 날짜 +1. 오늘 호로 돌아올 때는 추가 hit 없이 최신 값만 get */
+    try {
+      var views = window.__b2techBriefViews;
+      if (views) {
+        if (activeIssue) views.hitPastIssue(activeIssue);
+        else if (!wasToday) views.showToday();
+      }
+    } catch (_) {}
     buildArchiveList();
     setOpen(false);
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { window.scrollTo(0, 0); }

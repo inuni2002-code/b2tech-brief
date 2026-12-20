@@ -1997,20 +1997,20 @@ if (copyLinkBtn) {
 }
 </script>
 <script id="archiveStats">
-/* 아카이브(지난호) 조회수 표시 — 카운터를 올리지 않고 읽기만 한다: 누적 조회수(pv-total) + 그날 조회수(pv-2026-12-19) */
+/* 아카이브(지난호) 조회수 집계 — 열람 시 누적 조회수(pv-total) +1, 그날 조회수(pv-2026-12-19) +1 (pv-오늘은 올리지 않음) */
 (function () {
   try {
     if (!window.location || !String(window.location.protocol || "").startsWith("http")) return;
     var COUNTER_BASE = "https://abacus.jasoncameron.dev";
     var COUNTER_NS = "b2tech-brief";
     var ARCHIVE_DATE = "2026-12-19";
-    function getCounter(key, onResult) {
+    function hitCounter(key, onResult) {
       try {
         if (typeof window.fetch === "function") {
-          window.fetch(COUNTER_BASE + "/get/" + COUNTER_NS + "/" + encodeURIComponent(key), { mode: "cors", cache: "no-store" })
+          window.fetch(COUNTER_BASE + "/hit/" + COUNTER_NS + "/" + encodeURIComponent(key), { mode: "cors", cache: "no-store", keepalive: true })
             .then(function (res) { return res.ok ? res.json() : null; })
-            .then(function (data) { onResult(data && typeof data.value === "number" ? data.value : null); })
-            .catch(function () { onResult(null); });
+            .then(function (data) { if (onResult && data) onResult(data); })
+            .catch(function () {});
         }
       } catch (_) {}
     }
@@ -2027,8 +2027,9 @@ if (copyLinkBtn) {
         box.classList.add("show");
       } catch (_) {}
     }
-    getCounter("pv-total", function (v) { showViews("total", v); });
-    getCounter("pv-" + ARCHIVE_DATE, function (v) { showViews("today", v === null ? 0 : v); });
+    /* 아카이브 페이지 열람 = 조회 1회 → 누적 조회수 +1, 이 날짜 조회수 +1 */
+    hitCounter("pv-total", function (data) { if (typeof data.value === "number") showViews("total", data.value); });
+    hitCounter("pv-" + ARCHIVE_DATE, function (data) { if (typeof data.value === "number") showViews("today", data.value); });
   } catch (_) {}
 })();
 </script>
