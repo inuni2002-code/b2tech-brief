@@ -612,6 +612,243 @@ section[id] { scroll-margin-top: 92px; }
   .sv-kpis span { margin-top: 0; }
 }
 
+/* ───────────── 살리고 2026 리디자인 ───────────── */
+#saligo { --sg-navy: #07265C; --sg-blue: #0C4AA6; --sg-sky: #EAF3FF; --sg-gold: #FFD43B; --sg-teal: #0B7C8A; --sg-violet: #6D47C9; --sg-orange: #D96B12; --sg-rose: #C2426A; --sg-green: #128553; }
+.sh-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.si { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+
+#sp-lift, #sp-ladder, #saligo-videos, #saligo .sh-qa-wrap { scroll-margin-top: 96px; }
+.sh-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 30px; align-items: center; border-radius: 28px; padding: 40px 44px; color: #fff; background: radial-gradient(130% 130% at 100% 0%, #379EF6 0%, #1A73DB 30%, #0B449B 62%, #07265C 100%); box-shadow: 0 30px 60px -32px rgb(7 38 92 / .8); }
+.sh-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(55% 65% at 6% 100%, rgb(255 212 59 / .2), transparent 62%); }
+.sh-hero::after { content: ""; position: absolute; right: -130px; top: -130px; width: 320px; height: 320px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .16); box-shadow: 0 0 0 46px rgb(255 255 255 / .05), 0 0 0 100px rgb(255 255 255 / .035); pointer-events: none; }
+.sh-hero > * { position: relative; z-index: 1; }
+.sh-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .28); font-size: 13.5px; font-weight: 800; letter-spacing: .04em; color: #E3F0FF; }
+.sh-eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sg-gold); box-shadow: 0 0 0 4px rgb(255 212 59 / .25); }
+.sh-slogan { margin: 18px 0 0; font-size: clamp(25px, 3vw, 36px); line-height: 1.15; font-weight: 900; letter-spacing: -.02em; color: var(--sg-gold); }
+.sh-slogan i { font-style: normal; opacity: .6; font-weight: 700; margin: 0 3px; }
+.sh-hero-title { margin: 8px 0 0; font-size: clamp(24px, 2.7vw, 33px); line-height: 1.28; font-weight: 800; letter-spacing: -.03em; }
+.sh-hero-title em { font-style: normal; color: var(--sg-gold); }
+.sh-hero-quote { margin: 14px 0 0; font-size: 16.5px; line-height: 1.6; font-weight: 600; color: #CFE3FF; }
+.sh-awards { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.sh-awards li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 999px; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
+.sh-awards .gold { background: linear-gradient(135deg, #FFE47C, #F7BC1C); color: #3C2900; box-shadow: 0 10px 22px -12px rgb(255 190 30 / .85); }
+.sh-awards .glass { background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .3); color: #fff; }
+.sh-award-ic { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: rgb(0 0 0 / .14); font-size: 14px; }
+.sh-awards .glass .sh-award-ic { background: rgb(255 255 255 / .2); }
+.sh-hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.sh-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 11px 20px; border-radius: 13px; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .12s ease; }
+.sh-btn:hover { text-decoration: none; }
+.sh-btn:active { transform: translateY(1px); }
+.sh-btn.white { background: #fff; color: var(--sg-navy); }
+.sh-btn.white:hover { background: #E7F1FF; }
+.sh-btn.ghost { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .36); color: #fff; }
+.sh-btn.ghost:hover { background: rgb(255 255 255 / .2); }
+.sh-hero-poster { margin: 0; justify-self: end; width: 100%; max-width: 330px; }
+.sh-hero-poster img { width: 100%; height: auto; border-radius: 22px; border: 3px solid rgb(255 255 255 / .3); box-shadow: 0 30px 54px -24px rgb(0 0 0 / .6); }
+
+.sh-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.sh-kpi { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px 20px 20px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.sh-kpi::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: var(--kc, var(--sg-blue)); }
+.sh-kpi-ic { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; background: var(--kb, var(--sg-sky)); color: var(--kc, var(--sg-blue)); font-size: 24px; }
+.sh-kpi b { display: block; margin: 14px 0 0; font-size: clamp(26px, 2.9vw, 34px); font-weight: 900; letter-spacing: -.035em; line-height: 1.1; color: var(--sg-navy); font-variant-numeric: tabular-nums; }
+.sh-kpi b small { font-size: .5em; font-weight: 800; letter-spacing: -.01em; margin-left: 2px; }
+.sh-kpi strong { display: block; margin-top: 4px; font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -.015em; }
+.sh-kpi p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.58; color: var(--muted); }
+.sh-kpi.k-blue { --kc: #1565D8; --kb: #E3EEFD; }
+.sh-kpi.k-green { --kc: #0E8A5F; --kb: #DFF4E9; }
+.sh-kpi.k-teal { --kc: #0B7C8A; --kb: #DDF3F5; }
+.sh-kpi.k-amber { --kc: #B26A00; --kb: #FFF0D6; }
+
+.sh-prods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.sh-prod { background: #fff; border: 1px solid var(--line); border-radius: 26px; overflow: hidden; box-shadow: var(--shadow-md); display: flex; flex-direction: column; }
+.sh-prod-media { position: relative; margin: 0; background: #0B2B5C; aspect-ratio: 4 / 3; overflow: hidden; }
+.sh-prod-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#sp-lift .sh-prod-media img { object-position: 50% 24%; }
+#sp-ladder .sh-prod-media img { object-position: 50% 30%; }
+.sh-prod-tag { position: absolute; left: 16px; top: 16px; display: inline-flex; padding: 6px 12px; border-radius: 999px; background: rgb(255 255 255 / .93); color: var(--sg-navy); font-size: 13px; font-weight: 800; box-shadow: 0 8px 20px -12px rgb(0 0 0 / .5); }
+.sh-prod-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.sh-prod-kind { font-size: 13.5px; font-weight: 800; letter-spacing: .01em; color: var(--sg-blue); }
+.sh-prod h4 { margin: 4px 0 14px; font-size: 27px; letter-spacing: -.03em; line-height: 1.25; color: var(--sg-navy); font-weight: 900; }
+.sh-mini4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sh-mini { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; background: #F4F8FE; border: 1px solid #E1EBF9; }
+.sh-mini-ic { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: #fff; border: 1px solid #D8E5F7; color: var(--sg-blue); font-size: 19px; }
+.sh-mini b { display: block; font-size: 15.5px; font-weight: 800; color: var(--sg-navy); line-height: 1.3; }
+.sh-mini small { display: block; font-size: 13px; color: var(--muted); line-height: 1.35; }
+.sh-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sh-chips span { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.sh-chips b { color: var(--sg-navy); font-weight: 800; }
+
+.sh-cmp .table-wrap { box-shadow: var(--shadow-sm); }
+#saligo .sh-cmp .cmp-table thead th { background: linear-gradient(180deg, #0C3F92, #07265C); color: #fff; }
+#saligo .sh-cmp .cmp-table thead th:first-child { background: #07265C; color: var(--sg-gold); }
+#saligo .sh-cmp .cmp-table tbody th { color: var(--sg-navy); }
+
+.sh-bens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.sh-ben { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 20px; box-shadow: var(--shadow-sm); }
+.sh-ben-ic { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--sg-sky); color: var(--sg-blue); font-size: 22px; margin-bottom: 10px; }
+.sh-ben h4 { margin: 0 0 6px; font-size: 17.5px; line-height: 1.4; letter-spacing: -.015em; color: var(--sg-navy); }
+.sh-ben p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.sh-ben.fig { background: linear-gradient(160deg, #0B3C8C, #07265C); border-color: #07265C; color: #fff; }
+.sh-ben.fig h4 { color: #fff; }
+.sh-ben.fig p { color: rgb(255 255 255 / .84); }
+.sh-ben.fig .sh-fbig { display: block; font-size: 31px; font-weight: 900; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 6px; color: var(--sg-gold); }
+
+.sh-detail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.sh-dcard { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 24px; box-shadow: var(--shadow-sm); }
+.sh-dcard-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+.sh-dcard-no { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 15px; color: #fff; background: linear-gradient(135deg, #1A73DB, #0B449B); font-size: 26px; }
+.sh-dcard.ladder .sh-dcard-no { background: linear-gradient(135deg, #0E8A7D, #0B5E6B); }
+.sh-dcard-tag { display: inline-flex; padding: 4px 10px; border-radius: 999px; background: var(--sg-sky); color: var(--blue-dark); font-size: 12.5px; font-weight: 800; }
+.sh-dcard.ladder .sh-dcard-tag { background: #DFF3F0; color: #0B6B66; }
+.sh-dcard h4 { margin: 6px 0 0; font-size: 21px; letter-spacing: -.025em; color: var(--sg-navy); line-height: 1.3; }
+.sh-dcard-sub { margin: 2px 0 0; font-size: 14px; color: var(--muted); font-weight: 600; }
+.sh-acc { border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+.sh-acc + .sh-acc { margin-top: 8px; }
+.sh-acc summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 13px 14px; min-height: 48px; }
+.sh-acc summary::-webkit-details-marker { display: none; }
+.sh-acc summary::after { content: ""; margin-left: auto; flex: 0 0 auto; width: 9px; height: 9px; border-right: 2.5px solid var(--sg-blue); border-bottom: 2.5px solid var(--sg-blue); transform: rotate(45deg); transition: transform .15s; margin-right: 4px; }
+.sh-acc[open] summary::after { transform: rotate(-135deg); }
+.sh-acc[open] { border-color: #B9D0F2; box-shadow: 0 10px 24px -18px rgb(12 74 166 / .55); }
+.sh-acc summary:hover { background: #F4F8FE; }
+.sh-acc-t { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 74px; padding: 4px 10px; border-radius: 8px; background: var(--sg-sky); color: var(--sg-blue); font-size: 13px; font-weight: 800; }
+.sh-acc.ladder .sh-acc-t { background: #DFF3F0; color: #0B6B66; }
+.sh-acc-ttl { font-size: 15.5px; font-weight: 800; color: var(--sg-navy); letter-spacing: -.01em; line-height: 1.4; }
+.sh-acc-body { padding: 0 16px 15px; font-size: 15px; line-height: 1.68; color: var(--ink); }
+.sh-acc-body p { margin: 0; }
+.sh-acc-body b { color: var(--sg-navy); font-weight: 800; }
+
+.sh-certband { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.sh-story { margin: 0; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-md); background: #0B3C8C; }
+.sh-story img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.sh-certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sh-cert { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px 20px 18px; box-shadow: var(--shadow-sm); }
+.sh-cert-ic { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--sg-sky); color: var(--sg-blue); font-size: 22px; }
+.sh-cert.gold { background: linear-gradient(160deg, #FFF9E8, #FFF2CC); border-color: #F0D58A; }
+.sh-cert.gold .sh-cert-ic { background: linear-gradient(135deg, #FFE47C, #F7BC1C); color: #4A3300; }
+.sh-cert h4 { margin: 10px 0 6px; font-size: 18px; letter-spacing: -.02em; color: var(--sg-navy); }
+.sh-cert p { margin: 0; font-size: 14.8px; line-height: 1.62; color: var(--muted); }
+.sh-cert p b { color: var(--sg-navy); }
+
+.sh-uses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.sh-use { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px 18px; box-shadow: var(--shadow-sm); }
+.sh-use-ic { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: #EEF4FE; color: var(--sg-blue); font-size: 22px; }
+.sh-use h4 { margin: 10px 0 6px; font-size: 16.5px; line-height: 1.4; color: var(--sg-navy); letter-spacing: -.015em; }
+.sh-use p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+
+.sh-reasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sh-reason { display: grid; grid-template-columns: 46px 1fr 48px; gap: 12px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 15px 16px; box-shadow: var(--shadow-sm); }
+.sh-reason-no { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #1A73DB, #0B449B); color: #fff; font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.sh-reason h4 { margin: 0; font-size: 16.5px; line-height: 1.38; color: var(--sg-navy); letter-spacing: -.015em; font-weight: 800; }
+.sh-reason p { margin: 3px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.sh-reason-ic { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--rb, #EAF3FF); color: var(--rc2, #1565D8); font-size: 25px; }
+.rc-blue { --rc2: #1565D8; --rb: #E3EEFD; }
+.rc-green { --rc2: #0E8A5F; --rb: #DFF4E9; }
+.rc-teal { --rc2: #0B7C8A; --rb: #DDF3F5; }
+.rc-orange { --rc2: #C8640F; --rb: #FFEBD6; }
+.rc-indigo { --rc2: #3947C4; --rb: #E4E7FC; }
+.rc-amber { --rc2: #A86700; --rb: #FFF0CE; }
+.rc-sky { --rc2: #1472C4; --rb: #E0F0FD; }
+.rc-violet { --rc2: #6D47C9; --rb: #ECE5FB; }
+.rc-rose { --rc2: #BF3E66; --rb: #FCE3EC; }
+.rc-navy { --rc2: #123F7C; --rb: #E2ECFA; }
+
+.sh-poster-toggle { margin-top: 14px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 0 18px; box-shadow: var(--shadow-sm); }
+.sh-poster-toggle summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 54px; font-size: 15.5px; font-weight: 800; color: var(--sg-navy); }
+.sh-poster-toggle summary::-webkit-details-marker { display: none; }
+.sh-poster-toggle summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; border-right: 2.5px solid var(--sg-blue); border-bottom: 2.5px solid var(--sg-blue); transform: rotate(45deg); }
+.sh-poster-toggle[open] summary::after { transform: rotate(-135deg); }
+.sh-poster-toggle figure { margin: 0 0 18px; max-width: 560px; margin-left: auto; margin-right: auto; border-radius: 16px; overflow: hidden; }
+
+.sh-uni { background: linear-gradient(160deg, #0B3C8C 0%, #07265C 60%, #051B42 100%); border-radius: 28px; padding: 34px 34px 30px; color: #fff; box-shadow: var(--shadow-md); }
+.sh-uni-tag { display: inline-flex; padding: 5px 12px; border-radius: 999px; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .22); color: #fff; font-size: 13.5px; font-weight: 800; }
+.sh-uni-head h3 { margin: 12px 0 0; font-size: 27px; line-height: 1.3; letter-spacing: -.025em; font-weight: 900; }
+.sh-uni-quote { margin: 10px 0 0; font-size: 18px; line-height: 1.55; color: var(--sg-gold); font-weight: 800; }
+.sh-uni5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.sh-ucard { background: rgb(255 255 255 / .97); border-radius: 18px; overflow: hidden; color: var(--ink); display: flex; flex-direction: column; }
+.sh-ucard figure { margin: 0; aspect-ratio: 440 / 552; overflow: hidden; background: #EAF3FF; }
+.sh-ucard img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sh-ucard-cap { padding: 10px 12px 12px; display: flex; align-items: center; gap: 8px; }
+.sh-ucard-badge { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; background: var(--rb, #EAF3FF); color: var(--rc2, #1565D8); font-size: 18px; }
+.sh-ucard b { display: block; font-size: 16px; color: var(--sg-navy); line-height: 1.3; }
+.sh-ucard small { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.sh-uni .uni-cols { margin-top: 22px; }
+
+.sh-partners { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .75fr); gap: 16px; align-items: start; }
+.sh-board { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.sh-board img { width: 100%; height: auto; }
+.sh-board figcaption { padding: 10px 16px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line-2); }
+.sh-celeb { margin: 0; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-md); background: #0F3F5C; }
+.sh-celeb img { width: 100%; height: auto; display: block; }
+
+.sh-specband { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); gap: 16px; align-items: start; }
+.sh-spec4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sh-spec { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 16px; box-shadow: var(--shadow-sm); }
+.sh-spec span { font-size: 13px; font-weight: 800; color: var(--sg-blue); letter-spacing: .02em; }
+.sh-spec b { display: block; margin-top: 4px; font-size: 21px; font-weight: 800; color: var(--sg-navy); letter-spacing: -.02em; line-height: 1.3; }
+.sh-spec small { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); }
+.sh-ladderzero { margin: 0; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-md); background: #E6F2F7; }
+.sh-ladderzero img { width: 100%; height: auto; display: block; }
+
+.sh-qa-wrap { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.sh-qa-cover { margin: 0; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-md); background: #0B56B0; }
+.sh-qa-cover img { width: 100%; height: auto; display: block; }
+.sh-qa-list .sh-acc summary { min-height: 54px; padding: 14px 16px; }
+.sh-q { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sg-blue); color: #fff; font-size: 14px; font-weight: 900; }
+.sh-qa-list .sh-acc-body { padding-left: 60px; }
+@media (max-width: 980px) {
+  .sh-hero { grid-template-columns: 1fr; padding: 30px 28px; }
+  .sh-hero-poster { justify-self: center; max-width: 300px; }
+  .sh-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sh-prods { grid-template-columns: 1fr; }
+  .sh-bens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sh-detail { grid-template-columns: 1fr; }
+  .sh-certband { grid-template-columns: 1fr; }
+  .sh-story { max-width: 340px; margin: 0 auto; }
+  .sh-uses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sh-uni5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sh-partners { grid-template-columns: 1fr; }
+  .sh-celeb { max-width: 340px; margin: 0 auto; }
+  .sh-specband { grid-template-columns: 1fr; }
+  .sh-ladderzero { max-width: 420px; margin: 0 auto; }
+  .sh-qa-wrap { grid-template-columns: 1fr; }
+  .sh-qa-cover { max-width: 260px; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .sh-hero { padding: 24px 18px; border-radius: 22px; gap: 20px; }
+  .sh-slogan { font-size: 26px; }
+  .sh-hero-title { font-size: 22px; }
+  .sh-hero-quote { font-size: 14.5px; }
+  .sh-awards li { font-size: 13px; }
+  .sh-hero-cta .sh-btn { flex: 1 1 auto; padding: 11px 14px; font-size: 14.5px; }
+  .sh-hero-poster { max-width: 236px; }
+  .sh-kpi { padding: 18px 14px 16px; border-radius: 18px; }
+  .sh-kpi b { font-size: 23px; }
+  .sh-kpi strong { font-size: 15px; }
+  .sh-kpi p { font-size: 13px; }
+  .sh-prod-body { padding: 18px 16px 20px; }
+  .sh-prod h4 { font-size: 23px; }
+  .sh-mini { padding: 9px 10px; gap: 8px; }
+  .sh-mini b { font-size: 14px; }
+  .sh-mini small { font-size: 12px; }
+  .sh-bens { grid-template-columns: 1fr; }
+  .sh-dcard { padding: 18px 14px; border-radius: 20px; }
+  .sh-acc-t { min-width: 62px; font-size: 12px; padding: 4px 8px; }
+  .sh-acc-ttl { font-size: 14px; }
+  .sh-acc-body { font-size: 14px; }
+  .sh-certs { grid-template-columns: 1fr; }
+  .sh-uses { grid-template-columns: 1fr; }
+  .sh-reasons { grid-template-columns: 1fr; }
+  .sh-reason { grid-template-columns: 42px 1fr 42px; gap: 10px; padding: 13px 12px; }
+  .sh-reason-no { width: 42px; height: 42px; font-size: 13.5px; }
+  .sh-reason-ic { width: 42px; height: 42px; font-size: 21px; }
+  .sh-uni { padding: 22px 16px; border-radius: 22px; }
+  .sh-uni-head h3 { font-size: 22px; }
+  .sh-uni-quote { font-size: 15.5px; }
+  .sh-uni5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sh-spec b { font-size: 18px; }
+  .sh-qa-list .sh-acc-body { padding-left: 16px; }
+}
+
 /* ───────────── 반응형 ───────────── */
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; gap: 32px; }
@@ -1182,6 +1419,40 @@ section[id] { scroll-margin-top: 92px; }
 
   <!-- ═══════════ 사업 ② 살리고 ═══════════ -->
   <section class="section section-alt" id="saligo" aria-labelledby="saligo-title">
+    <svg class="sh-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+        <defs>
+          <symbol id="si-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.6v4l2.6 1.8"/><path d="M9.5 2.5h5"/><path d="M12 2.5v3"/></symbol>
+          <symbol id="si-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></symbol>
+          <symbol id="si-area" viewBox="0 0 24 24"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M20 15v5h-5"/><path d="M9 20H4v-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+          <symbol id="si-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.6c0 4.4 3.1 7.4 7.5 9.4 4.4-2 7.5-5 7.5-9.4V6z"/><path d="m8.8 12 2.3 2.3 4.2-4.4"/></symbol>
+          <symbol id="si-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m9.5 13.5-2 7 4.5-2.5 4.5 2.5-2-7"/></symbol>
+          <symbol id="si-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11"/><path d="M17 6h3v1.5A3.5 3.5 0 0 1 16.5 11"/><path d="M12 14v3"/><path d="M8.5 20h7"/><path d="M9.5 17h5v3h-5z"/></symbol>
+          <symbol id="si-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.8z"/></symbol>
+          <symbol id="si-ribbon" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9 14-2.2 7L12 18.6 17.2 21 15 14"/></symbol>
+          <symbol id="si-pedal" viewBox="0 0 24 24"><path d="M5 15h10l3 4H8z"/><path d="M12 4v8"/><path d="m9 9 3 3 3-3"/></symbol>
+          <symbol id="si-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+          <symbol id="si-city" viewBox="0 0 24 24"><path d="M4 21V7h7v14"/><path d="M11 21V3h9v18"/><path d="M2 21h20"/><path d="M7 10h1M7 13h1M7 16h1M15 6h1M15 9h1M15 12h1M15 15h1M15 18h1"/></symbol>
+          <symbol id="si-lift" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10"/><path d="m9.5 9.5 2.5-2.5 2.5 2.5"/><path d="m9.5 14.5 2.5 2.5 2.5-2.5"/></symbol>
+          <symbol id="si-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+          <symbol id="si-cane" viewBox="0 0 24 24"><circle cx="10" cy="4.6" r="2.1"/><path d="M10 7.2v6.3l-2 7"/><path d="M10 13.5l2.2 7"/><path d="M10 10 6.8 12"/><path d="M15.5 8v10.2a1.8 1.8 0 0 0 1.8 1.8h1"/><path d="M15.5 8a1.8 1.8 0 0 1 1.8-1.8h.4"/></symbol>
+          <symbol id="si-pregnant" viewBox="0 0 24 24"><circle cx="12" cy="4.4" r="2"/><path d="M12 7c-2 .9-2 4-1.6 6.6L8.6 21"/><path d="M10.4 10.2c3.8 0 6 2 6 5.2L15 21"/><path d="M10 7.2 14 9.4"/></symbol>
+          <symbol id="si-wheel" viewBox="0 0 24 24"><circle cx="9.5" cy="4.5" r="2"/><path d="M9.5 7v5h5l2.8 5"/><circle cx="11" cy="15" r="5"/><path d="M16 12h3"/></symbol>
+          <symbol id="si-child" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2.1"/><path d="M12 7.2v6"/><path d="m12 13.2-3 6.8"/><path d="m12 13.2 3 6.8"/><path d="M7.5 9.6 12 8.2l4.5 1.4"/></symbol>
+          <symbol id="si-paw" viewBox="0 0 24 24"><circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11c-3.2 0-5.5 2.4-5.5 5 0 2 1.6 3 3 3 1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c1.4 0 3-1 3-3 0-2.6-2.3-5-5.5-5z"/></symbol>
+          <symbol id="si-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16.2 9"/></symbol>
+          <symbol id="si-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+          <symbol id="si-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+          <symbol id="si-door" viewBox="0 0 24 24"><path d="M5 21h14"/><path d="M7 21V4h10v17"/><path d="M14 12h.01"/></symbol>
+          <symbol id="si-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
+          <symbol id="si-ladder" viewBox="0 0 24 24"><path d="M7 3v18M17 3v18"/><path d="M7 7h10M7 12h10M7 17h10"/></symbol>
+          <symbol id="si-steel" viewBox="0 0 24 24"><path d="M5 8h14v8H5z"/><path d="M9 8v8M13 8v8M17 8v8"/></symbol>
+          <symbol id="si-angle" viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M4 19 18 6"/><path d="M9.5 19a5.5 5.5 0 0 0 1.6-3.9"/></symbol>
+          <symbol id="si-ruler" viewBox="0 0 24 24"><path d="M3 16 16 3l5 5L8 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/></symbol>
+          <symbol id="si-expand" viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M15 4h5v5"/><path d="M20 15v5h-5"/><path d="M9 20H4v-5"/><path d="m4 4 5 5M20 4l-5 5M20 20l-5-5M4 20l5-5"/></symbol>
+          <symbol id="si-hand" viewBox="0 0 24 24"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.5 7.5-6.5 7.5-3 0-4.6-1.6-6-4.5L3 13.5a1.4 1.4 0 0 1 2.4-1.4L8 15"/></symbol>
+        </defs>
+      </svg>
+
     <div class="container">
       <div class="sec-head">
         <span class="sec-badge blue">사업 ②</span>
@@ -1189,159 +1460,362 @@ section[id] { scroll-margin-top: 92px; }
         <p class="sec-lead">대피공간·차열방화문·완강기 부담은 줄이고 주거공간은 넓히는 화재 대피 솔루션입니다. 전국 2만여 가구가 살리고를 선택했습니다.</p>
       </div>
 
-      <div class="prod-grid">
-        <article class="prod-card">
-          <span class="prod-badge">국토교통부 인정 제8호 · KFI 성능인증</span>
-          <h3>살리고 승강기</h3>
-          <p class="prod-sub">무동력·무전원 승강식 피난기</p>
-          <ul class="spec-list">
-            <li>페달 한 번으로 1인당 7초 이내 아래층 대피</li>
-            <li>고령자·어린이·장애인 등 피난약자 이용 가능</li>
-            <li>와이어-에어스프링 방식 속도 조절</li>
-            <li>5,000회 내구성 테스트 통과</li>
+      <div class="sh-hero">
+        <div class="sh-hero-copy">
+          <span class="sh-eyebrow">SALIGO · 국토교통부 인정 공동주택 피난시설</span>
+          <p class="sh-slogan">더 쉽다<i>·</i> 더 빠르다<i>·</i> 더 안전하다</p>
+          <h3 class="sh-hero-title">초고령사회, 이제는 <em>피난승강기</em>가 정답입니다.</h3>
+          <p class="sh-hero-quote">“최소 50년을 사용할 신축 아파트에, 아직도 피난사다리입니까?”</p>
+          <ul class="sh-awards">
+            <li class="gold"><span class="sh-award-ic"><svg class="si" aria-hidden="true"><use href="#si-medal"/></svg></span>2021 국토교통부장관상</li>
+            <li class="gold"><span class="sh-award-ic"><svg class="si" aria-hidden="true"><use href="#si-trophy"/></svg></span>2022 대한민국 신기술 대통령 산업포장</li>
+            <li class="glass"><span class="sh-award-ic"><svg class="si" aria-hidden="true"><use href="#si-ribbon"/></svg></span>2024 우수건축자재 추천제품</li>
           </ul>
+          <div class="sh-hero-cta"><a class="sh-btn white" href="#sp-lift">살리고 승강기 보기</a><a class="sh-btn ghost" href="#sp-ladder">고정형 사다리</a><a class="sh-btn ghost" href="#saligo-videos">시연 영상 8편</a></div>
+        </div>
+        <figure class="sh-hero-poster">
+          <img src="assets/saligo/hero-poster.webp" alt="더 쉽다 더 빠르다 더 안전하다 — 살리고 피난승강기와 살리고 피난사다리 제품 비주얼" width="900" height="1273" loading="lazy">
+        </figure>
+      </div>
+
+      <h3 class="sub-head mt-44">숫자로 보는 살리고 — 핵심 가치 4</h3>
+
+      <div class="sh-kpis" aria-label="살리고 핵심 가치">
+        <div class="sh-kpi k-blue">
+          <span class="sh-kpi-ic"><svg class="si" aria-hidden="true"><use href="#si-timer"/></svg></span>
+          <b>7<small>초 이내</small></b>
+          <strong>1인 대피</strong>
+          <p>페달 한 번으로 아래층까지. 1분이면 한 가족이 모두 대피합니다.</p>
+        </div>
+        <div class="sh-kpi k-green">
+          <span class="sh-kpi-ic"><svg class="si" aria-hidden="true"><use href="#si-bolt"/></svg></span>
+          <b>0<small>W</small></b>
+          <strong>무동력·무전원</strong>
+          <p>전원 없이 와이어-에어스프링으로 작동 — 정전에도 대피가 가능합니다.</p>
+        </div>
+        <div class="sh-kpi k-teal">
+          <span class="sh-kpi-ic"><svg class="si" aria-hidden="true"><use href="#si-area"/></svg></span>
+          <b>약 3<small>㎡ · 약 1평</small></b>
+          <strong>바닥면적 확대</strong>
+          <p>건축법 시행령 제119조 — 세대별 최대 3㎡까지 산입 제외, 발코니 면적과 별도.</p>
+        </div>
+        <div class="sh-kpi k-amber">
+          <span class="sh-kpi-ic"><svg class="si" aria-hidden="true"><use href="#si-shield"/></svg></span>
+          <b>5,000<small>회 · 150kg</small></b>
+          <strong>KFI 내구성 검증</strong>
+          <p>150kg 탑재 연속동작 왕복시험과 충격·부식·인장강도 시험을 통과했습니다.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-head mt-44">핵심 제품 — 살리고 승강기 · 고정형 사다리</h3>
+
+      <div class="sh-prods">
+        <article class="sh-prod" id="sp-lift">
+          <figure class="sh-prod-media">
+            <img src="assets/saligo/lift-photo.webp" alt="살리고 승강기에 탑승한 이용자와 반려견" width="800" height="1250" loading="lazy">
+            <span class="sh-prod-tag">국토교통부 인정 제8호 · KFI 성능인증</span>
+          </figure>
+          <div class="sh-prod-body">
+            <span class="sh-prod-kind">무동력·무전원 승강식 피난기</span>
+            <h4>살리고 승강기</h4>
+            <div class="sh-mini4">
+            <div class="sh-mini"><span class="sh-mini-ic"><svg class="si" aria-hidden="true"><use href="#si-bolt"/></svg></span><span><b>정전에도 작동</b><small>무동력·무전원</small></span></div>
+            <div class="sh-mini"><span class="sh-mini-ic"><svg class="si" aria-hidden="true"><use href="#si-timer"/></svg></span><span><b>7초 이내</b><small>1인당 대피</small></span></div>
+            <div class="sh-mini"><span class="sh-mini-ic"><svg class="si" aria-hidden="true"><use href="#si-wheel"/></svg></span><span><b>누구나 안전</b><small>피난약자·반려동물</small></span></div>
+            <div class="sh-mini"><span class="sh-mini-ic"><svg class="si" aria-hidden="true"><use href="#si-shield"/></svg></span><span><b>5,000회 검증</b><small>150kg · KFI 시험</small></span></div>
+            </div>
+            <div class="sh-chips"><span>와이어-에어스프링 <b>속도 조절</b></span><span>이용 체중 <b>20~150kg</b></span><span>내화성능 <b>1,500℃ 이상</b></span><span>POSMAC <b>녹 방지 25년 보증</b></span></div>
+          </div>
         </article>
-        <article class="prod-card">
-          <span class="prod-badge">국토교통부 인정 제3호</span>
-          <h3>살리고 고정형 사다리</h3>
-          <p class="prod-sub">아파트 외벽 바닥일체형 고정형 피난사다리</p>
-          <ul class="spec-list">
-            <li>아파트 외벽 바닥일체형 본체틀에 탑재되는 고정형 피난사다리</li>
-            <li>POSMAC 고내식강 소재, 실외기일체형 포함</li>
-            <li>외부형·내부형 Type 모두 대응 — 신축·재건축·리모델링</li>
-          </ul>
+        <article class="sh-prod" id="sp-ladder">
+          <figure class="sh-prod-media">
+            <img src="assets/saligo/ladder-photo.webp" alt="아파트 외벽 바닥고정형 살리고 피난사다리로 내려가는 모습" width="800" height="1200" loading="lazy">
+            <span class="sh-prod-tag">국토교통부 인정 제3호</span>
+          </figure>
+          <div class="sh-prod-body">
+            <span class="sh-prod-kind">아파트 외벽 바닥일체형 고정형 피난사다리</span>
+            <h4>살리고 고정형 사다리</h4>
+            <div class="sh-mini4">
+            <div class="sh-mini"><span class="sh-mini-ic"><svg class="si" aria-hidden="true"><use href="#si-ladder"/></svg></span><span><b>슬라이딩 전개</b><small>흔들림 ZERO</small></span></div>
+            <div class="sh-mini"><span class="sh-mini-ic"><svg class="si" aria-hidden="true"><use href="#si-angle"/></svg></span><span><b>경사식 고정</b><small>사용자 체중으로 접지</small></span></div>
+            <div class="sh-mini"><span class="sh-mini-ic"><svg class="si" aria-hidden="true"><use href="#si-steel"/></svg></span><span><b>POSMAC 고내식강</b><small>실외기일체형 포함</small></span></div>
+            <div class="sh-mini"><span class="sh-mini-ic"><svg class="si" aria-hidden="true"><use href="#si-home"/></svg></span><span><b>외부형·내부형</b><small>신축·재건축·리모델링</small></span></div>
+            </div>
+            <div class="sh-chips"><span>개구부 <b>620 × 750mm</b></span><span>8단 · <b>층고 3.2m 이하</b></span><span>재질 <b>알루미늄·포스맥</b></span><span>국토부 인정 탈출형 <b>7년 연속 1위</b></span></div>
+          </div>
         </article>
       </div>
 
       <h3 class="sub-head mt-44">한눈에 비교하는 제품 사양</h3>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="살리고 승강기와 고정형 사다리 비교표">
-        <table class="cmp-table">
-          <thead>
-            <tr>
-              <th scope="col">구분</th>
-              <th scope="col">살리고 승강기</th>
-              <th scope="col">살리고 고정형 사다리</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">국토교통부 인정</th>
-              <td><strong>인정 제8호</strong> · KFI 성능인증</td>
-              <td><strong>인정 제3호</strong></td>
-            </tr>
-            <tr>
-              <th scope="row">제품 유형</th>
-              <td>무동력·무전원 승강식 피난기</td>
-              <td>아파트 외벽 바닥일체형 고정형 피난사다리</td>
-            </tr>
-            <tr>
-              <th scope="row">주요 사양</th>
-              <td>와이어-에어스프링 속도 조절</td>
-              <td>POSMAC 고내식강 · 실외기일체형 포함</td>
-            </tr>
-            <tr>
-              <th scope="row">대피 성능 · 이용</th>
-              <td>페달 한 번으로 1인당 <strong>7초 이내</strong> 아래층 대피<br>고령자·어린이·장애인 등 피난약자 이용 가능</td>
-              <td>외부형·내부형 Type 모두 대응<br>신축·재건축·리모델링 적용</td>
-            </tr>
-            <tr>
-              <th scope="row">내구성 검증</th>
-              <td>5,000회 내구성 테스트 통과</td>
-              <td>—</td>
-            </tr>
-          </tbody>
-        </table>
+
+      <div class="sh-cmp">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="살리고 승강기와 고정형 사다리 비교표">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">살리고 승강기</th>
+                <th scope="col">살리고 고정형 사다리</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr><th scope="row">국토교통부 인정</th><td><strong>인정 제8호</strong> · KFI 성능인증</td><td><strong>인정 제3호</strong></td></tr>
+            <tr><th scope="row">제품 유형</th><td>무동력·무전원 승강식 피난기</td><td>아파트 외벽 바닥일체형 고정형 피난사다리</td></tr>
+            <tr><th scope="row">주요 사양</th><td>와이어-에어스프링 속도 조절</td><td>POSMAC 고내식강 · 실외기일체형 포함</td></tr>
+            <tr><th scope="row">대피 성능 · 이용</th><td>페달 한 번으로 1인당 <strong>7초 이내</strong> 아래층 대피<br>고령자·어린이·장애인 등 피난약자 이용 가능</td><td>외부형·내부형 Type 모두 대응<br>신축·재건축·리모델링 적용</td></tr>
+            <tr><th scope="row">내구성 검증</th><td>5,000회 내구성 테스트 통과</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scroll-hint">← 좌우로 밀어서 비교표를 볼 수 있습니다 →</p>
       </div>
-      <p class="scroll-hint">← 좌우로 밀어서 비교표를 볼 수 있습니다 →</p>
 
       <h3 class="sub-head mt-44">살리고 공통 특장점</h3>
-      <div class="benefit-grid">
-        <div class="benefit">
+
+      <div class="sh-bens">
+        <div class="sh-ben">
+          <span class="sh-ben-ic"><svg class="si" aria-hidden="true"><use href="#si-check"/></svg></span>
           <h4>대피공간·차열방화문·완강기 면제</h4>
           <p>대피공간(2㎡ 이상)·차열방화문·완강기 설치 부담을 덜어 드립니다.</p>
         </div>
-        <div class="benefit fig-space">
-          <span class="fig-big">2.3~3㎡<span aria-hidden="true">+</span></span>
+        <div class="sh-ben fig">
+          <span class="sh-fbig">2.3~3㎡<span aria-hidden="true">+</span></span>
           <h4>주거공간 추가 확보</h4>
           <p>건축·바닥면적 산입 제외로 발코니·실외기실 등에 약 2.3~3㎡ 이상의 공간을 확보합니다.</p>
         </div>
-        <div class="benefit">
+        <div class="sh-ben">
+          <span class="sh-ben-ic"><svg class="si" aria-hidden="true"><use href="#si-bell"/></svg></span>
           <h4>이중 보호 &amp; 무단 개방 경보</h4>
           <p>방화문·층간 내화덮개 이중 보호, 무단 개방 시 경보로 안전을 지킵니다.</p>
         </div>
-        <div class="benefit">
+        <div class="sh-ben">
+          <span class="sh-ben-ic"><svg class="si" aria-hidden="true"><use href="#si-home"/></svg></span>
           <h4>외부형·내부형 모두 대응</h4>
           <p>외부형·내부형 Type 모두 대응해 신축과 재건축·리모델링 현장에 적용합니다.</p>
         </div>
       </div>
 
       <h3 class="sub-head mt-44">살리고 피난기구 자세히 보기</h3>
-      <p class="sub-lead">기존 비투텍 홈페이지에 소개된 살리고 승강기·고정형 사다리의 작동 원리, 구조와 재질, 성능시험, 안전장치, 법적 효과까지 빠짐없이 정리했습니다.</p>
-      <div class="dg-grid">
-        <article class="dg-card">
-          <span class="dg-tag">살리고 승강기 · 국토교통부 인정 제8호</span>
-          <h4>무동력·무전원 승강식 피난기 — 덮개 열고 페달만 밟으면 7초</h4>
-          <ul class="dg-list">
-            <li><b>법적 지위</b> — 아파트 및 고층건물 화재 시 고령자·장애인·노약자·임산부·어린이·반려동물까지 누구나 안전하게 대피할 수 있는 국가 인정 법정 화재 대피시설 (건축법 시행령 제46조제5항제3호·제4호, 소방 피난기구 화재안전기준 NFSC 301)</li>
-            <li><b>작동 원리</b> — 보호덮개를 열고 승강판에 올라 안전손잡이를 잡은 뒤 누름페달을 밟으면 아래층으로 하강. <b>와이어-에어스프링</b> 방식으로 설치 환경에 맞춰 속도를 조절하고 소음·진동·충격을 완화</li>
-            <li><b>대피 성능</b> — 한 사람당 <b>7초 이내</b>, 1분이면 한 가족이 모두 대피. 무동력·무전원이라 <b>정전 시에도 작동</b></li>
-            <li><b>구조·재질</b> — 주요 구조부 스테인리스(STS 304)·알루미늄·포스맥(POSMAC)·GIX 등 고내식성 소재. 슬림 가이드레일의 콤팩트 디자인으로 조망·미관 훼손 최소화, 내화성능 1,500℃ 이상, POSCO 녹 방지 25년 보증서</li>
-            <li><b>안전장치</b> — 1시간 비차열 내화시험을 통과한 <b>층간 내화 보호덮개</b>, 추락방지 겸용 안전손잡이, 안전한 발 위치를 유도하는 승강판·빨간색 누름페달, 내화구조 벽체와 <b>방화문</b>, 무단 개방 시 경보(외부에서는 열 수 없고 내부에서만 개방)</li>
-            <li><b>성능시험</b> — 150kg 탑재 기준 KFI 연속동작 <b>5,000회 왕복시험</b>을 비롯해 충격·부식·인장강도 시험 합격</li>
-            <li><b>이용 대상</b> — 유니버설 디자인(Barrier Free)으로 고령자·어린이·임산부·장애인·반려동물까지. 규정상 20~150kg까지 이용 가능(체구가 크신 분은 60×60cm 개구부 통과)</li>
-            <li><b>유지관리</b> — 3년 무상수리, 4년 차부터 유상점검. 제품 자체 문제는 기한 없이 즉시 교체</li>
-          </ul>
+
+      <p class="sub-lead">기존 비투텍 홈페이지에 소개된 살리고 승강기·고정형 사다리의 작동 원리, 구조와 재질, 성능시험, 안전장치, 법적 효과까지 빠짐없이 정리했습니다. 항목을 눌러 펼쳐 보세요.</p>
+
+      <div class="sh-detail">
+        <article class="sh-dcard">
+          <div class="sh-dcard-head">
+            <span class="sh-dcard-no"><svg class="si" aria-hidden="true"><use href="#si-lift"/></svg></span>
+            <div><span class="sh-dcard-tag">살리고 승강기 · 국토교통부 인정 제8호</span><h4>무동력·무전원 승강식 피난기</h4><p class="sh-dcard-sub">덮개 열고 페달만 밟으면 7초 — 정전에도 작동</p></div>
+          </div>
+          <details class="sh-acc" open>
+            <summary><span class="sh-acc-t">법적 지위</span><span class="sh-acc-ttl">국가 인정 법정 화재 대피시설</span></summary>
+            <div class="sh-acc-body"><p>아파트 및 고층건물 화재 시 고령자·장애인·노약자·임산부·어린이·반려동물까지 누구나 안전하게 대피할 수 있는 국가 인정 법정 화재 대피시설입니다. <b>(건축법 시행령 제46조 제5항 제3호·제4호, 소방 피난기구 화재안전기준 NFSC 301)</b></p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-acc-t">작동 원리</span><span class="sh-acc-ttl">덮개 열고 페달만 밟으면 7초 하강</span></summary>
+            <div class="sh-acc-body"><p>보호덮개를 열고 승강판에 올라 안전손잡이를 잡은 뒤 누름페달을 밟으면 아래층으로 하강합니다. <b>와이어-에어스프링</b> 방식으로 설치 환경에 맞춰 속도를 조절하고 소음·진동·충격을 완화합니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-acc-t">대피 성능</span><span class="sh-acc-ttl">1인 7초 이내 · 정전에도 작동</span></summary>
+            <div class="sh-acc-body"><p>한 사람당 <b>7초 이내</b>, 1분이면 한 가족이 모두 대피합니다. 무동력·무전원이라 <b>정전 시에도 작동</b>합니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-acc-t">구조·재질</span><span class="sh-acc-ttl">STS 304 · 알루미늄 · POSMAC 고내식</span></summary>
+            <div class="sh-acc-body"><p>주요 구조부는 스테인리스(STS 304)·알루미늄·포스맥(POSMAC)·GIX 등 고내식성 소재입니다. 슬림 가이드레일의 콤팩트 디자인으로 조망·미관 훼손을 최소화했으며, 내화성능 1,500℃ 이상, POSCO 녹 방지 25년 보증서를 제공합니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-acc-t">안전장치</span><span class="sh-acc-ttl">내화 보호덮개 · 안전손잡이 · 방화문</span></summary>
+            <div class="sh-acc-body"><p>1시간 비차열 내화시험을 통과한 <b>층간 내화 보호덮개</b>, 추락방지 겸용 안전손잡이, 안전한 발 위치를 유도하는 승강판과 빨간색 누름페달, 내화구조 벽체와 <b>방화문</b>, 무단 개방 시 경보(외부에서는 열 수 없고 내부에서만 개방)로 안전을 지킵니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-acc-t">성능시험</span><span class="sh-acc-ttl">150kg · KFI 5,000회 왕복시험</span></summary>
+            <div class="sh-acc-body"><p>150kg 탑재 기준 KFI 연속동작 <b>5,000회 왕복시험</b>을 비롯해 충격·부식·인장강도 시험을 통과했습니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-acc-t">이용 대상</span><span class="sh-acc-ttl">20~150kg · 유니버설 디자인</span></summary>
+            <div class="sh-acc-body"><p>유니버설 디자인(Barrier Free)으로 고령자·어린이·임산부·장애인·반려동물까지 이용할 수 있습니다. 규정상 20~150kg까지 이용 가능하며, 체구가 크신 분은 60×60cm 개구부를 통과합니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-acc-t">유지관리</span><span class="sh-acc-ttl">3년 무상수리 · 즉시 교체</span></summary>
+            <div class="sh-acc-body"><p>3년 무상수리, 4년 차부터 유상점검입니다. 제품 자체 문제는 기한 없이 즉시 교체해 드립니다.</p></div>
+          </details>
         </article>
-        <article class="dg-card">
-          <span class="dg-tag">살리고 고정형 사다리 · 국토교통부 인정 제3호</span>
-          <h4>아파트 외벽 바닥일체형 — 흔들림 ZERO, 위험성 ZERO</h4>
-          <ul class="dg-list">
-            <li><b>제품 유형</b> — 아파트 외벽 바닥일체형(바닥고정형) 본체틀에 탑재되는 고정형 피난사다리. 국토교통부 인정 탈출형 제품 중 대한민국 7년 연속 1위</li>
-            <li><b>작동 원리</b> — 내림 사다리의 <b>슬라이딩 전개 방식</b>으로 덮개를 열면 사다리가 부드럽게 펼쳐져 흔들림이 없음. <b>경사식 고정</b>으로 사용성·안전성을 높이고, 사용자 몸무게로 바닥에 완전히 접지</li>
-            <li><b>구조·재질</b> — 알루미늄, 포스맥(내화덮개, 함) 등. <b>POSMAC 고내식강</b> 본체, <b>실외기일체형</b> 포함. 개구부 620×750mm · 8단 · 층고 3.2m 이하 · 경사 전개 각도 조절 가능</li>
-            <li><b>안전장치</b> — <b>층간 내화덮개</b>와 <b>방화문</b> 이중 보호, 무단 개방 시 경보, 경사식 고정과 슬라이딩 전개로 흔들림 제로</li>
-            <li><b>사용 대상</b> — 고령자·어린이·임산부·신체 허약자도 안전하게 이용할 수 있는 합리적인 피난사다리</li>
-            <li><b>공간 활용</b> — 대피공간 내 설치 시 각 세대 <b>3㎡ 바닥면적 제외</b>로 발코니 확장·방 확장 등 가능</li>
-            <li><b>적용 유형</b> — 외부형·내부형 Type 모두 대응, 신축·재건축·리모델링 현장에 적용</li>
-          </ul>
+        <article class="sh-dcard ladder">
+          <div class="sh-dcard-head">
+            <span class="sh-dcard-no"><svg class="si" aria-hidden="true"><use href="#si-ladder"/></svg></span>
+            <div><span class="sh-dcard-tag">살리고 고정형 사다리 · 국토교통부 인정 제3호</span><h4>아파트 외벽 바닥일체형 고정형 사다리</h4><p class="sh-dcard-sub">흔들림 ZERO, 위험성 ZERO — 슬라이딩 전개 방식</p></div>
+          </div>
+          <details class="sh-acc ladder" open>
+            <summary><span class="sh-acc-t">제품 유형</span><span class="sh-acc-ttl">외벽 바닥일체형 고정형 피난사다리</span></summary>
+            <div class="sh-acc-body"><p>아파트 외벽 바닥일체형(바닥고정형) 본체틀에 탑재되는 고정형 피난사다리입니다. 국토교통부 인정 탈출형 제품 중 <b>대한민국 7년 연속 1위</b>입니다.</p></div>
+          </details>
+          <details class="sh-acc ladder">
+            <summary><span class="sh-acc-t">작동 원리</span><span class="sh-acc-ttl">슬라이딩 전개 · 경사식 고정</span></summary>
+            <div class="sh-acc-body"><p>내림 사다리의 <b>슬라이딩 전개 방식</b>으로 덮개를 열면 사다리가 부드럽게 펼쳐져 흔들림이 없습니다. <b>경사식 고정</b>으로 사용성·안전성을 높이고, 사용자 몸무게로 바닥에 완전히 접지됩니다.</p></div>
+          </details>
+          <details class="sh-acc ladder">
+            <summary><span class="sh-acc-t">구조·재질</span><span class="sh-acc-ttl">POSMAC 고내식강 · 개구부 620×750</span></summary>
+            <div class="sh-acc-body"><p>알루미늄, 포스맥(내화덮개, 함) 등으로 구성됩니다. <b>POSMAC 고내식강</b> 본체, <b>실외기일체형</b> 포함. 개구부 620×750mm · 8단 · 층고 3.2m 이하 · 경사 전개 각도 조절이 가능합니다.</p></div>
+          </details>
+          <details class="sh-acc ladder">
+            <summary><span class="sh-acc-t">안전장치</span><span class="sh-acc-ttl">내화덮개 + 방화문 이중 보호</span></summary>
+            <div class="sh-acc-body"><p><b>층간 내화덮개</b>와 <b>방화문</b> 이중 보호, 무단 개방 시 경보, 경사식 고정과 슬라이딩 전개로 흔들림을 없앴습니다.</p></div>
+          </details>
+          <details class="sh-acc ladder">
+            <summary><span class="sh-acc-t">사용 대상</span><span class="sh-acc-ttl">고령자·임산부·어린이도 안전</span></summary>
+            <div class="sh-acc-body"><p>고령자·어린이·임산부·신체 허약자도 안전하게 이용할 수 있는 합리적인 피난사다리입니다.</p></div>
+          </details>
+          <details class="sh-acc ladder">
+            <summary><span class="sh-acc-t">공간 활용</span><span class="sh-acc-ttl">세대별 3㎡ 바닥면적 제외</span></summary>
+            <div class="sh-acc-body"><p>대피공간 내 설치 시 각 세대 <b>3㎡ 바닥면적 제외</b>로 발코니 확장·방 확장 등이 가능합니다.</p></div>
+          </details>
+          <details class="sh-acc ladder">
+            <summary><span class="sh-acc-t">적용 유형</span><span class="sh-acc-ttl">외부형·내부형 · 신축·리모델링</span></summary>
+            <div class="sh-acc-body"><p>외부형·내부형 Type 모두 대응하며 신축·재건축·리모델링 현장에 적용합니다.</p></div>
+          </details>
         </article>
       </div>
 
       <h3 class="sub-head mt-44">인증 · 수상 · 법적 효과</h3>
-      <div class="cert-grid">
-        <div class="cert"><h4>국토교통부 인정</h4><p>살리고 승강기 <b>제8호</b> · 살리고 고정형 사다리 <b>제3호</b><br>건축법 시행령 제46조 제5항 제3호·제4호 법정 화재 대피시설</p></div>
-        <div class="cert"><h4>KFI 성능인증</h4><p>한국소방산업기술원 성능인증 · 산업부 신기술인증(NET) · 행정안전부 재난안전제품인증 · 조달청 혁신제품 지정</p></div>
-        <div class="cert"><h4>수상</h4><p>2021 국토교통부장관상 · 2022 대한민국 신기술 대통령 산업포장 · 2024 우수건축자재 추천제품(대한건축사협회)</p></div>
-        <div class="cert"><h4>법적 면제·면적 혜택</h4><p>대피공간(2㎡ 이상)·차열방화문·완강기 설치 면제. 건축법 시행령 제119조에 따라 약 1평(각 세대 3㎡까지) 바닥면적 산입 제외 — 발코니 면적과 별도 적용</p></div>
+
+      <div class="sh-certband">
+        <figure class="sh-story">
+          <img src="assets/saligo/story-poster.webp" alt="무동력 피난승강기 살리고 — 화재대피 시설의 기준을 만들다" width="900" height="1273" loading="lazy">
+        </figure>
+        <div class="sh-certs">
+          <article class="sh-cert">
+            <span class="sh-cert-ic"><svg class="si" aria-hidden="true"><use href="#si-medal"/></svg></span>
+            <h4>국토교통부 인정</h4>
+            <p>살리고 승강기 <b>제8호</b> · 고정형 사다리 <b>제3호</b><br>건축법 시행령 제46조 제5항 제3호·제4호 법정 화재 대피시설</p>
+          </article>
+          <article class="sh-cert">
+            <span class="sh-cert-ic"><svg class="si" aria-hidden="true"><use href="#si-shield"/></svg></span>
+            <h4>KFI 성능인증</h4>
+            <p>한국소방산업기술원 성능인증 · 산업부 신기술인증(NET) · 행정안전부 재난안전제품인증 · 조달청 혁신제품 지정</p>
+          </article>
+          <article class="sh-cert gold">
+            <span class="sh-cert-ic"><svg class="si" aria-hidden="true"><use href="#si-trophy"/></svg></span>
+            <h4>수상</h4>
+            <p>2021 국토교통부장관상 · 2022 대한민국 신기술 대통령 산업포장 · 2024 우수건축자재 추천제품(대한건축사협회)</p>
+          </article>
+          <article class="sh-cert">
+            <span class="sh-cert-ic"><svg class="si" aria-hidden="true"><use href="#si-expand"/></svg></span>
+            <h4>법적 면제·면적 혜택</h4>
+            <p>대피공간(2㎡ 이상)·차열방화문·완강기 설치 면제. 건축법 시행령 제119조에 따라 약 1평(각 세대 3㎡까지) 바닥면적 산입 제외 — 발코니 면적과 별도 적용</p>
+          </article>
+        </div>
       </div>
 
       <h3 class="sub-head mt-44">적용 유형 · 대상</h3>
-      <div class="benefit-grid">
-        <div class="benefit"><h4>내부형 · 외부형</h4><p>내부형·외부형 Type 모두 대응해 세대 내부와 노대·외벽·실외기실 등 설치 환경에 맞춰 적용합니다.</p></div>
-        <div class="benefit"><h4>신축 · 재건축 · 재개발 · 리모델링</h4><p>신축 아파트는 물론 재건축·재개발·리모델링 아파트에도 최적의 솔루션입니다.</p></div>
-        <div class="benefit"><h4>아파트 · 주상복합 · 주거용 오피스텔</h4><p>각 세대별 설치뿐 아니라 노유자시설·안전체험관·오피스텔·지식산업센터 등 공용 피난설비로도 적용됩니다.</p></div>
-        <div class="benefit"><h4>주요 도입 시공사</h4><p>삼성물산·현대건설·GS건설·대우건설·롯데건설·HDC현대산업개발·SK건설·두산건설·DL건설 등 국내 최고 기업들이 살리고와 함께합니다.</p></div>
+
+      <div class="sh-uses">
+        <div class="sh-use">
+          <span class="sh-use-ic"><svg class="si" aria-hidden="true"><use href="#si-door"/></svg></span>
+          <h4>내부형 · 외부형</h4>
+          <p>내부형·외부형 Type 모두 대응해 세대 내부와 노대·외벽·실외기실 등 설치 환경에 맞춰 적용합니다.</p>
+        </div>
+        <div class="sh-use">
+          <span class="sh-use-ic"><svg class="si" aria-hidden="true"><use href="#si-city"/></svg></span>
+          <h4>신축 · 재건축 · 재개발 · 리모델링</h4>
+          <p>신축 아파트는 물론 재건축·재개발·리모델링 아파트에도 최적의 솔루션입니다.</p>
+        </div>
+        <div class="sh-use">
+          <span class="sh-use-ic"><svg class="si" aria-hidden="true"><use href="#si-home"/></svg></span>
+          <h4>아파트 · 주상복합 · 주거용 오피스텔</h4>
+          <p>각 세대별 설치뿐 아니라 노유자시설·안전체험관·오피스텔·지식산업센터 등 공용 피난설비로도 적용됩니다.</p>
+        </div>
+        <div class="sh-use">
+          <span class="sh-use-ic"><svg class="si" aria-hidden="true"><use href="#si-layers"/></svg></span>
+          <h4>주요 도입 시공사</h4>
+          <p>삼성물산·현대건설·GS건설·대우건설·롯데건설·HDC현대산업개발·SK건설·두산건설·DL건설 등 국내 최고 기업들이 살리고와 함께합니다.</p>
+        </div>
       </div>
 
       <h3 class="sub-head mt-44">살리고를 선택하는 10가지 이유</h3>
-      <div class="rsn-grid">
-        <div class="rsn"><span class="rsn-no">01</span><h4>피난약자 대피 탁월</h4><p>고령자·임산부·장애인·어린이·반려동물까지 모두 대피할 수 있습니다.</p></div>
-        <div class="rsn"><span class="rsn-no">02</span><h4>무동력·무전원 피난승강기</h4><p>전원 없이 작동해 정전에도 대피가 가능합니다.</p></div>
-        <div class="rsn"><span class="rsn-no">03</span><h4>더 쉬운 대피</h4><p>손잡이를 잡고 하강 페달을 밟으면 바로 내려갑니다.</p></div>
-        <div class="rsn"><span class="rsn-no">04</span><h4>더 빠른 대피</h4><p>한 사람당 7초 이내, 1분 이내면 한 가족이 모두 대피합니다.</p></div>
-        <div class="rsn"><span class="rsn-no">05</span><h4>더 안전한 대피</h4><p>150kg 탑재, 5,000회 왕복시험(충격·부식·인장강도 시험 등)을 통과했습니다.</p></div>
-        <div class="rsn"><span class="rsn-no">06</span><h4>약 1평의 바닥면적 서비스</h4><p>건축법 시행령 제119조에 따라 약 한평(약 3㎡)의 면적이 늘어나는 효과 — 발코니 면적과 별도 적용</p></div>
-        <div class="rsn"><span class="rsn-no">07</span><h4>재건축·재개발·신축·리모델링 아파트에 최적</h4><p>신축은 물론 재건축·재개발·리모델링 아파트에도 최적입니다.</p></div>
-        <div class="rsn"><span class="rsn-no">08</span><h4>피난사다리 대신 피난승강기</h4><p>이제 피난사다리가 아닌 피난승강기가 대피의 기준입니다.</p></div>
-        <div class="rsn"><span class="rsn-no">09</span><h4>추락방지 겸용 손잡이 + 층간 내화 보호덮개</h4><p>추락방지 겸용 손잡이와 층간 내화 보호덮개 설치로 안전성을 높였습니다.</p></div>
-        <div class="rsn"><span class="rsn-no">10</span><h4>높은 기술력으로 프리미엄 아파트의 품격 제고</h4><p>대한민국 최고의 피난승강기 기술이 단지의 품격을 높입니다.</p></div>
+
+      <div class="sh-reasons">
+        <div class="sh-reason">
+          <span class="sh-reason-no">01</span>
+          <div><h4>피난약자 대피 탁월</h4><p>고령자·임산부·장애인·어린이·반려동물까지 모두 대피할 수 있습니다.</p></div>
+          <span class="sh-reason-ic rc-blue"><svg class="si" aria-hidden="true"><use href="#si-cane"/></svg></span>
+        </div>
+        <div class="sh-reason">
+          <span class="sh-reason-no">02</span>
+          <div><h4>무동력·무전원 피난승강기</h4><p>전원 없이 작동해 정전에도 대피가 가능합니다.</p></div>
+          <span class="sh-reason-ic rc-green"><svg class="si" aria-hidden="true"><use href="#si-bolt"/></svg></span>
+        </div>
+        <div class="sh-reason">
+          <span class="sh-reason-no">03</span>
+          <div><h4>더 쉬운 대피</h4><p>손잡이를 잡고 하강 페달을 밟으면 바로 내려갑니다.</p></div>
+          <span class="sh-reason-ic rc-teal"><svg class="si" aria-hidden="true"><use href="#si-pedal"/></svg></span>
+        </div>
+        <div class="sh-reason">
+          <span class="sh-reason-no">04</span>
+          <div><h4>더 빠른 대피</h4><p>한 사람당 7초 이내, 1분 이내면 한 가족이 모두 대피합니다.</p></div>
+          <span class="sh-reason-ic rc-orange"><svg class="si" aria-hidden="true"><use href="#si-timer"/></svg></span>
+        </div>
+        <div class="sh-reason">
+          <span class="sh-reason-no">05</span>
+          <div><h4>더 안전한 대피</h4><p>150kg 탑재, 5,000회 왕복시험(충격·부식·인장강도 시험 등)을 통과했습니다.</p></div>
+          <span class="sh-reason-ic rc-indigo"><svg class="si" aria-hidden="true"><use href="#si-shield"/></svg></span>
+        </div>
+        <div class="sh-reason">
+          <span class="sh-reason-no">06</span>
+          <div><h4>약 1평의 바닥면적 서비스</h4><p>건축법 시행령 제119조에 따라 약 한평(약 3㎡)의 면적이 늘어나는 효과 — 발코니 면적과 별도 적용</p></div>
+          <span class="sh-reason-ic rc-amber"><svg class="si" aria-hidden="true"><use href="#si-area"/></svg></span>
+        </div>
+        <div class="sh-reason">
+          <span class="sh-reason-no">07</span>
+          <div><h4>재건축·재개발·신축·리모델링 아파트에 최적</h4><p>신축은 물론 재건축·재개발·리모델링 아파트에도 최적입니다.</p></div>
+          <span class="sh-reason-ic rc-sky"><svg class="si" aria-hidden="true"><use href="#si-city"/></svg></span>
+        </div>
+        <div class="sh-reason">
+          <span class="sh-reason-no">08</span>
+          <div><h4>피난사다리 대신 피난승강기</h4><p>이제 피난사다리가 아닌 피난승강기가 대피의 기준입니다.</p></div>
+          <span class="sh-reason-ic rc-violet"><svg class="si" aria-hidden="true"><use href="#si-lift"/></svg></span>
+        </div>
+        <div class="sh-reason">
+          <span class="sh-reason-no">09</span>
+          <div><h4>추락방지 겸용 손잡이 + 층간 내화 보호덮개</h4><p>추락방지 겸용 손잡이와 층간 내화 보호덮개 설치로 안전성을 높였습니다.</p></div>
+          <span class="sh-reason-ic rc-rose"><svg class="si" aria-hidden="true"><use href="#si-layers"/></svg></span>
+        </div>
+        <div class="sh-reason">
+          <span class="sh-reason-no">10</span>
+          <div><h4>높은 기술력으로 프리미엄 아파트의 품격 제고</h4><p>대한민국 최고의 피난승강기 기술이 단지의 품격을 높입니다.</p></div>
+          <span class="sh-reason-ic rc-navy"><svg class="si" aria-hidden="true"><use href="#si-star"/></svg></span>
+        </div>
       </div>
 
-      <div class="uni-box">
-        <div class="uni-head">
-          <span class="dg-tag">유니버설 디자인 · Universal Design</span>
+            <details class="sh-poster-toggle">
+        <summary>살리고 공식 포스터로 보기 — WHY CHOOSE SALIGO, 많은 분들이 ‘살리고’를 선택하는 이유</summary>
+        <figure><img src="assets/saligo/reasons-poster.webp" alt="많은 분들이 살리고를 선택하는 이유가 있습니다 — WHY CHOOSE SALIGO 공식 포스터 10가지" width="900" height="1273" loading="lazy"></figure>
+      </details>
+
+      <div class="sh-uni">
+        <div class="sh-uni-head">
+          <span class="sh-uni-tag">유니버설 디자인 · Universal Design</span>
           <h3>모든 피난약자를 위한 시스템</h3>
-          <p>“피난약자인 고령자·어린이·장애인에게 사다리는 탈출구가 아니라 또 다른 벽입니다.”</p>
+          <p class="sh-uni-quote">“피난약자인 고령자·어린이·장애인에게 사다리는 탈출구가 아니라 또 다른 벽입니다.”</p>
+        </div>
+        <div class="sh-uni5">
+          <div class="sh-ucard rc-blue">
+            <figure><img src="assets/saligo/uni-senior.webp" alt="살리고 승강기를 이용하는 고령자 모습" width="440" height="554" loading="lazy"></figure>
+            <div class="sh-ucard-cap"><span class="sh-ucard-badge"><svg class="si" aria-hidden="true"><use href="#si-cane"/></svg></span><span><b>고령자</b><small>힘들이지 않고 안전하게</small></span></div>
+          </div>
+          <div class="sh-ucard rc-violet">
+            <figure><img src="assets/saligo/uni-pregnant.webp" alt="살리고 승강기를 이용하는 임산부 모습" width="440" height="548" loading="lazy"></figure>
+            <div class="sh-ucard-cap"><span class="sh-ucard-badge"><svg class="si" aria-hidden="true"><use href="#si-pregnant"/></svg></span><span><b>임산부</b><small>몸을 굽히지 않고</small></span></div>
+          </div>
+          <div class="sh-ucard rc-teal">
+            <figure><img src="assets/saligo/uni-disabled.webp" alt="살리고 승강기를 이용하는 장애인 모습" width="440" height="562" loading="lazy"></figure>
+            <div class="sh-ucard-cap"><span class="sh-ucard-badge"><svg class="si" aria-hidden="true"><use href="#si-wheel"/></svg></span><span><b>장애인</b><small>지팡이·부축으로도</small></span></div>
+          </div>
+          <div class="sh-ucard rc-orange">
+            <figure><img src="assets/saligo/uni-child.webp" alt="살리고 승강기를 이용하는 어린이 모습" width="440" height="548" loading="lazy"></figure>
+            <div class="sh-ucard-cap"><span class="sh-ucard-badge"><svg class="si" aria-hidden="true"><use href="#si-child"/></svg></span><span><b>어린이</b><small>작은 키에도 손잡이를 잡고</small></span></div>
+          </div>
+          <div class="sh-ucard rc-green">
+            <figure><img src="assets/saligo/uni-pet.webp" alt="살리고 승강기를 이용하는 반려동물 모습" width="440" height="556" loading="lazy"></figure>
+            <div class="sh-ucard-cap"><span class="sh-ucard-badge"><svg class="si" aria-hidden="true"><use href="#si-paw"/></svg></span><span><b>반려동물</b><small>함께 탑승해 함께 대피</small></span></div>
+          </div>
         </div>
         <div class="uni-cols">
           <div class="uni-col bad">
@@ -1364,44 +1838,78 @@ section[id] { scroll-margin-top: 92px; }
       </div>
 
       <h3 class="sub-head mt-44">함께하는 기업 — 참여 주요 건설사</h3>
-      <div class="org-grid">
-        <span class="org">삼성물산</span><span class="org">현대건설</span><span class="org">SK건설</span><span class="org">두산건설</span>
-        <span class="org">KCC건설</span><span class="org">현대엔지니어링</span><span class="org">HDC현대산업개발</span><span class="org">롯데건설</span>
-        <span class="org">호반건설</span><span class="org">한화건설</span><span class="org">쌍용건설</span><span class="org">포스코이앤씨</span>
-        <span class="org">중흥건설</span><span class="org">대우건설</span><span class="org">태영건설</span><span class="org">GS건설</span>
-        <span class="org">계룡건설</span><span class="org">우미건설</span><span class="org">DL건설</span><span class="org">서희건설</span>
-        <span class="org">동부건설</span><span class="org">대우산업개발</span><span class="org">금성백조</span><span class="org">효성</span>
-        <span class="org">SM우방</span><span class="org">제일건설</span><span class="org">태왕</span><span class="org">디엔아이한라</span>
-        <span class="org">새천년</span><span class="org">양우종합건설</span><span class="org">모아건설</span><span class="org">대명건설</span>
+
+      <p class="sub-lead">삼성물산·현대건설·GS건설·대우건설·롯데건설·HDC현대산업개발·SK건설·두산건설·DL건설 등 국내외 최고의 기업들이 ‘살리고’와 함께합니다. (그 외 다수 건설사 참여)</p>
+
+      <div class="sh-partners">
+        <figure class="sh-board">
+          <img src="assets/saligo/partners-board.webp" alt="살리고 참여 건설사 컬러 로고판 — 삼성물산, 현대건설, SK건설, 두산건설, KCC건설, 현대엔지니어링, HDC현대산업개발, 롯데건설, 호반건설, 한화건설, 쌍용건설, 포스코이앤씨, 중흥건설, 대우건설, 태영건설, GS건설, 계룡건설, 우미건설, DL건설, 서희건설, 동부건설, 대우산업개발, 금성백조, 효성, SM우방, 제일건설, 태왕, 디엔아이한라, 양우종합건설, 모아건설, 대명건설 등 40여 개사" width="1000" height="1231" loading="lazy">
+          <figcaption>SAVE YOUR LIFE WITH SALIGO — 국내외 최고의 기업들이 ‘살리고’와 함께합니다.</figcaption>
+        </figure>
+        <figure class="sh-celeb">
+          <img src="assets/saligo/kimbyungman.webp" alt="달인 김병만이 보증하는 무동력 피난승강기 글로벌 No.1 SALIGO" width="900" height="1273" loading="lazy">
+        </figure>
       </div>
-      <p class="org-note">국내외 최고의 기업들이 ‘살리고’와 함께합니다. (그 외 다수 건설사 참여)</p>
 
       <h3 class="sub-head mt-44">살리고 바닥고정형 피난사다리 적용 층고 기준</h3>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="살리고 바닥고정형 피난사다리 적용 층고 기준 표">
-        <table class="cmp-table spec-table">
-          <thead><tr><th scope="col">구분</th><th scope="col">적용 기준</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">구조</th><td>개구부 <strong>620 × 750mm</strong></td></tr>
-            <tr><th scope="row">단수</th><td><strong>8단</strong> (층고 3.2m 이하)</td></tr>
-            <tr><th scope="row">재질</th><td>알루미늄, 포스맥(내화덮개, 함) 등</td></tr>
-            <tr><th scope="row">각도</th><td>경사 전개 각도 조절 가능</td></tr>
-          </tbody>
-        </table>
+
+      <div class="sh-specband">
+        <div class="sh-spec4">
+          <div class="sh-spec"><span>구조</span><b>개구부 620 × 750mm</b><small>바닥고정형 본체틀 일체</small></div>
+          <div class="sh-spec"><span>단수</span><b>8단</b><small>층고 3.2m 이하</small></div>
+          <div class="sh-spec"><span>재질</span><b>알루미늄 · 포스맥</b><small>내화덮개, 함 등</small></div>
+          <div class="sh-spec"><span>각도</span><b>경사 전개 각도 조절</b><small>사용자 체중으로 바닥 접지</small></div>
+        </div>
+        <figure class="sh-ladderzero">
+          <img src="assets/saligo/ladder-zero.webp" alt="흔들림 ZERO, 위험성 ZERO — 견고한 사다리를 통한 안전한 대피 (바닥고정형 피난사다리 공식 상세 그래픽)" width="900" height="1186" loading="lazy">
+        </figure>
       </div>
 
       <h3 class="sub-head mt-44">살리고 승강기 자주 묻는 질문</h3>
-      <div class="qa-grid">
-        <div class="qa"><h4>모든 사람이 대피 가능한가요?</h4><p>고령자·어린이·임산부·장애인·반려동물까지 모두 대피 가능합니다. 다만 휠체어 장애인의 대피에는 도움이 필요할 수 있습니다.</p></div>
-        <div class="qa"><h4>정전 시에도 작동되나요?</h4><p>네. 무동력으로 움직이는 승강기이기 때문에 정전 시에도 대피가 가능합니다.</p></div>
-        <div class="qa"><h4>체중 제한이 있나요?</h4><p>규정상 20kg~150kg까지 이용할 수 있습니다. 체구가 크신 분은 60×60cm 크기의 개구부를 통과해야 합니다.</p></div>
-        <div class="qa"><h4>하강 시 멈출 수 있나요?</h4><p>멈출 수 없습니다. 화재 시 화염은 위로 올라가므로 멈추지 말고 아래층으로 빨리 대피해야 합니다.</p></div>
-        <div class="qa"><h4>위로 올라갈 수 있나요?</h4><p>무동력으로 올라갈 수 없으며, 피난승강기는 관련 법규 및 안전상 하향 피난만 가능합니다.</p></div>
-        <div class="qa"><h4>부식 문제는 없나요?</h4><p>스테인리스 305·포스맥·GIX·알루미늄 등 고내식성 재질로 제작됩니다. 쇠가루가 날리거나 곰팡이가 생기는 경우 부식처럼 보일 수 있으나 기능에는 문제가 없습니다.</p></div>
-        <div class="qa"><h4>유지보수·A/S는 어떻게 되나요?</h4><p>3년 무상수리이며 4년 차부터 유상점검입니다. 제품 자체에 문제가 있는 경우 기한 없이 즉시 교체 가능합니다.</p></div>
-        <div class="qa"><h4>소방인증을 받았나요?</h4><p>KFI(한국소방산업기술원) 성능 인증 제품으로, 부착된 인증 표식으로 확인할 수 있습니다.</p></div>
+
+      <p class="sub-lead">궁금한 항목을 눌러 답변을 펼쳐 보세요.</p>
+
+      <div class="sh-qa-wrap">
+        <figure class="sh-qa-cover">
+          <img src="assets/saligo/qa-cover.webp" alt="살리고 무동력 피난승강기 Q&A — 승강기에 탑승한 이용자와 반려견" width="900" height="1273" loading="lazy">
+        </figure>
+        <div class="sh-qa-list">
+          <details class="sh-acc" open>
+            <summary><span class="sh-q">Q</span><span class="sh-acc-ttl">모든 사람이 대피 가능한가요?</span></summary>
+            <div class="sh-acc-body"><p>고령자·어린이·임산부·장애인·반려동물까지 모두 대피 가능합니다. 다만 휠체어 장애인의 대피에는 도움이 필요할 수 있습니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-q">Q</span><span class="sh-acc-ttl">정전 시에도 작동되나요?</span></summary>
+            <div class="sh-acc-body"><p>네. 무동력으로 움직이는 승강기이기 때문에 정전 시에도 대피가 가능합니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-q">Q</span><span class="sh-acc-ttl">체중 제한이 있나요?</span></summary>
+            <div class="sh-acc-body"><p>규정상 20kg~150kg까지 이용할 수 있습니다. 체구가 크신 분은 60×60cm 크기의 개구부를 통과해야 합니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-q">Q</span><span class="sh-acc-ttl">하강 시 멈출 수 있나요?</span></summary>
+            <div class="sh-acc-body"><p>멈출 수 없습니다. 화재 시 화염은 위로 올라가므로 멈추지 말고 아래층으로 빨리 대피해야 합니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-q">Q</span><span class="sh-acc-ttl">위로 올라갈 수 있나요?</span></summary>
+            <div class="sh-acc-body"><p>무동력으로 올라갈 수 없으며, 피난승강기는 관련 법규 및 안전상 하향 피난만 가능합니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-q">Q</span><span class="sh-acc-ttl">부식 문제는 없나요?</span></summary>
+            <div class="sh-acc-body"><p>스테인리스 305·포스맥·GIX·알루미늄 등 고내식성 재질로 제작됩니다. 쇠가루가 날리거나 곰팡이가 생기는 경우 부식처럼 보일 수 있으나 기능에는 문제가 없습니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-q">Q</span><span class="sh-acc-ttl">유지보수·A/S는 어떻게 되나요?</span></summary>
+            <div class="sh-acc-body"><p>3년 무상수리이며 4년 차부터 유상점검입니다. 제품 자체에 문제가 있는 경우 기한 없이 즉시 교체 가능합니다.</p></div>
+          </details>
+          <details class="sh-acc">
+            <summary><span class="sh-q">Q</span><span class="sh-acc-ttl">소방인증을 받았나요?</span></summary>
+            <div class="sh-acc-body"><p>KFI(한국소방산업기술원) 성능 인증 제품으로, 부착된 인증 표식으로 확인할 수 있습니다.</p></div>
+          </details>
+        </div>
       </div>
 
-      <!-- ─────────── 시연 영상 ─────────── -->
+            <!-- ─────────── 시연 영상 ─────────── -->
       <div class="videos" id="saligo-videos">
         <div class="vg-head">
           <div>
