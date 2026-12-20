@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>스마트송장 입찰·연락처 보드 · 2026-12-19 (토)</title>
-<meta name="description" content="스마트송장 입찰·연락처 보드 — 비투텍 스마트 송장 14개 발주처·현장군의 토사·암·폐기물·오염토 운반 입찰 현황과 발주처·시공사 연락처.">
+<title>스마트송장 입찰 상황판 · 2026-12-19 (토)</title>
+<meta name="description" content="스마트송장 입찰 상황판 — 비투텍 스마트 송장 14개 발주처·현장군의 토사·암·폐기물·오염토 운반 입찰 현황과 발주처·시공사 연락처.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="스마트송장 입찰·연락처 보드">
-<meta property="og:title" content="스마트송장 입찰·연락처 보드">
+<meta property="og:site_name" content="스마트송장 입찰 상황판">
+<meta property="og:title" content="스마트송장 입찰 상황판">
 <meta property="og:description" content="14개 발주처·현장군의 대규모 토사·암·폐기물·오염토 운반 입찰 현황과 발주처·시공사 연락처">
 <meta property="og:url" content="https://inuni2002-code.github.io/b2tech-brief/bid/">
 <meta property="og:image" content="https://inuni2002-code.github.io/b2tech-brief/bid/cover.png">
@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="756">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="스마트송장 입찰·연락처 보드">
+<meta name="twitter:title" content="스마트송장 입찰 상황판">
 <meta name="twitter:description" content="14개 발주처·현장군의 대규모 토사·암·폐기물·오염토 운반 입찰 현황과 발주처·시공사 연락처">
 <meta name="twitter:image" content="https://inuni2002-code.github.io/b2tech-brief/bid/cover.png">
 <link rel="icon" type="image/png" href="b2tech-logo.png">
@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#0E1A29">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="스마트송장 입찰 보드">
+<meta name="apple-mobile-web-app-title" content="스마트송장 입찰 상황판">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root {
@@ -1554,6 +1554,1158 @@ body {
 }
 
 .empty-reset-btn:active { transform: scale(.97); }
+
+/* ───────────── 설치 안내 위저드 (스마트폰 목업 단계별 안내 · 2026-12-20) ───────────── */
+.iw-modal {
+  --iw-accent: #005B54;
+  --iw-accent-ink: #FFFFFF;
+  --iw-heading: #005B54;
+  --iw-accent-soft: #EDF3F3;
+  --iw-sheet: #FFFFFF;
+  --iw-text: #111214;
+  --iw-quiet: #4B525A;
+  --iw-note: #7B828B;
+  --iw-fill: #E9EFEF;
+  --iw-fill-ink: #3C444B;
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: rgb(8 14 22 / .58);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.iw-modal.show {
+  display: flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  .iw-modal {
+    --iw-accent: #0F7E73;
+    --iw-accent-ink: #FFFFFF;
+    --iw-heading: #55D1C2;
+    --iw-accent-soft: rgb(255 255 255 / .09);
+    --iw-sheet: #1B1D22;
+    --iw-text: #F4F5F7;
+    --iw-quiet: #C4C9D1;
+    --iw-note: #8E959F;
+    --iw-fill: rgb(255 255 255 / .10);
+    --iw-fill-ink: #D9DDE3;
+  }
+}
+
+.iw-sheet {
+  width: min(100%, 430px);
+  height: min(calc(100vh - 20px), 820px);
+  height: min(calc(100dvh - 20px), 820px);
+  background: var(--iw-sheet);
+  color: var(--iw-text);
+  border-radius: 24px;
+  padding: 16px 14px 11px;
+  box-shadow: 0 26px 64px -20px rgb(0 0 0 / .55);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  line-height: 1.4;
+  text-align: left;
+  letter-spacing: -0.01em;
+}
+
+.iw-sheet > * {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.iw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.iw-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: var(--iw-text);
+}
+
+.iw-close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  margin: -8px -4px -8px 0;
+  padding: 8px 4px 8px 12px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--iw-heading);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 10px;
+}
+
+.iw-close:active {
+  opacity: .55;
+}
+
+.iw-lead {
+  margin: 0;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--iw-text);
+  word-break: keep-all;
+}
+
+.iw-tabs {
+  display: grid;
+  grid-template-columns: 1fr .86fr 1.42fr;
+  gap: 5px;
+  padding: 0 2px;
+}
+
+.iw-tab {
+  appearance: none;
+  border: 0;
+  min-height: 42px;
+  padding: 4px 4px;
+  border-radius: 11px;
+  background: var(--iw-accent-soft);
+  color: var(--iw-text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s ease-out, color .15s ease-out, transform .12s ease-out;
+}
+
+.iw-tab[aria-selected="true"] {
+  background: var(--iw-accent);
+  color: var(--iw-accent-ink);
+}
+
+.iw-tab:active {
+  transform: scale(.97);
+}
+
+.iw-stepbox {
+  padding: 2px 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.iw-stephead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 26px;
+  overflow: hidden;
+}
+
+.iw-count {
+  flex: 0 0 auto;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--iw-heading);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.iw-steptitle {
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--iw-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iw-desc {
+  margin: 0;
+  min-height: 3em;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--iw-quiet);
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+}
+
+/* 중앙 스마트폰 목업 */
+.iw-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #9DA9B9 0%, #8F9BAC 52%, #7F8CA0 100%);
+  overflow: hidden;
+}
+
+.iw-phone {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 9 / 19.3;
+  max-width: 100%;
+  flex: 0 0 auto;
+  container-type: inline-size;
+}
+
+.iw-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 12.8cqw;
+  background: linear-gradient(140deg, #343A42 0%, #14171C 20%, #090B0E 52%, #15181D 80%, #2C3138 100%);
+  padding: 2.7cqw;
+  box-shadow: 0 .9cqw 2.6cqw rgb(15 24 38 / .45), inset 0 0 0 .35cqw rgb(255 255 255 / .10);
+}
+
+.iw-frame::before,
+.iw-frame::after {
+  content: "";
+  position: absolute;
+  right: -1.05cqw;
+  width: 1.1cqw;
+  border-radius: 0 1cqw 1cqw 0;
+  background: #1D2127;
+}
+
+.iw-frame::before {
+  top: 24cqw;
+  height: 10cqw;
+}
+
+.iw-frame::after {
+  top: 37cqw;
+  height: 15cqw;
+}
+
+.iw-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10.2cqw;
+  overflow: hidden;
+  background: #FFFFFF;
+  container-type: size;
+  isolation: isolate;
+}
+
+.iw-cam {
+  position: absolute;
+  top: 3.3cqw;
+  left: 50%;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  margin-left: -1.7cqw;
+  border-radius: 50%;
+  background: #05070A;
+  box-shadow: 0 0 0 .5cqw rgb(255 255 255 / .12);
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* 안내 문구·하단 버튼 */
+.iw-quick {
+  appearance: none;
+  border: 0;
+  min-height: 36px;
+  border-radius: 10px;
+  background: var(--iw-accent-soft);
+  color: var(--iw-heading);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+.iw-quick[hidden] {
+  display: none;
+}
+
+.iw-quick:active {
+  transform: scale(.985);
+}
+
+.iw-nav {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  gap: 8px;
+}
+
+.iw-prev,
+.iw-next {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  min-height: 46px;
+  padding: 0 10px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform .12s ease-out, opacity .15s ease-out;
+}
+
+.iw-prev {
+  background: var(--iw-fill);
+  color: var(--iw-fill-ink);
+}
+
+.iw-prev:disabled {
+  color: var(--iw-note);
+  opacity: .6;
+  cursor: default;
+}
+
+.iw-prev:not(:disabled):active,
+.iw-next:active {
+  transform: scale(.985);
+}
+
+.iw-next {
+  background: var(--iw-accent);
+  color: var(--iw-accent-ink);
+}
+
+.iw-note {
+  margin: 0;
+  padding: 0 2px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--iw-note);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+/* ── 스마트폰 화면 안쪽(목업) ── */
+.iw-screen .sc {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  color: #14181C;
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-size: 4.4cqw;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  text-align: left;
+  word-break: keep-all;
+  overflow: hidden;
+  animation: iwScIn .22s ease-out both;
+}
+
+@keyframes iwScIn {
+  from { opacity: 0; transform: translateY(1.6cqw); }
+  to { opacity: 1; transform: none; }
+}
+
+.iw-screen .sc *,
+.iw-screen .sc *::before,
+.iw-screen .sc *::after {
+  box-sizing: border-box;
+}
+
+.iw-screen .sc button {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.iw-screen .sc svg {
+  display: block;
+}
+
+/* 빨간 테두리 목표 버튼 + 손가락 포인터 */
+.iw-screen .sc .sc-hot {
+  position: relative;
+  border: 1.35cqw solid #E23B36;
+  background: #FFF0E5;
+  border-radius: 3cqw;
+  cursor: pointer;
+  animation: iwHot 2s ease-in-out infinite;
+}
+
+.iw-screen .sc .sc-hot::after {
+  content: "";
+  position: absolute;
+  inset: -4.2cqw;
+  border-radius: 4.4cqw;
+}
+
+.iw-screen .sc .sc-hot:active {
+  transform: scale(.97);
+}
+
+@keyframes iwHot {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(226 59 54 / 0); }
+  50% { box-shadow: 0 0 0 1.3cqw rgb(226 59 54 / .22); }
+}
+
+.sc-finger {
+  position: absolute;
+  z-index: 8;
+  font-size: 13cqw;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  pointer-events: none;
+  filter: drop-shadow(0 .5cqw .9cqw rgb(0 0 0 / .25));
+  animation: iwFinger 1.6s ease-in-out infinite;
+}
+
+@keyframes iwFinger {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1.1cqw); }
+}
+
+.sc-f-down {
+  bottom: calc(100% - 2.2cqw);
+  right: 2.2cqw;
+}
+
+.sc-f-up {
+  top: calc(100% - 2.4cqw);
+  right: 2cqw;
+}
+
+.sc-f-home {
+  top: auto;
+  right: -1.2cqw;
+  bottom: 3.6cqw;
+}
+
+/* 공통 화면 조각 */
+.sc-view {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.sc-page {
+  position: absolute;
+  inset: 0;
+  background: #FFFFFF;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-skel {
+  padding: 4.6cqw 5cqw 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.8cqw;
+}
+
+.sc-skel i {
+  display: block;
+  height: 2.8cqw;
+  border-radius: 2cqw;
+  background: #EDF0F3;
+}
+
+/* 아침 브리핑 앱 화면 */
+.sc-bhero {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-height: 21cqw;
+  padding: 0 5cqw;
+  background: #053343;
+  color: #FFFFFF;
+  font-size: 6cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.sc-cover {
+  display: block;
+  width: 100%;
+  height: 44cqw;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+/* 입찰 상황판 앱 화면 */
+.sc-bidhero {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+  color: #FFFFFF;
+  padding: 4.4cqw 4.4cqw 4.8cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 3.8cqw;
+}
+
+.sc-bidcover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sc-bidshade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(8 18 30 / .52) 0%, rgb(8 18 30 / .26) 42%, rgb(8 18 30 / .66) 100%);
+}
+
+.sc-bidlogo,
+.sc-bidtitle,
+.sc-bidstats {
+  position: relative;
+}
+
+.sc-bidlogo {
+  align-self: flex-start;
+  background: #FFFFFF;
+  border-radius: 2.4cqw;
+  padding: 1.5cqw 2.6cqw;
+}
+
+.sc-bidlogo img {
+  display: block;
+  height: 4.6cqw;
+  width: auto;
+}
+
+.sc-bidtitle {
+  font-size: 5.5cqw;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-shadow: 0 .4cqw 1.4cqw rgb(0 0 0 / .35);
+}
+
+.sc-bidstats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6cqw;
+}
+
+.sc-bidstats span {
+  display: flex;
+  flex-direction: column;
+  gap: .6cqw;
+  background: rgb(255 255 255 / .13);
+  border: .3cqw solid rgb(255 255 255 / .22);
+  border-radius: 2.2cqw;
+  padding: 1.6cqw 1.6cqw;
+  font-size: 2.5cqw;
+  line-height: 1.2;
+  color: rgb(255 255 255 / .82);
+  white-space: nowrap;
+}
+
+.sc-bidstats b {
+  font-size: 3.8cqw;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.sc-bidbody {
+  flex: 1 1 auto;
+  padding: 4cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 3cqw;
+  background: #FFFFFF;
+}
+
+.sc-search {
+  border-radius: 2.4cqw;
+  background: #F1F3F5;
+  padding: 2.8cqw 3.4cqw;
+  font-size: 3.2cqw;
+  color: #8A9199;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 카카오톡 인앱 브라우저 */
+.sc-kbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4.6cqw;
+  height: 15cqw;
+  padding: 0 5cqw;
+  background: #F3F4F6;
+  color: #1F2328;
+}
+
+.sc-kbar-x {
+  width: 4.6cqw;
+  height: 4.6cqw;
+  flex: 0 0 auto;
+  color: #2A2F35;
+}
+
+.sc-kbar-title {
+  font-size: 5.4cqw;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sc-kfoot {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 7.2cqw;
+  height: 16cqw;
+  padding: 0 5.4cqw;
+  background: #F0F4F7;
+  z-index: 5;
+}
+
+.sc-fic {
+  width: 4.2cqw;
+  height: 4.2cqw;
+  flex: 0 0 auto;
+}
+
+.sc-kfoot .sc-fic {
+  color: #2A2F35;
+}
+
+/* 점 세 개(⋮) 빨간 테두리 버튼 */
+.iw-screen .sc .sc-hot-dots {
+  margin-left: auto;
+  width: 7.4cqw;
+  height: 10.6cqw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.sc-hot-dots svg {
+  width: 2.6cqw;
+  height: 7.8cqw;
+}
+
+/* 카카오톡 메뉴 시트 */
+.sc-kmenu {
+  position: absolute;
+  left: 1.4cqw;
+  right: 1.4cqw;
+  bottom: 1.4cqw;
+  background: #FFFFFF;
+  border-radius: 5.4cqw;
+  padding: 4cqw 4.4cqw 5cqw;
+  box-shadow: 0 -2cqw 9cqw rgb(10 20 30 / .22);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+  z-index: 4;
+}
+
+.sc-kmi {
+  padding: 3.2cqw 3.6cqw;
+  font-size: 5.1cqw;
+  font-weight: 500;
+  color: #1D2126;
+  border-radius: 3cqw;
+  text-align: left;
+}
+
+.iw-screen .sc .sc-kmi-hot {
+  font-weight: 800;
+}
+
+/* 연결 프로그램(앱 선택) 시트 */
+.sc-chooser {
+  position: absolute;
+  left: 1.2cqw;
+  right: 1.2cqw;
+  bottom: 1.2cqw;
+  background: #FFFFFF;
+  border-radius: 5.4cqw;
+  padding: 5cqw 5cqw 6cqw;
+  box-shadow: 0 -2cqw 9cqw rgb(10 20 30 / .22);
+  display: flex;
+  flex-direction: column;
+  gap: 4cqw;
+  z-index: 4;
+}
+
+.sc-chooser-cap {
+  font-size: 4.4cqw;
+  color: #6B7178;
+  font-weight: 600;
+}
+
+.iw-screen .sc .sc-choice {
+  display: flex;
+  align-items: center;
+  gap: 3.4cqw;
+  width: 100%;
+  padding: 3.6cqw 4.4cqw;
+}
+
+.sc-radio {
+  position: relative;
+  width: 4.2cqw;
+  height: 4.2cqw;
+  border-radius: 50%;
+  border: .9cqw solid #1E2226;
+  flex: 0 0 auto;
+}
+
+.sc-radio::after {
+  content: "";
+  position: absolute;
+  inset: .7cqw;
+  border-radius: 50%;
+  background: #1E2226;
+}
+
+.sc-choice-name {
+  font-size: 5.2cqw;
+  font-weight: 800;
+}
+
+.sc-chooser-foot {
+  display: flex;
+  justify-content: space-around;
+  padding: 1.4cqw 6cqw 0;
+  font-size: 5cqw;
+  font-weight: 600;
+  color: #1E2226;
+}
+
+/* 크롬 주소창 */
+.sc-cbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 3.2cqw;
+  height: 15cqw;
+  padding: 0 4cqw;
+  background: #FFFFFF;
+  border-bottom: .3cqw solid #E8EBEE;
+  z-index: 3;
+}
+
+.sc-cbar-ico {
+  width: 5.2cqw;
+  height: 5.2cqw;
+  color: #2A2F35;
+  flex: 0 0 auto;
+}
+
+.sc-url {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 5cqw;
+  font-weight: 700;
+  color: #1B1F24;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iw-screen .sc .sc-cbar .sc-hot-dots {
+  margin-left: 0;
+  width: 7cqw;
+  height: 10.4cqw;
+}
+
+/* 크롬 메뉴 */
+.sc-cmenu {
+  position: absolute;
+  left: 12cqw;
+  right: 2.6cqw;
+  top: 3.4cqw;
+  background: #FFFFFF;
+  border-radius: 4.6cqw;
+  padding: 4cqw 3.4cqw;
+  box-shadow: 0 2.4cqw 8cqw rgb(10 20 30 / .30);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+  z-index: 4;
+}
+
+.sc-cmi {
+  padding: 3.5cqw 3.6cqw;
+  font-size: 4.8cqw;
+  font-weight: 500;
+  color: #1D2126;
+  border-radius: 3cqw;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.iw-screen .sc .sc-cmi-hot {
+  font-weight: 800;
+}
+
+/* 설치 확인 시트 */
+.sc-dimmer {
+  position: absolute;
+  inset: 0;
+  background: rgb(12 18 26 / .32);
+  z-index: 3;
+}
+
+.sc-isheet {
+  position: absolute;
+  left: 1.2cqw;
+  right: 1.2cqw;
+  bottom: 1.2cqw;
+  background: #FFFFFF;
+  border-radius: 5.4cqw;
+  padding: 7cqw 5.4cqw 6.4cqw;
+  box-shadow: 0 -2cqw 9cqw rgb(10 20 30 / .25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.4cqw;
+  z-index: 4;
+}
+
+.sc-ilogo {
+  height: 5.4cqw;
+  width: auto;
+  display: block;
+}
+
+.sc-iname {
+  font-size: 5.4cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #14181C;
+}
+
+.iw-screen .sc .sc-ibtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 12.4cqw;
+  border-radius: 3cqw;
+  font-size: 5.2cqw;
+  font-weight: 800;
+  color: #14181C;
+}
+
+/* 홈 화면 */
+.iw-screen .sc.sc-home {
+  background: linear-gradient(180deg, #86B0C8 0%, #6A93B4 46%, #44709A 100%);
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 30cqw;
+}
+
+.iw-screen .sc .sc-htile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.6cqw;
+  padding: 4cqw 5cqw 4.4cqw;
+  border-radius: 5cqw;
+  width: auto;
+}
+
+.sc-hicon {
+  width: 26cqw;
+  height: 26cqw;
+  border-radius: 7cqw;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1.4cqw 3cqw rgb(20 40 60 / .26);
+}
+
+.sc-hicon img {
+  width: 82%;
+  height: auto;
+  display: block;
+}
+
+.sc-hlabel {
+  font-size: 5.2cqw;
+  font-weight: 800;
+  color: #10202E;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* 아이폰 사파리 */
+.sc-iosbar {
+  flex: 0 0 auto;
+  height: 8.4cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6.4cqw;
+  background: #FFFFFF;
+  font-size: 3.9cqw;
+  font-weight: 700;
+  color: #111111;
+}
+
+.sc-iosbar-r {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqw;
+}
+
+.sc-iosbar-r svg {
+  height: 3.4cqw;
+  width: auto;
+  display: block;
+}
+
+.sc-safari {
+  flex: 0 0 auto;
+  background: #F2F3F5;
+  border-top: .3cqw solid #E1E4E8;
+  padding: 2.2cqw 5cqw 3.2cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqw;
+  z-index: 4;
+}
+
+.sc-addr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  height: 8.8cqw;
+  padding: 0 3.4cqw;
+  border-radius: 3cqw;
+  border: .3cqw solid #DDE1E6;
+  background: rgb(255 255 255 / .85);
+  font-size: 4.1cqw;
+  font-weight: 500;
+  color: #1E2328;
+}
+
+.sc-addr span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-addr-aa {
+  flex: 0 0 auto;
+  font-size: 3.4cqw;
+  font-weight: 700;
+  color: #6F767E;
+}
+
+.sc-safrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.4cqw;
+}
+
+.sc-safrow .sc-fic {
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #1B6EF3;
+}
+
+.iw-screen .sc .sc-sharebtn {
+  width: 10.4cqw;
+  height: 9.8cqw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 아이폰 공유 시트 */
+.sc-isshare {
+  position: absolute;
+  left: 1.2cqw;
+  right: 1.2cqw;
+  bottom: 1.2cqw;
+  background: #F7F8FA;
+  border-radius: 5.4cqw;
+  padding: 4.4cqw 4cqw 5cqw;
+  box-shadow: 0 -2cqw 9cqw rgb(10 20 30 / .25);
+  display: flex;
+  flex-direction: column;
+  gap: 2.6cqw;
+  z-index: 4;
+}
+
+.sc-is-cap {
+  padding: 0 2.4cqw;
+  font-size: 4cqw;
+  font-weight: 700;
+  color: #6B7178;
+}
+
+.sc-is-list {
+  background: #FFFFFF;
+  border-radius: 4cqw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-is-row {
+  padding: 3.4cqw 3.8cqw;
+  font-size: 4.8cqw;
+  font-weight: 500;
+  color: #1D2126;
+  text-align: left;
+  border-bottom: .3cqw solid #E8EBEE;
+}
+
+.sc-is-row:last-child {
+  border-bottom: 0;
+}
+
+.iw-screen .sc .sc-is-row-hot {
+  font-weight: 800;
+  border-bottom-color: transparent;
+}
+
+/* 아이폰 홈 화면에 추가 시트 */
+.sc-isadd {
+  position: absolute;
+  left: 1.2cqw;
+  right: 1.2cqw;
+  top: 10cqw;
+  bottom: 1.2cqw;
+  background: #F7F8FA;
+  border-radius: 5cqw;
+  box-shadow: 0 2cqw 8cqw rgb(10 20 30 / .28);
+  display: flex;
+  flex-direction: column;
+  z-index: 4;
+}
+
+.sc-isadd-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 3.2cqw 4cqw;
+  background: #FFFFFF;
+  border-bottom: .3cqw solid #E5E8EC;
+  border-radius: 5cqw 5cqw 0 0;
+}
+
+.sc-isadd-cancel {
+  font-size: 4.5cqw;
+  font-weight: 500;
+  color: #4A6FA5;
+}
+
+.sc-isadd-title {
+  font-size: 4.7cqw;
+  font-weight: 700;
+  color: #14181C;
+  white-space: nowrap;
+}
+
+.iw-screen .sc .sc-isadd-ok {
+  font-size: 4.7cqw;
+  font-weight: 800;
+  color: #14181C;
+  padding: 1.8cqw 3cqw;
+  border-radius: 2.4cqw;
+  flex: 0 0 auto;
+}
+
+.sc-isadd-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4cqw;
+  padding: 6cqw 5cqw;
+}
+
+.sc-isadd-icon {
+  width: 18cqw;
+  height: 18cqw;
+  border-radius: 4.6cqw;
+  background: #FFFFFF;
+  box-shadow: 0 1cqw 2.4cqw rgb(20 40 60 / .18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sc-isadd-icon img {
+  width: 82%;
+  height: auto;
+  display: block;
+}
+
+.sc-isadd-name {
+  font-size: 5cqw;
+  font-weight: 800;
+  color: #14181C;
+}
+
+.sc-isadd-url {
+  font-size: 3.6cqw;
+  color: #7B828A;
+}
+
+@media (max-height: 640px) {
+  .iw-sheet {
+    gap: 6px;
+    padding-top: 12px;
+  }
+  .iw-desc {
+    min-height: 0;
+  }
+}
 </style>
 </head>
 <body>
@@ -1563,7 +2715,7 @@ body {
 .archive-back-link:active { background: rgb(255 255 255 / .2); }
 </style>
 <div class="archive-back-bar">
-  <a class="archive-back-link" href="../index.html">← 오늘 입찰 보드로 돌아가기</a>
+  <a class="archive-back-link" href="../index.html">← 오늘 입찰 상황판으로 돌아가기</a>
 </div>
 
 <div class="wrap">
@@ -1575,7 +2727,7 @@ body {
       <div class="hero-top-side">
         <div class="hero-date" id="heroDate">2026.12.19 토요일 · 사토·암 10만㎥ / 폐기물 8만t 이상</div>
         <button id="installAppBtn" class="share-copy-btn" type="button" aria-label="앱 설치 안내">📲 설치 안내</button>
-        <button id="copyLinkBtn" class="share-copy-btn" type="button" aria-label="보드 주소 복사">
+        <button id="copyLinkBtn" class="share-copy-btn" type="button" aria-label="상황판 주소 복사">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           주소 복사
         </button>
@@ -1583,7 +2735,7 @@ body {
     </div>
     <div class="hero-body">
       <div class="hero-title-row">
-        <h1 class="hero-title">스마트송장 입찰·연락처 보드</h1>
+        <h1 class="hero-title">스마트송장 입찰 상황판</h1>
         <div class="hero-total" aria-label="총 21건"><span class="hero-total-num">21</span><span class="hero-total-unit">건</span></div>
       </div>
       <div class="hero-stats">
@@ -3110,7 +4262,7 @@ function buildArchiveList() {
     const main = document.createElement("span");
     main.className = "archive-link-main";
     const mm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(meta.date);
-    main.textContent = (mm ? Number(mm[2]) + "월 " + Number(mm[3]) + "일" : meta.date) + " 스마트송장 입찰 보드";
+    main.textContent = (mm ? Number(mm[2]) + "월 " + Number(mm[3]) + "일" : meta.date) + " 스마트송장 입찰 상황판";
     const sub = document.createElement("span");
     sub.className = "archive-link-sub";
     const rest = meta.label.indexOf("·") >= 0 ? meta.label.slice(meta.label.indexOf("·") + 1).trim() : "";
@@ -3204,7 +4356,7 @@ function syncIssueView() {
     }
   }
   document.title = activeIssue
-    ? "스마트송장 입찰·연락처 보드 · " + dateShort(activeIssue) + " 지난호"
+    ? "스마트송장 입찰 상황판 · " + dateShort(activeIssue) + " 지난호"
     : BASE_TITLE;
 }
 
@@ -3273,7 +4425,7 @@ if (copyLinkBtn) {
     }
     const ok = copyText(url);
     if (ok) {
-      showToast("보드 주소가 복사되었습니다! 카톡·문자로 바로 붙여넣어 보내세요.");
+      showToast("상황판 주소가 복사되었습니다! 카톡·문자로 바로 붙여넣어 보내세요.");
     } else if (navigator.share) {
       try {
         await navigator.share({ title: document.title, url });
@@ -3286,146 +4438,41 @@ if (copyLinkBtn) {
   });
 }
 </script>
-<div class="install-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" aria-hidden="true">
-  <div class="install-sheet">
-    <div class="install-sheet-head">
-      <h2 class="install-sheet-title" id="installModalTitle">📲 홈 화면에 앱 설치</h2>
-      <button class="install-close" id="installCloseBtn" type="button" aria-label="설치 안내 닫기">✕</button>
+<div class="iw-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" aria-hidden="true">
+  <div class="iw-sheet">
+    <div class="iw-head">
+      <h2 class="iw-title" id="installModalTitle">설치안내</h2>
+      <button class="iw-close" id="installCloseBtn" type="button" aria-label="설치 안내 닫기">닫기 ✕</button>
     </div>
-    <div class="install-intro">
-      <p class="install-lead" id="installLead">'스마트송장 입찰·연락처 보드 앱'을 설치하면 설치된 앱만 열면 매일 업데이트된 최신 입찰·연락처 정보를 제공받습니다.</p>
-      <p class="install-sheet-sub" id="installModalSub">아래 화면 순서대로만 누르면 홈 화면에 앱처럼 설치됩니다.</p>
+    <p class="iw-lead" id="installLead">'스마트송장 입찰 상황판 앱'을 설치하면 설치된 앱만 열면 매일 업데이트된 최신 입찰·연락처 정보를 제공받습니다.</p>
+    <div class="iw-tabs" role="tablist" aria-label="기기별 설치 방법">
+      <button class="iw-tab" type="button" role="tab" data-platform="android" aria-selected="false" tabindex="-1">안드로이드</button>
+      <button class="iw-tab" type="button" role="tab" data-platform="ios" aria-selected="false" tabindex="-1">아이폰</button>
+      <button class="iw-tab" type="button" role="tab" data-platform="kakao" aria-selected="true" tabindex="0">카카오톡에서 열 때</button>
     </div>
-    <button class="install-quick-btn" id="installQuickBtn" type="button" hidden>⚡ 지금 바로 설치하기</button>
-    <div class="install-tabs" role="tablist" aria-label="기기별 설치 방법">
-      <button class="install-tab" id="installTabAndroid" type="button" role="tab" aria-selected="true" aria-controls="installPanelAndroid" data-platform="android"><strong>갤럭시</strong><small>크롬 · 삼성 인터넷</small></button>
-      <button class="install-tab" id="installTabIos" type="button" role="tab" aria-selected="false" aria-controls="installPanelIos" tabindex="-1" data-platform="ios"><strong>아이폰</strong><small>사파리</small></button>
-      <button class="install-tab" id="installTabKakao" type="button" role="tab" aria-selected="false" aria-controls="installPanelKakao" tabindex="-1" data-platform="kakao"><strong>카카오톡</strong><small>에서 열었을 때</small></button>
+    <div class="iw-stepbox" aria-live="polite">
+      <div class="iw-stephead"><span class="iw-count" id="iwCount">1 / 7</span><span class="iw-steptitle" id="iwStepTitle"></span></div>
+      <p class="iw-desc" id="iwDesc"></p>
     </div>
-
-    <section class="install-panel" id="installPanelAndroid" role="tabpanel" aria-labelledby="installTabAndroid">
-      <ol class="install-flow">
-        <li class="install-flow-step">
-          <div class="install-flow-head">
-            <span class="install-flow-num" aria-hidden="true">1</span>
-            <div>
-              <div class="install-flow-title">오른쪽 아래 <b>⋮</b> 메뉴 누르기</div>
-              <p class="install-flow-desc">크롬 화면 맨 아래 오른쪽의 점 세 개(<b>⋮</b>)를 누르세요. 삼성 인터넷은 맨 아래 오른쪽 <b>≡</b> 메뉴예요.</p>
-            </div>
-          </div>
-          <figure class="install-shot"><img src="../../assets/install-guide/step1-menu.webp" alt="크롬 오른쪽 아래 ⋮ 메뉴 버튼을 누르는 화면" width="560" height="1166" loading="lazy" decoding="async"></figure>
-        </li>
-        <li class="install-flow-step">
-          <div class="install-flow-head">
-            <span class="install-flow-num" aria-hidden="true">2</span>
-            <div>
-              <div class="install-flow-title">메뉴에서 <b>「설치 및 바로가기 만들기」</b> 누르기</div>
-              <p class="install-flow-desc">메뉴를 아래로 내리면 있는 <b>설치 및 바로가기 만들기</b>를 누르세요.</p>
-            </div>
-          </div>
-          <figure class="install-shot"><img src="../../assets/install-guide/step2-menu-item.webp" alt="크롬 메뉴에서 설치 및 바로가기 만들기를 누르는 화면" width="560" height="1101" loading="lazy" decoding="async"></figure>
-        </li>
-        <li class="install-flow-step">
-          <div class="install-flow-head">
-            <span class="install-flow-num" aria-hidden="true">3</span>
-            <div>
-              <div class="install-flow-title"><b>「설치」</b> 또는 <b>「바로가기 만들기」</b> 고르기</div>
-              <p class="install-flow-desc"><b>설치</b>는 앱처럼 열리는 아이콘을 만들고, <b>바로가기 만들기</b>는 홈 화면에 바로가기 아이콘을 만듭니다. 어느 쪽이든 좋아요.</p>
-            </div>
-          </div>
-          <figure class="install-shot"><img src="../../assets/install-guide/step3-choose.webp" alt="설치 또는 바로가기 만들기를 고르는 화면" width="560" height="1214" loading="lazy" decoding="async"></figure>
-        </li>
-        <li class="install-flow-step">
-          <div class="install-flow-head">
-            <span class="install-flow-num" aria-hidden="true">4</span>
-            <div>
-              <div class="install-flow-title">고른 방법에 따라 <b>한 번 더</b> 누르면 끝!</div>
-            </div>
-          </div>
-          <div class="install-option">
-            <span class="install-option-tag">4-A · 「설치」를 골랐다면</span>
-            <div class="install-option-title"><b>「앱 설치」</b> 창에서 <b>「설치」</b>를 누르면 완료!</div>
-            <figure class="install-shot"><img src="../../assets/install-guide/step4a-install-app.webp" alt="앱 설치 창에서 설치를 누르는 화면" width="560" height="1101" loading="lazy" decoding="async"></figure>
-          </div>
-          <div class="install-option">
-            <span class="install-option-tag">4-B · 「바로가기 만들기」를 골랐다면</span>
-            <div class="install-option-title">이름을 확인하고 <b>「추가」</b> 누르기</div>
-            <p class="install-option-desc">이름은 그대로 두고 <b>추가</b>를 누르세요.</p>
-            <figure class="install-shot"><img src="../../assets/install-guide/step4b-shortcut-name.webp" alt="바로가기 만들기 창에서 추가를 누르는 화면" width="560" height="1214" loading="lazy" decoding="async"></figure>
-            <div class="install-option-title"><b>「홈 화면에 추가」</b>에서 <b>「추가」</b>를 누르면 완료!</div>
-            <figure class="install-shot"><img src="../../assets/install-guide/step4b-home-screen-add.webp" alt="홈 화면에 추가 창에서 추가를 누르는 화면" width="560" height="1214" loading="lazy" decoding="async"></figure>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="install-panel" id="installPanelIos" role="tabpanel" aria-labelledby="installTabIos" hidden>
-      <ol class="install-simple-steps">
-        <li class="install-simple-step">
-          <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M8 7l4-4 4 4"></path><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg></span>
-          <div class="install-simple-body">
-            <span class="install-simple-num">1단계</span>
-            <div class="install-simple-title">하단 <b>공유(□↑)</b> 버튼 누르기</div>
-            <p class="install-simple-desc">사파리 화면 맨 아래 가운데의 <b>공유(□↑)</b> 버튼을 누르세요.</p>
-          </div>
-        </li>
-        <li class="install-simple-step">
-          <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10"></path><path d="M8 13l4 4 4-4"></path></svg></span>
-          <div class="install-simple-body">
-            <span class="install-simple-num">2단계</span>
-            <div class="install-simple-title">아래로 내려 <b>「홈 화면에 추가」</b> 누르기</div>
-            <p class="install-simple-desc">공유 메뉴를 아래로 내리면 <b>홈 화면에 추가</b>가 보입니다.</p>
-          </div>
-        </li>
-        <li class="install-simple-step">
-          <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M12 8v8"></path><path d="M8 12h8"></path></svg></span>
-          <div class="install-simple-body">
-            <span class="install-simple-num">3단계</span>
-            <div class="install-simple-title">오른쪽 위 <b>「추가」</b> 누르면 완료!</div>
-            <p class="install-simple-desc">「홈 화면에 추가」 창 오른쪽 위의 <b>추가</b>를 누르면 홈 화면에 아이콘이 생깁니다.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="install-panel" id="installPanelKakao" role="tabpanel" aria-labelledby="installTabKakao" hidden>
-      <ol class="install-simple-steps">
-        <li class="install-simple-step">
-          <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"></circle><circle cx="12" cy="12" r="1.9"></circle><circle cx="12" cy="19" r="1.9"></circle></svg></span>
-          <div class="install-simple-body">
-            <span class="install-simple-num">1단계</span>
-            <div class="install-simple-title">오른쪽 아래 <b>⋮</b> 메뉴 누르기</div>
-            <p class="install-simple-desc">카카오톡 화면 맨 아래 오른쪽의 점 세 개(<b>⋮</b>)를 누르면 아래 그림처럼 메뉴가 열립니다. (기기에 따라 오른쪽 위에 있을 수 있어요.)</p>
-          </div>
-        </li>
-        <li class="install-simple-step has-shot">
-          <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></span>
-          <div class="install-simple-body">
-            <span class="install-simple-num">2단계</span>
-            <div class="install-simple-title"><b>「다른 브라우저로 열기」</b> 누르기</div>
-            <p class="install-simple-desc">열린 메뉴에서 빨간 체크 표시된 <b>다른 브라우저로 열기</b>를 누르세요.</p>
-          </div>
-          <figure class="install-shot">
-            <img src="../../assets/install-guide/kakao-open-browser.webp" alt="카카오톡에서 오른쪽 아래 ⋮ 메뉴를 눌러 「다른 브라우저로 열기」를 고르는 실제 화면" width="560" height="1088" loading="lazy" decoding="async">
-          </figure>
-        </li>
-        <li class="install-simple-step">
-          <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse></svg></span>
-          <div class="install-simple-body">
-            <span class="install-simple-num">3단계</span>
-            <div class="install-simple-title">열린 브라우저에서 설치하기</div>
-            <p class="install-simple-desc">크롬·삼성 인터넷·사파리에서 열리면 위 <b>갤럭시</b> 또는 <b>아이폰</b> 탭의 순서대로 누르세요.</p>
-          </div>
-        </li>
-      </ol>
-      <p class="install-tip">카카오톡 안에서는 바로 설치할 수 없어요. <b>다른 브라우저로 열기</b>로 크롬·삼성 인터넷·사파리에서 연 뒤 설치해 주세요.</p>
-    </section>
-
-    <p class="install-note" id="installNote">이미 설치되어 있다면 홈 화면의 <b>스마트송장 보드</b> 아이콘으로 여세요.</p>
+    <div class="iw-stage">
+      <div class="iw-phone">
+        <div class="iw-frame">
+          <div class="iw-screen" id="iwScreen"></div>
+          <span class="iw-cam" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <button class="iw-quick" id="installQuickBtn" type="button" hidden>⚡ 지금 바로 설치하기</button>
+    <div class="iw-nav">
+      <button class="iw-prev" id="iwPrev" type="button" disabled>이전</button>
+      <button class="iw-next" id="iwNext" type="button">다음 단계 ›</button>
+    </div>
+    <p class="iw-note">예시 화면입니다. 빨간 테두리를 누르면 다음 설명이 나옵니다. 실제 설치는 휴대전화 메뉴에서 진행하세요.</p>
   </div>
 </div>
+
 <script>
-/* ───────────── PWA: 앱 설치 버튼·안내 모달 · 서비스 워커 등록 ───────────── */
+/* ───────────── PWA: 설치 안내 위저드(스마트폰 목업) · 서비스 워커 등록 ───────────── */
 (function () {
   try {
     if ("serviceWorker" in navigator && /^https?:$/.test(String(window.location.protocol || ""))) {
@@ -3440,17 +4487,289 @@ if (copyLinkBtn) {
   var installBtn = document.getElementById("installAppBtn");
   var modal = document.getElementById("installModal");
   if (!installBtn || !modal) return;
-  var closeBtn = document.getElementById("installCloseBtn");
-  var subText = document.getElementById("installModalSub");
-  var quickBtn = document.getElementById("installQuickBtn");
-  var tabs = Array.prototype.slice.call(modal.querySelectorAll(".install-tab"));
-  var panels = {
-    android: document.getElementById("installPanelAndroid"),
-    ios: document.getElementById("installPanelIos"),
-    kakao: document.getElementById("installPanelKakao")
+
+  var CFG = {
+    appName: "입찰 상황판",
+    heroTitle: "스마트송장 입찰 상황판",
+    cover: "../cover.png",
+    logo: "../b2tech-logo.png",
+    addr: "b2tech.../bid",
+    site: "inuni2002-code.github.io",
+    page: "bid",
+    noun: "상황판",
+    backLabel: "상황판으로 돌아가기"
   };
-  var currentPlatform = "android";
+
+  var closeBtn = document.getElementById("installCloseBtn");
+  var prevBtn = document.getElementById("iwPrev");
+  var nextBtn = document.getElementById("iwNext");
+  var countEl = document.getElementById("iwCount");
+  var titleEl = document.getElementById("iwStepTitle");
+  var descEl = document.getElementById("iwDesc");
+  var screenEl = document.getElementById("iwScreen");
+  var quickBtn = document.getElementById("installQuickBtn");
+  var tabs = Array.prototype.slice.call(modal.querySelectorAll(".iw-tab"));
   var deferredPrompt = null;
+  var platform = "kakao";
+  var step = 0;
+
+  /* ── 스마트폰 목업 아이콘 ── */
+  var IC = {
+    x: '<svg class="sc-kbar-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    back: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+    fwd: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    reload: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>',
+    ext: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16l8-8"/><path d="M9 8h7v7"/></svg>',
+    dotsV: '<svg viewBox="0 0 8 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4.5" r="2"/><circle cx="4" cy="12" r="2"/><circle cx="4" cy="19.5" r="2"/></svg>',
+    home: '<svg class="sc-cbar-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v7.4A1.6 1.6 0 0 1 18.4 20H5.6A1.6 1.6 0 0 1 4 18.4z"/></svg>',
+    tabbox: '<svg class="sc-cbar-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.6"/></svg>',
+    share: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+    book: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v14l-6.5-3.8L6 20z"/></svg>',
+    tabs: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2.6"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>',
+    signal: '<svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>',
+    wifi: '<svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.2a11 11 0 0 1 15 0"/><path d="M4.4 7a7 7 0 0 1 9.2 0"/><circle cx="9" cy="10.4" r="1" fill="currentColor" stroke="none"/></svg>',
+    batt: '<svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="21" height="10" rx="2.6"/><rect x="3" y="3" width="15" height="6" rx="1.2" fill="currentColor" stroke="none"/><path d="M24 4.2v3.6" stroke-linecap="round"/></svg>'
+  };
+
+  /* ── 앱 화면(목업 속 페이지) ── */
+  function pageBrief() {
+    return '<div class="sc-page">' +
+      '<div class="sc-bhero">' + CFG.heroTitle + '</div>' +
+      '<img class="sc-cover" src="' + CFG.cover + '" alt="">' +
+      '<div class="sc-skel"><i style="width:72%"></i><i style="width:54%"></i><i style="width:63%"></i></div>' +
+    '</div>';
+  }
+
+  function pageBid() {
+    return '<div class="sc-page">' +
+      '<div class="sc-bidhero">' +
+        '<img class="sc-bidcover" src="' + CFG.cover + '" alt="">' +
+        '<span class="sc-bidshade"></span>' +
+        '<span class="sc-bidlogo"><img src="' + CFG.logo + '" alt="B2Tech"></span>' +
+        '<div class="sc-bidtitle">' + CFG.heroTitle + '</div>' +
+        '<div class="sc-bidstats"><span>진행 공고<b>5건</b></span><span>개찰·낙찰<b>10건</b></span><span>예정·계획<b>6건</b></span></div>' +
+      '</div>' +
+      '<div class="sc-bidbody">' +
+        '<div class="sc-search">현장명·발주처·시공사·지역 검색</div>' +
+        '<div class="sc-skel"><i style="width:58%"></i><i style="width:76%"></i><i style="width:44%"></i></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function pageHTML() {
+    return CFG.page === "bid" ? pageBid() : pageBrief();
+  }
+
+  function iosStatusBar() {
+    return '<div class="sc-iosbar"><span>9:41</span><span class="sc-iosbar-r">' + IC.signal + IC.wifi + IC.batt + '</span></div>';
+  }
+
+  /* ── 단계별 스마트폰 화면 ── */
+  function screenKakaoMenu() {
+    return '<div class="sc">' +
+      '<div class="sc-kbar">' + IC.x + '<span class="sc-kbar-title">카카오톡</span></div>' +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-kfoot">' + IC.back + IC.fwd + IC.reload + IC.ext +
+        '<button type="button" class="sc-hot sc-hot-dots" data-iw-hot aria-label="오른쪽 아래 점 세 개 메뉴">' + IC.dotsV +
+          '<span class="sc-finger sc-f-down" aria-hidden="true">👇</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenKakaoMenuOpen() {
+    return '<div class="sc">' +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-kmenu">' +
+        '<div class="sc-kmi">공유하기</div>' +
+        '<div class="sc-kmi">새로고침</div>' +
+        '<button type="button" class="sc-hot sc-kmi sc-kmi-hot" data-iw-hot>다른 브라우저로 열기' +
+          '<span class="sc-finger sc-f-down" aria-hidden="true">👇</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenAppChooser() {
+    return '<div class="sc">' +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-chooser">' +
+        '<div class="sc-chooser-cap">연결 프로그램</div>' +
+        '<button type="button" class="sc-hot sc-choice" data-iw-hot><span class="sc-radio"></span><span class="sc-choice-name">Chrome</span>' +
+          '<span class="sc-finger sc-f-up" aria-hidden="true">👆</span>' +
+        '</button>' +
+        '<div class="sc-chooser-foot"><span>한 번만</span><span>항상</span></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenChrome() {
+    return '<div class="sc">' +
+      '<div class="sc-cbar">' + IC.home +
+        '<span class="sc-url">' + CFG.addr + '</span>' + IC.tabbox +
+        '<button type="button" class="sc-hot sc-hot-dots" data-iw-hot aria-label="주소창 옆 점 세 개 메뉴">' + IC.dotsV +
+          '<span class="sc-finger sc-f-down" aria-hidden="true">👇</span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+    '</div>';
+  }
+
+  function screenChromeMenu() {
+    return '<div class="sc">' +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-cmenu">' +
+        '<div class="sc-cmi">새 탭</div>' +
+        '<div class="sc-cmi">방문 기록</div>' +
+        '<div class="sc-cmi">다운로드</div>' +
+        '<div class="sc-cmi">공유...</div>' +
+        '<button type="button" class="sc-hot sc-cmi sc-cmi-hot" data-iw-hot>설치 및 바로가기 만들기' +
+          '<span class="sc-finger sc-f-up" aria-hidden="true">👆</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenInstallSheet() {
+    return '<div class="sc">' +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-dimmer"></div>' +
+      '<div class="sc-isheet">' +
+        '<img class="sc-ilogo" src="' + CFG.logo + '" alt="B2Tech">' +
+        '<div class="sc-iname">' + CFG.appName + '</div>' +
+        '<button type="button" class="sc-hot sc-ibtn" data-iw-hot>설치' +
+          '<span class="sc-finger sc-f-up" aria-hidden="true">👆</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenHome() {
+    return '<div class="sc sc-home">' +
+      '<button type="button" class="sc-hot sc-htile" data-iw-hot aria-label="' + CFG.appName + ' 아이콘 열기">' +
+        '<span class="sc-hicon"><img src="' + CFG.logo + '" alt=""></span>' +
+        '<span class="sc-hlabel">' + CFG.appName + '</span>' +
+        '<span class="sc-finger sc-f-home" aria-hidden="true">👆</span>' +
+      '</button>' +
+    '</div>';
+  }
+
+  function screenSafari() {
+    return '<div class="sc">' +
+      iosStatusBar() +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-safari">' +
+        '<div class="sc-addr"><span>' + CFG.site + '</span><span class="sc-addr-aa">가가</span></div>' +
+        '<div class="sc-safrow">' + IC.back + IC.fwd +
+          '<button type="button" class="sc-hot sc-sharebtn" data-iw-hot aria-label="하단 공유 버튼">' + IC.share +
+            '<span class="sc-finger sc-f-down" aria-hidden="true">👇</span>' +
+          '</button>' +
+          IC.book + IC.tabs +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenIosShare() {
+    return '<div class="sc">' +
+      iosStatusBar() +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-dimmer"></div>' +
+      '<div class="sc-isshare">' +
+        '<div class="sc-is-cap">공유</div>' +
+        '<div class="sc-is-list">' +
+          '<div class="sc-is-row">링크 복사</div>' +
+          '<button type="button" class="sc-hot sc-is-row sc-is-row-hot" data-iw-hot>홈 화면에 추가' +
+            '<span class="sc-finger sc-f-down" aria-hidden="true">👇</span>' +
+          '</button>' +
+          '<div class="sc-is-row">북마크 추가</div>' +
+          '<div class="sc-is-row">읽기 목록에 추가</div>' +
+          '<div class="sc-is-row">인쇄</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenIosAdd() {
+    return '<div class="sc">' +
+      iosStatusBar() +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-dimmer"></div>' +
+      '<div class="sc-isadd">' +
+        '<div class="sc-isadd-bar">' +
+          '<span class="sc-isadd-cancel">취소</span>' +
+          '<span class="sc-isadd-title">홈 화면에 추가</span>' +
+          '<button type="button" class="sc-hot sc-isadd-ok" data-iw-hot>추가' +
+            '<span class="sc-finger sc-f-down" aria-hidden="true">👇</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="sc-isadd-body">' +
+          '<span class="sc-isadd-icon"><img src="' + CFG.logo + '" alt=""></span>' +
+          '<div class="sc-isadd-name">' + CFG.appName + '</div>' +
+          '<div class="sc-isadd-url">' + CFG.site + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  var HOME_DESC = '휴대전화 홈 화면이나 앱 목록에서 ' + CFG.appName + ' 아이콘을 누르면 됩니다.';
+
+  var STEPS = {
+    android: [
+      { title: '브라우저 메뉴 열기', desc: '주소창 오른쪽(또는 아래)의 점 세 개(⋮)를 누르세요.', screen: screenChrome },
+      { title: '설치 메뉴 찾기', desc: '메뉴에서 ‘설치 및 바로가기 만들기’(또는 ‘홈 화면에 추가’)를 누르세요.', screen: screenChromeMenu },
+      { title: '설치 누르기', desc: '안내 창에서 ‘설치’(또는 ‘추가’)를 누르세요.', screen: screenInstallSheet },
+      { title: '홈 화면에서 열기', desc: HOME_DESC, screen: screenHome }
+    ],
+    ios: [
+      { title: '하단 공유 버튼 열기', desc: '사파리 화면 아래쪽의 공유 버튼(□↑)을 누르세요.', screen: screenSafari },
+      { title: '홈 화면에 추가 찾기', desc: '메뉴를 아래로 내려 ‘홈 화면에 추가’를 누르세요.', screen: screenIosShare },
+      { title: '오른쪽 위 추가 누르기', desc: '이름을 확인한 뒤 오른쪽 위의 ‘추가’를 누르세요.', screen: screenIosAdd },
+      { title: '홈 화면에서 열기', desc: HOME_DESC, screen: screenHome }
+    ],
+    kakao: [
+      { title: '카카오톡 메뉴 열기', desc: CFG.noun + '를 연 화면 오른쪽 아래의 점 세 개를 누르세요.', screen: screenKakaoMenu },
+      { title: '다른 브라우저로 열기', desc: '메뉴에서 ‘다른 브라우저로 열기’를 누르세요. 기기에 따라 ‘외부 브라우저로 열기’로 표시됩니다.', screen: screenKakaoMenuOpen },
+      { title: 'Chrome 선택하기', desc: '연결 프로그램 창에서 Chrome(또는 삼성 인터넷)을 누르세요.', screen: screenAppChooser },
+      { title: '크롬 메뉴 열기', desc: '크롬에서 ' + CFG.noun + '를 연 뒤 주소창 오른쪽(또는 아래) 점 세 개를 누르세요.', screen: screenChrome },
+      { title: '설치 메뉴 찾기', desc: '‘설치 및 바로가기 만들기’를 누르세요. ‘홈 화면에 추가’ 또는 ‘앱 설치’로 보일 수도 있습니다.', screen: screenChromeMenu },
+      { title: '설치 누르기', desc: '‘설치’를 선택하세요. 확인 창이 한 번 더 뜨면 ‘설치’ 또는 ‘추가’를 누르세요.', screen: screenInstallSheet },
+      { title: '홈 화면에서 열기', desc: HOME_DESC, screen: screenHome }
+    ]
+  };
+
+  function currentSteps() {
+    return STEPS[platform] || STEPS.kakao;
+  }
+
+  function render() {
+    var list = currentSteps();
+    if (step < 0) step = 0;
+    if (step > list.length - 1) step = list.length - 1;
+    var s = list[step];
+    if (countEl) countEl.textContent = (step + 1) + " / " + list.length;
+    if (titleEl) titleEl.textContent = s.title;
+    if (descEl) descEl.textContent = s.desc;
+    if (screenEl) screenEl.innerHTML = s.screen();
+    var last = step === list.length - 1;
+    if (prevBtn) {
+      prevBtn.disabled = step === 0;
+      prevBtn.setAttribute("aria-disabled", step === 0 ? "true" : "false");
+    }
+    if (nextBtn) nextBtn.textContent = last ? CFG.backLabel : "다음 단계 ›";
+  }
+
+  function selectPlatform(p) {
+    if (!STEPS[p]) p = "kakao";
+    platform = p;
+    step = 0;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-platform") === p;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    render();
+  }
 
   function isStandalone() {
     try {
@@ -3463,34 +4782,7 @@ if (copyLinkBtn) {
     if (/KAKAOTALK/i.test(ua)) return "kakao";
     if (/iphone|ipad|ipod/i.test(ua)) return "ios";
     if (/android/i.test(ua)) return "android";
-    return "";
-  }
-
-  function updateSub() {
-    if (!subText) return;
-    if (isStandalone()) {
-      subText.textContent = "이미 홈 화면에 앱으로 설치되어 있어요. 홈 화면 아이콘으로 바로 열 수 있습니다.";
-    } else if (currentPlatform === "ios") {
-      subText.textContent = "사파리 하단 공유 버튼을 눌러 홈 화면에 추가하세요. 아래 순서대로 따라 하면 쉬워요.";
-    } else if (currentPlatform === "kakao") {
-      subText.textContent = "카카오톡 밖의 브라우저로 열면 홈 화면에 설치할 수 있어요.";
-    } else {
-      subText.textContent = "아래 화면 순서대로만 누르면 홈 화면에 앱처럼 설치됩니다.";
-    }
-  }
-
-  function selectPlatform(p) {
-    if (!panels[p]) p = "android";
-    currentPlatform = p;
-    tabs.forEach(function (t) {
-      var on = t.getAttribute("data-platform") === p;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-    });
-    Object.keys(panels).forEach(function (k) {
-      if (panels[k]) panels[k].hidden = k !== p;
-    });
-    updateSub();
+    return "kakao";
   }
 
   function updateQuick() {
@@ -3498,9 +4790,8 @@ if (copyLinkBtn) {
     quickBtn.hidden = !(deferredPrompt && !isStandalone());
   }
 
-  function openModal(platform) {
-    var detected = detectPlatform();
-    selectPlatform(platform || detected || "android");
+  function openModal(p) {
+    selectPlatform(p || detectPlatform());
     updateQuick();
     modal.classList.add("show");
     modal.setAttribute("aria-hidden", "false");
@@ -3509,6 +4800,22 @@ if (copyLinkBtn) {
   function closeModal() {
     modal.classList.remove("show");
     modal.setAttribute("aria-hidden", "true");
+  }
+
+  function goNext() {
+    var list = currentSteps();
+    if (step >= list.length - 1) {
+      closeModal();
+      return;
+    }
+    step += 1;
+    render();
+  }
+
+  function goPrev() {
+    if (step <= 0) return;
+    step -= 1;
+    render();
   }
 
   window.addEventListener("beforeinstallprompt", function (e) {
@@ -3522,7 +4829,7 @@ if (copyLinkBtn) {
     updateQuick();
   });
 
-  /* '설치 안내' 버튼은 항상 화면 캡처 가이드를 연다. 바로 설치가 가능한 브라우저면 모달 안에 설치 버튼을 함께 보여 준다. */
+  /* ‘설치 안내’ 버튼은 항상 목업 위저드를 연다. 바로 설치가 가능한 브라우저면 ‘지금 바로 설치하기’ 버튼을 함께 보여 준다. */
   installBtn.addEventListener("click", function () {
     openModal();
   });
@@ -3538,7 +4845,7 @@ if (copyLinkBtn) {
         if (ev.userChoice && typeof ev.userChoice.then === "function") {
           ev.userChoice.then(function (choice) {
             if (choice && choice.outcome === "accepted") {
-              showToast("앱 설치를 시작했어요. 홈 화면에서 바로 열 수 있습니다.");
+              if (typeof showToast === "function") showToast("앱 설치를 시작했어요. 홈 화면에서 바로 열 수 있습니다.");
               closeModal();
             }
           }).catch(function () {});
@@ -3564,15 +4871,39 @@ if (copyLinkBtn) {
     });
   });
 
+  if (prevBtn) prevBtn.addEventListener("click", goPrev);
+  if (nextBtn) nextBtn.addEventListener("click", goNext);
+
+  /* 그림 속 빨간 테두리(눌러야 할 곳)를 눌러도 다음 단계로 넘어간다. 마지막 단계에서는 안내창을 닫는다. */
+  if (screenEl) {
+    screenEl.addEventListener("click", function (e) {
+      var t = e.target;
+      while (t && t !== screenEl) {
+        if (t.getAttribute && t.getAttribute("data-iw-hot") !== null) {
+          e.preventDefault();
+          goNext();
+          return;
+        }
+        t = t.parentNode;
+      }
+    });
+  }
+
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
   modal.addEventListener("click", function (e) {
     if (e.target === modal) closeModal();
   });
   document.addEventListener("keydown", function (e) {
+    if (!modal.classList.contains("show")) return;
     if (e.key === "Escape") closeModal();
+    else if (e.key === "ArrowRight") goNext();
+    else if (e.key === "ArrowLeft") goPrev();
   });
+
+  selectPlatform("kakao");
 })();
 </script>
+
 <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
 </body>
 </html>

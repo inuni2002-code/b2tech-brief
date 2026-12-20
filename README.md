@@ -1,4 +1,4 @@
-# b2tech-brief — 비투텍 아침 브리핑 · 스마트송장 입찰 보드
+# b2tech-brief — 비투텍 아침 브리핑 · 스마트송장 입찰 상황판
 
 비투텍 임직원용 정적 웹 페이지 두 개를 GitHub Pages로 서비스합니다.
 
@@ -6,7 +6,7 @@
   - `index.html`, `b2tech-logo.png`, `images/` (부동산·재개발·KODA·토목 뉴스 40건과 이미지 41개)
   - PWA: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`
   - 지난호 아카이브: `archive/dates.json`, `archive/YYYY-MM-DD.html` (표지 아래 `지난호 보기` 버튼 → `▼ 날짜별 뉴스 브리핑`)
-- 스마트송장 입찰·연락처 보드: https://inuni2002-code.github.io/b2tech-brief/bid/
+- 스마트송장 입찰 상황판: https://inuni2002-code.github.io/b2tech-brief/bid/
   - `bid/index.html`, `bid/b2tech-logo.png`, `bid/cover.png` (14개 발주처·현장 21건, 발주처·시공사 연락처)
   - PWA: `bid/manifest.webmanifest`, `bid/sw.js`, `bid/icon-192.png`, `bid/icon-512.png`, `bid/icon-maskable-512.png`
   - 검색: 카드 전체 텍스트(현장명·발주처·시공사·공종·지역·연락처·담당자) 즉시 필터, 띄어쓰기·가운뎃점 무시 다단어 검색
