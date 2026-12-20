@@ -885,22 +885,28 @@ body {
   flex-shrink: 0;
 }
 
-/* ───────────── 표지 우측 버튼 줄 (설치 안내 · 주소 복사) ───────────── */
+/* ───────────── 표지 우측 버튼 줄 (사용 안내 · 설치 안내 · 주소 복사) ───────────── */
 @media (max-width: 420px) {
   .hero-top-side {
     gap: 6px 8px;
   }
 
   .hero-top-side .share-copy-btn {
-    padding: 0 9px;
-    font-size: 12.5px;
-    gap: 4px;
+    padding: 0 6px;
+    font-size: 12px;
+    gap: 3px;
+  }
+
+  #copyLinkBtn svg {
+    display: none;
   }
 }
 
-@media (max-width: 380px) {
-  #copyLinkBtn svg {
-    display: none;
+@media (max-width: 360px) {
+  .hero-top-side .share-copy-btn {
+    padding: 0 4px;
+    font-size: 11px;
+    gap: 2px;
   }
 }
 
@@ -1276,6 +1282,102 @@ body {
 }
 
 .empty-reset-btn:active { transform: scale(.97); }
+
+/* ───────────── 사용 안내 (메뉴별 사용법 모달) ───────────── */
+.guide-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--fill);
+  border-radius: 16px;
+  padding: 13px 14px;
+}
+
+.guide-num {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.guide-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.guide-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.guide-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  letter-spacing: 0;
+}
+
+.guide-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--quiet);
+  line-height: 1.55;
+}
+
+.guide-desc b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.guide-tip {
+  margin: 4px 0 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+
+.guide-tip-mark {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--text);
+  padding-top: 1px;
+}
+
+.guide-tip b {
+  color: var(--text);
+  font-weight: 700;
+}
 </style>
 </head>
 <body>
@@ -1287,6 +1389,7 @@ body {
       </div>
       <div class="hero-top-side">
         <div class="hero-date" id="heroDate">2026.12.20 일요일 · 사토·암 10만㎥ / 폐기물 8만t 이상 · 12/20 08:30 기준</div>
+        <button id="guideBtn" class="share-copy-btn" type="button" aria-label="사용 안내">📖 사용 안내</button>
         <button id="installAppBtn" class="share-copy-btn" type="button" aria-label="앱 설치 안내">📲 설치 안내</button>
         <button id="copyLinkBtn" class="share-copy-btn" type="button" aria-label="보드 주소 복사">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -3975,6 +4078,68 @@ if (copyLinkBtn) {
     <p class="install-note" id="installNote">이미 설치되어 있다면 홈 화면의 <b>스마트송장 보드</b> 아이콘으로 여세요.</p>
   </div>
 </div>
+<div class="install-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" aria-hidden="true">
+  <div class="install-sheet guide-sheet">
+    <div class="install-sheet-head">
+      <div>
+        <h2 class="install-sheet-title" id="guideModalTitle">📖 사용 안내</h2>
+        <p class="install-sheet-sub">스마트송장 입찰·연락처 보드의 메뉴별 사용 방법을 한눈에 정리했어요.</p>
+      </div>
+      <button class="install-close" id="guideCloseBtn" type="button" aria-label="사용 안내 닫기">✕</button>
+    </div>
+    <ol class="guide-steps">
+      <li class="guide-step">
+        <span class="guide-num" aria-hidden="true">1</span>
+        <div class="guide-body">
+          <div class="guide-name">상단 버튼 &amp; 선정 기준</div>
+          <p class="guide-desc">표지 오른쪽 위 <b>사용 안내</b>·<b>설치 안내</b>·<b>주소 복사</b> 버튼을 쓸 수 있어요. 이 보드는 사토·암 <b>10만㎥ 이상</b>, 건설폐기물 <b>8만t 이상</b>을 덤프트럭으로 운반하는 공사 현장만 골라 담고, 매일 오전 9시에 새로 갱신됩니다.</p>
+          <p class="guide-tip"><span class="guide-tip-mark">TIP</span><span>표지 날짜 옆에 그날의 선정 기준과 기준 시각이 함께 적혀 있어요.</span></p>
+        </div>
+      </li>
+      <li class="guide-step">
+        <span class="guide-num" aria-hidden="true">2</span>
+        <div class="guide-body">
+          <div class="guide-name">지난호 보기</div>
+          <p class="guide-desc"><b>지난호 보기 ▾</b>를 누르면 이전 날짜의 입찰 보드를 골라 볼 수 있어요. 지난호에서도 검색과 필터를 그대로 쓸 수 있습니다.</p>
+          <p class="guide-tip"><span class="guide-tip-mark">TIP</span><span><b>← 오늘 호로 돌아가기</b>를 누르면 오늘 보드로 돌아와요.</span></p>
+        </div>
+      </li>
+      <li class="guide-step">
+        <span class="guide-num" aria-hidden="true">3</span>
+        <div class="guide-body">
+          <div class="guide-name">통합 검색 &amp; 발주처 필터</div>
+          <p class="guide-desc">검색창에 현장명·발주처·시공사·공종·지역·전화번호를 넣으면 바로 찾아 줍니다. <b>LH공사</b>·<b>도로공사</b>·<b>철도공단</b>·<b>수자원공사</b> 같은 약칭도 알아서 찾아요.</p>
+          <p class="guide-tip"><span class="guide-tip-mark">TIP</span><span>검색어는 검색창의 <b>×</b> 버튼으로 한 번에 지울 수 있고, 오른쪽 선택창에서 14개 발주처 중 하나만 골라 볼 수도 있어요.</span></p>
+        </div>
+      </li>
+      <li class="guide-step">
+        <span class="guide-num" aria-hidden="true">4</span>
+        <div class="guide-body">
+          <div class="guide-name">진행 단계 필터</div>
+          <p class="guide-desc"><b>전체</b>·<b>진행 공고</b>·<b>개찰·낙찰</b>·<b>예정·계획</b> 버튼으로 입찰 단계별로 좁혀 볼 수 있어요.</p>
+          <p class="guide-tip"><span class="guide-tip-mark">TIP</span><span>표지의 같은 이름 숫자로 단계별 건수를 먼저 확인할 수 있어요.</span></p>
+        </div>
+      </li>
+      <li class="guide-step">
+        <span class="guide-num" aria-hidden="true">5</span>
+        <div class="guide-body">
+          <div class="guide-name">영업 현황 <span class="guide-sub">누적 현황 · 진행 중 · 완료</span></div>
+          <p class="guide-desc">12월 19일 첫 추출부터 모은 전체 고유 현장을 <b>누적 현황</b>에서 볼 수 있어요. 각 카드의 <b>진행 중</b> / <b>✓ 완료</b>를 누르면 완료 건은 회색 음영으로 바뀌고, 그 표시는 자동 저장됩니다.</p>
+          <p class="guide-tip"><span class="guide-tip-mark">TIP</span><span><b>진행 중</b>은 아직 마무리하지 않은 현장, <b>완료</b>는 영업을 마친 현장만 모아 보여 줘요.</span></p>
+        </div>
+      </li>
+      <li class="guide-step">
+        <span class="guide-num" aria-hidden="true">6</span>
+        <div class="guide-body">
+          <div class="guide-name">연락처 · 원문 보기</div>
+          <p class="guide-desc">카드 아래 <b>발주처·시공사 연락처</b>를 누르면 발주처 담당 부서·담당자·전화·주소와 낙찰자(시공사)의 회사명·전화·주소가 펼쳐집니다.</p>
+          <p class="guide-tip"><span class="guide-tip-mark">TIP</span><span><b>원문 보기</b>를 누르면 공고·기사 원문으로 이동해요. 원문에 없는 항목은 <b>공고 원문 미기재</b>·<b>미정</b>으로 표시돼요.</span></p>
+        </div>
+      </li>
+    </ol>
+    <p class="install-note">이 안내는 표지 오른쪽 위의 <b>📖 사용 안내</b> 버튼으로 언제든 다시 열 수 있습니다.</p>
+  </div>
+</div>
 <script>
 /* ───────────── PWA: 앱 설치 버튼·안내 모달 · 서비스 워커 등록 ───────────── */
 (function () {
@@ -4074,6 +4239,36 @@ if (copyLinkBtn) {
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeModal();
+  });
+})();
+</script>
+<script>
+/* ───────────── 사용 안내 모달 (메뉴별 사용법) ───────────── */
+(function () {
+  var guideBtn = document.getElementById("guideBtn");
+  var guideModal = document.getElementById("guideModal");
+  if (!guideBtn || !guideModal) return;
+  var guideClose = document.getElementById("guideCloseBtn");
+
+  function openGuide() {
+    guideModal.classList.add("show");
+    guideModal.setAttribute("aria-hidden", "false");
+    var sheet = guideModal.querySelector(".install-sheet");
+    if (sheet) sheet.scrollTop = 0;
+  }
+
+  function closeGuide() {
+    guideModal.classList.remove("show");
+    guideModal.setAttribute("aria-hidden", "true");
+  }
+
+  guideBtn.addEventListener("click", openGuide);
+  if (guideClose) guideClose.addEventListener("click", closeGuide);
+  guideModal.addEventListener("click", function (e) {
+    if (e.target === guideModal) closeGuide();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeGuide();
   });
 })();
 </script>

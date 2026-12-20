@@ -822,7 +822,7 @@ body {
   flex-shrink: 0;
 }
 
-/* ───────────── 표지 우측 버튼 묶음 (설치 안내 · 주소 복사) ───────────── */
+/* ───────────── 표지 우측 버튼 묶음 (사용 안내 · 설치 안내 · 주소 복사) ───────────── */
 .hero-cover-actions {
   position: relative;
   z-index: 1;
@@ -841,28 +841,43 @@ body {
   }
 
   .hero-cover-actions {
-    gap: 5px;
+    gap: 4px;
+    flex-wrap: nowrap;
   }
 
   .hero-cover-actions .share-copy-btn {
-    padding: 0 9px;
-    font-size: 12.5px;
-    gap: 4px;
+    padding: 0 6px;
+    font-size: 12px;
+    gap: 3px;
+  }
+
+  #copyLinkBtn svg {
+    display: none;
   }
 
   .logo-pill {
-    padding: 4px 8px;
-    height: 32px;
+    padding: 3px 6px;
+    height: 30px;
   }
 
   .logo-pill img {
-    height: 19px;
+    height: 15px;
   }
 }
 
-@media (max-width: 380px) {
-  #copyLinkBtn svg {
-    display: none;
+@media (max-width: 395px) {
+  .hero-cover-actions .share-copy-btn {
+    padding: 0 4px;
+    font-size: 11px;
+    gap: 2px;
+  }
+
+  .logo-pill {
+    padding: 3px 5px;
+  }
+
+  .logo-pill img {
+    height: 14px;
   }
 }
 
@@ -1482,6 +1497,102 @@ body {
   color: var(--quiet);
   font-weight: 700;
 }
+
+/* ───────────── 사용 안내 (메뉴별 사용법 모달) ───────────── */
+.guide-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--fill);
+  border-radius: 16px;
+  padding: 13px 14px;
+}
+
+.guide-num {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.guide-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.guide-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.guide-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  letter-spacing: 0;
+}
+
+.guide-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--quiet);
+  line-height: 1.55;
+}
+
+.guide-desc b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.guide-tip {
+  margin: 4px 0 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+
+.guide-tip-mark {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--text);
+  padding-top: 1px;
+}
+
+.guide-tip b {
+  color: var(--text);
+  font-weight: 700;
+}
 </style>
 </head>
 <body>
@@ -1492,6 +1603,7 @@ body {
         <img src="b2tech-logo.png" alt="주식회사 비투텍">
       </div>
       <div class="hero-cover-actions">
+        <button id="guideBtn" class="share-copy-btn" type="button" aria-label="사용 안내">📖 사용 안내</button>
         <button id="installAppBtn" class="share-copy-btn" type="button" aria-label="앱 설치 안내">📲 설치 안내</button>
         <button id="copyLinkBtn" class="share-copy-btn" type="button" aria-label="브리핑 주소 복사">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -3646,6 +3758,60 @@ if (copyLinkBtn) {
     <p class="install-note" id="installNote">이미 설치되어 있다면 홈 화면의 <b>비투텍 아침 브리핑</b> 아이콘으로 여세요.</p>
   </div>
 </div>
+<div class="install-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" aria-hidden="true">
+  <div class="install-sheet guide-sheet">
+    <div class="install-sheet-head">
+      <div>
+        <h2 class="install-sheet-title" id="guideModalTitle">📖 사용 안내</h2>
+        <p class="install-sheet-sub">비투텍 아침 브리핑의 메뉴별 사용 방법을 한눈에 정리했어요.</p>
+      </div>
+      <button class="install-close" id="guideCloseBtn" type="button" aria-label="사용 안내 닫기">✕</button>
+    </div>
+    <ol class="guide-steps">
+      <li class="guide-step">
+        <span class="guide-num" aria-hidden="true">1</span>
+        <div class="guide-body">
+          <div class="guide-name">상단 버튼 <span class="guide-sub">사용 안내 · 설치 안내 · 주소 복사</span></div>
+          <p class="guide-desc"><b>설치 안내</b>를 누르면 갤럭시·아이폰·카카오톡에서 홈 화면에 앱처럼 설치하는 순서를 화면 그림으로 알려 드려요. <b>주소 복사</b>는 오늘 브리핑 주소를 복사해 카카오톡 등으로 바로 보낼 수 있어요.</p>
+          <p class="guide-tip"><span class="guide-tip-mark">TIP</span><span>이미 설치했다면 홈 화면의 <b>비투텍 아침 브리핑</b> 아이콘으로 바로 여세요.</span></p>
+        </div>
+      </li>
+      <li class="guide-step">
+        <span class="guide-num" aria-hidden="true">2</span>
+        <div class="guide-body">
+          <div class="guide-name">조회수 &amp; 바로가기</div>
+          <p class="guide-desc">표지의 <b>누적 조회수</b>는 오늘 호와 지난호를 모두 합친 조회수이고, <b>오늘 조회수</b>는 오늘 호만 센 숫자예요.</p>
+          <p class="guide-tip"><span class="guide-tip-mark">TIP</span><span><b>비투텍 홈페이지</b>·<b>스마트 송장 블로그</b>를 누르면 새 창으로 바로 이동해요.</span></p>
+        </div>
+      </li>
+      <li class="guide-step">
+        <span class="guide-num" aria-hidden="true">3</span>
+        <div class="guide-body">
+          <div class="guide-name">표지 분야별 건수 &amp; 기사 구성</div>
+          <p class="guide-desc">표지에 <b>부동산 주요</b>·<b>정비사업</b>·<b>토목·건설</b>·<b>KODA 뉴스</b> 분야별 건수와 전체 기사 수가 보이고, 기사는 부동산 → 재개발·재건축 → 토목·건설 순으로 이어집니다. 맨 아래 <b>KODA 일일동향보고</b>는 평일(월~금)에만 새로 올라와요.</p>
+          <p class="guide-tip"><span class="guide-tip-mark">TIP</span><span>기사마다 왼쪽 위에 분야 이름과 <b>01 / 30</b>처럼 오늘 몇 번째 기사인지 표시돼요.</span></p>
+        </div>
+      </li>
+      <li class="guide-step">
+        <span class="guide-num" aria-hidden="true">4</span>
+        <div class="guide-body">
+          <div class="guide-name">지난호 보기</div>
+          <p class="guide-desc"><b>지난호 보기 ▾</b>를 누르면 날짜별 이전 브리핑 목록이 열리고, 날짜를 고르면 그날 기사로 바로 바뀝니다. 오늘 기사로 돌아오려면 <b>← 오늘 호로</b>를 누르세요.</p>
+          <p class="guide-tip"><span class="guide-tip-mark">TIP</span><span>지난호를 열어도 <b>오늘 조회수</b>는 오르지 않고 <b>누적 조회수</b>만 올라가요.</span></p>
+        </div>
+      </li>
+      <li class="guide-step">
+        <span class="guide-num" aria-hidden="true">5</span>
+        <div class="guide-body">
+          <div class="guide-name">기사 카드</div>
+          <p class="guide-desc">사진과 제목 아래의 요약을 읽고, 자세한 내용은 카드 오른쪽 아래 <b>원문 보기</b>를 눌러 기사 원문으로 이동하세요.</p>
+          <p class="guide-tip"><span class="guide-tip-mark">TIP</span><span>카드 아래에 언론사와 보낸 시각(<b>머니투데이 · 12/20 06:00</b>)이 함께 표시돼요.</span></p>
+        </div>
+      </li>
+    </ol>
+    <p class="install-note">이 안내는 표지 오른쪽 위의 <b>📖 사용 안내</b> 버튼으로 언제든 다시 열 수 있습니다.</p>
+  </div>
+</div>
 <script>
 /* ───────────── PWA: 앱 설치 버튼·안내 모달 · 서비스 워커 등록 ───────────── */
 (function () {
@@ -3792,6 +3958,36 @@ if (copyLinkBtn) {
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeModal();
+  });
+})();
+</script>
+<script>
+/* ───────────── 사용 안내 모달 (메뉴별 사용법) ───────────── */
+(function () {
+  var guideBtn = document.getElementById("guideBtn");
+  var guideModal = document.getElementById("guideModal");
+  if (!guideBtn || !guideModal) return;
+  var guideClose = document.getElementById("guideCloseBtn");
+
+  function openGuide() {
+    guideModal.classList.add("show");
+    guideModal.setAttribute("aria-hidden", "false");
+    var sheet = guideModal.querySelector(".install-sheet");
+    if (sheet) sheet.scrollTop = 0;
+  }
+
+  function closeGuide() {
+    guideModal.classList.remove("show");
+    guideModal.setAttribute("aria-hidden", "true");
+  }
+
+  guideBtn.addEventListener("click", openGuide);
+  if (guideClose) guideClose.addEventListener("click", closeGuide);
+  guideModal.addEventListener("click", function (e) {
+    if (e.target === guideModal) closeGuide();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeGuide();
   });
 })();
 </script>
