@@ -838,8 +838,8 @@ body {
     <div class="hero-body">
       <div class="hero-date-row">
         <div class="hero-date">2026.12.19 토요일</div>
-        <div id="liveViews" class="hero-views" aria-label="총 조회수와 그날 조회수">
-          <span class="hero-views-line" id="viewsTotalLine" hidden><span class="hero-views-label">총 조회수</span><b class="hero-views-num" id="viewsTotal">0</b></span>
+        <div id="liveViews" class="hero-views" aria-label="누적 조회수와 그날 조회수">
+          <span class="hero-views-line" id="viewsTotalLine" hidden><span class="hero-views-label">누적 조회수</span><b class="hero-views-num" id="viewsTotal">0</b></span>
           <span class="hero-views-line" id="viewsTodayLine" hidden><span class="hero-views-label" id="viewsTodayLabel">그날 조회수</span><b class="hero-views-num" id="viewsToday">0</b></span>
         </div>
       </div>
@@ -1997,7 +1997,7 @@ if (copyLinkBtn) {
 }
 </script>
 <script id="archiveStats">
-/* 아카이브(지난호) 조회수 표시 — 카운터를 올리지 않고 읽기만 한다: 총 조회수(pv-total) + 그날 조회수(pv-2026-12-19) */
+/* 아카이브(지난호) 조회수 표시 — 카운터를 올리지 않고 읽기만 한다: 누적 조회수(pv-total) + 그날 조회수(pv-2026-12-19) */
 (function () {
   try {
     if (!window.location || !String(window.location.protocol || "").startsWith("http")) return;

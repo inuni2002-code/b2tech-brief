@@ -366,31 +366,61 @@ body {
   color: var(--text);
   font-family: inherit;
   font-size: 15px;
-  padding: 10px 44px 10px 42px;
+  padding: 10px 54px 10px 42px;
   outline: none;
 }
 
 .search-input::placeholder { color: var(--faint); }
 .search-input:focus { box-shadow: 0 0 0 2px var(--key); }
 
-.clear-btn {
+/* 브라우저 기본 검색 지우기(×) 버튼은 숨기고 커스텀 버튼을 쓴다 */
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.search-clear {
   appearance: none;
   position: absolute;
-  right: 4px;
-  width: 40px;
-  height: 40px;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
   border: 0;
   background: transparent;
-  color: var(--quiet);
-  border-radius: 10px;
-  display: none;
+  border-radius: 999px;
+  display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  z-index: 2;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.clear-btn.show { display: flex; }
-.clear-btn:active { transform: scale(.97); }
+.search-clear[hidden] { display: none; }
+.search-clear:focus-visible { outline: 2px solid var(--key); outline-offset: -2px; }
+
+.search-clear-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--key);
+  color: var(--on-key);
+  box-shadow: 0 1px 4px rgb(0 0 0 / .28);
+  transition: transform 120ms ease-out;
+}
+
+.search-clear:active .search-clear-dot { transform: scale(.9); }
 
 .select-wrap {
   position: relative;
@@ -465,22 +495,52 @@ body {
 
 .status-row {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 8px;
   min-width: 0;
 }
 
-.status-label {
-  font-size: 12.5px;
+.status-title {
+  margin: 0;
+  font-size: 16px;
   font-weight: 700;
-  color: var(--quiet);
-  white-space: nowrap;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text);
   padding-left: 2px;
-  flex-shrink: 0;
 }
 
-.status-row .chips { flex: 1 1 auto; }
+.status-row .chips { flex: none; overflow: visible; }
 #statusChips .chip[data-status="done"] .chip-count { opacity: .9; }
+
+/* 모바일 한 화면 배치: 단계 필터 4등분 · 영업 현황 3등분 (오른쪽 잘림 없음) */
+@media (max-width: 560px) {
+  #stageChips,
+  #statusChips {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  #statusChips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  #stageChips .chip,
+  #statusChips .chip {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    padding: 0 4px;
+    font-size: 13px;
+    gap: 3px;
+    overflow: hidden;
+  }
+
+  #stageChips .chip { font-size: 12.8px; }
+  #statusChips .chip .chip-count { font-size: 12.5px; opacity: .8; }
+}
 
 .cat-note-card {
   background: var(--card);
@@ -1284,8 +1344,10 @@ body {
           <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
         </span>
         <input id="searchInput" class="search-input" type="search" placeholder="현장명·발주처·시공사·공종·지역·연락처 검색" autocomplete="off" enterkeyhint="search" aria-label="입찰 현장 검색">
-        <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        <button id="searchClearBtn" class="search-clear" type="button" aria-label="검색어 지우기" hidden>
+          <span class="search-clear-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </span>
         </button>
       </div>
       <div class="select-wrap">
@@ -1318,7 +1380,7 @@ body {
       <button class="chip" data-stage="예정·계획" type="button">예정·계획</button>
     </div>
     <div class="status-row">
-      <span class="status-label">영업 현황</span>
+      <h2 class="status-title">영업 현황</h2>
       <div class="chips" id="statusChips" role="group" aria-label="영업 현황 필터">
         <button class="chip active" data-status="all" type="button" aria-pressed="true">누적 현황 <span class="chip-count" data-status-count="all">21</span></button>
         <button class="chip" data-status="open" type="button" aria-pressed="false">진행 중 <span class="chip-count" data-status-count="open">21</span></button>
@@ -3350,6 +3412,44 @@ function compactText(s) {
   return normalizeText(s).replace(/[\s\u00a0,，、·・ㆍ\/()\[\]{}]/g, "");
 }
 
+/* 대표 발주처 별칭 — 'lh공사' ↔ '한국토지주택공사(lh)' 처럼 줄임말도 찾는다 */
+var SEARCH_ALIASES = {
+  "lh공사": ["한국토지주택공사", "lh"],
+  "엘에이치": ["한국토지주택공사", "lh"],
+  "엘에이치공사": ["한국토지주택공사", "lh"],
+  "lh": ["한국토지주택공사"],
+  "한국토지주택공사": ["lh"],
+  "토지주택공사": ["한국토지주택공사", "lh"],
+  "도로공사": ["한국도로공사"],
+  "한국도로공사": ["도로공사"],
+  "철도공단": ["국가철도공단"],
+  "국가철도공단": ["철도공단"],
+  "수자원공사": ["한국수자원공사"],
+  "한국수자원공사": ["수자원공사"],
+  "국토부": ["국토교통부"],
+  "국토교통부": ["국토부"]
+};
+
+function tokenVariants(token) {
+  var out = [token];
+  var extra = SEARCH_ALIASES[token];
+  if (extra) {
+    for (var i = 0; i < extra.length; i++) {
+      var v = compactText(extra[i]);
+      if (v && out.indexOf(v) === -1) out.push(v);
+    }
+  }
+  return out;
+}
+
+function tokenMatchesHay(token, hay) {
+  var variants = tokenVariants(token);
+  for (var i = 0; i < variants.length; i++) {
+    if (variants[i] && hay.indexOf(variants[i]) !== -1) return true;
+  }
+  return false;
+}
+
 function buildHay(card) {
   const parts = [];
   if (card.dataset.search) parts.push(card.dataset.search);
@@ -3413,7 +3513,7 @@ function applyFilter() {
     if (show && tokens.length) {
       const hay = getHay(card);
       for (let t = 0; t < tokens.length; t++) {
-        if (hay.indexOf(tokens[t]) === -1) { show = false; break; }
+        if (!tokenMatchesHay(tokens[t], hay)) { show = false; break; }
       }
     }
     card.style.display = show ? "flex" : "none";
@@ -3458,7 +3558,7 @@ function applyFilter() {
 function resetFilters(focusSearch) {
   queryText = "";
   if (searchInput) searchInput.value = "";
-  if (clearBtn) clearBtn.classList.remove("show");
+  if (clearBtn) clearBtn.hidden = true;
   activeStage = "all";
   activeCat = 0;
   activeStatus = "all";
@@ -3508,12 +3608,12 @@ if (statusChipsEl) {
 }
 
 const searchInput = document.getElementById("searchInput");
-const clearBtn = document.getElementById("clearBtn");
+const clearBtn = document.getElementById("searchClearBtn");
 
 function handleSearchInput() {
   if (!searchInput) return;
   queryText = searchInput.value || "";
-  if (clearBtn) clearBtn.classList.toggle("show", queryText.length > 0);
+  if (clearBtn) clearBtn.hidden = queryText.length === 0;
   applyFilter();
 }
 
@@ -3524,7 +3624,14 @@ if (searchInput) {
 }
 
 if (clearBtn) {
-  clearBtn.addEventListener("click", function () {
+  let clearTouchAt = 0;
+  clearBtn.addEventListener("touchend", function (e) {
+    e.preventDefault();
+    clearTouchAt = Date.now();
+    resetFilters(true);
+  });
+  clearBtn.addEventListener("click", function (e) {
+    if (Date.now() - clearTouchAt < 600) { e.preventDefault(); return; }
     resetFilters(true);
   });
 }

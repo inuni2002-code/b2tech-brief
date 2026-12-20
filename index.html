@@ -1002,6 +1002,108 @@ body {
   line-height: 1.55;
 }
 
+.archive-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.archive-back-btn {
+  appearance: none;
+  border: 0;
+  background: var(--key);
+  color: var(--on-key);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: transform 120ms ease-out;
+}
+
+.archive-back-btn[hidden] {
+  display: none;
+}
+
+.archive-back-btn:active {
+  transform: scale(.97);
+}
+
+.archive-link {
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.archive-link.active .archive-link-main {
+  color: var(--blue);
+}
+
+.archive-link-count {
+  flex-shrink: 0;
+}
+
+.archive-web-link {
+  padding: 0 4px 2px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.archive-web-link[hidden] {
+  display: none;
+}
+
+.archive-web-link a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.archive-issue {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.archive-issue[hidden] {
+  display: none;
+}
+
+.link-plain {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--faint);
+  line-height: 1.35;
+  text-align: right;
+}
+
+.link-plain .link-url {
+  display: block;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--quiet);
+}
+
 /* ───────────── 앱 설치 안내 ───────────── */
 .install-modal {
   position: fixed;
@@ -1345,6 +1447,15 @@ body {
   line-height: 1.5;
 }
 
+.install-simple-step.has-shot {
+  flex-wrap: wrap;
+}
+
+.install-simple-step.has-shot .install-shot {
+  flex: 1 0 100%;
+  width: 100%;
+}
+
 .install-tip {
   margin: 0;
   padding: 11px 13px;
@@ -1391,8 +1502,8 @@ body {
     <div class="hero-body">
       <div class="hero-date-row">
         <div class="hero-date">2026.12.20 일요일</div>
-        <div id="liveViews" class="hero-views" aria-label="총 조회수와 오늘 조회수">
-          <span class="hero-views-line" id="viewsTotalLine" hidden><span class="hero-views-label">총 조회수</span><b class="hero-views-num" id="viewsTotal">0</b></span>
+        <div id="liveViews" class="hero-views" aria-label="누적 조회수와 오늘 조회수">
+          <span class="hero-views-line" id="viewsTotalLine" hidden><span class="hero-views-label">누적 조회수</span><b class="hero-views-num" id="viewsTotal">0</b></span>
           <span class="hero-views-line" id="viewsTodayLine" hidden><span class="hero-views-label" id="viewsTodayLabel">오늘 조회수</span><b class="hero-views-num" id="viewsToday">0</b></span>
         </div>
       </div>
@@ -1435,12 +1546,16 @@ body {
 
   <section class="archive-bar" aria-label="지난호 보기">
     <div class="archive-bar-top">
-      <span class="archive-section-caption">오늘의 주요 기사</span>
+      <div class="archive-bar-left">
+        <span class="archive-section-caption" id="archiveCaption">오늘의 주요 기사</span>
+        <button id="archiveBackBtn" class="archive-back-btn" type="button" hidden>← 오늘 호로</button>
+      </div>
       <button id="archiveBtn" class="archive-toggle-btn" type="button" aria-expanded="false" aria-controls="archivePanel">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-        지난호 보기 ▾
+        <span id="archiveBtnLabel">지난호 보기 ▾</span>
       </button>
     </div>
+    <div id="archiveWebLink" class="archive-web-link" hidden></div>
     <div id="archivePanel" class="archive-panel" hidden>
       <div class="archive-panel-head">
         <span class="archive-panel-title">▼ 날짜별 뉴스 브리핑</span>
@@ -2174,7 +2289,7 @@ body {
       </article>
   </section>
 
-  <section class="koda-card" id="kodaSection"  <section class="koda-card" id="kodaSection" aria-label="KODA 일일동향보고">
+  <section class="koda-card" id="kodaSection" aria-label="KODA 일일동향보고">
     <div class="koda-head">
       <h2 class="koda-title">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-mail"></use></svg>
@@ -2184,6 +2299,943 @@ body {
     </div>
     <p class="status-desc">주말(토·일) 및 공휴일에는 KODA 일일동향보고 메일이 발송되지 않습니다. 평일 도착 시 원문 기사 전체가 자동 반영됩니다.</p>
   </section>
+
+  <!-- BRIEF_ARCHIVE_START -->
+<section class="archive-issue" data-issue="2026-12-19" data-label="2026.12.19 (토)" data-date="2026.12.19 토요일" data-total="40" data-re="12" data-rd="11" data-cv="17" data-koda="0" hidden>
+    <section class="articles-grid archive-issue-grid" aria-label="2026.12.19 (토) 지난호 기사">
+<article class="article-card" data-id="re01" data-cat="re" data-search="대치동 아파트 11억 뚝…강남 &#x27;가격 방어선&#x27; 흔들 래미안대치팰리스 전용 84㎡가 두 차례 유찰 끝 법원 경매서 33억 원에 낙찰(감정가 65%, 5월 거래가 대비 약 11억 원 하락)됐습니다. 서울 매도 매물은 두 달 새 12% 넘게 늘었습니다. sbs 부동산">
+        <div class="article-media">
+          <img src="images/apt-gangnam.jpg" alt="대치동 아파트 11억 뚝…강남 &#x27;가격 방어선&#x27; 흔들" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-re"></span>
+              <span class="cat-label">부동산</span>
+              <span class="idx-label">01 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">대치동 아파트 11억 뚝…강남 &#x27;가격 방어선&#x27; 흔들</h3>
+          <p class="article-summary">래미안대치팰리스 전용 84㎡가 두 차례 유찰 끝 법원 경매서 33억 원에 낙찰(감정가 65%, 5월 거래가 대비 약 11억 원 하락)됐습니다. 서울 매도 매물은 두 달 새 12% 넘게 늘었습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">SBS · 12/19 07:19</span>
+            <a class="link-btn" href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008900341">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="re02" data-cat="re" data-search="33억 찍던 올파포 국평, 23억원에 급매…하락장 접어드나 올림픽파크포레온 전용 84㎡ 호가가 23억8,500만 원(최고가 대비 9억1,500만 원 하락)까지 내려왔고, 서울 아파트 매물은 8만6,571건으로 1년 7개월 만에 최대치를 기록했습니다. 아시아경제 부동산">
+        <div class="article-media">
+          <img src="images/re02-foreon.jpg" alt="33억 찍던 올파포 국평, 23억원에 급매…하락장 접어드나" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-re"></span>
+              <span class="cat-label">부동산</span>
+              <span class="idx-label">02 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">33억 찍던 올파포 국평, 23억원에 급매…하락장 접어드나</h3>
+          <p class="article-summary">올림픽파크포레온 전용 84㎡ 호가가 23억8,500만 원(최고가 대비 9억1,500만 원 하락)까지 내려왔고, 서울 아파트 매물은 8만6,571건으로 1년 7개월 만에 최대치를 기록했습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">아시아경제 · 12/19 07:00</span>
+            <a class="link-btn" href="https://www.asiae.co.kr/article/2026121718403426783">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="re03" data-cat="re" data-search="강남은 ‘뚝’·외곽·전세는 ‘쑥’…서울 아파트값 뚜렷한 차별화 12월 둘째 주 서울 매매는 -0.10%(송파 -0.76%·강남 -0.45%·서초 -0.27%)로 3주 연속 내린 반면 강북 14개구는 +0.02%, 서울 전세는 +0.06% 올랐습니다. 뉴스투데이 부동산">
+        <div class="article-media">
+          <img src="images/re03-seoul-divergence.jpg" alt="강남은 ‘뚝’·외곽·전세는 ‘쑥’…서울 아파트값 뚜렷한 차별화" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-re"></span>
+              <span class="cat-label">부동산</span>
+              <span class="idx-label">03 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">강남은 ‘뚝’·외곽·전세는 ‘쑥’…서울 아파트값 뚜렷한 차별화</h3>
+          <p class="article-summary">12월 둘째 주 서울 매매는 -0.10%(송파 -0.76%·강남 -0.45%·서초 -0.27%)로 3주 연속 내린 반면 강북 14개구는 +0.02%, 서울 전세는 +0.06% 올랐습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">뉴스투데이 · 12/19 07:30</span>
+            <a class="link-btn" href="https://news2day.co.kr/article/20261218500101">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="re04" data-cat="re" data-search="&#x27;잠·삼·대·청&#x27; 유턴 악몽…집값 꺾였지만 토허제 6개월 연장한 이유 정부가 서울 전역과 경기 12개 지역 토허구역을 내년 6월 30일까지 6개월 연장했습니다. 작년 초 해제 직후 급등 뒤 재지정한 전례와 바닥 신호 우려가 배경입니다. 머니투데이 부동산">
+        <div class="article-media">
+          <img src="images/re04-jamsil-dusk.jpg" alt="&#x27;잠·삼·대·청&#x27; 유턴 악몽…집값 꺾였지만 토허제 6개월 연장한 이유" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-re"></span>
+              <span class="cat-label">부동산</span>
+              <span class="idx-label">04 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">&#x27;잠·삼·대·청&#x27; 유턴 악몽…집값 꺾였지만 토허제 6개월 연장한 이유</h3>
+          <p class="article-summary">정부가 서울 전역과 경기 12개 지역 토허구역을 내년 6월 30일까지 6개월 연장했습니다. 작년 초 해제 직후 급등 뒤 재지정한 전례와 바닥 신호 우려가 배경입니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">머니투데이 · 12/19 06:00</span>
+            <a class="link-btn" href="https://www.mt.co.kr/estate/2026/12/19/2026121815182334163">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="re05" data-cat="re" data-search="서울 전역·경기 12곳 토허제 유지 &#x27;안정세 정착 판단 이르다&#x27; 국토부 주정심·중도위 의결로 서울 전역·경기 12곳 토허구역이 6월 30일까지, 동탄·기흥·구리는 내년 말까지 연장되며 투기과열지구·조정대상지역도 유지됩니다. 머니투데이 부동산">
+        <div class="article-media">
+          <img src="images/seoul-aerial.jpg" alt="서울 전역·경기 12곳 토허제 유지 &#x27;안정세 정착 판단 이르다&#x27;" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-re"></span>
+              <span class="cat-label">부동산</span>
+              <span class="idx-label">05 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">서울 전역·경기 12곳 토허제 유지 &#x27;안정세 정착 판단 이르다&#x27;</h3>
+          <p class="article-summary">국토부 주정심·중도위 의결로 서울 전역·경기 12곳 토허구역이 6월 30일까지, 동탄·기흥·구리는 내년 말까지 연장되며 투기과열지구·조정대상지역도 유지됩니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">머니투데이 · 12/19 07:00</span>
+            <a class="link-btn" href="https://www.mt.co.kr/estate/2026/12/19/2026121814435520014">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="re06" data-cat="re" data-search="토허제 6개월 더…전세 대신 서울 내 집 마련, 10억이면 될까 서울 국민평형(83~86㎡) 실거래가 10억 원 이하 단지는 977곳(46.9%)으로 1년 새 173곳 줄었습니다. 노원 119곳 최다, 서초는 0곳으로 전세난 속 중저가 매수세 유입이 전망됩니다. 이데일리 부동산">
+        <div class="article-media">
+          <img src="images/re06-nowon-couple.jpg" alt="토허제 6개월 더…전세 대신 서울 내 집 마련, 10억이면 될까" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-re"></span>
+              <span class="cat-label">부동산</span>
+              <span class="idx-label">06 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">토허제 6개월 더…전세 대신 서울 내 집 마련, 10억이면 될까</h3>
+          <p class="article-summary">서울 국민평형(83~86㎡) 실거래가 10억 원 이하 단지는 977곳(46.9%)으로 1년 새 173곳 줄었습니다. 노원 119곳 최다, 서초는 0곳으로 전세난 속 중저가 매수세 유입이 전망됩니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">이데일리 · 12/19 00:00</span>
+            <a class="link-btn" href="https://marketin.edaily.co.kr/News/ReadE?newsId=01088966645680160">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="re07" data-cat="re" data-search="서울 전역-경기 12곳 토허구역 6개월 연장 당초 1년 연장안에서 강남3구 하락 전환으로 6개월 연장이 선택됐습니다. 용산정비창 일대는 1년 연장, 호남권 반도체 국가산단 토허구역은 364㎢→21㎢로 축소됐습니다. 동아일보 부동산">
+        <div class="article-media">
+          <img src="images/re07-yongsan-depot.jpg" alt="서울 전역-경기 12곳 토허구역 6개월 연장" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-re"></span>
+              <span class="cat-label">부동산</span>
+              <span class="idx-label">07 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">서울 전역-경기 12곳 토허구역 6개월 연장</h3>
+          <p class="article-summary">당초 1년 연장안에서 강남3구 하락 전환으로 6개월 연장이 선택됐습니다. 용산정비창 일대는 1년 연장, 호남권 반도체 국가산단 토허구역은 364㎢→21㎢로 축소됐습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">동아일보 · 12/19 01:40</span>
+            <a class="link-btn" href="https://www.donga.com/news/Economy/article/all/20261218/135228737/2">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="re08" data-cat="re" data-search="&#x27;부동산시장 아직 불안&#x27; 판단에 정부는 토허구역 연장 카드 서울 아파트 주간 매매가가 3주 연속 약세지만 11월 누적 상승률은 +9.16%로 작년 연간(8.98%)을 웃돌았습니다. 실거주 의무에 따른 전세 공급 감소 우려도 남습니다. 연합뉴스 부동산">
+        <div class="article-media">
+          <img src="images/re08-ministry-briefing.jpg" alt="&#x27;부동산시장 아직 불안&#x27; 판단에 정부는 토허구역 연장 카드" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-re"></span>
+              <span class="cat-label">부동산</span>
+              <span class="idx-label">08 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">&#x27;부동산시장 아직 불안&#x27; 판단에 정부는 토허구역 연장 카드</h3>
+          <p class="article-summary">서울 아파트 주간 매매가가 3주 연속 약세지만 11월 누적 상승률은 +9.16%로 작년 연간(8.98%)을 웃돌았습니다. 실거주 의무에 따른 전세 공급 감소 우려도 남습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">연합뉴스 · 12/18 15:32</span>
+            <a class="link-btn" href="https://www.yna.co.kr/view/AKR20261218122000003">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="re09" data-cat="re" data-search="lh, 2030년까지 수도권에 전세임대주택 10만8천가구 공급 lh가 2030년까지 전국 19만1,000가구(수도권 10만8,000가구)의 전세임대를 공급합니다. 청년 보편형(연 5,000가구)을 신설하고 ai 계약서류 검토로 심사를 최대 2주 단축합니다. 연합뉴스 부동산">
+        <div class="article-media">
+          <img src="images/re09-lh-rental-housing.jpg" alt="LH, 2030년까지 수도권에 전세임대주택 10만8천가구 공급" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-re"></span>
+              <span class="cat-label">부동산</span>
+              <span class="idx-label">09 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">LH, 2030년까지 수도권에 전세임대주택 10만8천가구 공급</h3>
+          <p class="article-summary">LH가 2030년까지 전국 19만1,000가구(수도권 10만8,000가구)의 전세임대를 공급합니다. 청년 보편형(연 5,000가구)을 신설하고 AI 계약서류 검토로 심사를 최대 2주 단축합니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">연합뉴스 · 12/18 15:30</span>
+            <a class="link-btn" href="https://www.yna.co.kr/view/AKR20261218077400003">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="re10" data-cat="re" data-search="남한산성입구역 한신더휴 아르크엘 등 전국 3천900가구 분양 12월 넷째 주 전국 10곳에서 3,929가구가 청약에 들어갑니다. 성남 남한산성입구역 한신더휴(140가구), 평택 힐스테이트 고덕엘리스트(2,122가구), 부산 센텀 리버루체(259가구) 등이 포함됩니다. 연합뉴스 부동산">
+        <div class="article-media">
+          <img src="images/new-housing.jpg" alt="남한산성입구역 한신더휴 아르크엘 등 전국 3천900가구 분양" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-re"></span>
+              <span class="cat-label">부동산</span>
+              <span class="idx-label">10 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">남한산성입구역 한신더휴 아르크엘 등 전국 3천900가구 분양</h3>
+          <p class="article-summary">12월 넷째 주 전국 10곳에서 3,929가구가 청약에 들어갑니다. 성남 남한산성입구역 한신더휴(140가구), 평택 힐스테이트 고덕엘리스트(2,122가구), 부산 센텀 리버루체(259가구) 등이 포함됩니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">연합뉴스 · 12/19 06:01</span>
+            <a class="link-btn" href="https://www.yna.co.kr/view/AKR20261218152500003">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="re11" data-cat="re" data-search="김포 7억짜리 아파트가 41억원에 팔렸다니…경매서 고가 낙찰 사고 김포 걸포동 오스타파라곤(감정가 6억9,200만 원)이 입찰가 &#x27;0&#x27; 하나 오기재 추정으로 41억11만1,000원(낙찰가율 592.5%)에 낙찰됐습니다. 포기 시 보증금 3,390만8,000원이 몰수됩니다. 매일경제 부동산">
+        <div class="article-media">
+          <img src="images/realestate-auction.jpg" alt="김포 7억짜리 아파트가 41억원에 팔렸다니…경매서 고가 낙찰 사고" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-re"></span>
+              <span class="cat-label">부동산</span>
+              <span class="idx-label">11 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">김포 7억짜리 아파트가 41억원에 팔렸다니…경매서 고가 낙찰 사고</h3>
+          <p class="article-summary">김포 걸포동 오스타파라곤(감정가 6억9,200만 원)이 입찰가 &#x27;0&#x27; 하나 오기재 추정으로 41억11만1,000원(낙찰가율 592.5%)에 낙찰됐습니다. 포기 시 보증금 3,390만8,000원이 몰수됩니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">매일경제 · 12/18 21:16</span>
+            <a class="link-btn" href="https://www.mk.co.kr/news/realestate/12238116">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="re12" data-cat="re" data-search="대구 부동산등기 신청 2개월 연속 반등…전월비 19.3% 상승 11월 대구 집합건물 등기 신청이 1만5,146건으로 전월 대비 2,447건 늘며 두 달 연속 반등했습니다. 반면 경북은 9,608건으로 2.3% 감소해 흐름이 엇갈렸습니다. 뉴스1 부동산">
+        <div class="article-media">
+          <img src="images/re12-daegu-registry.jpg" alt="대구 부동산등기 신청 2개월 연속 반등…전월비 19.3% 상승" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-re"></span>
+              <span class="cat-label">부동산</span>
+              <span class="idx-label">12 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">대구 부동산등기 신청 2개월 연속 반등…전월비 19.3% 상승</h3>
+          <p class="article-summary">11월 대구 집합건물 등기 신청이 1만5,146건으로 전월 대비 2,447건 늘며 두 달 연속 반등했습니다. 반면 경북은 9,608건으로 2.3% 감소해 흐름이 엇갈렸습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">뉴스1 · 12/18 15:28</span>
+            <a class="link-btn" href="https://www.news1.kr/local/daegu-gyeongbuk/6391765">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="rd01" data-cat="rd" data-search="압구정3구역·목동 8·10단지 통합심의 통과…9조원대 재건축 속도 압구정3구역(최고 65층·5,229가구·현대건설 5조5,462억 원)과 목동8단지(1,847가구·대우건설)·목동10단지(4,248가구·현대건설)가 서울시 통합심의를 통과했습니다. 에너지경제 재개발·재건축">
+        <div class="article-media">
+          <img src="images/supertall-towers.jpg" alt="압구정3구역·목동 8·10단지 통합심의 통과…9조원대 재건축 속도" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-rd"></span>
+              <span class="cat-label">재개발·재건축</span>
+              <span class="idx-label">13 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">압구정3구역·목동 8·10단지 통합심의 통과…9조원대 재건축 속도</h3>
+          <p class="article-summary">압구정3구역(최고 65층·5,229가구·현대건설 5조5,462억 원)과 목동8단지(1,847가구·대우건설)·목동10단지(4,248가구·현대건설)가 서울시 통합심의를 통과했습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">에너지경제 · 12/18 17:44</span>
+            <a class="link-btn" href="https://m.ekn.kr/view.php?key=20261218022065531">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="rd02" data-cat="rd" data-search="은마 30억·잠실주공5단지 40억 깨졌다…강남 재건축 ‘흔들’ 은마 76㎡가 29억5,500만 원(최고가 대비 -22.2%), 잠실주공5단지 82㎡가 39억7,500만 원(-13.1%)에 거래됐습니다. 은마 조합원 1인당 평균 재초환 부담은 4억6,334만 원입니다. 매경economy 재개발·재건축">
+        <div class="article-media">
+          <img src="images/rd02-eunma-jamsil.jpg" alt="은마 30억·잠실주공5단지 40억 깨졌다…강남 재건축 ‘흔들’" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-rd"></span>
+              <span class="cat-label">재개발·재건축</span>
+              <span class="idx-label">14 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">은마 30억·잠실주공5단지 40억 깨졌다…강남 재건축 ‘흔들’</h3>
+          <p class="article-summary">은마 76㎡가 29억5,500만 원(최고가 대비 -22.2%), 잠실주공5단지 82㎡가 39억7,500만 원(-13.1%)에 거래됐습니다. 은마 조합원 1인당 평균 재초환 부담은 4억6,334만 원입니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">매경ECONOMY · 12/18 15:44</span>
+            <a class="link-btn" href="https://www.mk.co.kr/news/economy/12237793">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="rd03" data-cat="rd" data-search="gs건설, 20일 독산2·하안12 총회…정비사업 수주 11조 &#x27;눈앞&#x27; 20일 독산2구역(8,335억 원·2,064가구)과 하안주공12단지(1조3,781억 원·3,354가구) 시공사 선정 총회가 열립니다. 두 곳 모두 gs건설 단독 수의계약으로 누적 11조1,688억 원이 예상됩니다. 뉴스웍스 재개발·재건축">
+        <div class="article-media">
+          <img src="images/rd03-union-vote.jpg" alt="GS건설, 20일 독산2·하안12 총회…정비사업 수주 11조 &#x27;눈앞&#x27;" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-rd"></span>
+              <span class="cat-label">재개발·재건축</span>
+              <span class="idx-label">15 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">GS건설, 20일 독산2·하안12 총회…정비사업 수주 11조 &#x27;눈앞&#x27;</h3>
+          <p class="article-summary">20일 독산2구역(8,335억 원·2,064가구)과 하안주공12단지(1조3,781억 원·3,354가구) 시공사 선정 총회가 열립니다. 두 곳 모두 GS건설 단독 수의계약으로 누적 11조1,688억 원이 예상됩니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">뉴스웍스 · 12/18 15:00</span>
+            <a class="link-btn" href="https://www.newsworks.co.kr/news/articleView.html?idxno=907333">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="rd04" data-cat="rd" data-search="압구정·목동 이어 송파로…&#x27;7조&#x27; 정비사업 수주전 막 오른다 잠실 장미1·2·3차(3조4,487억 원·2월 19일 입찰 마감), 오금현대(1조7,000억 원·삼성물산 우선협상), 마천1구역(1조7,800억 원·21일 현설) 등 송파구 대규모 수주전이 본격화합니다. 데일리한국 재개발·재건축">
+        <div class="article-media">
+          <img src="images/rd04-songpa-lowrise.jpg" alt="압구정·목동 이어 송파로…&#x27;7조&#x27; 정비사업 수주전 막 오른다" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-rd"></span>
+              <span class="cat-label">재개발·재건축</span>
+              <span class="idx-label">16 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">압구정·목동 이어 송파로…&#x27;7조&#x27; 정비사업 수주전 막 오른다</h3>
+          <p class="article-summary">잠실 장미1·2·3차(3조4,487억 원·2월 19일 입찰 마감), 오금현대(1조7,000억 원·삼성물산 우선협상), 마천1구역(1조7,800억 원·21일 현설) 등 송파구 대규모 수주전이 본격화합니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">데일리한국 · 12/18 16:58</span>
+            <a class="link-btn" href="https://daily.hankooki.com/news/articleView.html?idxno=1437122">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="rd05" data-cat="rd" data-search="현대건설, 도시정비 수주 첫 15조 돌파…내년에도 핵심 사업지 공략 현대건설이 부천 중동역 동측(6,627억 원)을 수주하며 올해 도시정비 누적 15조1,081억 원(전년 대비 +43.7%)을 기록했습니다. 압구정 6개 구역 중 3곳을 확보했습니다. 한국금융신문 재개발·재건축">
+        <div class="article-media">
+          <img src="images/rd05-hyundai-model.jpg" alt="현대건설, 도시정비 수주 첫 15조 돌파…내년에도 핵심 사업지 공략" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-rd"></span>
+              <span class="cat-label">재개발·재건축</span>
+              <span class="idx-label">17 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">현대건설, 도시정비 수주 첫 15조 돌파…내년에도 핵심 사업지 공략</h3>
+          <p class="article-summary">현대건설이 부천 중동역 동측(6,627억 원)을 수주하며 올해 도시정비 누적 15조1,081억 원(전년 대비 +43.7%)을 기록했습니다. 압구정 6개 구역 중 3곳을 확보했습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">한국금융신문 · 12/18 14:26</span>
+            <a class="link-btn" href="https://www.fntimes.com/html/view.php?ud=202612181421046809048b718333_18">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="rd06" data-cat="rd" data-search="dl이앤씨, 부천 중동역서측 7595억원 수주…도시정비 역대 최대 실적 lh 중동역서측 도심공공주택복합사업(상동 329-8 일대 1,906가구) 우선협상대상자로 지정되며 올해 도시정비 누적 4조9,909억 원으로 창사 이래 최대 실적을 냈습니다. 머니투데이 재개발·재건축">
+        <div class="article-media">
+          <img src="images/rd06-bucheon-jungdong.jpg" alt="DL이앤씨, 부천 중동역서측 7595억원 수주…도시정비 역대 최대 실적" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-rd"></span>
+              <span class="cat-label">재개발·재건축</span>
+              <span class="idx-label">18 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">DL이앤씨, 부천 중동역서측 7595억원 수주…도시정비 역대 최대 실적</h3>
+          <p class="article-summary">LH 중동역서측 도심공공주택복합사업(상동 329-8 일대 1,906가구) 우선협상대상자로 지정되며 올해 도시정비 누적 4조9,909억 원으로 창사 이래 최대 실적을 냈습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">머니투데이 · 12/18 13:34</span>
+            <a class="link-btn" href="https://www.mt.co.kr/estate/2026/12/18/2026121810135197402">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="rd07" data-cat="rd" data-search="고양시, 백송마을 특별정비구역 지정 고시 일산 백송마을 1·2·3·5단지가 고양시 최초의 노후계획도시 특별정비구역으로 지정됐습니다. 기존 2,732세대를 최고 49층, 3,675세대로 재건축할 계획입니다. 연합뉴스 재개발·재건축">
+        <div class="article-media">
+          <img src="images/rd07-ilsan-baeksong.jpg" alt="고양시, 백송마을 특별정비구역 지정 고시" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-rd"></span>
+              <span class="cat-label">재개발·재건축</span>
+              <span class="idx-label">19 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">고양시, 백송마을 특별정비구역 지정 고시</h3>
+          <p class="article-summary">일산 백송마을 1·2·3·5단지가 고양시 최초의 노후계획도시 특별정비구역으로 지정됐습니다. 기존 2,732세대를 최고 49층, 3,675세대로 재건축할 계획입니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">연합뉴스 · 12/18 16:12</span>
+            <a class="link-btn" href="https://www.yna.co.kr/view/AKR20261218133600060">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="rd08" data-cat="rd" data-search="11년 만에 첫 삽…방배13구역, 3중 악재 딛고 착공 승인 서초구가 18일 오후 방배13구역 재건축 착공을 승인했습니다. gs건설과 1조2,088억 원 본계약 체결 이틀 만이며, 지하 6층~지상 22층 32개 동 2,228가구 규모입니다. 도시팩트 재개발·재건축">
+        <div class="article-media">
+          <img src="images/redev-construction.jpg" alt="11년 만에 첫 삽…방배13구역, 3중 악재 딛고 착공 승인" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-rd"></span>
+              <span class="cat-label">재개발·재건축</span>
+              <span class="idx-label">20 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">11년 만에 첫 삽…방배13구역, 3중 악재 딛고 착공 승인</h3>
+          <p class="article-summary">서초구가 18일 오후 방배13구역 재건축 착공을 승인했습니다. GS건설과 1조2,088억 원 본계약 체결 이틀 만이며, 지하 6층~지상 22층 32개 동 2,228가구 규모입니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">도시팩트 · 12/18 20:37</span>
+            <a class="link-btn" href="https://cityfact.co.kr/news/351">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="rd09" data-cat="rd" data-search="노량진4구역 착공 준비 끝…조합장 연봉 2억 총회 결과 &#x27;촉각&#x27; 동작구가 18일 착공신고필증을 교부해 내년 1월 1일 착공을 목표로 합니다. 19일 총회에서 공사비 4,340억 원(3.3㎡당 910만 원) 변경 의결이 진행됩니다. mtn 재개발·재건축">
+        <div class="article-media">
+          <img src="images/rd09-noryangjin-site.jpg" alt="노량진4구역 착공 준비 끝…조합장 연봉 2억 총회 결과 &#x27;촉각&#x27;" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-rd"></span>
+              <span class="cat-label">재개발·재건축</span>
+              <span class="idx-label">21 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">노량진4구역 착공 준비 끝…조합장 연봉 2억 총회 결과 &#x27;촉각&#x27;</h3>
+          <p class="article-summary">동작구가 18일 착공신고필증을 교부해 내년 1월 1일 착공을 목표로 합니다. 19일 총회에서 공사비 4,340억 원(3.3㎡당 910만 원) 변경 의결이 진행됩니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">MTN · 12/19 07:00</span>
+            <a class="link-btn" href="https://news.mtn.co.kr/article/2026121817343731936">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="rd10" data-cat="rd" data-search="서울 송파구, 마천4구역 착공 앞당겼다 송파구가 16일 마천4구역 재개발(지하 4층~지상 33층, 10개 동, 1,254가구, 시공사 현대건설) 착공신고를 처리해 당초 내년 상반기 예정이던 착공을 연내로 앞당겼습니다. 뉴스미터 재개발·재건축">
+        <div class="article-media">
+          <img src="images/rd10-macheon-site.jpg" alt="서울 송파구, 마천4구역 착공 앞당겼다" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-rd"></span>
+              <span class="cat-label">재개발·재건축</span>
+              <span class="idx-label">22 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">서울 송파구, 마천4구역 착공 앞당겼다</h3>
+          <p class="article-summary">송파구가 16일 마천4구역 재개발(지하 4층~지상 33층, 10개 동, 1,254가구, 시공사 현대건설) 착공신고를 처리해 당초 내년 상반기 예정이던 착공을 연내로 앞당겼습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">뉴스미터 · 12/18 15:20</span>
+            <a class="link-btn" href="https://newsmeter.co.kr/article/1005401">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="rd11" data-cat="rd" data-search="부산시민공원 인근 재개발구역서 또 오염토…정밀조사 명령 부산진구 a재개발구역에서 카드뮴·비소·납 등 7개 항목이 기준을 초과했습니다. 오염 면적 7만3,660㎡, 약 17만 톤 규모로 내년 1월 정화업체 선정이 예정돼 있습니다. 연합뉴스 재개발·재건축">
+        <div class="article-media">
+          <img src="images/soil-remediation.jpg" alt="부산시민공원 인근 재개발구역서 또 오염토…정밀조사 명령" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-rd"></span>
+              <span class="cat-label">재개발·재건축</span>
+              <span class="idx-label">23 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">부산시민공원 인근 재개발구역서 또 오염토…정밀조사 명령</h3>
+          <p class="article-summary">부산진구 A재개발구역에서 카드뮴·비소·납 등 7개 항목이 기준을 초과했습니다. 오염 면적 7만3,660㎡, 약 17만 톤 규모로 내년 1월 정화업체 선정이 예정돼 있습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">연합뉴스 · 12/19 07:44</span>
+            <a class="link-btn" href="https://www.yna.co.kr/view/AKR20261218123100051">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv01" data-cat="cv" data-search="kcc건설, 함양울산도 지선 2공구 수주 유력…코오롱글로벌 제쳐 한국도로공사 설계평가에서 kcc건설 컨소시엄이 95.88점으로 앞섰습니다. 울주 두동면~범서읍 6.24㎞, 3,900억 원 규모 실시설계 기술제안 공사입니다. mtn 토목·건설">
+        <div class="article-media">
+          <img src="images/highway-tunnel.jpg" alt="KCC건설, 함양울산도 지선 2공구 수주 유력…코오롱글로벌 제쳐" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">24 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">KCC건설, 함양울산도 지선 2공구 수주 유력…코오롱글로벌 제쳐</h3>
+          <p class="article-summary">한국도로공사 설계평가에서 KCC건설 컨소시엄이 95.88점으로 앞섰습니다. 울주 두동면~범서읍 6.24㎞, 3,900억 원 규모 실시설계 기술제안 공사입니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">MTN · 12/18 13:29</span>
+            <a class="link-btn" href="https://news.mtn.co.kr/article/2026121813290246009">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv02" data-cat="cv" data-search="위례~과천선·충청권 급행철도 민투심 통과…6개 사업 10.9조 규모 위례~과천 광역철도(3조4,175억 원)와 ctx(5조1,157억 원) 민자사업 지정, 오산~용인 고속도로(1조2,144억 원) 실시협약 등 6개 사업 10.9조 원이 의결됐습니다. 이투데이 토목·건설">
+        <div class="article-media">
+          <img src="images/cv02-commuter-rail.jpg" alt="위례~과천선·충청권 급행철도 민투심 통과…6개 사업 10.9조 규모" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">25 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">위례~과천선·충청권 급행철도 민투심 통과…6개 사업 10.9조 규모</h3>
+          <p class="article-summary">위례~과천 광역철도(3조4,175억 원)와 CTX(5조1,157억 원) 민자사업 지정, 오산~용인 고속도로(1조2,144억 원) 실시협약 등 6개 사업 10.9조 원이 의결됐습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">이투데이 · 12/18 17:00</span>
+            <a class="link-btn" href="https://www.etoday.co.kr/news/view/2662849">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv03" data-cat="cv" data-search="현대로템 5541억 고속철 수주…코레일 신규노선 투입 코레일과 emu-260(108칸) 5,541억 원 납품 계약을 체결했습니다. 2031년 10월까지 수서발 강릉~제진, 수서~광주, 경전선 등 신규 노선에 투입됩니다. 파이낸셜뉴스 토목·건설">
+        <div class="article-media">
+          <img src="images/high-speed-rail.jpg" alt="현대로템 5541억 고속철 수주…코레일 신규노선 투입" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">26 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">현대로템 5541억 고속철 수주…코레일 신규노선 투입</h3>
+          <p class="article-summary">코레일과 EMU-260(108칸) 5,541억 원 납품 계약을 체결했습니다. 2031년 10월까지 수서발 강릉~제진, 수서~광주, 경전선 등 신규 노선에 투입됩니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">파이낸셜뉴스 · 12/18 17:03</span>
+            <a class="link-btn" href="https://www.fnnews.com/news/202612181658122960">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv04" data-cat="cv" data-search="특수건설, 559억 정수센터 취수원 공사 수주…매출 37.5% 서울아리수본부 광암정수센터 취수원 안정화 공사(2공구, 강동구 고덕동~하남시 광암동, 2031년 7월까지)를 559억 원에 수주했습니다. 뉴에라 데일리 토목·건설">
+        <div class="article-media">
+          <img src="images/water-treatment.jpg" alt="특수건설, 559억 정수센터 취수원 공사 수주…매출 37.5%" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">27 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">특수건설, 559억 정수센터 취수원 공사 수주…매출 37.5%</h3>
+          <p class="article-summary">서울아리수본부 광암정수센터 취수원 안정화 공사(2공구, 강동구 고덕동~하남시 광암동, 2031년 7월까지)를 559억 원에 수주했습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">뉴에라 데일리 · 12/18 13:15</span>
+            <a class="link-btn" href="https://newerakorea.com/news/2026/12/026150-20261218900321">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv05" data-cat="cv" data-search="삼성물산, 싱가포르서 1.9조원 규모 가스복합화력발전 수주 세노코 에너지 발주 1gw급 ccpp 건설공사(1조8,770억 원)를 epc 단독 수주(당국 승인 조건부)했습니다. 대한경제 토목·건설">
+        <div class="article-media">
+          <img src="images/lng-power-plant.jpg" alt="삼성물산, 싱가포르서 1.9조원 규모 가스복합화력발전 수주" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">28 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">삼성물산, 싱가포르서 1.9조원 규모 가스복합화력발전 수주</h3>
+          <p class="article-summary">세노코 에너지 발주 1GW급 CCPP 건설공사(1조8,770억 원)를 EPC 단독 수주(당국 승인 조건부)했습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">대한경제 · 12/18 15:17</span>
+            <a class="link-btn" href="https://www.cnews.co.kr/m_home/view.jsp?idxno=202612181516264310974">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv06" data-cat="cv" data-search="대우건설, 3.2조 규모 &#x27;파푸아 lng 프로젝트&#x27; 건설계약 체결 엑슨모빌과 파푸아뉴기니 lng 중앙가스처리시설(cpf) 및 부대설비 epscc 계약(3조2,169억 원)을 체결했습니다. 뉴스1 토목·건설">
+        <div class="article-media">
+          <img src="images/cv06-papua-lng.jpg" alt="대우건설, 3.2조 규모 &#x27;파푸아 LNG 프로젝트&#x27; 건설계약 체결" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">29 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">대우건설, 3.2조 규모 &#x27;파푸아 LNG 프로젝트&#x27; 건설계약 체결</h3>
+          <p class="article-summary">엑슨모빌과 파푸아뉴기니 LNG 중앙가스처리시설(CPF) 및 부대설비 EPSCC 계약(3조2,169억 원)을 체결했습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">뉴스1 · 12/18 13:26</span>
+            <a class="link-btn" href="https://www.news1.kr/realestate/general/6391483">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv07" data-cat="cv" data-search="도공, 고속도로 교량 48곳 인상공법 선정 제107차 특정공법 심의에서 교량 48곳 내진보강 설계용 인상공법으로 csls·qra·smart 3개 공법을 채택했고 관설 하이패스ic 옹벽엔 nara공법을 선정했습니다. 토목신문 토목·건설">
+        <div class="article-media">
+          <img src="images/bridge-viaduct.jpg" alt="도공, 고속도로 교량 48곳 인상공법 선정" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">30 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">도공, 고속도로 교량 48곳 인상공법 선정</h3>
+          <p class="article-summary">제107차 특정공법 심의에서 교량 48곳 내진보강 설계용 인상공법으로 CSLS·QRA·SMART 3개 공법을 채택했고 관설 하이패스IC 옹벽엔 NARA공법을 선정했습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">토목신문 · 12/18 16:44</span>
+            <a class="link-btn" href="https://www.cenews.co.kr/news/articleView.html?idxno=30040">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv08" data-cat="cv" data-search="지반침하 762건, 위험도평가 등록 2건 2021~2025년 지반침하 사고는 762건인 반면 2018년 제도 시행 후 지하안전정보시스템 등록 위험도평가 대행실적은 2건에 그쳐 예산 발주가 과제로 떠올랐습니다. 토목신문 토목·건설">
+        <div class="article-media">
+          <img src="images/ground-engineering.jpg" alt="지반침하 762건, 위험도평가 등록 2건" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">31 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">지반침하 762건, 위험도평가 등록 2건</h3>
+          <p class="article-summary">2021~2025년 지반침하 사고는 762건인 반면 2018년 제도 시행 후 지하안전정보시스템 등록 위험도평가 대행실적은 2건에 그쳐 예산 발주가 과제로 떠올랐습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">토목신문 · 12/18 11:47</span>
+            <a class="link-btn" href="https://www.cenews.co.kr/news/articleView.html?idxno=30039">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv09" data-cat="cv" data-search="지앤지테크놀러지, 관수8지구 흙막이 케이싱에 지열공 뚫는다 종로 관수8지구 도시정비사업에 지표 50m까지 cip 케이싱 내 지열공 천공 반밀폐형 지오썸하이브리드 공법 적용에 착수했습니다. 토목신문 토목·건설">
+        <div class="article-media">
+          <img src="images/cv09-geothermal-rig.jpg" alt="지앤지테크놀러지, 관수8지구 흙막이 케이싱에 지열공 뚫는다" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">32 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">지앤지테크놀러지, 관수8지구 흙막이 케이싱에 지열공 뚫는다</h3>
+          <p class="article-summary">종로 관수8지구 도시정비사업에 지표 50m까지 CIP 케이싱 내 지열공 천공 반밀폐형 지오썸하이브리드 공법 적용에 착수했습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">토목신문 · 12/18 17:23</span>
+            <a class="link-btn" href="https://www.cenews.co.kr/news/articleView.html?idxno=30041">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv10" data-cat="cv" data-search="경남도, 지역건설산업발전위원회 개최…건설경기 침체 대응 강화 11월 말까지 건설현장 66곳에 지역업체 310개사를 추천했고, 10월 말 기준 하도급 수주는 40건·1,012억 원을 기록했습니다. 국토일보 토목·건설">
+        <div class="article-media">
+          <img src="images/cv10-gyeongnam-committee.jpg" alt="경남도, 지역건설산업발전위원회 개최…건설경기 침체 대응 강화" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">33 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">경남도, 지역건설산업발전위원회 개최…건설경기 침체 대응 강화</h3>
+          <p class="article-summary">11월 말까지 건설현장 66곳에 지역업체 310개사를 추천했고, 10월 말 기준 하도급 수주는 40건·1,012억 원을 기록했습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">국토일보 · 12/18 20:50</span>
+            <a class="link-btn" href="https://www.ikld.kr/news/articleView.html?idxno=346192">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv11" data-cat="cv" data-search="부산해수청, 11개사와 항만운영협약…비상시 물류 기능 유지 예선·하역·줄잡이·화물고정 4개 업종 11개사와 제5차 항만운영협약(2027~2029년, 3년)을 추진합니다. 국토일보 토목·건설">
+        <div class="article-media">
+          <img src="images/port-harbor.jpg" alt="부산해수청, 11개사와 항만운영협약…비상시 물류 기능 유지" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">34 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">부산해수청, 11개사와 항만운영협약…비상시 물류 기능 유지</h3>
+          <p class="article-summary">예선·하역·줄잡이·화물고정 4개 업종 11개사와 제5차 항만운영협약(2027~2029년, 3년)을 추진합니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">국토일보 · 12/18 20:50</span>
+            <a class="link-btn" href="https://www.ikld.kr/news/articleView.html?idxno=346190">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv12" data-cat="cv" data-search="국가철도공단, 부산역 승강장 지반침하 재발 방지 총력 배수시스템 개선 설계 후 내년 하반기 공사에 착수하고, 2028년부터 승강장 구조 보강공사와 자동화 계측 모니터링을 진행합니다. 국토일보 토목·건설">
+        <div class="article-media">
+          <img src="images/cv12-busan-station.jpg" alt="국가철도공단, 부산역 승강장 지반침하 재발 방지 총력" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">35 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">국가철도공단, 부산역 승강장 지반침하 재발 방지 총력</h3>
+          <p class="article-summary">배수시스템 개선 설계 후 내년 하반기 공사에 착수하고, 2028년부터 승강장 구조 보강공사와 자동화 계측 모니터링을 진행합니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">국토일보 · 12/18 18:19</span>
+            <a class="link-btn" href="https://www.ikld.kr/news/articleView.html?idxno=346196">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv13" data-cat="cv" data-search="현대차그룹 새만금 투자 본격화…ai 데이터센터 내년 3월 착공 추진 새만금 국가산단에 ai 데이터센터(코로케이션 포함 약 10조 원 전망)와 태양광 200mw(3,442억 원)를 내년 3월 착공 목표로 추진합니다. 국토일보 토목·건설">
+        <div class="article-media">
+          <img src="images/data-center-solar.jpg" alt="현대차그룹 새만금 투자 본격화…AI 데이터센터 내년 3월 착공 추진" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">36 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">현대차그룹 새만금 투자 본격화…AI 데이터센터 내년 3월 착공 추진</h3>
+          <p class="article-summary">새만금 국가산단에 AI 데이터센터(코로케이션 포함 약 10조 원 전망)와 태양광 200MW(3,442억 원)를 내년 3월 착공 목표로 추진합니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">국토일보 · 12/18 18:05</span>
+            <a class="link-btn" href="https://www.ikld.kr/news/articleView.html?idxno=346191">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv14" data-cat="cv" data-search="정의경 국토부 2차관, &#x27;수도권 동부권 입주 시기 맞춰 교통망 확충&#x27; 남양주왕숙에서 gtx-b(2031년 목표), 9호선 4단계(2028년), 팔당대교~와부 국도45호선(내년 3월 준공) 등 8개 광역교통 사업을 점검했습니다. 국토일보 토목·건설">
+        <div class="article-media">
+          <img src="images/cv14-namyangju-corridor.jpg" alt="정의경 국토부 2차관, &#x27;수도권 동부권 입주 시기 맞춰 교통망 확충&#x27;" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">37 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">정의경 국토부 2차관, &#x27;수도권 동부권 입주 시기 맞춰 교통망 확충&#x27;</h3>
+          <p class="article-summary">남양주왕숙에서 GTX-B(2031년 목표), 9호선 4단계(2028년), 팔당대교~와부 국도45호선(내년 3월 준공) 등 8개 광역교통 사업을 점검했습니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">국토일보 · 12/18 17:49</span>
+            <a class="link-btn" href="https://www.ikld.kr/news/articleView.html?idxno=346188">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv15" data-cat="cv" data-search="조달청, 한주간 19건에 1051억 공사 입찰 집행 21~24일 천안 용곡정수장 등 19건(1,051억 원)의 시설공사 입찰을 집행합니다. 모두 지역제한·지역의무 공동도급 대상입니다. 대한전문건설신문 토목·건설">
+        <div class="article-media">
+          <img src="images/cv15-cheonan-water-plant.jpg" alt="조달청, 한주간 19건에 1051억 공사 입찰 집행" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">38 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">조달청, 한주간 19건에 1051억 공사 입찰 집행</h3>
+          <p class="article-summary">21~24일 천안 용곡정수장 등 19건(1,051억 원)의 시설공사 입찰을 집행합니다. 모두 지역제한·지역의무 공동도급 대상입니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">대한전문건설신문 · 12/18 10:51</span>
+            <a class="link-btn" href="https://www.koscaj.com/news/articleView.html?idxno=328100">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv16" data-cat="cv" data-search="조달청, 내달 4일부터 ‘건설 물가변동 예보 서비스’ 도입 공공시설공사 계약 시 물가변동에 따른 계약금액 조정 시점을 이메일·모바일 푸시로 미리 안내하는 서비스를 7개 공종에 시행합니다. 대한전문건설신문 토목·건설">
+        <div class="article-media">
+          <img src="images/cv16-price-alert-phone.jpg" alt="조달청, 내달 4일부터 ‘건설 물가변동 예보 서비스’ 도입" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">39 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">조달청, 내달 4일부터 ‘건설 물가변동 예보 서비스’ 도입</h3>
+          <p class="article-summary">공공시설공사 계약 시 물가변동에 따른 계약금액 조정 시점을 이메일·모바일 푸시로 미리 안내하는 서비스를 7개 공종에 시행합니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">대한전문건설신문 · 12/18 10:51</span>
+            <a class="link-btn" href="https://www.koscaj.com/news/articleView.html?idxno=328096">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="article-card" data-id="cv17" data-cat="cv" data-search="건설현장 전자카드 단말기 미설치 1058곳…내년부터 과태료 11월 기준 설치 의무 2만8,694곳 중 1,058곳(3.7%)이 미설치 상태(설치율 96.3%)이며, 내년부터 위반 시 최대 300만 원 과태료가 부과됩니다. 대한전문건설신문 토목·건설">
+        <div class="article-media">
+          <img src="images/smart-safety-site.jpg" alt="건설현장 전자카드 단말기 미설치 1058곳…내년부터 과태료" loading="lazy">
+        </div>
+        <div class="article-body">
+          <div class="article-top">
+            <div class="article-meta-left">
+              <span class="cat-dot cat-cv"></span>
+              <span class="cat-label">토목·건설</span>
+              <span class="idx-label">40 / 40</span>
+            </div>
+          </div>
+          <h3 class="article-title">건설현장 전자카드 단말기 미설치 1058곳…내년부터 과태료</h3>
+          <p class="article-summary">11월 기준 설치 의무 2만8,694곳 중 1,058곳(3.7%)이 미설치 상태(설치율 96.3%)이며, 내년부터 위반 시 최대 300만 원 과태료가 부과됩니다.</p>
+          <div class="article-bottom">
+            <span class="press-time">대한전문건설신문 · 12/18 10:52</span>
+            <a class="link-btn" href="https://www.koscaj.com/news/articleView.html?idxno=328093">
+              원문 보기
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="koda-card show" aria-label="KODA 일일동향보고">
+    <div class="koda-head">
+      <h2 class="koda-title">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-mail"></use></svg>
+        KODA 일일동향보고
+      </h2>
+      <span class="state-tag wait">주말 미도착</span>
+    </div>
+    <p class="status-desc">토요일이라 오늘자 메일은 도착하지 않았습니다. 최신 수신분은 12월 18일(금) 오전 6시 발송본입니다.</p>
+  </section>
+  </section>
+  <!-- BRIEF_ARCHIVE_END -->
 
 </div>
 
@@ -2342,7 +3394,7 @@ if (copyLinkBtn) {
 }
 </script>
 <script id="b2techStats">
-/* 조회수 집계 — 총 조회수(pv-total) · 오늘 조회수(pv-YYYY-MM-DD) · 방문자(UV) · 기사별 클릭 수. HTTPS 웹에서 열렸을 때만 동작 */
+/* 조회수 집계 — 누적 조회수(pv-total) · 오늘 조회수(pv-YYYY-MM-DD) · 방문자(UV) · 기사별 클릭 수. HTTPS 웹에서 열렸을 때만 동작 */
 (function () {
   try {
     if (!window.location || !String(window.location.protocol || "").startsWith("http")) return;
@@ -2378,7 +3430,7 @@ if (copyLinkBtn) {
       } catch (_) {}
     }
     var today = kstDate();
-    /* 총 조회수 — 모든 날짜를 합산한 누적 페이지뷰(pv-total) */
+    /* 누적 조회수 — 모든 날짜를 합산한 페이지뷰(pv-total) */
     hitCounter("pv-total", function (data) {
       if (typeof data.value === "number") showViews("total", data.value);
     });
@@ -2400,7 +3452,7 @@ if (copyLinkBtn) {
         var t = e.target;
         var a = t && t.closest ? t.closest("a.link-btn") : null;
         if (!a) return;
-        var card = a.closest ? a.closest(".article-card") : null;
+        var card = a.closest ? a.closest("#articlesGrid .article-card") : null;
         if (!card) return;
         var id = card.getAttribute("data-id");
         if (!id) return;
@@ -2517,17 +3569,20 @@ if (copyLinkBtn) {
           <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"></circle><circle cx="12" cy="12" r="1.9"></circle><circle cx="12" cy="19" r="1.9"></circle></svg></span>
           <div class="install-simple-body">
             <span class="install-simple-num">1단계</span>
-            <div class="install-simple-title">오른쪽 위(또는 아래) <b>⋮</b> 메뉴 누르기</div>
-            <p class="install-simple-desc">카카오톡 안에서 열었다면 먼저 바깥 브라우저로 나가야 해요.</p>
+            <div class="install-simple-title">오른쪽 아래 <b>⋮</b> 메뉴 누르기</div>
+            <p class="install-simple-desc">카카오톡 화면 맨 아래 오른쪽의 점 세 개(<b>⋮</b>)를 누르면 아래 그림처럼 메뉴가 열립니다. (기기에 따라 오른쪽 위에 있을 수 있어요.)</p>
           </div>
         </li>
-        <li class="install-simple-step">
+        <li class="install-simple-step has-shot">
           <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></span>
           <div class="install-simple-body">
             <span class="install-simple-num">2단계</span>
             <div class="install-simple-title"><b>「다른 브라우저로 열기」</b> 누르기</div>
-            <p class="install-simple-desc">메뉴에서 <b>다른 브라우저로 열기</b>를 고르세요.</p>
+            <p class="install-simple-desc">열린 메뉴에서 빨간 체크 표시된 <b>다른 브라우저로 열기</b>를 누르세요.</p>
           </div>
+          <figure class="install-shot">
+            <img src="assets/install-guide/kakao-open-browser.webp" alt="카카오톡에서 오른쪽 아래 ⋮ 메뉴를 눌러 「다른 브라우저로 열기」를 고르는 실제 화면" width="560" height="1088" loading="lazy" decoding="async">
+          </figure>
         </li>
         <li class="install-simple-step">
           <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse></svg></span>
@@ -2691,6 +3746,233 @@ if (copyLinkBtn) {
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeModal();
   });
+})();
+</script>
+<script>
+/* ───────────── 지난호 보기 (날짜별 아카이브 · 인라인 전환 + 웹 아카이브 페이지) ───────────── */
+(function () {
+  var btn = document.getElementById("archiveBtn");
+  var btnLabel = document.getElementById("archiveBtnLabel");
+  var panel = document.getElementById("archivePanel");
+  var list = document.getElementById("archiveList");
+  var empty = document.getElementById("archiveEmpty");
+  var caption = document.getElementById("archiveCaption");
+  var backBtn = document.getElementById("archiveBackBtn");
+  var webLink = document.getElementById("archiveWebLink");
+  if (!btn || !panel || !list) return;
+
+  var todayGrid = document.getElementById("articlesGrid");
+  var todayKoda = document.getElementById("kodaSection");
+  var heroDate = document.querySelector(".hero-date");
+  var heroTotal = document.querySelector(".hero-total");
+  var heroStatVals = document.querySelectorAll(".hero-stats .stat-val");
+  var liveViews = document.getElementById("liveViews");
+
+  function numOf(el) {
+    if (!el) return "0";
+    var m = /\d[\d,]*/.exec(String(el.textContent || ""));
+    return m ? m[0].replace(/,/g, "") : "0";
+  }
+
+  var today = {
+    dateText: heroDate ? heroDate.textContent : "",
+    totalNum: numOf(heroTotal),
+    statsNums: Array.prototype.map.call(heroStatVals, function (el) { return numOf(el); }),
+    title: document.title
+  };
+
+  var issues = Array.prototype.slice.call(document.querySelectorAll("section.archive-issue")).map(function (sec) {
+    return {
+      el: sec,
+      date: sec.getAttribute("data-issue") || "",
+      label: sec.getAttribute("data-label") || sec.getAttribute("data-issue") || "",
+      dateText: sec.getAttribute("data-date") || sec.getAttribute("data-label") || "",
+      total: sec.getAttribute("data-total") || "0",
+      stats: [
+        sec.getAttribute("data-re") || "0",
+        sec.getAttribute("data-rd") || "0",
+        sec.getAttribute("data-cv") || "0",
+        sec.getAttribute("data-koda") || "0"
+      ]
+    };
+  }).filter(function (x) { return x.date; });
+  issues.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+
+  var activeIssue = null;
+  var remoteItems = [];
+  var remoteLoaded = false;
+  var isWeb = (function () {
+    var p = String((window.location && window.location.protocol) || "");
+    return p === "http:" || p === "https:";
+  })();
+
+  function dateShort(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
+    return m ? m[1] + "." + m[2] + "." + m[3] : String(dateStr || "");
+  }
+
+  function getIssue(date) {
+    for (var i = 0; i < issues.length; i++) if (issues[i].date === date) return issues[i];
+    return null;
+  }
+
+  function setOpen(open) {
+    if (open) {
+      panel.removeAttribute("hidden");
+      panel.classList.add("show");
+    } else {
+      panel.setAttribute("hidden", "");
+      panel.classList.remove("show");
+    }
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.classList.toggle("open", open);
+    if (btnLabel) btnLabel.textContent = open ? "지난호 닫기 ▴" : "지난호 보기 ▾";
+    if (open) buildArchiveList();
+  }
+
+  function makeIssueItem(meta) {
+    var li = document.createElement("li");
+    li.className = "archive-item";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "archive-link" + (activeIssue === meta.date ? " active" : "");
+    b.setAttribute("data-open-issue", meta.date);
+    b.setAttribute("aria-pressed", activeIssue === meta.date ? "true" : "false");
+    var left = document.createElement("span");
+    var main = document.createElement("span");
+    main.className = "archive-link-main";
+    var mm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(meta.date);
+    main.textContent = (mm ? Number(mm[2]) + "월 " + Number(mm[3]) + "일" : meta.date) + " 비투텍 아침 브리핑";
+    var sub = document.createElement("span");
+    sub.className = "archive-link-sub";
+    sub.textContent = meta.label + " 지난호";
+    left.appendChild(main);
+    left.appendChild(sub);
+    b.appendChild(left);
+    if (meta.total) {
+      var cnt = document.createElement("span");
+      cnt.className = "archive-link-count";
+      cnt.textContent = meta.total + "건";
+      b.appendChild(cnt);
+    }
+    li.appendChild(b);
+    return li;
+  }
+
+  function makeRemoteItem(it) {
+    var li = document.createElement("li");
+    li.className = "archive-item";
+    var a = document.createElement("a");
+    a.className = "archive-link";
+    a.href = String(it.file);
+    var left = document.createElement("span");
+    var main = document.createElement("span");
+    main.className = "archive-link-main";
+    main.textContent = dateShort(it.date) + " 비투텍 아침 브리핑";
+    var sub = document.createElement("span");
+    sub.className = "archive-link-sub";
+    sub.textContent = (it.label ? it.label + " " : "") + "별도 아카이브 페이지";
+    left.appendChild(main);
+    left.appendChild(sub);
+    a.appendChild(left);
+    if (typeof it.count === "number" && it.count > 0) {
+      var cnt = document.createElement("span");
+      cnt.className = "archive-link-count";
+      cnt.textContent = it.count + "건";
+      a.appendChild(cnt);
+    }
+    li.appendChild(a);
+    return li;
+  }
+
+  function buildArchiveList() {
+    list.innerHTML = "";
+    var embedded = {};
+    issues.forEach(function (it) { embedded[it.date] = true; });
+    var remoteOnly = remoteItems.filter(function (it) { return it && it.date && it.file && !embedded[it.date]; });
+    remoteOnly.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    if (!issues.length && !remoteOnly.length) {
+      if (empty) {
+        empty.textContent = "아직 저장된 지난호가 없습니다. 내일부터 이곳에 쌓입니다.";
+        empty.style.display = "block";
+      }
+      return;
+    }
+    if (empty) empty.style.display = "none";
+    issues.forEach(function (it) { list.appendChild(makeIssueItem(it)); });
+    remoteOnly.forEach(function (it) { list.appendChild(makeRemoteItem(it)); });
+  }
+
+  function syncWebLink() {
+    if (!webLink) return;
+    if (isWeb && remoteLoaded && activeIssue) {
+      webLink.hidden = false;
+      webLink.innerHTML = '<a href="archive/' + activeIssue + '.html">이 지난호를 별도 아카이브 페이지로 열기 →</a>';
+    } else {
+      webLink.hidden = true;
+      webLink.innerHTML = "";
+    }
+  }
+
+  function applyIssueView() {
+    var meta = activeIssue ? getIssue(activeIssue) : null;
+    var inToday = !activeIssue;
+    if (todayGrid) todayGrid.style.display = inToday ? "" : "none";
+    if (todayKoda) todayKoda.style.display = inToday ? "" : "none";
+    issues.forEach(function (it) { it.el.hidden = it.date !== activeIssue; });
+    if (heroDate) heroDate.textContent = inToday ? today.dateText : (meta ? meta.dateText : today.dateText);
+    if (heroTotal) {
+      var totalNum = inToday ? today.totalNum : (meta ? meta.total : today.totalNum);
+      heroTotal.innerHTML = totalNum + "<span>건</span>";
+    }
+    for (var i = 0; i < heroStatVals.length && i < 4; i++) {
+      var v = inToday ? today.statsNums[i] : (meta ? meta.stats[i] : today.statsNums[i]);
+      heroStatVals[i].innerHTML = v + '<span class="unit">건</span>';
+    }
+    if (liveViews) liveViews.style.display = inToday ? "" : "none";
+    if (caption) caption.textContent = inToday ? "오늘의 주요 기사" : ("지난호 · " + (meta ? meta.label : activeIssue));
+    if (backBtn) backBtn.hidden = inToday;
+    document.title = inToday ? today.title : ("비투텍 아침 브리핑 · " + dateShort(activeIssue));
+    syncWebLink();
+  }
+
+  function switchIssue(date) {
+    activeIssue = date || null;
+    applyIssueView();
+    buildArchiveList();
+    setOpen(false);
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { window.scrollTo(0, 0); }
+  }
+
+  function mergeRemoteDates() {
+    if (!isWeb || typeof window.fetch !== "function") return;
+    window.fetch("archive/dates.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data)) return;
+        remoteItems = data.filter(function (it) { return it && it.date && it.file; });
+        remoteLoaded = true;
+        if (!panel.hasAttribute("hidden")) buildArchiveList();
+        syncWebLink();
+      })
+      .catch(function () {});
+  }
+
+  btn.addEventListener("click", function () {
+    setOpen(panel.hasAttribute("hidden"));
+  });
+  list.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-open-issue]") : null;
+    if (!b) return;
+    switchIssue(b.getAttribute("data-open-issue"));
+  });
+  if (backBtn) backBtn.addEventListener("click", function () { switchIssue(null); });
+
+  applyIssueView();
+  mergeRemoteDates();
 })();
 </script>
 <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
