@@ -349,6 +349,40 @@ body {
   opacity: .72;
 }
 
+.hero-guide-mini {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .18);
+  background: rgb(255 255 255 / .06);
+  color: rgb(255 255 255 / .84);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-guide-mini::after {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
+}
+
+.hero-guide-mini:active {
+  transform: scale(.96);
+  background: rgb(255 255 255 / .14);
+}
+
 @media (max-width: 520px) {
   .hero-stats-wrap {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1751,7 +1785,6 @@ body[data-b2tech-archive] .new-badge { display: none !important; }
         <img src="b2tech-logo.png" alt="주식회사 비투텍">
       </a>
       <div class="hero-cover-actions">
-        <button id="guideBtn" class="share-copy-btn" type="button" aria-label="사용 안내">📖 사용 안내</button>
         <button id="installAppBtn" class="share-copy-btn" type="button" aria-label="앱 설치 안내">📲 설치 안내</button>
         <button id="copyLinkBtn" class="share-copy-btn" type="button" aria-label="뉴스 공유 (브리핑 주소 복사)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -1801,6 +1834,7 @@ body[data-b2tech-archive] .new-badge { display: none !important; }
             스마트 송장 블로그
             <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
           </a>
+          <button id="guideBtn" class="hero-guide-mini" type="button" aria-label="사용 안내">📖 사용 안내</button>
         </div>
       </div>
     </div>
