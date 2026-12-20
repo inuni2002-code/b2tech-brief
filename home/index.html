@@ -1055,6 +1055,44 @@ a { color: inherit; text-decoration: none; }
   #saligo .vg-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
+
+/* 살리고 v2.5: 상징 이미지 우선 + 슬림 카피 + 모든 sh-* 카드 폭/높이 대폭 축소 */
+.saligo-visual-hero {
+  margin-top: 10px; border-radius: 20px; overflow: hidden; border: 1px solid #E2E8F0;
+  background: #FFFFFF; box-shadow: 0 12px 26px -18px rgba(15,23,42,.22);
+}
+.saligo-visual-hero img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.saligo-visual-hero .svh-copy { padding: 14px 16px; background: linear-gradient(135deg, #FFF1F2 0%, #FFFFFF 60%, #EFF6FF 100%); }
+.saligo-visual-hero .svh-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #9F1239; color: #fff; }
+.saligo-visual-hero h3 { margin: 6px 0 0; font-size: 17px; font-weight: 900; color: #0F172A; line-height: 1.32; word-break: keep-all; }
+.saligo-visual-hero p { margin: 4px 0 0; font-size: 12.5px; color: #475569; line-height: 1.45; word-break: keep-all; }
+
+#saligo .sec-head { margin-bottom: 10px !important; }
+#saligo .sec-lead { display: none !important; }
+#saligo .mt-44 { margin-top: 18px !important; }
+#saligo .sub-head { margin-bottom: 8px !important; font-size: 16.5px !important; }
+
+#saligo .sh-certs, #saligo .sh-uses, #saligo .sh-advs, #saligo .sh-grid {
+  gap: 8px !important; margin-top: 8px !important;
+}
+#saligo .sh-cert, #saligo .sh-use, #saligo .sh-adv {
+  padding: 10px 12px !important; border-radius: 13px !important; margin: 0 !important;
+  min-height: 0 !important;
+}
+#saligo .sh-cert-ic, #saligo .sh-use-ic, #saligo .sh-adv-ic {
+  width: 28px !important; height: 28px !important; margin-bottom: 5px !important; border-radius: 8px !important;
+}
+#saligo .sh-cert-ic svg, #saligo .sh-use-ic svg, #saligo .sh-adv-ic svg { width: 15px !important; height: 15px !important; }
+#saligo .sh-cert h4, #saligo .sh-use h4, #saligo .sh-adv h4 {
+  font-size: 14.5px !important; margin: 0 !important; line-height: 1.3 !important;
+}
+#saligo .sh-cert p, #saligo .sh-use p, #saligo .sh-adv p {
+  font-size: 12.5px !important; margin: 3px 0 0 !important; line-height: 1.4 !important;
+}
+#saligo .sh-adv-num { font-size: 18px !important; margin-bottom: 2px !important; }
+#saligo .sh-uni { padding: 14px !important; border-radius: 16px !important; margin-top: 12px !important; }
+#saligo .sh-uni-grid { gap: 8px !important; }
+
 </style>
 </head>
 <body>
@@ -1279,22 +1317,13 @@ a { color: inherit; text-decoration: none; }
         <p class="sec-lead">대피공간·차열방화문·완강기 부담은 줄이고 주거공간은 넓히는 화재 대피 솔루션입니다. 전국 2만여 가구가 살리고를 선택했습니다.</p>
       </div>
 
-      <div class="sh-hero">
-        <div class="sh-hero-copy">
-          <span class="sh-eyebrow">SALIGO · 국토교통부 인정 공동주택 피난시설</span>
-          <p class="sh-slogan">더 쉽다 <i>·</i> 더 빠르다 <i>·</i> 더 안전하다</p>
-          <h3 class="sh-hero-title">초고령사회, 이제는 <em>피난승강기</em>가 정답입니다.</h3>
-          <p class="sh-hero-quote">“최소 50년을 사용할 신축 아파트에, 아직도 피난사다리입니까?”</p>
-          <ul class="sh-awards">
-            <li class="gold"><span class="sh-award-ic"><svg class="si" aria-hidden="true"><use href="#si-medal"/></svg></span>2021 국토교통부장관상</li>
-            <li class="gold"><span class="sh-award-ic"><svg class="si" aria-hidden="true"><use href="#si-trophy"/></svg></span>2022 대한민국 신기술 대통령 산업포장</li>
-            <li class="glass"><span class="sh-award-ic"><svg class="si" aria-hidden="true"><use href="#si-ribbon"/></svg></span>2024 우수건축자재 추천제품</li>
-          </ul>
-          <div class="sh-hero-cta"><a class="sh-btn white" href="#sp-lift">살리고 승강기</a><a class="sh-btn ghost" href="#sp-ladder">살리고 고정형 사다리</a></div>
+            <div class="saligo-visual-hero">
+        <img src="assets/saligo/tech-hero.webp" alt="최첨단 화재대피시설 살리고 스마트 아파트 피난 시스템">
+        <div class="svh-copy">
+          <span class="svh-tag">SALIGO · 국토교통부 인정 제8호·제3호</span>
+          <h3>더 쉽다 · 더 빠르다 · 더 안전하다 — 무동력 피난승강기 살리고</h3>
+          <p>정전·화재 시 전기 없이 자중으로 7초 만에 하강해 피난약자까지 안전하게 대피합니다. 전국 2만여 가구 적용.</p>
         </div>
-        <figure class="sh-hero-poster">
-          <img src="assets/saligo/kimbyungman.webp" alt="달인 김병만이 보증하는 무동력 피난승강기 글로벌 No.1 SALIGO — 살리고 피난승강기" width="900" height="1273" loading="lazy">
-        </figure>
       </div>
 
       <h3 class="sub-head mt-44">숫자로 보는 살리고 — 핵심 가치 4</h3>
@@ -1404,6 +1433,16 @@ a { color: inherit; text-decoration: none; }
 
       
 
+      
+      <div class="saligo-mid-band">
+        <img src="assets/saligo/story-poster.webp" alt="살리고 스마트 피난안전 스토리 그래픽">
+        <div class="sm-copy">
+          <span class="sm-tag">SMART EVACUATION ENGINEERING</span>
+          <h4>대피공간 · 차열방화문 · 완강기 부담은 줄이고 주거공간은 넓히다</h4>
+          <p>세대당 약 2.3~3㎡ 이상의 실사용 공간을 추가 확보하면서 50년 이상 사용할 아파트의 피난 안전 기준을 완성합니다.</p>
+        </div>
+      </div>
+
       <h3 class="sub-head mt-44">인증 · 수상 · 법적 효과</h3>
 
       <div class="sh-certband">
@@ -1452,19 +1491,8 @@ a { color: inherit; text-decoration: none; }
           <h4>아파트 · 주상복합 · 주거용 오피스텔</h4>
           <p>각 세대별 설치뿐 아니라 노유자시설·안전체험관·오피스텔·지식산업센터 등 공용 피난설비로도 적용됩니다.</p>
         </div>
-        <div class="sh-use">
-          <span class="sh-use-ic"><svg class="si" aria-hidden="true"><use href="#si-layers"/></svg></span>
-          <h4>주요 도입 시공사</h4>
-          <p>삼성물산·현대건설·GS건설·대우건설·롯데건설·HDC현대산업개발·SK건설·두산건설·DL건설 등 국내 최고 기업들이 살리고와 함께합니다.</p>
-        </div>
+        
       </div>
-
-      
-
-            <details class="sh-poster-toggle">
-        <summary>살리고 공식 포스터로 보기 — WHY CHOOSE SALIGO, 많은 분들이 ‘살리고’를 선택하는 이유</summary>
-        <figure><img src="assets/saligo/reasons-poster.webp" alt="많은 분들이 살리고를 선택하는 이유가 있습니다 — WHY CHOOSE SALIGO 공식 포스터 10가지" width="900" height="1273" loading="lazy"></figure>
-      </details>
 
       <div class="sh-uni">
         <div class="sh-uni-head">
