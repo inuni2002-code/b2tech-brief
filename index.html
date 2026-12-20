@@ -207,6 +207,13 @@ body {
   gap: 10px;
 }
 
+.hero-date-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
 .hero-date {
   font-size: 13px;
   font-weight: 500;
@@ -1617,6 +1624,123 @@ body {
   color: var(--text);
   font-weight: 700;
 }
+
+/* ───────────── NEW 반짝 배지 (오늘 새 브리핑 · 클릭하면 사라짐) ───────────── */
+.new-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 2px 7px 2.5px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #C81E0E 0%, #E2400F 100%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .3) inset, 0 1px 6px rgb(255 80 20 / .55);
+  text-shadow: 0 1px 1px rgb(100 15 0 / .4);
+  white-space: nowrap;
+  vertical-align: middle;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: newBadgeSparkle 1.5s ease-in-out infinite;
+}
+
+.new-badge::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: -70%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / .85) 50%, transparent 100%);
+  transform: skewX(-22deg);
+  pointer-events: none;
+  animation: newBadgeShine 1.8s ease-in-out infinite;
+}
+
+.new-badge[hidden] {
+  display: none !important;
+}
+
+.new-badge.is-leaving {
+  animation: newBadgeOut 180ms ease-in forwards;
+}
+
+.new-badge.is-leaving::after {
+  animation: none;
+  opacity: 0;
+}
+
+.hero-new-btn {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-new-btn[hidden] {
+  display: none !important;
+}
+
+/* 손가락 탭 영역을 약 46px 높이로 넓힘(보이는 배지는 작게 유지) */
+.hero-new-btn::before {
+  content: "";
+  position: absolute;
+  inset: -15px -10px;
+}
+
+.hero-new-btn:active .new-badge {
+  transform: scale(.94);
+}
+
+.article-new-badge {
+  pointer-events: none;
+}
+
+@keyframes newBadgeSparkle {
+  0%, 100% {
+    opacity: .84;
+    filter: brightness(1);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .28) inset, 0 1px 5px rgb(255 80 20 / .45);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.16);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .42) inset, 0 1px 6px rgb(255 90 20 / .65), 0 0 10px 2px rgb(255 110 40 / .55);
+  }
+}
+
+@keyframes newBadgeShine {
+  0%, 40% { left: -70%; }
+  100% { left: 140%; }
+}
+
+@keyframes newBadgeOut {
+  to { opacity: 0; transform: scale(.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-badge,
+  .new-badge::after { animation: none; }
+  .new-badge.is-leaving { animation: newBadgeOut 180ms ease-in forwards; }
+}
+
+/* 아카이브(지난호) 페이지에서는 NEW 배지를 절대 띄우지 않음 */
+body[data-b2tech-archive] .new-badge { display: none !important; }
 </style>
 </head>
 <body>
@@ -1637,7 +1761,9 @@ body {
     </div>
     <div class="hero-body">
       <div class="hero-date-row">
-        <div class="hero-date">2026.12.20 일요일</div>
+        <div class="hero-date-wrap">
+          <div class="hero-date">2026.12.20 일요일</div>
+        </div>
         <div id="liveViews" class="hero-views" aria-label="누적 조회수와 오늘 조회수">
           <span class="hero-views-line" id="viewsTotalLine" hidden><span class="hero-views-label">누적 조회수</span><b class="hero-views-num" id="viewsTotal">0</b></span>
           <span class="hero-views-line" id="viewsTodayLine" hidden><span class="hero-views-label" id="viewsTodayLabel">오늘 조회수</span><b class="hero-views-num" id="viewsToday">0</b></span>
@@ -4203,6 +4329,8 @@ if (copyLinkBtn) {
     if (backBtn) backBtn.hidden = inToday;
     document.title = inToday ? today.title : ("비투텍 아침 브리핑 · " + dateShort(activeIssue));
     syncWebLink();
+    /* 지난호(과거 호)를 보는 동안에는 NEW 배지를 숨긴다 */
+    try { if (window.__b2techNewBadges) window.__b2techNewBadges.setPastView(!inToday); } catch (_) {}
   }
 
   function switchIssue(date) {
@@ -4251,6 +4379,127 @@ if (copyLinkBtn) {
 
   applyIssueView();
   mergeRemoteDates();
+})();
+</script>
+<script id="b2techNewBadges">
+/* ───────────── 오늘의 NEW 배지 (매일 새 날짜면 자동으로 다시 반짝임 · 클릭하면 사라짐) ─────────────
+   · 기준 날짜: 페이지 표지의 .hero-date(예: 2026.12.20 일요일) → YYYY-MM-DD. 날짜가 바뀌면 키가 달라져 모든 NEW가 다시 뜬다.
+   · 저장: 클릭할 때만 localStorage에 기록(초기 로드는 읽기만). 키: b2tech_brief_new_<날짜>_<기사id>, b2tech_brief_hero_seen_<날짜>
+   · 아카이브 페이지(body[data-b2tech-archive])에서는 동작하지 않는다. */
+(function () {
+  try {
+    if (document.documentElement.getAttribute("data-b2tech-archive") === "1") return;
+    if (document.body && document.body.getAttribute("data-b2tech-archive") === "1") return;
+    var grid = document.getElementById("articlesGrid");
+    if (!grid) return;
+
+    var heroDateEl = document.querySelector(".hero-date");
+    function parseBriefDate(text) {
+      var m = /(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})/.exec(String(text || ""));
+      if (!m) return "";
+      return m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2);
+    }
+    var briefDate = parseBriefDate(heroDateEl ? heroDateEl.textContent : "");
+    if (!briefDate) {
+      try { briefDate = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10); } catch (_) { return; }
+    }
+    var ARTICLE_KEY_PREFIX = "b2tech_brief_new_" + briefDate + "_";
+    var HERO_KEY = "b2tech_brief_hero_seen_" + briefDate;
+
+    function storeGet(key) {
+      try { return window.localStorage.getItem(key); } catch (_) { return null; }
+    }
+    function storeSet(key, value) {
+      try { window.localStorage.setItem(key, value); } catch (_) {}
+    }
+    function hideBadge(el) {
+      if (!el || el.hidden) return;
+      var pill = el.classList.contains("new-badge") ? el : el.querySelector(".new-badge");
+      if (pill) pill.classList.add("is-leaving");
+      window.setTimeout(function () { el.hidden = true; }, 200);
+    }
+
+    var isPastView = false;
+
+    /* 1) 표지 NEW 배지 — 오늘 날짜 옆 */
+    var heroBtn = document.getElementById("heroNewBadge");
+    if (!heroBtn && heroDateEl) {
+      var wrap = heroDateEl.parentNode;
+      heroBtn = document.createElement("button");
+      heroBtn.type = "button";
+      heroBtn.id = "heroNewBadge";
+      heroBtn.className = "hero-new-btn";
+      heroBtn.setAttribute("aria-label", "오늘 새 브리핑 NEW. 누르면 새 표시가 사라집니다.");
+      var heroPill = document.createElement("span");
+      heroPill.className = "new-badge";
+      heroPill.textContent = "NEW";
+      heroBtn.appendChild(heroPill);
+      if (wrap && wrap.classList && wrap.classList.contains("hero-date-wrap")) {
+        wrap.appendChild(heroBtn);
+      } else if (wrap) {
+        wrap.insertBefore(heroBtn, heroDateEl.nextSibling);
+      }
+      heroBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        storeSet(HERO_KEY, "1");
+        hideBadge(heroBtn);
+      });
+    }
+
+    function syncHero() {
+      if (!heroBtn) return;
+      if (!isPastView && !storeGet(HERO_KEY)) {
+        heroBtn.hidden = false;
+        var pill = heroBtn.querySelector(".new-badge");
+        if (pill) pill.classList.remove("is-leaving");
+      } else {
+        heroBtn.hidden = true;
+      }
+    }
+
+    /* 2) 기사 카드 NEW 배지 — 각 카드 메타 줄 오른쪽 */
+    function addArticleBadge(card) {
+      if (!card || card.querySelector(".article-new-badge")) return;
+      var id = card.getAttribute("data-id");
+      if (!id || storeGet(ARTICLE_KEY_PREFIX + id)) return;
+      var top = card.querySelector(".article-top");
+      if (!top) return;
+      var b = document.createElement("span");
+      b.className = "new-badge article-new-badge";
+      b.textContent = "NEW";
+      b.setAttribute("aria-hidden", "true");
+      top.appendChild(b);
+    }
+
+    Array.prototype.forEach.call(grid.querySelectorAll(".article-card"), addArticleBadge);
+
+    /* 기사 카드(또는 원문 보기)를 누르면 그 기사의 NEW가 사라지고, 표지 NEW도 함께 사라짐 */
+    grid.addEventListener("click", function (e) {
+      if (isPastView) return;
+      var card = e.target && e.target.closest ? e.target.closest("#articlesGrid .article-card") : null;
+      if (!card) return;
+      var id = card.getAttribute("data-id");
+      if (id) {
+        storeSet(ARTICLE_KEY_PREFIX + id, "1");
+        hideBadge(card.querySelector(".article-new-badge"));
+      }
+      if (!storeGet(HERO_KEY)) {
+        storeSet(HERO_KEY, "1");
+        hideBadge(heroBtn);
+      }
+    }, true);
+
+    /* 3) 지난호 보기 전환 시: 과거 호에서는 NEW 숨김 */
+    function setPastView(past) {
+      isPastView = !!past;
+      syncHero();
+    }
+    window.__b2techNewBadges = { setPastView: setPastView };
+
+    var backBtn = document.getElementById("archiveBackBtn");
+    if (backBtn && !backBtn.hidden) setPastView(true); else syncHero();
+  } catch (_) {}
 })();
 </script>
 <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
