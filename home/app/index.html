@@ -269,8 +269,8 @@ button { font-family: inherit; }
 /* ───────────── 실적 ───────────── */
 .brow { display: grid; grid-template-columns: 50px 1fr 44px; gap: 8px; align-items: center; padding: 5px 0; }
 .blabel { font-weight: 800; font-size: 14.5px; color: var(--navy); }
-.btrack { height: 12px; border-radius: 999px; background: #ECF1F8; overflow: hidden; }
-.bfill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #1B5FD0 0%, #4B8BE8 100%); min-width: 8px; }
+.btrack { display: block; height: 12px; border-radius: 999px; background: #ECF1F8; overflow: hidden; }
+.bfill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #1B5FD0 0%, #4B8BE8 100%); min-width: 8px; }
 .bval { text-align: right; font-weight: 800; font-size: 14.5px; color: var(--navy); font-variant-numeric: tabular-nums; }
 .bnote { margin: 10px 0 0; font-size: 13px; color: var(--faint); line-height: 1.5; }
 
@@ -1905,7 +1905,7 @@ button { font-family: inherit; }
         <h3>주요 발주처 · 고객</h3>
         <p class="csub">공공 발주처와 대형 건설사가 함께하고 있습니다</p>
         <div class="orgs">
-          <span class="org">서울시 도시기반시설본부</span>
+          <span class="org">서울시 도기본</span>
           <span class="org">서울아리수본부</span>
           <span class="org">SH공사</span>
           <span class="org">LH</span>

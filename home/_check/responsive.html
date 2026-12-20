@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반응형 검증 (임시)</title>
+<style>
+  body { margin: 0; background: #DCE4EF; font-family: system-ui, sans-serif; padding: 16px; display: flex; flex-direction: column; gap: 28px; }
+  .row { display: flex; gap: 24px; align-items: flex-start; }
+  .box h2 { font-size: 14px; margin: 0 0 6px; color: #0F2342; }
+  iframe { border: 0; border-radius: 14px; background: #fff; box-shadow: 0 12px 30px rgb(0 0 0 / .16); display: block; }
+  .tag { display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: 6px; background: #0F2342; color: #fff; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="box"><span class="tag">웹 390</span><h2>웹 버전 — 390px (히어로)</h2><iframe title="웹 390 히어로" src="../index.html" width="390" height="844"></iframe></div>
+    <div class="box"><span class="tag">앱 390</span><h2>앱 버전 — 390px (홈)</h2><iframe id="appFrame" title="앱 390 홈" src="../app/index.html" width="390" height="844"></iframe></div>
+  </div>
+  <div class="row">
+    <div class="box"><span class="tag">웹 390</span><h2>웹 버전 — 390px (스마트송장)</h2><iframe title="웹 390 스마트송장" src="../index.html#smart-invoice" width="390" height="844"></iframe></div>
+    <div class="box"><span class="tag">앱 390</span><h2>앱 버전 — 390px (살리고)</h2><iframe title="앱 390 살리고" src="../app/index.html#saligo" width="390" height="844"></iframe></div>
+  </div>
+  <div class="row">
+    <div class="box"><span class="tag">웹 390</span><h2>웹 버전 — 390px (살리고 시연 영상)</h2><iframe title="웹 390 시연 영상" src="../index.html#saligo-videos" width="390" height="844"></iframe></div>
+    <div class="box"><span class="tag">앱 390</span><h2>앱 버전 — 390px (실적)</h2><iframe title="앱 390 실적" src="../app/index.html#track" width="390" height="844"></iframe></div>
+  </div>
+  <div class="row">
+    <div class="box"><span class="tag">웹 390</span><h2>웹 버전 — 390px (실적·연혁)</h2><iframe title="웹 390 실적" src="../index.html#track" width="390" height="844"></iframe></div>
+    <div class="box"><span class="tag">앱 390</span><h2>앱 버전 — 390px (문의)</h2><iframe title="앱 390 문의" src="../app/index.html#contact" width="390" height="844"></iframe></div>
+  </div>
+  <div class="row">
+    <div class="box"><span class="tag">웹 390</span><h2>웹 버전 — 390px (회사 정보 &amp; 문의)</h2><iframe title="웹 390 문의" src="../index.html#contact" width="390" height="844"></iframe></div>
+    <div class="box"><span class="tag">앱 520</span><h2>앱 버전 — 520px (최대 폭)</h2><iframe title="앱 520" src="../app/index.html" width="520" height="844"></iframe></div>
+  </div>
+</body>
+</html>
