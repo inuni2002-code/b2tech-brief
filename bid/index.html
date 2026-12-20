@@ -3291,11 +3291,6 @@ function buildHay(card) {
   const parts = [];
   if (card.dataset.search) parts.push(card.dataset.search);
   if (card.dataset.stage) parts.push(card.dataset.stage);
-  const sec = card.closest ? card.closest("section.archive-issue") : null;
-  const meta = sec ? (getArchiveMeta(sec.dataset.issue) || todayMeta) : todayMeta;
-  const catMap = (meta && meta.catMap) || CAT_MAP;
-  const c = catMap[String(card.dataset.cat)];
-  if (c) parts.push(c.name || "", c.desc || "", c.note || "");
   parts.push(card.textContent || "");
   return compactText(parts.join(" "));
 }
@@ -3597,7 +3592,7 @@ function buildArchiveList() {
     main.textContent = (mm ? Number(mm[2]) + "월 " + Number(mm[3]) + "일" : meta.date) + " 스마트송장 입찰 보드";
     const sub = document.createElement("span");
     sub.className = "archive-link-sub";
-    const rest = meta.label.indexOf("·") >= 0 ? meta.label.split("·")[1].trim() : "";
+    const rest = meta.label.indexOf("·") >= 0 ? meta.label.slice(meta.label.indexOf("·") + 1).trim() : "";
     sub.textContent = dateShort(meta.date) + " 지난호" + (rest ? " · " + rest : "");
     left.appendChild(main);
     left.appendChild(sub);
