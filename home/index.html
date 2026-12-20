@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>비투텍(B2TECH) | 스마트송장 · 살리고 공동주택 피난시설</title>
+<meta name="description" content="(주)비투텍 공식 홈페이지 — 건설현장 토사·폐기물 운반 관제 플랫폼 스마트송장과 국토교통부 인정 공동주택 방재 피난시설 살리고(SALIGO). 전국 1,100+ 현장, 누적 반출 2,000만㎥+.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="비투텍 B2TECH">
+<meta property="og:title" content="비투텍(B2TECH) | 스마트송장 · 살리고 공동주택 피난시설">
+<meta property="og:description" content="건설현장 토사·폐기물 운반 관제 스마트송장, 국토교통부 인정 공동주택 피난시설 살리고. 전국 1,100+ 현장 · 누적 반출 2,000만㎥+.">
+<meta property="og:url" content="https://inuni2002-code.github.io/b2tech-brief/home/">
+<meta property="og:image" content="https://inuni2002-code.github.io/b2tech-brief/home/assets/hero-earthwork.jpg">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="비투텍(B2TECH) | 스마트송장 · 살리고 공동주택 피난시설">
+<meta name="twitter:description" content="건설현장 토사·폐기물 운반 관제 스마트송장, 국토교통부 인정 공동주택 피난시설 살리고.">
+<meta name="twitter:image" content="https://inuni2002-code.github.io/b2tech-brief/home/assets/hero-earthwork.jpg">
+<link rel="icon" type="image/png" href="b2tech-logo.png">
+<meta name="theme-color" content="#0F2342">
+<meta name="color-scheme" content="light">
+<style>
+:root {
+  --bg: #F7F9FC;
+  --card: #FFFFFF;
+  --navy: #0F2342;
+  --navy-2: #16335C;
+  --ink: #152238;
+  --muted: #47566D;
+  --faint: #66758A;
+  --line: #D9E2EF;
+  --line-2: #E7EDF6;
+  --blue: #1B5FD0;
+  --blue-dark: #134699;
+  --blue-soft: #E7EFFC;
+  --blue-soft-2: #F1F6FE;
+  --coral: #B6472F;
+  --coral-soft: #FBEEE9;
+  --ok: #0F6B45;
+  --ok-soft: #E6F4EC;
+  --radius: 18px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 1px 2px rgb(15 35 66 / .05), 0 6px 18px -10px rgb(15 35 66 / .14);
+  --shadow-md: 0 24px 48px -28px rgb(15 35 66 / .38);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+img, video { max-width: 100%; display: block; }
+a { color: var(--blue-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; border-radius: 6px; }
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 200; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+.skip-link:focus { left: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ───────────── 상단 고정 내비게이션 ───────────── */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgb(255 255 255 / .93);
+  -webkit-backdrop-filter: saturate(1.5) blur(12px);
+  backdrop-filter: saturate(1.5) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; gap: 18px; min-height: 70px; }
+.brand { display: inline-flex; align-items: center; flex: 0 0 auto; }
+.brand img { height: 34px; width: auto; }
+.main-nav { display: flex; align-items: center; gap: 2px; min-width: 0; margin-left: 4px; }
+.main-nav a {
+  padding: 8px 14px; border-radius: 999px;
+  font-size: 15.5px; font-weight: 700; color: var(--navy);
+  white-space: nowrap; letter-spacing: -.01em;
+}
+.main-nav a:hover { background: var(--blue-soft); text-decoration: none; }
+.main-nav a.active { background: var(--navy); color: #fff; }
+.btn-app {
+  margin-left: auto; flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 16px; min-height: 44px; border-radius: 999px;
+  background: var(--blue); color: #fff; font-size: 15px; font-weight: 800; letter-spacing: -.01em;
+}
+.btn-app:hover { background: var(--blue-dark); text-decoration: none; }
+
+section[id] { scroll-margin-top: 92px; }
+
+/* ───────────── 공통 버튼 · 섹션 ───────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 12px 22px; border-radius: 14px;
+  font-size: 16px; font-weight: 800; letter-spacing: -.01em;
+  border: 1.5px solid transparent; cursor: pointer; text-decoration: none;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .12s ease;
+}
+.btn:hover { text-decoration: none; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--navy-2); }
+.btn-outline { background: #fff; color: var(--navy); border-color: #B9C7DC; }
+.btn-outline:hover { border-color: var(--navy); background: var(--blue-soft-2); }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-blue:hover { background: var(--blue-dark); }
+
+.section { padding: 88px 0; }
+.section-alt { background: #fff; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.sec-head { max-width: 780px; margin-bottom: 40px; }
+.sec-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px;
+  background: var(--navy); color: #fff; font-size: 13.5px; font-weight: 800; letter-spacing: .02em;
+}
+.sec-badge.blue { background: var(--blue); }
+.sec-title { margin: 14px 0 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.3; letter-spacing: -.025em; font-weight: 800; color: var(--navy); }
+.sec-lead { margin: 14px 0 0; font-size: 17px; line-height: 1.7; color: var(--muted); }
+.sub-head { margin: 0 0 18px; font-size: 22px; line-height: 1.35; letter-spacing: -.02em; color: var(--navy); font-weight: 800; }
+.sub-lead { margin: 0 0 24px; color: var(--muted); font-size: 16px; }
+.mt-44 { margin-top: 44px; }
+.mt-56 { margin-top: 56px; }
+
+/* ───────────── 히어로 ───────────── */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 68px 0 60px;
+  background:
+    radial-gradient(1050px 520px at 88% -12%, rgb(27 95 208 / .13), transparent 62%),
+    radial-gradient(700px 420px at -8% 112%, rgb(15 35 66 / .07), transparent 60%),
+    linear-gradient(180deg, #FCFDFF 0%, #F2F6FC 100%);
+  border-bottom: 1px solid var(--line-2);
+}
+.hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 48px; align-items: center; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border-radius: 999px;
+  background: var(--blue-soft); color: var(--blue-dark);
+  font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+}
+.hero h1 { margin: 20px 0 0; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.24; letter-spacing: -.03em; font-weight: 800; color: var(--navy); }
+.hero h1 .accent { color: var(--blue-dark); }
+.hero-lead { margin: 20px 0 0; font-size: 18px; line-height: 1.72; color: var(--muted); max-width: 570px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hero-note { margin: 18px 0 0; font-size: 14.5px; color: var(--faint); }
+.hero-figure { position: relative; }
+.hero-frame { border-radius: 26px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-md); background: var(--navy); aspect-ratio: 16 / 11; }
+.hero-frame img { width: 100%; height: 100%; object-fit: cover; }
+.hero-badge {
+  position: absolute; left: 18px; bottom: 18px; right: 18px; width: fit-content;
+  background: rgb(15 35 66 / .88); color: #fff;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  padding: 12px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.5;
+}
+.hero-badge b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+
+/* ───────────── KPI ───────────── */
+.kpi-band { padding: 36px 0 8px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px 22px 22px; box-shadow: var(--shadow-sm);
+}
+.kpi-num { display: block; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 800; letter-spacing: -.03em; color: var(--navy); font-variant-numeric: tabular-nums; }
+.kpi-num em { font-style: normal; color: var(--blue-dark); }
+.kpi-label { display: block; margin-top: 8px; font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -.01em; }
+.kpi-sub { display: block; margin-top: 2px; font-size: 14.5px; color: var(--muted); }
+
+/* ───────────── 사업영역 ───────────── */
+.biz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.biz-card {
+  position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 32px 32px 28px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column;
+}
+.biz-no { font-size: 14px; font-weight: 800; letter-spacing: .08em; color: var(--blue-dark); }
+.biz-card h3 { margin: 8px 0 4px; font-size: 25px; line-height: 1.3; letter-spacing: -.025em; color: var(--navy); }
+.biz-card .biz-en { margin: 0; font-size: 15px; color: var(--faint); font-weight: 600; }
+.biz-card .biz-desc { margin: 14px 0 0; font-size: 16.5px; color: var(--ink); font-weight: 600; line-height: 1.6; }
+.biz-list { list-style: none; margin: 18px 0 24px; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.biz-list li { position: relative; padding-left: 26px; font-size: 15.5px; color: var(--muted); line-height: 1.55; }
+.biz-list li::before {
+  content: ""; position: absolute; left: 4px; top: 9px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--blue);
+}
+.biz-link { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; color: var(--blue-dark); }
+
+/* ───────────── 스마트송장 ───────────── */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.figure { margin: 0; }
+.figure img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-sm); aspect-ratio: 16 / 10; object-fit: cover; }
+.figure figcaption { margin-top: 12px; font-size: 14.5px; color: var(--faint); line-height: 1.55; }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.why-col { border-radius: var(--radius-lg); padding: 26px 26px 24px; border: 1px solid var(--line); background: #fff; }
+.why-old { background: #F3F5F9; }
+.why-new { background: var(--blue-soft-2); border-color: #C6D7F4; box-shadow: var(--shadow-sm); }
+.why-col h4 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 19px; line-height: 1.35; letter-spacing: -.02em; color: var(--navy); }
+.why-tag { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; letter-spacing: .05em; padding: 3px 8px; border-radius: 6px; background: #DFE5EE; color: #46566C; }
+.why-new .why-tag { background: var(--blue); color: #fff; }
+.why-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.why-list li { position: relative; padding-left: 30px; font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+.why-list li::before {
+  position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12.5px; font-weight: 800; line-height: 1;
+}
+.why-old .why-list li::before { content: "✕"; background: #E2D3CE; color: #8A3A26; }
+.why-new .why-list li::before { content: "✓"; background: var(--blue); color: #fff; }
+
+.feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.feat-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 24px; box-shadow: var(--shadow-sm); }
+.feat-no { display: inline-block; font-size: 13.5px; font-weight: 800; letter-spacing: .06em; color: var(--blue-dark); }
+.feat-card h4 { margin: 6px 0 2px; font-size: 21px; line-height: 1.35; letter-spacing: -.02em; color: var(--navy); }
+.feat-sub { margin: 0 0 12px; font-size: 15px; font-weight: 800; color: var(--blue-dark); }
+.feat-card p { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--muted); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-size: 13.5px; font-weight: 800; }
+.tag.solid { background: var(--navy); color: #fff; }
+
+.strip { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px 28px; box-shadow: var(--shadow-sm); }
+.strip h4 { margin: 0 0 6px; font-size: 18px; color: var(--navy); letter-spacing: -.015em; }
+.strip p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.65; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 800; font-size: 15.5px; color: var(--navy); }
+.chip-note { margin: 14px 0 0; font-size: 14.5px; color: var(--faint); }
+.cert-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.cert { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 20px; box-shadow: var(--shadow-sm); }
+.cert h4 { margin: 0 0 6px; font-size: 17.5px; color: var(--navy); letter-spacing: -.015em; }
+.cert p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+/* ───────────── 살리고 ───────────── */
+.prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.prod-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm); }
+.prod-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
+.prod-card h3 { margin: 14px 0 4px; font-size: 24px; line-height: 1.3; letter-spacing: -.025em; color: var(--navy); }
+.prod-sub { margin: 0 0 16px; font-size: 16px; color: var(--muted); font-weight: 600; }
+.spec-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.spec-list li { position: relative; padding-left: 20px; font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+.spec-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-sm); -webkit-overflow-scrolling: touch; }
+.cmp-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15.5px; }
+.cmp-table th, .cmp-table td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line-2); vertical-align: top; line-height: 1.6; }
+.cmp-table thead th { background: var(--navy); color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+.cmp-table thead th:first-child { width: 168px; }
+.cmp-table tbody th { background: #F3F7FC; color: var(--navy); font-weight: 800; white-space: nowrap; }
+.cmp-table tbody td { color: var(--ink); }
+.cmp-table tbody td strong { color: var(--navy); font-weight: 800; }
+.cmp-table tr:last-child th, .cmp-table tr:last-child td { border-bottom: 0; }
+.scroll-hint { display: none; margin: 10px 2px 0; font-size: 14px; color: var(--faint); }
+
+.benefit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.benefit { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm); }
+.benefit h4 { margin: 0 0 6px; font-size: 17.5px; line-height: 1.4; letter-spacing: -.015em; color: var(--navy); }
+.benefit p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.benefit.fig-space { background: var(--navy); border-color: var(--navy); color: #fff; }
+.benefit.fig-space h4 { color: #fff; }
+.benefit.fig-space p { color: rgb(255 255 255 / .82); }
+.benefit.fig-space .fig-big { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 6px; }
+
+/* ───────────── 시연 영상 ───────────── */
+.videos { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line); }
+.vg-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+.vg-head h3 { margin: 0; font-size: clamp(22px, 2.4vw, 29px); line-height: 1.3; letter-spacing: -.025em; color: var(--navy); }
+.vg-head p { margin: 8px 0 0; max-width: 660px; font-size: 16px; color: var(--muted); }
+.vg-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.vg-tab {
+  appearance: none; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 10px 18px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; color: var(--navy);
+  font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.vg-tab span { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-size: 13px; font-weight: 800; }
+.vg-tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.vg-tab[aria-selected="true"] span { background: rgb(255 255 255 / .2); color: #fff; }
+.vg-tab:hover:not([aria-selected="true"]) { background: var(--blue-soft-2); border-color: #B9C7DC; }
+.vg-panel[hidden] { display: none; }
+.vg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.vcard { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+.vwrap { background: #0B1220; display: flex; justify-content: center; }
+.vwrap video { display: block; width: 100%; height: auto; background: #000; }
+.vwrap.portrait { padding: 16px 0; }
+.vwrap.portrait video { width: 100%; max-width: 250px; aspect-ratio: 9 / 16; border-radius: 12px; }
+.vwrap.landscape video { aspect-ratio: 16 / 9; }
+.vbody { padding: 18px 20px 20px; }
+.vtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.vkind { font-size: 13px; font-weight: 800; padding: 4px 9px; border-radius: 6px; background: var(--blue-soft); color: var(--blue-dark); white-space: nowrap; }
+.vkind.good { background: var(--ok-soft); color: var(--ok); }
+.vkind.warn { background: var(--coral-soft); color: var(--coral); }
+.vlen { font-size: 13.5px; color: var(--faint); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vcard h4 { margin: 0 0 6px; font-size: 18px; line-height: 1.42; letter-spacing: -.015em; color: var(--navy); }
+.vcard p { margin: 0; font-size: 15px; line-height: 1.62; color: var(--muted); }
+.vg-note { margin: 16px 0 0; font-size: 14.5px; color: var(--faint); }
+
+.vs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.vs-card { border-radius: var(--radius); padding: 24px 24px 22px; border: 1px solid var(--line); background: #fff; }
+.vs-card.bad { background: #FBF3F0; border-color: #EFD2C8; }
+.vs-card.good { background: var(--blue-soft-2); border-color: #C6D7F4; }
+.vs-label { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; margin-bottom: 10px; }
+.vs-card.bad .vs-label { background: var(--coral); color: #fff; }
+.vs-card.good .vs-label { background: var(--blue); color: #fff; }
+.vs-card h4 { margin: 0 0 6px; font-size: 19px; line-height: 1.35; letter-spacing: -.02em; color: var(--navy); }
+.vs-card p { margin: 0; font-size: 15.5px; line-height: 1.62; color: var(--muted); }
+.vs-arrow { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; color: var(--coral); }
+
+/* ───────────── 실적·연혁 ───────────── */
+.track-top { display: grid; grid-template-columns: 1.02fr .98fr; gap: 20px; align-items: stretch; }
+.panel-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm); }
+.panel-card h3 { margin: 0 0 4px; font-size: 21px; letter-spacing: -.02em; color: var(--navy); }
+.panel-sub { margin: 0 0 20px; font-size: 15px; color: var(--muted); }
+.bar-row { display: grid; grid-template-columns: 72px 1fr 64px; gap: 12px; align-items: center; padding: 8px 0; }
+.bar-label { font-weight: 800; font-size: 15.5px; color: var(--navy); }
+.bar-track { height: 14px; border-radius: 999px; background: #ECF1F8; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #1B5FD0 0%, #4B8BE8 100%); min-width: 8px; }
+.bar-val { text-align: right; font-weight: 800; font-size: 16px; color: var(--navy); font-variant-numeric: tabular-nums; }
+.bar-note { margin: 14px 0 0; font-size: 14.5px; color: var(--faint); }
+.org-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.org { background: #F3F7FC; border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 8px; text-align: center; font-weight: 800; font-size: 14.5px; line-height: 1.4; color: var(--navy); }
+.org-note { margin: 16px 0 0; font-size: 15px; line-height: 1.65; color: var(--muted); }
+.org-note b { color: var(--navy); }
+
+.site-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.site-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-sm); }
+.site-card.span-2 { grid-column: 1 / -1; }
+.site-who { display: inline-flex; padding: 4px 10px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 800; margin-bottom: 10px; }
+.site-who.blue { background: var(--blue); }
+.site-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.site-card li { position: relative; padding-left: 18px; font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+.site-card li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+.site-card li b { color: var(--navy); font-weight: 800; }
+
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 71px; top: 14px; bottom: 14px; width: 2px; background: var(--line); }
+.tl-item { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 28px; padding: 9px 0; }
+.tl-year { text-align: right; font-weight: 800; font-size: 18px; line-height: 1.5; color: var(--navy); font-variant-numeric: tabular-nums; }
+.tl-body { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 20px; font-size: 15.5px; line-height: 1.62; color: var(--ink); }
+.tl-body::before { content: ""; position: absolute; left: -23px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+.tl-body b { color: var(--navy); }
+
+.review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.review { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 14px; }
+.review-role { align-self: flex-start; display: inline-flex; padding: 4px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-size: 13.5px; font-weight: 800; }
+.review blockquote { margin: 0; font-size: 16.5px; line-height: 1.7; color: var(--ink); }
+.review-who { margin: auto 0 0; font-size: 15px; font-weight: 800; color: var(--muted); }
+
+/* ───────────── 문의 ───────────── */
+.contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; }
+.info-list { display: grid; grid-template-columns: 148px 1fr; margin: 0; border-top: 1px solid var(--line); }
+.info-list dt { padding: 13px 0; font-weight: 800; font-size: 15.5px; color: var(--navy); border-bottom: 1px solid var(--line-2); }
+.info-list dd { margin: 0; padding: 13px 0; border-bottom: 1px solid var(--line-2); font-size: 16px; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.contact-card { background: var(--navy); color: #fff; border-radius: var(--radius-lg); padding: 30px 28px; box-shadow: var(--shadow-md); }
+.contact-card h3 { margin: 0 0 6px; font-size: 23px; letter-spacing: -.02em; }
+.contact-card p { margin: 0 0 20px; font-size: 15.5px; line-height: 1.65; color: rgb(255 255 255 / .82); }
+.cc-phone { display: flex; flex-direction: column; gap: 2px; background: #fff; color: var(--navy); border-radius: 16px; padding: 18px 20px; }
+.cc-phone span { font-size: 13.5px; font-weight: 800; color: var(--muted); }
+.cc-phone b { font-size: 27px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.cc-phone:hover { text-decoration: none; background: var(--blue-soft-2); }
+.cc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.cc-btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; padding: 10px 14px; border-radius: 12px;
+  background: rgb(255 255 255 / .12); color: #fff; border: 1px solid rgb(255 255 255 / .24);
+  font-size: 15px; font-weight: 800; cursor: pointer; text-align: center; line-height: 1.3;
+}
+.cc-btn:hover { background: rgb(255 255 255 / .2); text-decoration: none; }
+.cc-btn.full { grid-column: 1 / -1; }
+
+/* ───────────── 푸터 ───────────── */
+.site-footer { background: #0B1B33; color: rgb(255 255 255 / .82); padding: 44px 0 34px; font-size: 15px; line-height: 1.7; }
+.footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 22px; align-items: flex-start; }
+.footer-logo { display: inline-flex; background: #fff; border-radius: 12px; padding: 10px 14px; }
+.footer-logo img { height: 28px; width: auto; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.footer-links a { color: #fff; font-weight: 700; }
+.footer-info { margin-top: 18px; }
+.footer-info p { margin: 2px 0; }
+.footer-info a { color: #fff; }
+.footer-bottom { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / .16); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; font-size: 14px; color: rgb(255 255 255 / .7); }
+
+/* ───────────── 토스트 ───────────── */
+.toast {
+  position: fixed; left: 50%; bottom: 30px; z-index: 300;
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 12px;
+  font-size: 15px; font-weight: 700; box-shadow: var(--shadow-md); max-width: calc(100vw - 32px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ───────────── 반응형 ───────────── */
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero-lead { max-width: none; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cert-grid, .benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .track-top { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .vg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .header-inner { flex-wrap: wrap; min-height: 0; padding-top: 12px; padding-bottom: 10px; row-gap: 8px; gap: 10px 14px; }
+  .brand img { height: 30px; }
+  .btn-app { padding: 8px 14px; min-height: 40px; font-size: 14.5px; }
+  .main-nav { order: 3; flex: 1 0 100%; margin: 0 -24px; padding: 0 24px 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .main-nav a { padding: 7px 13px; font-size: 15px; }
+  section[id] { scroll-margin-top: 126px; }
+  .section { padding: 64px 0; }
+  .split { grid-template-columns: 1fr; }
+  .biz-grid, .prod-grid, .feat-grid, .why-grid, .review-grid, .site-grid { grid-template-columns: 1fr; }
+  .vs-grid { grid-template-columns: 1fr; }
+  .org-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .container { padding: 0 18px; }
+  .header-inner { padding-left: 18px; padding-right: 18px; }
+  .main-nav { margin: 0 -18px; padding: 0 18px 2px; }
+  .hero { padding: 40px 0 36px; }
+  .hero-lead { font-size: 16.5px; }
+  .kpi-grid { gap: 12px; }
+  .kpi { padding: 18px 16px 16px; }
+  .kpi-label { font-size: 15px; }
+  .biz-card, .prod-card, .panel-card, .strip { padding: 22px 20px; }
+  .cert-grid, .benefit-grid { grid-template-columns: 1fr; }
+  .vg-grid { grid-template-columns: 1fr; }
+  .org-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scroll-hint { display: block; }
+  .info-list { grid-template-columns: 108px 1fr; }
+  .info-list dt, .info-list dd { font-size: 15px; }
+  .cc-actions { grid-template-columns: 1fr; }
+  .timeline::before { display: none; }
+  .tl-item { grid-template-columns: 1fr; gap: 4px; padding: 10px 0; }
+  .tl-year { text-align: left; }
+  .tl-body::before { display: none; }
+  .bar-row { grid-template-columns: 58px 1fr 52px; gap: 8px; }
+  .btn { width: 100%; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-badge { left: 12px; bottom: 12px; right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="비투텍 홈페이지 맨 위로">
+      <img src="b2tech-logo.png" alt="주식회사 비투텍 B2TECH" width="960" height="240">
+    </a>
+    <nav class="main-nav" aria-label="주요 섹션">
+      <a href="#business">사업영역</a>
+      <a href="#smart-invoice">스마트송장</a>
+      <a href="#saligo">살리고</a>
+      <a href="#track">실적·연혁</a>
+      <a href="#contact">도입문의</a>
+    </nav>
+    <a class="btn-app" href="./app/" aria-label="앱 전용 버전 보기">앱 버전 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ═══════════ 히어로 ═══════════ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">건설물류 · 공동주택 방재 피난 솔루션</span>
+        <h1 id="hero-title">건설 현장의 운반을 디지털로,<br><span class="accent">공동주택 피난</span>을 더 안전하게.</h1>
+        <p class="hero-lead">(주)비투텍은 건설현장 토사·폐기물 운반 관제 플랫폼 <b>스마트송장</b>과 국토교통부 인정 공동주택 방재 피난시설 <b>살리고(SALIGO)</b>를 운영하는 건설·방재 전문기업입니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#smart-invoice">스마트송장 보기</a>
+          <a class="btn btn-outline" href="#saligo">살리고 보기</a>
+        </div>
+        <p class="hero-note">2013년 설립 · 대표이사 이봉운 · 서울시 금천구 가산디지털1로 145</p>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-frame">
+          <img src="assets/hero-earthwork.jpg" alt="덤프트럭이 운행하는 대규모 토공 건설현장 전경" width="1344" height="756" fetchpriority="high">
+        </div>
+        <div class="hero-badge">
+          <b>스마트송장 · 살리고</b>
+          건설물류 관제와 공동주택 피난, 두 사업을 한곳에서.
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══════════ 핵심 성과 KPI ═══════════ -->
+  <section class="kpi-band" aria-label="핵심 성과">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-num">1,100<em>+</em></span>
+          <span class="kpi-label">도입 현장</span>
+          <span class="kpi-sub">전국 누적 스마트송장 적용 현장</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-num">2,000만㎥<em>+</em></span>
+          <span class="kpi-label">누적 반출 물량</span>
+          <span class="kpi-sub">토사·폐기물·오염토 운반</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-num">0<em>건</em></span>
+          <span class="kpi-label">불법투기</span>
+          <span class="kpi-sub">서울시 도기본 도입 후 불법투기 0건</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-num">2만<em>+</em></span>
+          <span class="kpi-label">가구 수주</span>
+          <span class="kpi-sub">공동주택 피난시설 살리고</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 사업영역 ═══════════ -->
+  <section class="section" id="business" aria-labelledby="business-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-badge">사업영역</span>
+        <h2 class="sec-title" id="business-title">건설물류 관제와 공동주택 피난시설, 두 개의 주력 사업</h2>
+        <p class="sec-lead">건설현장의 토사·폐기물 운반을 데이터로 관리하는 <b>스마트송장</b>, 국토교통부 인정을 받은 공동주택 화재 대피 솔루션 <b>살리고</b>를 운영합니다.</p>
+      </div>
+      <div class="biz-grid">
+        <article class="biz-card">
+          <span class="biz-no">사업 ①</span>
+          <h3>스마트송장</h3>
+          <p class="biz-en">Smart Invoice</p>
+          <p class="biz-desc">건설현장 토사·폐기물 덤프 운송 관제 플랫폼</p>
+          <ul class="biz-list">
+            <li>GPS·지오펜싱·AI 기반 상·하차 자동 인식</li>
+            <li>스마트배차로 공기단축, 자동정산으로 정산 분쟁 차단</li>
+            <li>전국 1,100+ 현장 · 누적 반출 2,000만㎥+</li>
+          </ul>
+          <a class="biz-link" href="#smart-invoice">스마트송장 자세히 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="biz-card">
+          <span class="biz-no">사업 ②</span>
+          <h3>살리고 (SALIGO)</h3>
+          <p class="biz-en">국토교통부 인정 공동주택 방재 피난시설</p>
+          <p class="biz-desc">화재 탈출 겸용 대피시설 · 전국 2만여 가구 수주</p>
+          <ul class="biz-list">
+            <li>살리고 승강기 — 국토교통부 인정 제8호</li>
+            <li>살리고 고정형 사다리 — 국토교통부 인정 제3호</li>
+            <li>건축·바닥면적 산입 제외로 약 2.3~3㎡ 주거공간 확대</li>
+          </ul>
+          <a class="biz-link" href="#saligo">살리고 자세히 보기 <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 사업 ① 스마트송장 ═══════════ -->
+  <section class="section section-alt" id="smart-invoice" aria-labelledby="invoice-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-badge blue">사업 ①</span>
+        <h2 class="sec-title" id="invoice-title">스마트송장 — 종이 송장을 디지털 관제로</h2>
+        <p class="sec-lead">토사·사토·암(발파암)·준설토·건설폐기물·오염토의 상차부터 운송·하차·처리 전 과정을 GPS·지오펜싱·AI로 실시간 데이터화하는 스마트 건설물류 솔루션입니다.</p>
+      </div>
+
+      <div class="split">
+        <figure class="figure">
+          <img src="assets/smart-invoice-site.jpg" alt="드론으로 내려다본 대규모 토공 현장과 운반 도로" width="1344" height="756" loading="lazy">
+          <figcaption>상차·운송·하차·처리 전 과정을 GPS·지오펜싱·AI로 실시간 관제합니다.</figcaption>
+        </figure>
+        <div>
+          <h3 class="sub-head">왜 필요한가 — 종이 송장 vs 스마트송장</h3>
+          <div class="why-grid">
+            <div class="why-col why-old">
+              <h4><span class="why-tag">AS-IS</span> 종이 송장</h4>
+              <ul class="why-list">
+                <li>기사님이 직접 적고 모아야 하는 운행·회차 증빙</li>
+                <li>운반 위치를 혼동해 생기는 재회수·오배송</li>
+                <li>누락된 정산 서류와 원청·기사 간 정산 분쟁</li>
+                <li>과속·지정 하차지 이탈·불법 투기의 사각지대</li>
+              </ul>
+            </div>
+            <div class="why-col why-new">
+              <h4><span class="why-tag">TO-BE</span> 스마트송장</h4>
+              <ul class="why-list">
+                <li>기사앱 운행 설정, 지오펜싱 기반 상·하차 자동 인식</li>
+                <li>실시간 GPS 차량 관제와 관리자 대시보드</li>
+                <li>승인 완료 건만 월대·운반비 기성 자동 산출</li>
+                <li>과속 감지, 이탈·무단투기 원천 차단, 실시간 공지</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-head mt-44">4대 핵심 기능</h3>
+      <div class="feat-grid">
+        <article class="feat-card">
+          <span class="feat-no">01</span>
+          <h4>스마트배차</h4>
+          <p class="feat-sub">공기단축</p>
+          <p>다중 절토(N) ↔ 성토(M) 구역을 실시간 매칭하고, 하차지 혼잡도·공정률에 따라 투입 대수를 조정해 공기를 단축합니다.</p>
+          <div class="tag-row"><span class="tag">실시간 매칭</span><span class="tag">혼잡도 관리</span></div>
+        </article>
+        <article class="feat-card">
+          <span class="feat-no">02</span>
+          <h4>자동정산</h4>
+          <p class="feat-sub">정산 분쟁 차단</p>
+          <p>지오펜싱으로 상·하차를 자동 인식해 온라인 송장을 발행하고, 승인 완료된 건만 월대·만보지·운반비 기성을 자동 산출합니다.</p>
+          <div class="tag-row"><span class="tag">지오펜싱 인식</span><span class="tag">월대·만보지</span></div>
+        </article>
+        <article class="feat-card">
+          <span class="feat-no">03</span>
+          <h4>안전·환경 관제</h4>
+          <p class="feat-sub">실시간 감시</p>
+          <p>구간별 제한속도·과속 감지, 지정 하차지 이탈·불법 무단투기를 원천 차단하고 기사앱·알림방으로 실시간 공지합니다.</p>
+          <div class="tag-row"><span class="tag">과속 감지</span><span class="tag">무단투기 차단</span><span class="tag">알림방</span></div>
+        </article>
+        <article class="feat-card">
+          <span class="feat-no">04</span>
+          <h4>대형 국책 현장 특화</h4>
+          <p class="feat-sub">발파 피항 · 매립 추적</p>
+          <p>발파 일정 연동 위험반경 경보와 잔류차량 0대 확인, 매립 셀(Cell) 단위 물량·공정률 추적, 국토부 토석정보공유시스템(Tocycle) 연계를 지원합니다.</p>
+          <div class="tag-row"><span class="tag solid">가덕도신공항</span><span class="tag solid">용인 반도체 국가산단</span><span class="tag">Tocycle 연계</span></div>
+        </article>
+      </div>
+
+      <div class="strip mt-44">
+        <h4>운반 대상 품목</h4>
+        <div class="chips">
+          <span class="chip">토사</span>
+          <span class="chip">사토</span>
+          <span class="chip">암(발파암)</span>
+          <span class="chip">준설토</span>
+          <span class="chip">건설폐기물</span>
+          <span class="chip">오염토</span>
+        </div>
+        <p class="chip-note">덤프트럭 중심의 토사·폐기물 운반이 대상이며, 레미콘·설계용역·전기·기계·설비 공사는 비대상입니다.</p>
+      </div>
+
+      <h3 class="sub-head mt-44">특허 · 인증 · 공공 과제</h3>
+      <div class="cert-grid">
+        <div class="cert">
+          <h4>특허 3건</h4>
+          <p>서울시 공동특허(2016) 포함<br>특허 제10-2361722호 · 제10-2368084호</p>
+        </div>
+        <div class="cert">
+          <h4>상표 등록</h4>
+          <p>'B2T 스마트송장'</p>
+        </div>
+        <div class="cert">
+          <h4>위치기반서비스사업자</h4>
+          <p>위치기반서비스사업자 등록</p>
+        </div>
+        <div class="cert">
+          <h4>공공 과제</h4>
+          <p>한국환경공단 올바로(Allbaro) 시스템 모바일 버전 과제사업 수주</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 사업 ② 살리고 ═══════════ -->
+  <section class="section" id="saligo" aria-labelledby="saligo-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-badge blue">사업 ②</span>
+        <h2 class="sec-title" id="saligo-title">살리고(SALIGO) — 국토교통부 인정 공동주택 피난시설</h2>
+        <p class="sec-lead">대피공간·차열방화문·완강기 부담은 줄이고 주거공간은 넓히는 화재 대피 솔루션입니다. 전국 2만여 가구가 살리고를 선택했습니다.</p>
+      </div>
+
+      <div class="prod-grid">
+        <article class="prod-card">
+          <span class="prod-badge">국토교통부 인정 제8호 · KFI 성능인증</span>
+          <h3>살리고 승강기</h3>
+          <p class="prod-sub">무동력·무전원 승강식 피난기</p>
+          <ul class="spec-list">
+            <li>페달 한 번으로 1인당 7초 이내 아래층 대피</li>
+            <li>고령자·어린이·장애인 등 피난약자 이용 가능</li>
+            <li>와이어-에어스프링 방식 속도 조절</li>
+            <li>5,000회 내구성 테스트 통과</li>
+          </ul>
+        </article>
+        <article class="prod-card">
+          <span class="prod-badge">국토교통부 인정 제3호</span>
+          <h3>살리고 고정형 사다리</h3>
+          <p class="prod-sub">아파트 외벽 바닥일체형 고정형 피난사다리</p>
+          <ul class="spec-list">
+            <li>아파트 외벽 바닥일체형 본체틀에 탑재되는 고정형 피난사다리</li>
+            <li>POSMAC 고내식강 소재, 실외기일체형 포함</li>
+            <li>외부형·내부형 Type 모두 대응 — 신축·재건축·리모델링</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="sub-head mt-44">한눈에 비교하는 제품 사양</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="살리고 승강기와 고정형 사다리 비교표">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">살리고 승강기</th>
+              <th scope="col">살리고 고정형 사다리</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">국토교통부 인정</th>
+              <td><strong>인정 제8호</strong> · KFI 성능인증</td>
+              <td><strong>인정 제3호</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">제품 유형</th>
+              <td>무동력·무전원 승강식 피난기</td>
+              <td>아파트 외벽 바닥일체형 고정형 피난사다리</td>
+            </tr>
+            <tr>
+              <th scope="row">주요 사양</th>
+              <td>와이어-에어스프링 속도 조절</td>
+              <td>POSMAC 고내식강 · 실외기일체형 포함</td>
+            </tr>
+            <tr>
+              <th scope="row">대피 성능 · 이용</th>
+              <td>페달 한 번으로 1인당 <strong>7초 이내</strong> 아래층 대피<br>고령자·어린이·장애인 등 피난약자 이용 가능</td>
+              <td>외부형·내부형 Type 모두 대응<br>신축·재건축·리모델링 적용</td>
+            </tr>
+            <tr>
+              <th scope="row">내구성 검증</th>
+              <td>5,000회 내구성 테스트 통과</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">← 좌우로 밀어서 비교표를 볼 수 있습니다 →</p>
+
+      <h3 class="sub-head mt-44">살리고 공통 특장점</h3>
+      <div class="benefit-grid">
+        <div class="benefit">
+          <h4>대피공간·차열방화문·완강기 면제</h4>
+          <p>대피공간(2㎡ 이상)·차열방화문·완강기 설치 부담을 덜어 드립니다.</p>
+        </div>
+        <div class="benefit fig-space">
+          <span class="fig-big">2.3~3㎡<span aria-hidden="true">+</span></span>
+          <h4>주거공간 추가 확보</h4>
+          <p>건축·바닥면적 산입 제외로 발코니·실외기실 등에 약 2.3~3㎡ 이상의 공간을 확보합니다.</p>
+        </div>
+        <div class="benefit">
+          <h4>이중 보호 &amp; 무단 개방 경보</h4>
+          <p>방화문·층간 내화덮개 이중 보호, 무단 개방 시 경보로 안전을 지킵니다.</p>
+        </div>
+        <div class="benefit">
+          <h4>외부형·내부형 모두 대응</h4>
+          <p>외부형·내부형 Type 모두 대응해 신축과 재건축·리모델링 현장에 적용합니다.</p>
+        </div>
+      </div>
+
+      <!-- ─────────── 시연 영상 ─────────── -->
+      <div class="videos" id="saligo-videos">
+        <div class="vg-head">
+          <div>
+            <h3>시연 영상으로 직접 확인하세요</h3>
+            <p>살리고 승강기와 살리고 고정형 사다리의 실제 사용 모습, 그리고 일반 접이식 사다리와 무엇이 다른지 영상으로 비교해 보세요.</p>
+          </div>
+        </div>
+
+        <div class="vg-tabs" role="tablist" aria-label="살리고 시연 영상 분류">
+          <button class="vg-tab" type="button" role="tab" id="vg-tab-lift" data-group="lift" aria-selected="true" aria-controls="vg-panel-lift">살리고 승강기 <span>3</span></button>
+          <button class="vg-tab" type="button" role="tab" id="vg-tab-ladder" data-group="ladder" aria-selected="false" aria-controls="vg-panel-ladder" tabindex="-1">살리고 고정형 사다리 <span>3</span></button>
+          <button class="vg-tab" type="button" role="tab" id="vg-tab-folding" data-group="folding" aria-selected="false" aria-controls="vg-panel-folding" tabindex="-1">일반 접이식 사다리 <span>2</span></button>
+        </div>
+
+        <!-- 살리고 승강기 -->
+        <div class="vg-panel" id="vg-panel-lift" role="tabpanel" aria-labelledby="vg-tab-lift" data-group="lift">
+          <div class="vg-grid" style="margin-top:20px">
+            <article class="vcard">
+              <div class="vwrap portrait">
+                <video controls playsinline preload="metadata" poster="assets/videos/saligo-lift-kimbyungman.jpg" src="assets/videos/saligo-lift-kimbyungman.mp4" aria-label="달인 김병만 VS 여고생 살리고 승강기 시연 영상"></video>
+              </div>
+              <div class="vbody">
+                <div class="vtop"><span class="vkind good">살리고 승강기</span><span class="vlen">0:21 · 세로</span></div>
+                <h4>달인 김병만 VS 여고생 — 7초 만에 탈출</h4>
+                <p>화재 대피 달인 김병만이 소개하는 살리고 승강기. 페달 한 번으로 7초 만에 아래층으로 대피하는 모습을 확인할 수 있습니다.</p>
+              </div>
+            </article>
+            <article class="vcard">
+              <div class="vwrap portrait">
+                <video controls playsinline preload="metadata" poster="assets/videos/saligo-lift-senior-7sec.jpg" src="assets/videos/saligo-lift-senior-7sec.mp4" aria-label="화재 시 할머니도 7초 만에 탈출 가능 살리고 승강기 시연 영상"></video>
+              </div>
+              <div class="vbody">
+                <div class="vtop"><span class="vkind good">살리고 승강기</span><span class="vlen">0:16 · 세로</span></div>
+                <h4>화재 시 할머니도 7초 만에 탈출 가능?</h4>
+                <p>고령자도 7초면 충분합니다. 살리고 승강기로 아래층으로 대피하는 실제 시연 영상입니다.</p>
+              </div>
+            </article>
+            <article class="vcard">
+              <div class="vwrap portrait">
+                <video controls playsinline preload="metadata" poster="assets/videos/saligo-lift-apartment.jpg" src="assets/videos/saligo-lift-apartment.mp4" aria-label="실제 아파트 설치 현장 살리고 승강기 시연 영상"></video>
+              </div>
+              <div class="vbody">
+                <div class="vtop"><span class="vkind good">살리고 승강기</span><span class="vlen">0:25 · 세로</span></div>
+                <h4>실제 아파트 설치 현장 시연</h4>
+                <p>발코니 바닥 해치를 열고 아래층으로 내려가는 살리고 승강기의 실제 아파트 설치 사례입니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 살리고 고정형 사다리 -->
+        <div class="vg-panel" id="vg-panel-ladder" role="tabpanel" aria-labelledby="vg-tab-ladder" data-group="ladder" hidden>
+          <div class="vg-grid" style="margin-top:20px">
+            <article class="vcard">
+              <div class="vwrap landscape">
+                <video controls playsinline preload="metadata" poster="assets/videos/saligo-ladder-ddd-promo.jpg" src="assets/videos/saligo-ladder-ddd-promo.mp4" aria-label="DDD X SALIGO 고정형 사다리 시연 영상"></video>
+              </div>
+              <div class="vbody">
+                <div class="vtop"><span class="vkind good">살리고 고정형 사다리</span><span class="vlen">0:23 · 가로</span></div>
+                <h4>DDD X SALIGO — 김병만과 수제자들</h4>
+                <p>김병만과 수제자들이 함께한 DDD X SALIGO 협업 영상입니다. 고정형 사다리의 구조를 확인할 수 있습니다.</p>
+              </div>
+            </article>
+            <article class="vcard">
+              <div class="vwrap landscape">
+                <video controls playsinline preload="metadata" poster="assets/videos/saligo-ladder-shaft.jpg" src="assets/videos/saligo-ladder-shaft.mp4" aria-label="설치 현장 수직형 고정 사다리 시연 영상"></video>
+              </div>
+              <div class="vbody">
+                <div class="vtop"><span class="vkind good">살리고 고정형 사다리</span><span class="vlen">0:14 · 가로</span></div>
+                <h4>설치 현장 시연 — 수직형 고정 사다리</h4>
+                <p>실제 설치된 수직형 고정 사다리를 이용해 아래층으로 내려가는 모습입니다.</p>
+              </div>
+            </article>
+            <article class="vcard">
+              <div class="vwrap portrait">
+                <video controls playsinline preload="metadata" poster="assets/videos/saligo-ladder-mockup.jpg" src="assets/videos/saligo-ladder-mockup.mp4" aria-label="시험동 경사형 고정 사다리 시연 영상"></video>
+              </div>
+              <div class="vbody">
+                <div class="vtop"><span class="vkind good">살리고 고정형 사다리</span><span class="vlen">0:24 · 세로</span></div>
+                <h4>시험동 시연 — 경사형 고정 사다리</h4>
+                <p>상부 바닥 개구부에 고정된 사다리를 타고 안전하게 내려오는 시연 영상입니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 일반 접이식 사다리 -->
+        <div class="vg-panel" id="vg-panel-folding" role="tabpanel" aria-labelledby="vg-tab-folding" data-group="folding" hidden>
+          <div class="vg-grid" style="margin-top:20px">
+            <article class="vcard">
+              <div class="vwrap portrait">
+                <video controls playsinline preload="metadata" poster="assets/videos/compare-folding-climb.jpg" src="assets/videos/compare-folding-climb.mp4" aria-label="일반 접이식 사다리로 올라가는 모습"></video>
+              </div>
+              <div class="vbody">
+                <div class="vtop"><span class="vkind warn">일반 접이식 사다리</span><span class="vlen">0:13 · 세로</span></div>
+                <h4>흔들리는 접이식 사다리로 대피</h4>
+                <p>접이식 사다리를 세워 오르는 모습입니다. 오르내릴 때 사다리가 흔들려 몸을 계속 지탱해야 합니다.</p>
+              </div>
+            </article>
+            <article class="vcard">
+              <div class="vwrap portrait">
+                <video controls playsinline preload="metadata" poster="assets/videos/compare-folding-setup.jpg" src="assets/videos/compare-folding-setup.mp4" aria-label="바닥 해치를 열고 접이식 사다리를 옮겨 설치하는 모습"></video>
+              </div>
+              <div class="vbody">
+                <div class="vtop"><span class="vkind warn">일반 접이식 사다리</span><span class="vlen">0:14 · 세로</span></div>
+                <h4>해치를 열고 사다리를 옮겨 설치</h4>
+                <p>대피하려면 바닥 개구부를 열고 사다리를 직접 옮겨 세워야 합니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p class="vg-note">※ 영상은 실제 시연을 촬영한 것으로, 제품 이해를 돕기 위한 비교 자료입니다.</p>
+
+        <h3 class="sub-head" style="margin-top:44px">왜 일반 접이식 사다리보다 안전한가</h3>
+        <div class="vs-grid">
+          <article class="vs-card bad">
+            <span class="vs-label">비교</span>
+            <h4>일반 접이식 사다리</h4>
+            <p class="vs-arrow">직접 옮겨 세워야 하는 임시 사다리</p>
+            <p>펼쳐 세워야 하고, 오르내릴 때 흔들림이 커 손과 발로 계속 지탱해야 합니다.</p>
+          </article>
+          <article class="vs-card good">
+            <span class="vs-label">살리고</span>
+            <h4>살리고 고정형 사다리</h4>
+            <p>아파트 외벽 바닥일체형(POSMAC 고내식강) 본체틀에 고정 설치되어 흔들림 없이 바로 사용할 수 있습니다. 국토교통부 인정 제3호.</p>
+          </article>
+          <article class="vs-card good">
+            <span class="vs-label">살리고</span>
+            <h4>살리고 승강기</h4>
+            <p>페달 한 번으로 1인당 7초 이내 아래층 대피. 무동력·무전원으로 고령자·어린이·장애인 등 피난약자도 이용할 수 있습니다. 국토교통부 인정 제8호.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 실적·연혁 ═══════════ -->
+  <section class="section section-alt" id="track" aria-labelledby="track-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-badge">실적·연혁</span>
+        <h2 class="sec-title" id="track-title">전국 1,100+ 현장, 누적 반출 2,000만㎥+</h2>
+        <p class="sec-lead">도로·폐기물·건축·택지·철도 전 분야의 공공·민간 건설현장에서 검증되었습니다. 하루 2,000여 대(최대 4,200+대)의 덤프트럭이 스마트송장으로 운행합니다.</p>
+      </div>
+
+      <div class="track-top">
+        <div class="panel-card">
+          <h3>공종별 도입 현장</h3>
+          <p class="panel-sub">스마트송장이 적용된 누적 현장 분포</p>
+          <div class="bar-row"><span class="bar-label">도로</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">747</span></div>
+          <div class="bar-row"><span class="bar-label">폐기물</span><span class="bar-track"><span class="bar-fill" style="width:31.5%"></span></span><span class="bar-val">235</span></div>
+          <div class="bar-row"><span class="bar-label">건축</span><span class="bar-track"><span class="bar-fill" style="width:7.2%"></span></span><span class="bar-val">54</span></div>
+          <div class="bar-row"><span class="bar-label">택지</span><span class="bar-track"><span class="bar-fill" style="width:5.1%"></span></span><span class="bar-val">38</span></div>
+          <div class="bar-row"><span class="bar-label">철도</span><span class="bar-track"><span class="bar-fill" style="width:2.4%"></span></span><span class="bar-val">18</span></div>
+          <div class="bar-row"><span class="bar-label">기타</span><span class="bar-track"><span class="bar-fill" style="width:1.3%"></span></span><span class="bar-val">10</span></div>
+          <p class="bar-note">공종별 합계 1,102개소 · 도로 747개소가 전체의 약 68%를 차지합니다.</p>
+        </div>
+        <div class="panel-card">
+          <h3>주요 발주처 · 고객</h3>
+          <p class="panel-sub">공공 발주처와 대형 건설사가 함께하고 있습니다</p>
+          <div class="org-grid">
+            <span class="org">서울시 도시기반시설본부</span>
+            <span class="org">서울아리수본부</span>
+            <span class="org">SH공사</span>
+            <span class="org">LH</span>
+            <span class="org">GH</span>
+            <span class="org">한국수자원공사</span>
+            <span class="org">현대건설</span>
+            <span class="org">삼성물산</span>
+          </div>
+          <p class="org-note"><b>공공</b> 서울시 도기본(강남순환·동부간선 지하화·영동대로 복합환승센터·서울역고가 7017), SH(전 현장 100% 의무), LH(파주·별내·영종·안양매곡·경산대임 등), K-water(송산그린시티·계양산단), GH, 부산시 건설본부, 용인도시공사<br><b>민간</b> 현대건설(GBC·잠실주경기장 리모델링), 삼성물산(안인화력), GS건설, DL건설, 남광토건, 대보건설, 극동건설, 태영건설 등</p>
+        </div>
+      </div>
+
+      <h3 class="sub-head mt-44">2026년 최신 도입 · 추진 현장</h3>
+      <div class="site-grid">
+        <div class="site-card">
+          <span class="site-who">서울시 도기본</span>
+          <ul>
+            <li><b>동부간선도로 지하화 민간투자사업(3공구)</b></li>
+            <li><b>국회대로 지하차도 및 상부공원화(2단계)</b></li>
+          </ul>
+        </div>
+        <div class="site-card">
+          <span class="site-who">SH공사</span>
+          <ul>
+            <li>전 현장 사토 운반 <b>100% 전면 의무 도입</b></li>
+          </ul>
+        </div>
+        <div class="site-card">
+          <span class="site-who blue">LH</span>
+          <ul>
+            <li><b>성남복정2A-1BL 아파트건설공사 1공구</b></li>
+            <li>부산진해사업단 전면 도입</li>
+            <li>안양매곡 · 경산대임 · 화성병점 · 의정부우정 · 여수국동 확대</li>
+          </ul>
+        </div>
+        <div class="site-card">
+          <span class="site-who blue">지자체</span>
+          <ul>
+            <li>전북 화산-경천(2공구) 지방도 확포장</li>
+            <li>창원시 내서도서관 · 충무동 행정복지센터</li>
+            <li>부천 오정동 군부대 비오염 토양 반출</li>
+            <li>광명 충훈대교 진입도로 옹벽 재가설</li>
+          </ul>
+        </div>
+        <div class="site-card span-2">
+          <span class="site-who">주요 타깃</span>
+          <ul>
+            <li><b>용인 반도체 국가산단</b> (대우건설 등)</li>
+            <li><b>가덕도신공항 부지조성</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-head mt-44">2014 ~ 2026 연혁</h3>
+      <ol class="timeline">
+        <li class="tl-item"><span class="tl-year">2014</span><div class="tl-body">비투덤프 운반관리 서비스 시스템 개발</div></li>
+        <li class="tl-item"><span class="tl-year">2015</span><div class="tl-body">비투덤프 스마트송장 개발 착수</div></li>
+        <li class="tl-item"><span class="tl-year">2016</span><div class="tl-body">서울역고가 7017 건설폐기물 시범 적용 · 서울시 공동특허</div></li>
+        <li class="tl-item"><span class="tl-year">2017</span><div class="tl-body">서울시 발주 토공/폐기물 현장 의무도입 및 산하기관 확대 적용</div></li>
+        <li class="tl-item"><span class="tl-year">2018</span><div class="tl-body">서울시 도시기반시설본부 72개 시공사 87개소 현장 적용</div></li>
+        <li class="tl-item"><span class="tl-year">2019</span><div class="tl-body">한국토지주택공사(LH) 파주사업본부 적용</div></li>
+        <li class="tl-item"><span class="tl-year">2020</span><div class="tl-body">삼성물산 안인화력발전소 1·2호기 현장 적용</div></li>
+        <li class="tl-item"><span class="tl-year">2021</span><div class="tl-body">경기주택도시공사(GH) 성과공유제 계약</div></li>
+        <li class="tl-item"><span class="tl-year">2022</span><div class="tl-body">광명시청 건설폐기물 관제시스템</div></li>
+        <li class="tl-item"><span class="tl-year">2023</span><div class="tl-body">GH 고양 일산테크노밸리 조성 공사</div></li>
+        <li class="tl-item"><span class="tl-year">2024</span><div class="tl-body">K-water 송산그린시티 3개 공구 · 경기 용인 플랫폼시티 외 100개소 이상 현장 적용</div></li>
+        <li class="tl-item"><span class="tl-year">2025</span><div class="tl-body">현대건설 GBC · 서울아리수본부 현장 90여 개소 이상 적용</div></li>
+        <li class="tl-item"><span class="tl-year">2026</span><div class="tl-body"><b>동부간선도로 지하화(3공구) · 국회대로(2단계) · SH 전 현장 100% 의무 도입 · LH 성남복정2A-1BL · 용인 반도체 국가산단·가덕도신공항 타깃</b></div></li>
+      </ol>
+
+      <h3 class="sub-head mt-44">도입 후기</h3>
+      <div class="review-grid">
+        <article class="review">
+          <span class="review-role">시공사</span>
+          <blockquote>“토사, 폐기물의 반입·반출지를 정확하게 추적하고 알 수 있게 되어서, 보다 높은 공사 기준을 충족하여 안전하게 공사를 마무리 지을 수 있었습니다.”</blockquote>
+          <p class="review-who">OO건설 · 시공사</p>
+        </article>
+        <article class="review">
+          <span class="review-role">기사</span>
+          <blockquote>“불편하게 종이 송장으로 증빙했던 것보다 훨씬 쉽고 알아보기 좋았습니다. 운반 위치를 혼동하지 않게 되어 토사, 폐기물을 다시 회수해 가는 일이 줄어들었습니다.”</blockquote>
+          <p class="review-who">박OO님 · 기사</p>
+        </article>
+        <article class="review">
+          <span class="review-role">발주처</span>
+          <blockquote>“운반 진행률과 통계를 한눈에 볼 수 있어서 토공운반 현황을 실시간으로 확인할 수 있게 되어, 효율적인 현장 관리가 가능해졌습니다.”</blockquote>
+          <p class="review-who">OO시 · 발주처</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 회사 정보 & 문의 ═══════════ -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-badge">도입문의</span>
+        <h2 class="sec-title" id="contact-title">회사 정보 &amp; 빠른 문의</h2>
+        <p class="sec-lead">도입 상담, 견적, 현장 적용 문의를 환영합니다. 평일 09:00 ~ 18:00.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="panel-card">
+          <h3>회사 정보</h3>
+          <p class="panel-sub">(주)비투텍 · B2TECH</p>
+          <dl class="info-list">
+            <dt>법인명</dt><dd>주식회사 비투텍 (B2TECH)</dd>
+            <dt>대표이사</dt><dd>이봉운</dd>
+            <dt>설립일</dt><dd>2013. 11. 19</dd>
+            <dt>사업자등록번호</dt><dd>119-86-80641</dd>
+            <dt>주소</dt><dd>서울특별시 금천구 가산디지털1로 145, 408호 (에이스하이엔드타워 3차)</dd>
+            <dt>대표전화</dt><dd><a href="tel:0226241806">02-2624-1806</a></dd>
+            <dt>팩스</dt><dd>02-2624-1805</dd>
+            <dt>이메일</dt><dd><a href="mailto:services@b2groups.com">services@b2groups.com</a></dd>
+            <dt>운영시간</dt><dd>평일 09:00 ~ 18:00 (주말·공휴일 휴무)</dd>
+            <dt>공식 블로그</dt><dd><a href="https://blog.naver.com/b2tech1119" target="_blank" rel="noopener">blog.naver.com/b2tech1119</a></dd>
+          </dl>
+        </div>
+        <div class="contact-card">
+          <h3>빠른 문의</h3>
+          <p>전화 한 통으로 도입 상담과 현장 적용 문의를 도와드립니다.</p>
+          <a class="cc-phone" href="tel:0226241806">
+            <span>대표전화 · 전화 걸기</span>
+            <b>02-2624-1806</b>
+          </a>
+          <div class="cc-actions">
+            <a class="cc-btn" href="mailto:services@b2groups.com">이메일 보내기</a>
+            <button class="cc-btn" type="button" data-copy="services@b2groups.com" data-copy-label="이메일 주소">이메일 주소 복사</button>
+            <button class="cc-btn" type="button" data-copy="서울특별시 금천구 가산디지털1로 145, 408호 (에이스하이엔드타워 3차)" data-copy-label="주소">주소 복사</button>
+            <a class="cc-btn" href="https://blog.naver.com/b2tech1119" target="_blank" rel="noopener">공식 블로그</a>
+            <a class="cc-btn full" href="./app/">앱 버전으로 보기 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <span class="footer-logo"><img src="b2tech-logo.png" alt="주식회사 비투텍 B2TECH" width="960" height="240"></span>
+        <div class="footer-info">
+          <p>주식회사 비투텍 (B2TECH) · 대표이사 이봉운 · 사업자등록번호 119-86-80641</p>
+          <p>서울특별시 금천구 가산디지털1로 145, 408호 (에이스하이엔드타워 3차)</p>
+          <p>Tel <a href="tel:0226241806">02-2624-1806</a> · Fax 02-2624-1805 · <a href="mailto:services@b2groups.com">services@b2groups.com</a></p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="푸터 링크">
+        <a href="#business">사업영역</a>
+        <a href="#smart-invoice">스마트송장</a>
+        <a href="#saligo">살리고</a>
+        <a href="#track">실적·연혁</a>
+        <a href="#contact">도입문의</a>
+        <a href="./app/">앱 버전</a>
+        <a href="https://blog.naver.com/b2tech1119" target="_blank" rel="noopener">공식 블로그</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 B2TECH. All rights reserved.</span>
+      <span>스마트송장 · 살리고(SALIGO)</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  /* ───── 스크롤 위치에 따른 상단 내비게이션 강조 ───── */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".main-nav a"));
+  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  function setActive(id) {
+    navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + id); });
+  }
+  if ("IntersectionObserver" in window && sections.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  /* ───── 토스트 · 복사 ───── */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) { return false; }
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.getAttribute && t.getAttribute("data-copy") !== null) {
+        var label = t.getAttribute("data-copy-label") || "내용";
+        var val = t.getAttribute("data-copy");
+        copyText(val).then(function (ok) {
+          showToast(ok ? label + "가 복사되었습니다." : "복사가 되지 않으면 길게 눌러 선택해 주세요.");
+        });
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+
+  /* ───── 살리고 시연 영상 탭 ───── */
+  var vgTabs = Array.prototype.slice.call(document.querySelectorAll(".vg-tab"));
+  var vgPanels = Array.prototype.slice.call(document.querySelectorAll(".vg-panel"));
+  function pauseIn(el) {
+    if (!el) return;
+    Array.prototype.slice.call(el.querySelectorAll("video")).forEach(function (v) { try { v.pause(); } catch (_) {} });
+  }
+  function selectVgTab(group) {
+    vgTabs.forEach(function (tab) {
+      var on = tab.getAttribute("data-group") === group;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+    });
+    vgPanels.forEach(function (p) {
+      var on = p.getAttribute("data-group") === group;
+      if (!on) pauseIn(p);
+      p.hidden = !on;
+    });
+  }
+  vgTabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { selectVgTab(tab.getAttribute("data-group")); });
+    tab.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+      e.preventDefault();
+      var n = vgTabs.length, ni = i;
+      if (e.key === "ArrowRight") ni = (i + 1) % n;
+      else if (e.key === "ArrowLeft") ni = (i + n - 1) % n;
+      else if (e.key === "Home") ni = 0;
+      else if (e.key === "End") ni = n - 1;
+      vgTabs[ni].focus();
+      selectVgTab(vgTabs[ni].getAttribute("data-group"));
+    });
+  });
+
+  /* ───── 동시에 영상 하나만 재생 ───── */
+  var allVideos = Array.prototype.slice.call(document.querySelectorAll("video"));
+  allVideos.forEach(function (v) {
+    v.addEventListener("play", function () {
+      allVideos.forEach(function (o) { if (o !== v && !o.paused) { try { o.pause(); } catch (_) {} } });
+    });
+  });
+})();
+</script>
+</body>
+</html>

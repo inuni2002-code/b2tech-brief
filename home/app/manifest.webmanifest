@@ -1,0 +1,19 @@
+{
+  "name": "비투텍 홈페이지",
+  "short_name": "비투텍",
+  "description": "스마트송장(건설 토사·폐기물 운반 관제)과 살리고(국토교통부 인정 공동주택 피난시설)를 한 손으로 보는 비투텍 공식 홈페이지 앱.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F9FC",
+  "theme_color": "#0F2342",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
