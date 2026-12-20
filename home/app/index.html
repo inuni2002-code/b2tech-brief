@@ -2980,7 +2980,7 @@ button { font-family: inherit; }
   PRIMARY.concat(["기타"]).forEach(function (c) { counts[c] = 0; });
   rows.forEach(function (r) { counts[r.cat] += 1; });
   var active = "전체";
-  function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", """: "&quot;" }[c]; }); }
+  function esc(v) { return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function buildChips() {
     var html = "";
     CATS.forEach(function (c) {
