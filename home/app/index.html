@@ -1961,8 +1961,8 @@ button { font-family: inherit; }
 .sm-note { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: var(--faint); }
 
 /* 시그니처 히어로 */
-.sm-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 32px; align-items: center; border-radius: 28px; padding: 42px 44px; color: #fff; background: radial-gradient(130% 130% at 100% 0%, #B45A63 0%, #933744 28%, #6E2530 58%, #4A2525 86%, #3B1B19 100%); box-shadow: 0 30px 60px -32px rgb(74 29 33 / .6); }
-.sm-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 60% at 96% 5%, rgb(255 205 180 / .22), transparent 60%), radial-gradient(55% 65% at 4% 100%, rgb(255 212 59 / .16), transparent 62%); }
+.sm-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 32px; align-items: center; border-radius: 28px; padding: 42px 44px; color: #fff; background: radial-gradient(130% 130% at 100% 0%, #2563EB 0%, #1D4ED8 30%, #312E81 66%, #0F172A 100%); box-shadow: 0 30px 60px -32px rgb(30 41 59 / .55); }
+.sm-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 60% at 96% 5%, rgb(56 189 248 / .25), transparent 60%), radial-gradient(55% 65% at 4% 100%, rgb(167 139 250 / .20), transparent 62%); }
 .sm-hero::after { content: ""; position: absolute; right: -140px; top: -140px; width: 340px; height: 340px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .15); box-shadow: 0 0 0 48px rgb(255 255 255 / .05), 0 0 0 104px rgb(255 255 255 / .035); pointer-events: none; }
 .sm-hero > * { position: relative; z-index: 1; }
 .sm-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .28); font-size: 13.5px; font-weight: 800; letter-spacing: .04em; color: #FBE7E1; }
@@ -1970,8 +1970,8 @@ button { font-family: inherit; }
 .sm-slogan { margin: 18px 0 0; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.2; font-weight: 900; letter-spacing: -.02em; color: var(--sm-gold); }
 .sm-slogan i { font-style: normal; opacity: .65; margin: 0 4px; font-weight: 700; }
 .sm-hero-title { margin: 10px 0 0; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.3; font-weight: 800; letter-spacing: -.03em; }
-.sm-hero-title em { font-style: normal; color: var(--sm-gold); }
-.sm-hero-quote { margin: 14px 0 0; font-size: 16px; line-height: 1.66; font-weight: 500; color: #F3DDD7; }
+.sm-hero-title em { font-style: normal; color: #38BDF8; }
+.sm-hero-quote { margin: 12px 0 0; font-size: 15px; line-height: 1.55; font-weight: 500; color: #E2E8F0; }
 .sm-badges { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .sm-badges li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 999px; font-size: 14px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
 .sm-badges .gold { background: linear-gradient(135deg, #FFE47C, #F7BC1C); color: #3C2900; box-shadow: 0 10px 22px -12px rgb(255 190 30 / .85); }
@@ -2001,10 +2001,10 @@ button { font-family: inherit; }
 .sm-btn.ghost { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .36); color: #fff; }
 .sm-btn.ghost:hover { background: rgb(255 255 255 / .2); }
 .sm-hero-poster { position: relative; margin: 0; width: 100%; }
-.sm-hero-poster img { width: 100%; height: auto; display: block; border-radius: 22px; border: 3px solid rgb(255 255 255 / .28); box-shadow: 0 30px 54px -24px rgb(0 0 0 / .65); filter: sepia(.75) saturate(1.35) hue-rotate(-12deg) brightness(1.04) contrast(1.02); }
+.sm-hero-poster img { width: 100%; height: auto; display: block; border-radius: 22px; border: 3px solid rgb(255 255 255 / .28); box-shadow: 0 30px 54px -24px rgb(0 0 0 / .65); filter: none; background: #fff; }
 .sm-hero-feat { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
-.sm-hero-feat span { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: rgb(66 28 30 / .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgb(255 255 255 / .26); color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; }
-.sm-hero-feat span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sm-gold); }
+.sm-hero-feat span { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: rgb(15 23 42 / .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgb(255 255 255 / .26); color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.sm-hero-feat span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #38BDF8; }
 
 /* KPI 4 */
 .sm-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -2536,6 +2536,25 @@ button { font-family: inherit; }
 #panel-invoice .sm-patent-seal { width: 72px; height: 72px; }
 #panel-invoice .sm-patent h4 { font-size: 17px; }
 
+
+/* === 멀티컬러 첨단 IT·AI 포인트 업그레이드 === */
+.sm-kpi { border-top: 3px solid transparent; transition: transform .18s ease, box-shadow .18s ease; }
+.sm-kpi.k-indigo { border-top-color: #4F46E5; background: linear-gradient(180deg, #EEF2FF 0%, #FFFFFF 36%); }
+.sm-kpi.k-blue { border-top-color: #0284C7; background: linear-gradient(180deg, #E0F2FE 0%, #FFFFFF 36%); }
+.sm-kpi.k-green { border-top-color: #059669; background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 36%); }
+.sm-kpi.k-amber { border-top-color: #D97706; background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 36%); }
+.sm-step:nth-child(1) { border-top: 3px solid #2563EB; }
+.sm-step:nth-child(2) { border-top: 3px solid #0891B2; }
+.sm-step:nth-child(3) { border-top: 3px solid #7C3AED; }
+.sm-step:nth-child(4) { border-top: 3px solid #059669; }
+.sm-mod:nth-child(3n+1) { border-left: 4px solid #2563EB; }
+.sm-mod:nth-child(3n+2) { border-left: 4px solid #7C3AED; }
+.sm-mod:nth-child(3n) { border-left: 4px solid #0891B2; }
+.sm-feat:nth-child(4n+1) { border-top: 3px solid #2563EB; }
+.sm-feat:nth-child(4n+2) { border-top: 3px solid #0891B2; }
+.sm-feat:nth-child(4n+3) { border-top: 3px solid #7C3AED; }
+.sm-feat:nth-child(4n) { border-top: 3px solid #D97706; }
+
 </style>
 </head>
 <body>
@@ -2601,7 +2620,7 @@ button { font-family: inherit; }
       <div class="phead">
         <span class="pbadge blue">사업 ①</span>
         <h2 id="invoice-title">스마트송장</h2>
-        <p>토사·사토·암(발파암)·준설토·건설폐기물·오염토의 상차부터 운송·하차·처리 전 과정을 GPS·지오펜싱·AI·LPR로 실시간 데이터화하는 스마트 건설물류 솔루션입니다.</p>
+        <p>토사·암·폐기물 운반 전 과정을 GPS·지오펜싱·AI·LPR로 자동 기록·정산하는 스마트 건설물류 플랫폼입니다.</p>
       </div>
 
       <div class="sm-hero">
@@ -2609,7 +2628,7 @@ button { font-family: inherit; }
           <span class="sm-eyebrow">SMART INVOICE · 스마트송장</span>
           <p class="sm-slogan">종이 없는 디지털 건설물류 <i>·</i> 대한민국 표준 스마트송장</p>
           <h3 class="sm-hero-title">발주처·시공사·운반사·기사님 모두를 <em>실시간 하나로</em> 연결합니다</h3>
-          <p class="sm-hero-quote">“상차부터 정산까지, 사람의 입력 없이 자동으로 기록·검증·정산되는 건설물류의 표준” — GPS·지오펜싱·LPR·AI로 전국 1,102개소 현장을 하나로 관제합니다.</p>
+          <p class="sm-hero-quote">상차부터 정산까지 수기 입력 없이 자동 기록·검증 — 전국 1,102개소 현장이 검증한 건설물류 표준입니다.</p>
           <ul class="sm-badges" aria-label="스마트송장 핵심 인증·특허">
             <li class="gold"><span class="sm-badge-ic"><svg class="sm-ic" aria-hidden="true"><use href="#sm-s-medal"/></svg></span>특허 3건 · 서울시 공동특허(2016)</li>
           </ul>
@@ -2644,7 +2663,7 @@ button { font-family: inherit; }
           <span class="sm-kpi-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-doc"/></svg></span>
           <b>100<small>%</small></b>
           <strong>전자송장 디지털화</strong>
-          <p>기사앱 '운행 시작' 한 번으로 상차·운반·반입·정산까지 종이 없는 자동 증빙.</p>
+          <p>원클릭 운행으로 상차·반입·정산 자동 증빙</p>
         </div>
         <div class="sm-kpi k-green">
           <span class="sm-kpi-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-shield"/></svg></span>
