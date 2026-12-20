@@ -1633,7 +1633,7 @@ body {
 
 .iw-title {
   margin: 0;
-  font-size: 21px;
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.25;
@@ -1648,7 +1648,7 @@ body {
   padding: 8px 4px 8px 12px;
   min-height: 40px;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--iw-heading);
@@ -1666,7 +1666,7 @@ body {
 .iw-lead {
   margin: 0;
   padding: 0 4px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.45;
   letter-spacing: -0.015em;
@@ -1684,13 +1684,13 @@ body {
 .iw-tab {
   appearance: none;
   border: 0;
-  min-height: 42px;
+  min-height: 46px;
   padding: 4px 4px;
-  border-radius: 11px;
+  border-radius: 12px;
   background: var(--iw-accent-soft);
   color: var(--iw-text);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -1725,7 +1725,7 @@ body {
 
 .iw-count {
   flex: 0 0 auto;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--iw-heading);
@@ -1735,7 +1735,7 @@ body {
 
 .iw-steptitle {
   min-width: 0;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--iw-heading);
@@ -1747,7 +1747,7 @@ body {
 .iw-desc {
   margin: 0;
   min-height: 3em;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--iw-quiet);
   letter-spacing: -0.015em;
@@ -1865,10 +1865,10 @@ body {
   appearance: none;
   border: 0;
   font: inherit;
-  min-height: 46px;
+  min-height: 50px;
   padding: 0 10px;
-  border-radius: 12px;
-  font-size: 15px;
+  border-radius: 13px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.01em;
   cursor: pointer;
@@ -1899,7 +1899,7 @@ body {
 .iw-note {
   margin: 0;
   padding: 0 2px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--iw-note);
   letter-spacing: -0.01em;
@@ -1915,7 +1915,7 @@ body {
   background: #FFFFFF;
   color: #14181C;
   font-family: Pretendard, system-ui, -apple-system, sans-serif;
-  font-size: 4.4cqw;
+  font-size: 6.6cqw;
   line-height: 1.28;
   letter-spacing: -0.02em;
   text-align: left;
@@ -1925,7 +1925,7 @@ body {
 }
 
 @keyframes iwScIn {
-  from { opacity: 0; transform: translateY(1.6cqw); }
+  from { opacity: 0; transform: translateY(2.4cqw); }
   to { opacity: 1; transform: none; }
 }
 
@@ -1955,9 +1955,9 @@ body {
 /* 빨간 테두리 목표 버튼 + 손가락 포인터 */
 .iw-screen .sc .sc-hot {
   position: relative;
-  border: 1.35cqw solid #E23B36;
+  border: 2cqw solid #E23B36;
   background: #FFF0E5;
-  border-radius: 3cqw;
+  border-radius: 4.5cqw;
   cursor: pointer;
   animation: iwHot 2s ease-in-out infinite;
 }
@@ -1965,8 +1965,8 @@ body {
 .iw-screen .sc .sc-hot::after {
   content: "";
   position: absolute;
-  inset: -4.2cqw;
-  border-radius: 4.4cqw;
+  inset: -6.3cqw;
+  border-radius: 6.6cqw;
 }
 
 .iw-screen .sc .sc-hot:active {
@@ -1975,39 +1975,39 @@ body {
 
 @keyframes iwHot {
   0%, 100% { box-shadow: 0 0 0 0 rgb(226 59 54 / 0); }
-  50% { box-shadow: 0 0 0 1.3cqw rgb(226 59 54 / .22); }
+  50% { box-shadow: 0 0 0 2cqw rgb(226 59 54 / .22); }
 }
 
 .sc-finger {
   position: absolute;
   z-index: 8;
-  font-size: 13cqw;
+  font-size: 19.5cqw;
   line-height: 1;
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   pointer-events: none;
-  filter: drop-shadow(0 .5cqw .9cqw rgb(0 0 0 / .25));
+  filter: drop-shadow(0 .7.5cqw .13.5cqw rgb(0 0 0 / .25));
   animation: iwFinger 1.6s ease-in-out infinite;
 }
 
 @keyframes iwFinger {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(1.1cqw); }
+  50% { transform: translateY(1.7cqw); }
 }
 
 .sc-f-down {
-  bottom: calc(100% - 2.2cqw);
-  right: 2.2cqw;
+  bottom: calc(100% - 3.3cqw);
+  right: 3.3cqw;
 }
 
 .sc-f-up {
-  top: calc(100% - 2.4cqw);
-  right: 2cqw;
+  top: calc(100% - 3.6cqw);
+  right: 3cqw;
 }
 
 .sc-f-home {
   top: auto;
-  right: -1.2cqw;
-  bottom: 3.6cqw;
+  right: -1.8cqw;
+  bottom: 5.4cqw;
 }
 
 /* 공통 화면 조각 */
@@ -2029,16 +2029,16 @@ body {
 }
 
 .sc-skel {
-  padding: 4.6cqw 5cqw 0;
+  padding: 6.9cqw 7.5cqw 0;
   display: flex;
   flex-direction: column;
-  gap: 2.8cqw;
+  gap: 4.2cqw;
 }
 
 .sc-skel i {
   display: block;
-  height: 2.8cqw;
-  border-radius: 2cqw;
+  height: 4.2cqw;
+  border-radius: 3cqw;
   background: #EDF0F3;
 }
 
@@ -2047,11 +2047,11 @@ body {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  min-height: 21cqw;
-  padding: 0 5cqw;
+  min-height: 31.5cqw;
+  padding: 0 7.5cqw;
   background: #053343;
   color: #FFFFFF;
-  font-size: 6cqw;
+  font-size: 9cqw;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -2060,7 +2060,7 @@ body {
 .sc-cover {
   display: block;
   width: 100%;
-  height: 44cqw;
+  height: 66cqw;
   object-fit: cover;
   flex: 0 0 auto;
 }
@@ -2071,10 +2071,10 @@ body {
   flex: 0 0 auto;
   overflow: hidden;
   color: #FFFFFF;
-  padding: 4.4cqw 4.4cqw 4.8cqw;
+  padding: 6.6cqw 6.6cqw 7.2cqw;
   display: flex;
   flex-direction: column;
-  gap: 3.8cqw;
+  gap: 5.7cqw;
 }
 
 .sc-bidcover {
@@ -2100,64 +2100,64 @@ body {
 .sc-bidlogo {
   align-self: flex-start;
   background: #FFFFFF;
-  border-radius: 2.4cqw;
-  padding: 1.5cqw 2.6cqw;
+  border-radius: 3.6cqw;
+  padding: 2.2cqw 3.9cqw;
 }
 
 .sc-bidlogo img {
   display: block;
-  height: 4.6cqw;
+  height: 6.9cqw;
   width: auto;
 }
 
 .sc-bidtitle {
-  font-size: 5.5cqw;
+  font-size: 7.6cqw;
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.2;
-  text-shadow: 0 .4cqw 1.4cqw rgb(0 0 0 / .35);
+  text-shadow: 0 .6cqw 2.1cqw rgb(0 0 0 / .35);
 }
 
 .sc-bidstats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.6cqw;
+  gap: 2.4cqw;
 }
 
 .sc-bidstats span {
   display: flex;
   flex-direction: column;
-  gap: .6cqw;
+  gap: .9cqw;
   background: rgb(255 255 255 / .13);
-  border: .3cqw solid rgb(255 255 255 / .22);
-  border-radius: 2.2cqw;
-  padding: 1.6cqw 1.6cqw;
-  font-size: 2.5cqw;
+  border: .4.5cqw solid rgb(255 255 255 / .22);
+  border-radius: 3.3cqw;
+  padding: 2.4cqw 2.4cqw;
+  font-size: 3.8cqw;
   line-height: 1.2;
   color: rgb(255 255 255 / .82);
   white-space: nowrap;
 }
 
 .sc-bidstats b {
-  font-size: 3.8cqw;
+  font-size: 5.7cqw;
   font-weight: 800;
   color: #FFFFFF;
 }
 
 .sc-bidbody {
   flex: 1 1 auto;
-  padding: 4cqw;
+  padding: 6cqw;
   display: flex;
   flex-direction: column;
-  gap: 3cqw;
+  gap: 4.5cqw;
   background: #FFFFFF;
 }
 
 .sc-search {
-  border-radius: 2.4cqw;
+  border-radius: 3.6cqw;
   background: #F1F3F5;
-  padding: 2.8cqw 3.4cqw;
-  font-size: 3.2cqw;
+  padding: 4.2cqw 5.1cqw;
+  font-size: 4.8cqw;
   color: #8A9199;
   white-space: nowrap;
   overflow: hidden;
@@ -2169,22 +2169,22 @@ body {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 4.6cqw;
-  height: 15cqw;
-  padding: 0 5cqw;
+  gap: 6.9cqw;
+  height: 22.5cqw;
+  padding: 0 7.5cqw;
   background: #F3F4F6;
   color: #1F2328;
 }
 
 .sc-kbar-x {
-  width: 4.6cqw;
-  height: 4.6cqw;
+  width: 6.9cqw;
+  height: 6.9cqw;
   flex: 0 0 auto;
   color: #2A2F35;
 }
 
 .sc-kbar-title {
-  font-size: 5.4cqw;
+  font-size: 8.1cqw;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -2194,16 +2194,16 @@ body {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 7.2cqw;
-  height: 16cqw;
-  padding: 0 5.4cqw;
+  gap: 10.8cqw;
+  height: 24cqw;
+  padding: 0 8.1cqw;
   background: #F0F4F7;
   z-index: 5;
 }
 
 .sc-fic {
-  width: 4.2cqw;
-  height: 4.2cqw;
+  width: 6.3cqw;
+  height: 6.3cqw;
   flex: 0 0 auto;
 }
 
@@ -2214,8 +2214,8 @@ body {
 /* 점 세 개(⋮) 빨간 테두리 버튼 */
 .iw-screen .sc .sc-hot-dots {
   margin-left: auto;
-  width: 7.4cqw;
-  height: 10.6cqw;
+  width: 11.1cqw;
+  height: 15.9cqw;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2223,32 +2223,32 @@ body {
 }
 
 .sc-hot-dots svg {
-  width: 2.6cqw;
-  height: 7.8cqw;
+  width: 3.9cqw;
+  height: 11.7cqw;
 }
 
 /* 카카오톡 메뉴 시트 */
 .sc-kmenu {
   position: absolute;
-  left: 1.4cqw;
-  right: 1.4cqw;
-  bottom: 1.4cqw;
+  left: 2.1cqw;
+  right: 2.1cqw;
+  bottom: 2.1cqw;
   background: #FFFFFF;
-  border-radius: 5.4cqw;
-  padding: 4cqw 4.4cqw 5cqw;
-  box-shadow: 0 -2cqw 9cqw rgb(10 20 30 / .22);
+  border-radius: 8.1cqw;
+  padding: 6cqw 6.6cqw 7.5cqw;
+  box-shadow: 0 -3cqw 13.5cqw rgb(10 20 30 / .22);
   display: flex;
   flex-direction: column;
-  gap: 1.4cqw;
+  gap: 2.1cqw;
   z-index: 4;
 }
 
 .sc-kmi {
-  padding: 3.2cqw 3.6cqw;
-  font-size: 5.1cqw;
+  padding: 4.8cqw 5.4cqw;
+  font-size: 7.6cqw;
   font-weight: 500;
   color: #1D2126;
-  border-radius: 3cqw;
+  border-radius: 4.5cqw;
   text-align: left;
 }
 
@@ -2259,21 +2259,21 @@ body {
 /* 연결 프로그램(앱 선택) 시트 */
 .sc-chooser {
   position: absolute;
-  left: 1.2cqw;
-  right: 1.2cqw;
-  bottom: 1.2cqw;
+  left: 1.8cqw;
+  right: 1.8cqw;
+  bottom: 1.8cqw;
   background: #FFFFFF;
-  border-radius: 5.4cqw;
-  padding: 5cqw 5cqw 6cqw;
-  box-shadow: 0 -2cqw 9cqw rgb(10 20 30 / .22);
+  border-radius: 8.1cqw;
+  padding: 7.5cqw 7.5cqw 9cqw;
+  box-shadow: 0 -3cqw 13.5cqw rgb(10 20 30 / .22);
   display: flex;
   flex-direction: column;
-  gap: 4cqw;
+  gap: 6cqw;
   z-index: 4;
 }
 
 .sc-chooser-cap {
-  font-size: 4.4cqw;
+  font-size: 6.6cqw;
   color: #6B7178;
   font-weight: 600;
 }
@@ -2281,38 +2281,38 @@ body {
 .iw-screen .sc .sc-choice {
   display: flex;
   align-items: center;
-  gap: 3.4cqw;
+  gap: 5.1cqw;
   width: 100%;
-  padding: 3.6cqw 4.4cqw;
+  padding: 5.4cqw 6.6cqw;
 }
 
 .sc-radio {
   position: relative;
-  width: 4.2cqw;
-  height: 4.2cqw;
+  width: 6.3cqw;
+  height: 6.3cqw;
   border-radius: 50%;
-  border: .9cqw solid #1E2226;
+  border: .13.5cqw solid #1E2226;
   flex: 0 0 auto;
 }
 
 .sc-radio::after {
   content: "";
   position: absolute;
-  inset: .7cqw;
+  inset: .10.5cqw;
   border-radius: 50%;
   background: #1E2226;
 }
 
 .sc-choice-name {
-  font-size: 5.2cqw;
+  font-size: 7.8cqw;
   font-weight: 800;
 }
 
 .sc-chooser-foot {
   display: flex;
   justify-content: space-around;
-  padding: 1.4cqw 6cqw 0;
-  font-size: 5cqw;
+  padding: 2.1cqw 9cqw 0;
+  font-size: 7.5cqw;
   font-weight: 600;
   color: #1E2226;
 }
@@ -2322,17 +2322,17 @@ body {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 3.2cqw;
-  height: 15cqw;
-  padding: 0 4cqw;
+  gap: 4.8cqw;
+  height: 22.5cqw;
+  padding: 0 6cqw;
   background: #FFFFFF;
-  border-bottom: .3cqw solid #E8EBEE;
+  border-bottom: .4.5cqw solid #E8EBEE;
   z-index: 3;
 }
 
 .sc-cbar-ico {
-  width: 5.2cqw;
-  height: 5.2cqw;
+  width: 7.8cqw;
+  height: 7.8cqw;
   color: #2A2F35;
   flex: 0 0 auto;
 }
@@ -2340,7 +2340,7 @@ body {
 .sc-url {
   flex: 1 1 auto;
   min-width: 0;
-  font-size: 5cqw;
+  font-size: 7.5cqw;
   font-weight: 700;
   color: #1B1F24;
   white-space: nowrap;
@@ -2350,32 +2350,32 @@ body {
 
 .iw-screen .sc .sc-cbar .sc-hot-dots {
   margin-left: 0;
-  width: 7cqw;
-  height: 10.4cqw;
+  width: 10.5cqw;
+  height: 15.6cqw;
 }
 
 /* 크롬 메뉴 */
 .sc-cmenu {
   position: absolute;
-  left: 12cqw;
-  right: 2.6cqw;
-  top: 3.4cqw;
+  left: 6cqw;
+  right: 2.4cqw;
+  top: 5.1cqw;
   background: #FFFFFF;
-  border-radius: 4.6cqw;
-  padding: 4cqw 3.4cqw;
-  box-shadow: 0 2.4cqw 8cqw rgb(10 20 30 / .30);
+  border-radius: 6.9cqw;
+  padding: 4cqw 3cqw;
+  box-shadow: 0 3.6cqw 12cqw rgb(10 20 30 / .30);
   display: flex;
   flex-direction: column;
-  gap: 1.2cqw;
+  gap: 1.8cqw;
   z-index: 4;
 }
 
 .sc-cmi {
-  padding: 3.5cqw 3.6cqw;
-  font-size: 4.8cqw;
+  padding: 4.4cqw 3cqw;
+  font-size: 6.4cqw;
   font-weight: 500;
   color: #1D2126;
-  border-radius: 3cqw;
+  border-radius: 4.5cqw;
   text-align: left;
   white-space: nowrap;
 }
@@ -2394,28 +2394,28 @@ body {
 
 .sc-isheet {
   position: absolute;
-  left: 1.2cqw;
-  right: 1.2cqw;
-  bottom: 1.2cqw;
+  left: 1.8cqw;
+  right: 1.8cqw;
+  bottom: 1.8cqw;
   background: #FFFFFF;
-  border-radius: 5.4cqw;
-  padding: 7cqw 5.4cqw 6.4cqw;
-  box-shadow: 0 -2cqw 9cqw rgb(10 20 30 / .25);
+  border-radius: 8.1cqw;
+  padding: 10.5cqw 8.1cqw 9.6cqw;
+  box-shadow: 0 -3cqw 13.5cqw rgb(10 20 30 / .25);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4.4cqw;
+  gap: 6.6cqw;
   z-index: 4;
 }
 
 .sc-ilogo {
-  height: 5.4cqw;
+  height: 8.1cqw;
   width: auto;
   display: block;
 }
 
 .sc-iname {
-  font-size: 5.4cqw;
+  font-size: 8.1cqw;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #14181C;
@@ -2426,9 +2426,9 @@ body {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 12.4cqw;
-  border-radius: 3cqw;
-  font-size: 5.2cqw;
+  height: 18.6cqw;
+  border-radius: 4.5cqw;
+  font-size: 7.8cqw;
   font-weight: 800;
   color: #14181C;
 }
@@ -2438,28 +2438,28 @@ body {
   background: linear-gradient(180deg, #86B0C8 0%, #6A93B4 46%, #44709A 100%);
   align-items: center;
   justify-content: flex-start;
-  padding-top: 30cqw;
+  padding-top: 45cqw;
 }
 
 .iw-screen .sc .sc-htile {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.6cqw;
-  padding: 4cqw 5cqw 4.4cqw;
-  border-radius: 5cqw;
+  gap: 3.9cqw;
+  padding: 6cqw 7.5cqw 6.6cqw;
+  border-radius: 7.5cqw;
   width: auto;
 }
 
 .sc-hicon {
-  width: 26cqw;
-  height: 26cqw;
-  border-radius: 7cqw;
+  width: 39cqw;
+  height: 39cqw;
+  border-radius: 10.5cqw;
   background: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1.4cqw 3cqw rgb(20 40 60 / .26);
+  box-shadow: 0 2.1cqw 4.5cqw rgb(20 40 60 / .26);
 }
 
 .sc-hicon img {
@@ -2469,7 +2469,7 @@ body {
 }
 
 .sc-hlabel {
-  font-size: 5.2cqw;
+  font-size: 7.8cqw;
   font-weight: 800;
   color: #10202E;
   letter-spacing: -0.02em;
@@ -2479,13 +2479,13 @@ body {
 /* 아이폰 사파리 */
 .sc-iosbar {
   flex: 0 0 auto;
-  height: 8.4cqw;
+  height: 12.6cqw;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 6.4cqw;
+  padding: 0 9.6cqw;
   background: #FFFFFF;
-  font-size: 3.9cqw;
+  font-size: 5.8cqw;
   font-weight: 700;
   color: #111111;
 }
@@ -2493,11 +2493,11 @@ body {
 .sc-iosbar-r {
   display: inline-flex;
   align-items: center;
-  gap: 1.2cqw;
+  gap: 1.8cqw;
 }
 
 .sc-iosbar-r svg {
-  height: 3.4cqw;
+  height: 5.1cqw;
   width: auto;
   display: block;
 }
@@ -2505,11 +2505,11 @@ body {
 .sc-safari {
   flex: 0 0 auto;
   background: #F2F3F5;
-  border-top: .3cqw solid #E1E4E8;
-  padding: 2.2cqw 5cqw 3.2cqw;
+  border-top: .4.5cqw solid #E1E4E8;
+  padding: 3.3cqw 7.5cqw 4.8cqw;
   display: flex;
   flex-direction: column;
-  gap: 2.4cqw;
+  gap: 3.6cqw;
   z-index: 4;
 }
 
@@ -2517,13 +2517,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2cqw;
-  height: 8.8cqw;
-  padding: 0 3.4cqw;
-  border-radius: 3cqw;
-  border: .3cqw solid #DDE1E6;
+  gap: 3cqw;
+  height: 13.2cqw;
+  padding: 0 5.1cqw;
+  border-radius: 4.5cqw;
+  border: .4.5cqw solid #DDE1E6;
   background: rgb(255 255 255 / .85);
-  font-size: 4.1cqw;
+  font-size: 6.1cqw;
   font-weight: 500;
   color: #1E2328;
 }
@@ -2537,7 +2537,7 @@ body {
 
 .sc-addr-aa {
   flex: 0 0 auto;
-  font-size: 3.4cqw;
+  font-size: 5.1cqw;
   font-weight: 700;
   color: #6F767E;
 }
@@ -2546,18 +2546,18 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2.4cqw;
+  padding: 0 3.6cqw;
 }
 
 .sc-safrow .sc-fic {
-  width: 5.4cqw;
-  height: 5.4cqw;
+  width: 8.1cqw;
+  height: 8.1cqw;
   color: #1B6EF3;
 }
 
 .iw-screen .sc .sc-sharebtn {
-  width: 10.4cqw;
-  height: 9.8cqw;
+  width: 15.6cqw;
+  height: 14.7cqw;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2566,41 +2566,41 @@ body {
 /* 아이폰 공유 시트 */
 .sc-isshare {
   position: absolute;
-  left: 1.2cqw;
-  right: 1.2cqw;
-  bottom: 1.2cqw;
+  left: 1.8cqw;
+  right: 1.8cqw;
+  bottom: 1.8cqw;
   background: #F7F8FA;
-  border-radius: 5.4cqw;
-  padding: 4.4cqw 4cqw 5cqw;
-  box-shadow: 0 -2cqw 9cqw rgb(10 20 30 / .25);
+  border-radius: 8.1cqw;
+  padding: 6.6cqw 6cqw 7.5cqw;
+  box-shadow: 0 -3cqw 13.5cqw rgb(10 20 30 / .25);
   display: flex;
   flex-direction: column;
-  gap: 2.6cqw;
+  gap: 3.9cqw;
   z-index: 4;
 }
 
 .sc-is-cap {
-  padding: 0 2.4cqw;
-  font-size: 4cqw;
+  padding: 0 3.6cqw;
+  font-size: 6cqw;
   font-weight: 700;
   color: #6B7178;
 }
 
 .sc-is-list {
   background: #FFFFFF;
-  border-radius: 4cqw;
+  border-radius: 6cqw;
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
 .sc-is-row {
-  padding: 3.4cqw 3.8cqw;
-  font-size: 4.8cqw;
+  padding: 5.1cqw 5.7cqw;
+  font-size: 7.2cqw;
   font-weight: 500;
   color: #1D2126;
   text-align: left;
-  border-bottom: .3cqw solid #E8EBEE;
+  border-bottom: .4.5cqw solid #E8EBEE;
 }
 
 .sc-is-row:last-child {
@@ -2615,13 +2615,13 @@ body {
 /* 아이폰 홈 화면에 추가 시트 */
 .sc-isadd {
   position: absolute;
-  left: 1.2cqw;
-  right: 1.2cqw;
-  top: 10cqw;
-  bottom: 1.2cqw;
+  left: 1.8cqw;
+  right: 1.8cqw;
+  top: 15cqw;
+  bottom: 1.8cqw;
   background: #F7F8FA;
-  border-radius: 5cqw;
-  box-shadow: 0 2cqw 8cqw rgb(10 20 30 / .28);
+  border-radius: 7.5cqw;
+  box-shadow: 0 3cqw 12cqw rgb(10 20 30 / .28);
   display: flex;
   flex-direction: column;
   z-index: 4;
@@ -2632,32 +2632,32 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2cqw;
-  padding: 3.2cqw 4cqw;
+  gap: 3cqw;
+  padding: 4.8cqw 6cqw;
   background: #FFFFFF;
-  border-bottom: .3cqw solid #E5E8EC;
-  border-radius: 5cqw 5cqw 0 0;
+  border-bottom: .4.5cqw solid #E5E8EC;
+  border-radius: 7.5cqw 7.5cqw 0 0;
 }
 
 .sc-isadd-cancel {
-  font-size: 4.5cqw;
+  font-size: 6.8cqw;
   font-weight: 500;
   color: #4A6FA5;
 }
 
 .sc-isadd-title {
-  font-size: 4.7cqw;
+  font-size: 7.1cqw;
   font-weight: 700;
   color: #14181C;
   white-space: nowrap;
 }
 
 .iw-screen .sc .sc-isadd-ok {
-  font-size: 4.7cqw;
+  font-size: 7.1cqw;
   font-weight: 800;
   color: #14181C;
-  padding: 1.8cqw 3cqw;
-  border-radius: 2.4cqw;
+  padding: 2.7cqw 4.5cqw;
+  border-radius: 3.6cqw;
   flex: 0 0 auto;
 }
 
@@ -2665,16 +2665,16 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.4cqw;
-  padding: 6cqw 5cqw;
+  gap: 3.6cqw;
+  padding: 9cqw 7.5cqw;
 }
 
 .sc-isadd-icon {
-  width: 18cqw;
-  height: 18cqw;
-  border-radius: 4.6cqw;
+  width: 27cqw;
+  height: 27cqw;
+  border-radius: 6.9cqw;
   background: #FFFFFF;
-  box-shadow: 0 1cqw 2.4cqw rgb(20 40 60 / .18);
+  box-shadow: 0 1.5cqw 3.6cqw rgb(20 40 60 / .18);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2687,13 +2687,13 @@ body {
 }
 
 .sc-isadd-name {
-  font-size: 5cqw;
+  font-size: 7.5cqw;
   font-weight: 800;
   color: #14181C;
 }
 
 .sc-isadd-url {
-  font-size: 3.6cqw;
+  font-size: 5.4cqw;
   color: #7B828A;
 }
 
@@ -4728,10 +4728,10 @@ if (copyLinkBtn) {
       { title: '홈 화면에서 열기', desc: HOME_DESC, screen: screenHome }
     ],
     kakao: [
-      { title: '카카오톡 메뉴 열기', desc: CFG.noun + '를 연 화면 오른쪽 아래의 점 세 개를 누르세요.', screen: screenKakaoMenu },
+      { title: '카카오톡 메뉴 열기', desc: CFG.noun + '을 연 화면 오른쪽 아래의 점 세 개를 누르세요.', screen: screenKakaoMenu },
       { title: '다른 브라우저로 열기', desc: '메뉴에서 ‘다른 브라우저로 열기’를 누르세요. 기기에 따라 ‘외부 브라우저로 열기’로 표시됩니다.', screen: screenKakaoMenuOpen },
       { title: 'Chrome 선택하기', desc: '연결 프로그램 창에서 Chrome(또는 삼성 인터넷)을 누르세요.', screen: screenAppChooser },
-      { title: '크롬 메뉴 열기', desc: '크롬에서 ' + CFG.noun + '를 연 뒤 주소창 오른쪽(또는 아래) 점 세 개를 누르세요.', screen: screenChrome },
+      { title: '크롬 메뉴 열기', desc: '크롬에서 ' + CFG.noun + '을 연 뒤 주소창 오른쪽(또는 아래) 점 세 개를 누르세요.', screen: screenChrome },
       { title: '설치 메뉴 찾기', desc: '‘설치 및 바로가기 만들기’를 누르세요. ‘홈 화면에 추가’ 또는 ‘앱 설치’로 보일 수도 있습니다.', screen: screenChromeMenu },
       { title: '설치 누르기', desc: '‘설치’를 선택하세요. 확인 창이 한 번 더 뜨면 ‘설치’ 또는 ‘추가’를 누르세요.', screen: screenInstallSheet },
       { title: '홈 화면에서 열기', desc: HOME_DESC, screen: screenHome }
