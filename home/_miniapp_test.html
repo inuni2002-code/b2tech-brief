@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>비투텍 홈페이지</title>
+<meta name="description" content="(주)비투텍 공식 홈페이지 앱 — 스마트송장(건설 토사·폐기물 운반 관제)과 살리고(국토교통부 인정 공동주택 피난시설)를 한 손으로. 전화·이메일·주소 원터치 복사.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="비투텍 홈페이지">
+<meta property="og:title" content="비투텍 홈페이지 — 스마트송장 · 살리고">
+<meta property="og:description" content="건설현장 토사·폐기물 운반 관제 스마트송장, 국토교통부 인정 공동주택 피난시설 살리고. 전국 1,100+ 현장 · 누적 반출 2,000만㎥+.">
+<meta property="og:url" content="https://inuni2002-code.github.io/b2tech-brief/home/app/">
+<meta property="og:image" content="https://inuni2002-code.github.io/b2tech-brief/home/app/assets/hero-earthwork.jpg">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="비투텍 홈페이지 — 스마트송장 · 살리고">
+<meta name="twitter:description" content="건설현장 토사·폐기물 운반 관제 스마트송장, 국토교통부 인정 공동주택 피난시설 살리고.">
+<meta name="twitter:image" content="https://inuni2002-code.github.io/b2tech-brief/home/app/assets/hero-earthwork.jpg">
+<link rel="icon" type="image/png" href="b2tech-logo.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0F2342">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="비투텍 홈페이지">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root {
+  --bg: #F7F9FC;
+  --card: #FFFFFF;
+  --navy: #0F2342;
+  --navy-2: #16335C;
+  --ink: #152238;
+  --muted: #47566D;
+  --faint: #66758A;
+  --line: #D9E2EF;
+  --line-2: #E7EDF6;
+  --blue: #1B5FD0;
+  --blue-dark: #134699;
+  --blue-soft: #E7EFFC;
+  --blue-soft-2: #F1F6FE;
+  --coral: #B6472F;
+  --coral-soft: #FBEEE9;
+  --ok: #0F6B45;
+  --ok-soft: #E6F4EC;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #E7EDF6;
+  color: var(--ink);
+  font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+img, video { max-width: 100%; display: block; }
+a { color: var(--blue-dark); text-decoration: none; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; border-radius: 8px; }
+
+.app-col { max-width: 520px; margin: 0 auto; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+/* ───────────── 상단 앱바 ───────────── */
+.appbar {
+  position: sticky; top: 0; z-index: 90;
+  background: rgb(255 255 255 / .95);
+  -webkit-backdrop-filter: saturate(1.5) blur(12px);
+  backdrop-filter: saturate(1.5) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.appbar-in { display: flex; align-items: center; gap: 8px; padding: 10px 14px; padding-top: calc(10px + env(safe-area-inset-top)); }
+.appbrand { display: inline-flex; align-items: center; flex: 0 0 auto; }
+.appbrand img { height: 26px; width: auto; }
+.appbar-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.abtn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 40px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; color: var(--navy);
+  font-size: 13px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; cursor: pointer;
+}
+.abtn.install { background: var(--blue-soft); border-color: #C6D7F4; color: var(--blue-dark); }
+.abtn:hover, .abtn:active { text-decoration: none; background: var(--blue-soft-2); }
+.abtn.install:hover, .abtn.install:active { background: #DCE8FB; }
+
+/* ───────────── 본문 · 패널 ───────────── */
+.app-main { padding: 14px 14px 18px; }
+.panel { display: flex; flex-direction: column; gap: 12px; }
+.panel[hidden] { display: none; }
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px;
+  box-shadow: 0 1px 2px rgb(15 35 66 / .04), 0 10px 24px -20px rgb(15 35 66 / .35);
+}
+.card h3 { margin: 0 0 4px; font-size: 17.5px; line-height: 1.4; letter-spacing: -.02em; color: var(--navy); }
+.card .csub { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+.pt { margin: 8px 2px 0; font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: var(--navy); }
+.pt-desc { margin: -6px 2px 0; font-size: 14px; color: var(--muted); }
+
+/* ───────────── 홈 ───────────── */
+.hero-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: 22px; padding: 22px 20px 20px; color: #fff;
+  background: #0B1B33 url("assets/hero-earthwork.jpg") center / cover no-repeat;
+  box-shadow: 0 20px 36px -24px rgb(15 35 66 / .7);
+}
+.hero-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgb(9 22 42 / .80) 0%, rgb(9 22 42 / .60) 46%, rgb(9 22 42 / .9) 100%);
+}
+.hero-kicker { display: inline-flex; padding: 5px 10px; border-radius: 999px; background: rgb(255 255 255 / .16); border: 1px solid rgb(255 255 255 / .24); font-size: 12.5px; font-weight: 800; }
+.hero-card h1 { margin: 12px 0 0; font-size: 25px; line-height: 1.34; letter-spacing: -.03em; font-weight: 800; }
+.hero-card h1 span { color: #9CC4FF; }
+.hero-card p { margin: 10px 0 0; font-size: 15px; line-height: 1.66; color: rgb(255 255 255 / .88); }
+.hero-btns { display: flex; gap: 8px; margin-top: 16px; }
+.hbtn {
+  appearance: none; flex: 1; min-height: 46px; border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / .34); background: rgb(255 255 255 / .14);
+  color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+}
+.hbtn.solid { background: #fff; color: var(--navy); border-color: #fff; }
+.hbtn:active { transform: scale(.98); }
+
+.kpi2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kcard { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 12px; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgb(15 35 66 / .04); }
+.kcard b { font-size: 24px; line-height: 1.15; letter-spacing: -.03em; color: var(--navy); font-weight: 800; font-variant-numeric: tabular-nums; }
+.kcard b em { font-style: normal; color: var(--blue-dark); }
+.kcard span { margin-top: 4px; font-size: 14.5px; font-weight: 800; color: var(--navy); }
+.kcard small { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+.jump-card {
+  appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 18px;
+  padding: 16px 16px 14px; font: inherit; color: inherit; cursor: pointer;
+  box-shadow: 0 1px 2px rgb(15 35 66 / .04), 0 10px 24px -20px rgb(15 35 66 / .35);
+}
+.jump-card:active { transform: scale(.99); }
+.jc-no { font-size: 12.5px; font-weight: 800; color: var(--blue-dark); letter-spacing: .04em; }
+.jump-card strong { margin-top: 2px; font-size: 20px; letter-spacing: -.02em; color: var(--navy); }
+.jc-desc { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+.jc-go { margin-top: 8px; font-size: 14px; font-weight: 800; color: var(--blue-dark); }
+
+.qrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qbtn {
+  appearance: none; min-height: 48px; border-radius: 14px; border: 1px solid var(--line);
+  background: #fff; color: var(--navy); font-size: 15px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.qbtn:active { background: var(--blue-soft-2); }
+
+/* ───────────── 패널 헤더 ───────────── */
+.phead { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 4px 4px 2px; }
+.pbadge { display: inline-flex; padding: 4px 10px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; }
+.pbadge.blue { background: var(--blue); }
+.phead h2 { margin: 0; font-size: 25px; line-height: 1.3; letter-spacing: -.025em; color: var(--navy); }
+.phead p { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--muted); }
+
+.imgcard { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.imgcard img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.imgcap { padding: 10px 14px; font-size: 13.5px; color: var(--faint); border-top: 1px solid var(--line-2); line-height: 1.5; }
+
+/* ───────────── 스마트송장 ───────────── */
+.why { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: #fff; }
+.why.old { background: #F3F5F9; }
+.why.new { background: var(--blue-soft-2); border-color: #C6D7F4; }
+.why h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 17px; color: var(--navy); letter-spacing: -.02em; }
+.wtag { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; padding: 3px 7px; border-radius: 6px; background: #DFE5EE; color: #46566C; }
+.why.new .wtag { background: var(--blue); color: #fff; }
+.wlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.wlist li { position: relative; padding-left: 27px; font-size: 15px; line-height: 1.58; color: var(--ink); }
+.wlist li::before {
+  position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; line-height: 1;
+}
+.why.old .wlist li::before { content: "✕"; background: #E2D3CE; color: #8A3A26; }
+.why.new .wlist li::before { content: "✓"; background: var(--blue); color: #fff; }
+
+.fcard { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 1px 2px rgb(15 35 66 / .04); }
+.fno { font-size: 12.5px; font-weight: 800; color: var(--blue-dark); letter-spacing: .05em; }
+.fcard h4 { margin: 2px 0 0; font-size: 17.5px; line-height: 1.35; color: var(--navy); letter-spacing: -.02em; }
+.fsub { margin: 0 0 6px; font-size: 14px; font-weight: 800; color: var(--blue-dark); }
+.fcard p { margin: 0; font-size: 15px; line-height: 1.62; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag { padding: 4px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-size: 12.5px; font-weight: 800; }
+.tag.solid { background: var(--navy); color: #fff; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 8px 13px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14.5px; font-weight: 800; color: var(--navy); }
+.chip-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--faint); }
+
+.mini2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mini { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 13px 12px; }
+.mini h4 { margin: 0 0 4px; font-size: 15px; line-height: 1.35; color: var(--navy); letter-spacing: -.015em; }
+.mini p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+
+/* ───────────── 살리고 ───────────── */
+.prod { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 17px; box-shadow: 0 1px 2px rgb(15 35 66 / .04), 0 10px 24px -20px rgb(15 35 66 / .35); }
+.prod-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font-size: 12.5px; font-weight: 800; }
+.prod h3 { margin: 10px 0 2px; font-size: 21px; line-height: 1.3; letter-spacing: -.025em; color: var(--navy); }
+.prod-sub { margin: 0 0 10px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+.spec { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.spec li { position: relative; padding-left: 17px; font-size: 14.8px; line-height: 1.58; color: var(--ink); }
+.spec li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+
+.cmp2 { border: 1px solid var(--line); border-radius: 16px; background: #fff; overflow: hidden; }
+.cmp2-head, .cmp2-row { display: grid; grid-template-columns: 70px 1fr 1fr; gap: 0; border-bottom: 1px solid var(--line-2); }
+.cmp2-row:last-child { border-bottom: 0; }
+.cmp2-head { background: var(--navy); color: #fff; }
+.cmp2-head span, .cmp2-row span { padding: 10px 9px; font-size: 13.5px; line-height: 1.5; }
+.cmp2-head .cmp2-lab { color: rgb(255 255 255 / .7); font-weight: 800; }
+.cmp2-head .cmp2-a, .cmp2-head .cmp2-b { font-weight: 800; color: #fff; font-size: 14px; }
+.cmp2-lab { background: #F3F7FC; font-weight: 800; color: var(--navy); }
+.cmp2-row span:not(.cmp2-lab) { color: var(--ink); }
+.cmp2-row strong { color: var(--navy); font-weight: 800; }
+
+.benefit { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; }
+.benefit h4 { margin: 0 0 4px; font-size: 16.5px; line-height: 1.4; color: var(--navy); letter-spacing: -.015em; }
+.benefit p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.benefit.fig { background: var(--navy); border-color: var(--navy); color: #fff; }
+.benefit.fig h4 { color: #fff; }
+.benefit.fig p { color: rgb(255 255 255 / .82); }
+.benefit.fig .fbig { display: block; font-size: 27px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 4px; }
+
+/* 시연 영상 */
+.vtabs { display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 4px; margin: 0 -2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; min-width: 0; }
+.vtabs::-webkit-scrollbar { display: none; }
+.vtab {
+  flex: 0 0 auto; appearance: none; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line);
+  background: #fff; color: var(--navy); font-size: 14px; font-weight: 800; white-space: nowrap; cursor: pointer;
+}
+.vtab span { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-size: 12px; font-weight: 800; }
+.vtab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.vtab[aria-selected="true"] span { background: rgb(255 255 255 / .2); color: #fff; }
+.vpanel[hidden] { display: none; }
+.vlist { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.vcard { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgb(15 35 66 / .04), 0 10px 24px -20px rgb(15 35 66 / .35); }
+.vwrap { background: #0B1220; display: flex; justify-content: center; padding: 12px 0; }
+.vwrap.landscape { padding: 0; }
+.vwrap video { width: 100%; height: auto; background: #000; }
+.vwrap.portrait video { max-width: 270px; aspect-ratio: 9 / 16; border-radius: 10px; }
+.vwrap.landscape video { aspect-ratio: 16 / 9; }
+.vbody { padding: 13px 15px 15px; }
+.vtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.vkind { font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: var(--ok-soft); color: var(--ok); white-space: nowrap; }
+.vkind.warn { background: var(--coral-soft); color: var(--coral); }
+.vlen { font-size: 12.5px; font-weight: 700; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vcard h4 { margin: 0 0 4px; font-size: 16.5px; line-height: 1.42; letter-spacing: -.015em; color: var(--navy); }
+.vcard p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.vnote { margin: 2px 2px 0; font-size: 13px; color: var(--faint); line-height: 1.5; }
+.vlink { position: relative; display: block; width: 100%; background: #0B1220; text-decoration: none; }
+.vwrap.portrait .vlink { display: flex; justify-content: center; }
+.vlink img { display: block; width: 100%; height: auto; }
+.vwrap.portrait .vlink img { max-width: 270px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; }
+.vwrap.landscape .vlink img { aspect-ratio: 16 / 9; object-fit: cover; }
+.vplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; background: rgb(15 35 66 / .84); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; padding-left: 3px; box-shadow: 0 6px 18px rgb(0 0 0 / .35); }
+.vbrowser { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: rgb(15 35 66 / .88); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+
+/* 대체 복사 상자(클립보드가 막히는 화면용) */
+.copysheet { position: fixed; inset: 0; z-index: 400; background: rgb(8 14 22 / .55); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.copysheet[hidden] { display: none; }
+.cs-card { width: 100%; max-width: 440px; background: #fff; border-radius: 20px; padding: 18px 16px 14px; box-shadow: 0 24px 60px -20px rgb(0 0 0 / .55); }
+.cs-card h3 { margin: 0 0 4px; font-size: 18px; color: var(--navy); }
+.cs-hint { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.cs-card textarea { width: 100%; font: inherit; font-size: 15px; line-height: 1.5; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #F7F9FC; -webkit-user-select: text; user-select: text; }
+.cs-close { appearance: none; width: 100%; min-height: 48px; margin-top: 10px; border-radius: 12px; border: 0; background: var(--navy); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
+
+.vs { border-radius: 16px; padding: 15px 16px; border: 1px solid var(--line); background: #fff; }
+.vs.bad { background: #FBF3F0; border-color: #EFD2C8; }
+.vs.good { background: var(--blue-soft-2); border-color: #C6D7F4; }
+.vsl { display: inline-flex; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+.vs.bad .vsl { background: var(--coral); color: #fff; }
+.vs.good .vsl { background: var(--blue); color: #fff; }
+.vs h4 { margin: 0 0 4px; font-size: 17px; line-height: 1.35; color: var(--navy); letter-spacing: -.02em; }
+.vs .vsr { margin: 0 0 4px; font-size: 13px; font-weight: 800; color: var(--coral); }
+.vs p { margin: 0; font-size: 14.8px; line-height: 1.6; color: var(--muted); }
+
+/* ───────────── 실적 ───────────── */
+.brow { display: grid; grid-template-columns: 50px 1fr 44px; gap: 8px; align-items: center; padding: 5px 0; }
+.blabel { font-weight: 800; font-size: 14.5px; color: var(--navy); }
+.btrack { display: block; height: 12px; border-radius: 999px; background: #ECF1F8; overflow: hidden; }
+.bfill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #1B5FD0 0%, #4B8BE8 100%); min-width: 8px; }
+.bval { text-align: right; font-weight: 800; font-size: 14.5px; color: var(--navy); font-variant-numeric: tabular-nums; }
+.bnote { margin: 10px 0 0; font-size: 13px; color: var(--faint); line-height: 1.5; }
+
+.orgs { display: flex; flex-wrap: wrap; gap: 6px; }
+.org { padding: 7px 10px; border-radius: 10px; background: #F3F7FC; border: 1px solid var(--line-2); font-size: 13.5px; font-weight: 800; color: var(--navy); }
+.orgnote { margin: 10px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.orgnote b { color: var(--navy); }
+
+.sites { display: flex; flex-direction: column; gap: 10px; }
+.site { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 13px 15px; }
+.site .who { display: inline-flex; padding: 3px 9px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+.site .who.blue { background: var(--blue); }
+.site ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.site li { position: relative; padding-left: 13px; font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.site li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
+.site li b { color: var(--navy); }
+
+.tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tli { display: grid; grid-template-columns: 46px 1fr; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.tly { font-weight: 800; color: var(--navy); font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.tlb { font-size: 14px; line-height: 1.55; color: var(--ink); }
+.tlb b { color: var(--navy); }
+
+.rev { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; display: flex; flex-direction: column; gap: 8px; }
+.revrole { align-self: flex-start; padding: 3px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-size: 12px; font-weight: 800; }
+.rev blockquote { margin: 0; font-size: 14.8px; line-height: 1.65; color: var(--ink); }
+.revwho { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--muted); }
+
+/* ───────────── 문의 ───────────── */
+.bigbtn {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 11px 15px;
+  border-radius: 16px; border: 1px solid var(--line); background: #fff; color: var(--navy);
+  text-align: left; cursor: pointer; font: inherit; text-decoration: none;
+  box-shadow: 0 1px 2px rgb(15 35 66 / .04);
+}
+.bigbtn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.bigbtn:active { transform: scale(.99); }
+.bbico { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: var(--blue-soft); display: flex; align-items: center; justify-content: center; font-size: 19px; }
+.bigbtn.primary .bbico { background: rgb(255 255 255 / .16); }
+.bbtxt { display: flex; flex-direction: column; min-width: 0; }
+.bbtxt b { font-size: 16px; font-weight: 800; letter-spacing: -.01em; line-height: 1.35; }
+.bbtxt small { font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
+.bigbtn.primary .bbtxt small { color: rgb(255 255 255 / .82); }
+
+.info { display: grid; grid-template-columns: 92px 1fr; margin: 0; }
+.info dt { padding: 9px 0; font-weight: 800; font-size: 14px; color: var(--navy); border-bottom: 1px solid var(--line-2); }
+.info dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line-2); font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.info dt:last-of-type, .info dd:last-of-type { border-bottom: 0; }
+
+.nextbtn {
+  appearance: none; width: 100%; min-height: 52px; border-radius: 16px; border: 0;
+  background: var(--navy); color: #fff; font-size: 15.5px; font-weight: 800; cursor: pointer; letter-spacing: -.01em;
+}
+.nextbtn.ghost { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+.nextbtn:active { transform: scale(.99); }
+.nextrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.afoot { margin: 6px 0 0; padding: 4px 6px; text-align: center; font-size: 12.5px; line-height: 1.6; color: var(--faint); }
+
+/* ───────────── 하단 탭바 ───────────── */
+.tabbar {
+  position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 100%; max-width: 520px; z-index: 95;
+  background: rgb(255 255 255 / .96);
+  -webkit-backdrop-filter: saturate(1.5) blur(12px); backdrop-filter: saturate(1.5) blur(12px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar-in { display: grid; grid-template-columns: repeat(5, 1fr); }
+.tab {
+  appearance: none; border: 0; background: transparent; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 6px 2px 8px;
+  color: #5A687D; font-size: 12.5px; font-weight: 700; cursor: pointer; letter-spacing: -.01em;
+}
+.tab svg { width: 24px; height: 24px; }
+.tab[aria-selected="true"] { color: var(--navy); font-weight: 800; }
+.tab[aria-selected="true"] svg { stroke: var(--blue-dark); }
+.tab:active { background: var(--blue-soft-2); }
+
+/* ───────────── 토스트 ───────────── */
+.toast {
+  position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 300;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  background: var(--navy); color: #fff; padding: 11px 16px; border-radius: 12px;
+  font-size: 14.5px; font-weight: 700; box-shadow: 0 18px 36px -18px rgb(0 0 0 / .5);
+  max-width: min(460px, calc(100vw - 28px)); text-align: center; line-height: 1.45;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ───────────── 설치 안내 위저드 (기존 두 앱과 동일한 스마트폰 목업 위저드) ───────────── */
+/* ───────────── 설치 안내 위저드 (스마트폰 목업 단계별 안내 · 2026-12-20) ───────────── */
+.iw-modal {
+  --iw-accent: #005B54;
+  --iw-accent-ink: #FFFFFF;
+  --iw-heading: #005B54;
+  --iw-accent-soft: #EDF3F3;
+  --iw-sheet: #FFFFFF;
+  --iw-text: #111214;
+  --iw-quiet: #4B525A;
+  --iw-note: #7B828B;
+  --iw-fill: #E9EFEF;
+  --iw-fill-ink: #3C444B;
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: rgb(8 14 22 / .58);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.iw-modal.show {
+  display: flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  .iw-modal {
+    --iw-accent: #0F7E73;
+    --iw-accent-ink: #FFFFFF;
+    --iw-heading: #55D1C2;
+    --iw-accent-soft: rgb(255 255 255 / .09);
+    --iw-sheet: #1B1D22;
+    --iw-text: #F4F5F7;
+    --iw-quiet: #C4C9D1;
+    --iw-note: #8E959F;
+    --iw-fill: rgb(255 255 255 / .10);
+    --iw-fill-ink: #D9DDE3;
+  }
+}
+
+.iw-sheet {
+  width: min(100%, 430px);
+  height: min(calc(100vh - 20px), 820px);
+  height: min(calc(100dvh - 20px), 820px);
+  background: var(--iw-sheet);
+  color: var(--iw-text);
+  border-radius: 24px;
+  padding: 16px 14px 11px;
+  box-shadow: 0 26px 64px -20px rgb(0 0 0 / .55);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  line-height: 1.4;
+  text-align: left;
+  letter-spacing: -0.01em;
+}
+
+.iw-sheet > * {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.iw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.iw-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: var(--iw-text);
+}
+
+.iw-close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  margin: -8px -4px -8px 0;
+  padding: 8px 4px 8px 12px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--iw-heading);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 10px;
+}
+
+.iw-close:active {
+  opacity: .55;
+}
+
+.iw-lead {
+  margin: 0;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--iw-text);
+  word-break: keep-all;
+}
+
+.iw-tabs {
+  display: grid;
+  grid-template-columns: 1fr .86fr 1.42fr;
+  gap: 5px;
+  padding: 0 2px;
+}
+
+.iw-tab {
+  appearance: none;
+  border: 0;
+  min-height: 46px;
+  padding: 4px 4px;
+  border-radius: 12px;
+  background: var(--iw-accent-soft);
+  color: var(--iw-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s ease-out, color .15s ease-out, transform .12s ease-out;
+}
+
+.iw-tab[aria-selected="true"] {
+  background: var(--iw-accent);
+  color: var(--iw-accent-ink);
+}
+
+.iw-tab:active {
+  transform: scale(.97);
+}
+
+.iw-stepbox {
+  padding: 2px 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.iw-stephead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 26px;
+  overflow: hidden;
+}
+
+.iw-count {
+  flex: 0 0 auto;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--iw-heading);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.iw-steptitle {
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--iw-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iw-desc {
+  margin: 0;
+  min-height: 3em;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--iw-quiet);
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+}
+
+/* 중앙 스마트폰 목업 */
+.iw-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #9DA9B9 0%, #8F9BAC 52%, #7F8CA0 100%);
+  overflow: hidden;
+}
+
+.iw-phone {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 9 / 19.3;
+  max-width: 100%;
+  flex: 0 0 auto;
+  container-type: inline-size;
+}
+
+.iw-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 12.8cqw;
+  background: linear-gradient(140deg, #343A42 0%, #14171C 20%, #090B0E 52%, #15181D 80%, #2C3138 100%);
+  padding: 2.7cqw;
+  box-shadow: 0 .9cqw 2.6cqw rgb(15 24 38 / .45), inset 0 0 0 .35cqw rgb(255 255 255 / .10);
+}
+
+.iw-frame::before,
+.iw-frame::after {
+  content: "";
+  position: absolute;
+  right: -1.05cqw;
+  width: 1.1cqw;
+  border-radius: 0 1cqw 1cqw 0;
+  background: #1D2127;
+}
+
+.iw-frame::before {
+  top: 24cqw;
+  height: 10cqw;
+}
+
+.iw-frame::after {
+  top: 37cqw;
+  height: 15cqw;
+}
+
+.iw-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10.2cqw;
+  overflow: hidden;
+  background: #FFFFFF;
+  container-type: size;
+  isolation: isolate;
+}
+
+.iw-cam {
+  position: absolute;
+  top: 3.3cqw;
+  left: 50%;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  margin-left: -1.7cqw;
+  border-radius: 50%;
+  background: #05070A;
+  box-shadow: 0 0 0 .5cqw rgb(255 255 255 / .12);
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* 안내 문구·하단 버튼 */
+.iw-quick {
+  appearance: none;
+  border: 0;
+  min-height: 36px;
+  border-radius: 10px;
+  background: var(--iw-accent-soft);
+  color: var(--iw-heading);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+.iw-quick[hidden] {
+  display: none;
+}
+
+.iw-quick:active {
+  transform: scale(.985);
+}
+
+.iw-nav {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  gap: 8px;
+}
+
+.iw-prev,
+.iw-next {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  min-height: 50px;
+  padding: 0 10px;
+  border-radius: 13px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform .12s ease-out, opacity .15s ease-out;
+}
+
+.iw-prev {
+  background: var(--iw-fill);
+  color: var(--iw-fill-ink);
+}
+
+.iw-prev:disabled {
+  color: var(--iw-note);
+  opacity: .6;
+  cursor: default;
+}
+
+.iw-prev:not(:disabled):active,
+.iw-next:active {
+  transform: scale(.985);
+}
+
+.iw-next {
+  background: var(--iw-accent);
+  color: var(--iw-accent-ink);
+}
+
+.iw-note {
+  margin: 0;
+  padding: 0 2px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--iw-note);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+/* ── 스마트폰 화면 안쪽(목업) ── */
+.iw-screen .sc {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  color: #14181C;
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-size: 6.6cqw;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  text-align: left;
+  word-break: keep-all;
+  overflow: hidden;
+  animation: iwScIn .22s ease-out both;
+}
+
+@keyframes iwScIn {
+  from { opacity: 0; transform: translateY(2.4cqw); }
+  to { opacity: 1; transform: none; }
+}
+
+.iw-screen .sc *,
+.iw-screen .sc *::before,
+.iw-screen .sc *::after {
+  box-sizing: border-box;
+}
+
+.iw-screen .sc button {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.iw-screen .sc svg {
+  display: block;
+}
+
+/* 빨간 테두리 목표 버튼 + 손가락 포인터 */
+.iw-screen .sc .sc-hot {
+  position: relative;
+  border: 2cqw solid #E23B36;
+  background: #FFF0E5;
+  border-radius: 4.5cqw;
+  cursor: pointer;
+  animation: iwHot 2s ease-in-out infinite;
+}
+
+.iw-screen .sc .sc-hot::after {
+  content: "";
+  position: absolute;
+  inset: -6.3cqw;
+  border-radius: 6.6cqw;
+}
+
+.iw-screen .sc .sc-hot:active {
+  transform: scale(.97);
+}
+
+@keyframes iwHot {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(226 59 54 / 0); }
+  50% { box-shadow: 0 0 0 2cqw rgb(226 59 54 / .22); }
+}
+
+.sc-finger {
+  position: absolute;
+  z-index: 8;
+  font-size: 19.5cqw;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  pointer-events: none;
+  filter: drop-shadow(0 .7.5cqw .13.5cqw rgb(0 0 0 / .25));
+  animation: iwFinger 1.6s ease-in-out infinite;
+}
+
+@keyframes iwFinger {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1.7cqw); }
+}
+
+.sc-f-down {
+  bottom: calc(100% - 3.3cqw);
+  right: 3.3cqw;
+}
+
+.sc-f-up {
+  top: calc(100% - 3.6cqw);
+  right: 3cqw;
+}
+
+.sc-f-home {
+  top: auto;
+  right: -5cqw;
+  bottom: 0.6cqw;
+}
+
+.sc-sharebtn .sc-f-share {
+  top: calc(100% - 9.6cqw);
+  right: -4.4cqw;
+  bottom: auto;
+  font-size: 13.5cqw;
+}
+
+.sc-isadd-ok .sc-f-down {
+  right: -1.6cqw;
+}
+
+/* 공통 화면 조각 */
+.sc-view {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.sc-page {
+  position: absolute;
+  inset: 0;
+  background: #FFFFFF;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-skel {
+  padding: 6.9cqw 7.5cqw 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4.2cqw;
+}
+
+.sc-skel i {
+  display: block;
+  height: 4.2cqw;
+  border-radius: 3cqw;
+  background: #EDF0F3;
+}
+
+/* 아침 브리핑 앱 화면 */
+.sc-bhero {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-height: 31.5cqw;
+  padding: 0 7.5cqw;
+  background: #053343;
+  color: #FFFFFF;
+  font-size: 9cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.sc-cover {
+  display: block;
+  width: 100%;
+  height: 66cqw;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+/* 입찰 상황판 앱 화면 */
+.sc-bidhero {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+  color: #FFFFFF;
+  padding: 6.6cqw 6.6cqw 7.2cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 5.7cqw;
+}
+
+.sc-bidcover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sc-bidshade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(8 18 30 / .52) 0%, rgb(8 18 30 / .26) 42%, rgb(8 18 30 / .66) 100%);
+}
+
+.sc-bidlogo,
+.sc-bidtitle,
+.sc-bidstats {
+  position: relative;
+}
+
+.sc-bidlogo {
+  align-self: flex-start;
+  background: #FFFFFF;
+  border-radius: 3.6cqw;
+  padding: 2.2cqw 3.9cqw;
+}
+
+.sc-bidlogo img {
+  display: block;
+  height: 6.9cqw;
+  width: auto;
+}
+
+.sc-bidtitle {
+  font-size: 7.6cqw;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-shadow: 0 .6cqw 2.1cqw rgb(0 0 0 / .35);
+}
+
+.sc-bidstats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.4cqw;
+}
+
+.sc-bidstats span {
+  display: flex;
+  flex-direction: column;
+  gap: .9cqw;
+  background: rgb(255 255 255 / .13);
+  border: .4.5cqw solid rgb(255 255 255 / .22);
+  border-radius: 3.3cqw;
+  padding: 2.4cqw 2.4cqw;
+  font-size: 3.8cqw;
+  line-height: 1.2;
+  color: rgb(255 255 255 / .82);
+  white-space: nowrap;
+}
+
+.sc-bidstats b {
+  font-size: 5.7cqw;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.sc-bidbody {
+  flex: 1 1 auto;
+  padding: 6cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5cqw;
+  background: #FFFFFF;
+}
+
+.sc-search {
+  border-radius: 3.6cqw;
+  background: #F1F3F5;
+  padding: 4.2cqw 5.1cqw;
+  font-size: 4.8cqw;
+  color: #8A9199;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 카카오톡 인앱 브라우저 */
+.sc-kbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6.9cqw;
+  height: 22.5cqw;
+  padding: 0 7.5cqw;
+  background: #F3F4F6;
+  color: #1F2328;
+}
+
+.sc-kbar-x {
+  width: 6.9cqw;
+  height: 6.9cqw;
+  flex: 0 0 auto;
+  color: #2A2F35;
+}
+
+.sc-kbar-title {
+  font-size: 8.1cqw;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sc-kfoot {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10.8cqw;
+  height: 24cqw;
+  padding: 0 8.1cqw;
+  background: #F0F4F7;
+  z-index: 5;
+}
+
+.sc-fic {
+  width: 6.3cqw;
+  height: 6.3cqw;
+  flex: 0 0 auto;
+}
+
+.sc-kfoot .sc-fic {
+  color: #2A2F35;
+}
+
+/* 점 세 개(⋮) 빨간 테두리 버튼 */
+.iw-screen .sc .sc-hot-dots {
+  margin-left: auto;
+  width: 11.1cqw;
+  height: 15.9cqw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.sc-hot-dots svg {
+  width: 3.9cqw;
+  height: 11.7cqw;
+}
+
+/* 카카오톡 메뉴 시트 */
+.sc-kmenu {
+  position: absolute;
+  left: 2.1cqw;
+  right: 2.1cqw;
+  bottom: 2.1cqw;
+  background: #FFFFFF;
+  border-radius: 8.1cqw;
+  padding: 6cqw 6.6cqw 7.5cqw;
+  box-shadow: 0 -3cqw 13.5cqw rgb(10 20 30 / .22);
+  display: flex;
+  flex-direction: column;
+  gap: 2.1cqw;
+  z-index: 4;
+}
+
+.sc-kmi {
+  padding: 4.8cqw 5.4cqw;
+  font-size: 7.6cqw;
+  font-weight: 500;
+  color: #1D2126;
+  border-radius: 4.5cqw;
+  text-align: left;
+}
+
+.iw-screen .sc .sc-kmi-hot {
+  font-weight: 800;
+}
+
+/* 연결 프로그램(앱 선택) 시트 */
+.sc-chooser {
+  position: absolute;
+  left: 1.8cqw;
+  right: 1.8cqw;
+  bottom: 1.8cqw;
+  background: #FFFFFF;
+  border-radius: 8.1cqw;
+  padding: 7.5cqw 7.5cqw 9cqw;
+  box-shadow: 0 -3cqw 13.5cqw rgb(10 20 30 / .22);
+  display: flex;
+  flex-direction: column;
+  gap: 6cqw;
+  z-index: 4;
+}
+
+.sc-chooser-cap {
+  font-size: 6.6cqw;
+  color: #6B7178;
+  font-weight: 600;
+}
+
+.iw-screen .sc .sc-choice {
+  display: flex;
+  align-items: center;
+  gap: 5.1cqw;
+  width: 100%;
+  padding: 5.4cqw 6.6cqw;
+}
+
+.sc-radio {
+  position: relative;
+  width: 6.3cqw;
+  height: 6.3cqw;
+  border-radius: 50%;
+  border: .13.5cqw solid #1E2226;
+  flex: 0 0 auto;
+}
+
+.sc-radio::after {
+  content: "";
+  position: absolute;
+  inset: .10.5cqw;
+  border-radius: 50%;
+  background: #1E2226;
+}
+
+.sc-choice-name {
+  font-size: 7.8cqw;
+  font-weight: 800;
+}
+
+.sc-chooser-foot {
+  display: flex;
+  justify-content: space-around;
+  padding: 2.1cqw 9cqw 0;
+  font-size: 7.5cqw;
+  font-weight: 600;
+  color: #1E2226;
+}
+
+/* 크롬 주소창 */
+.sc-cbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4.8cqw;
+  height: 22.5cqw;
+  padding: 0 6cqw;
+  background: #FFFFFF;
+  border-bottom: .4.5cqw solid #E8EBEE;
+  z-index: 3;
+}
+
+.sc-cbar-ico {
+  width: 7.8cqw;
+  height: 7.8cqw;
+  color: #2A2F35;
+  flex: 0 0 auto;
+}
+
+.sc-url {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 7.5cqw;
+  font-weight: 700;
+  color: #1B1F24;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iw-screen .sc .sc-cbar .sc-hot-dots {
+  margin-left: 0;
+  width: 10.5cqw;
+  height: 15.6cqw;
+}
+
+/* 크롬 메뉴 */
+.sc-cmenu {
+  position: absolute;
+  left: 4.4cqw;
+  right: 2.4cqw;
+  top: 5.1cqw;
+  background: #FFFFFF;
+  border-radius: 6.9cqw;
+  padding: 4cqw 3cqw;
+  box-shadow: 0 3.6cqw 12cqw rgb(10 20 30 / .30);
+  display: flex;
+  flex-direction: column;
+  gap: 1.8cqw;
+  z-index: 4;
+}
+
+.sc-cmi {
+  padding: 4.4cqw 3cqw;
+  font-size: 6.2cqw;
+  font-weight: 500;
+  color: #1D2126;
+  border-radius: 4.5cqw;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.iw-screen .sc .sc-cmi-hot {
+  font-weight: 800;
+}
+
+/* 설치 확인 시트 */
+.sc-dimmer {
+  position: absolute;
+  inset: 0;
+  background: rgb(12 18 26 / .32);
+  z-index: 3;
+}
+
+.sc-isheet {
+  position: absolute;
+  left: 1.8cqw;
+  right: 1.8cqw;
+  bottom: 1.8cqw;
+  background: #FFFFFF;
+  border-radius: 8.1cqw;
+  padding: 10.5cqw 8.1cqw 9.6cqw;
+  box-shadow: 0 -3cqw 13.5cqw rgb(10 20 30 / .25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6.6cqw;
+  z-index: 4;
+}
+
+.sc-ilogo {
+  height: 8.1cqw;
+  width: auto;
+  display: block;
+}
+
+.sc-iname {
+  font-size: 8.1cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #14181C;
+}
+
+.iw-screen .sc .sc-ibtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 18.6cqw;
+  border-radius: 4.5cqw;
+  font-size: 7.8cqw;
+  font-weight: 800;
+  color: #14181C;
+}
+
+/* 홈 화면 */
+.iw-screen .sc.sc-home {
+  background: linear-gradient(180deg, #86B0C8 0%, #6A93B4 46%, #44709A 100%);
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 45cqw;
+}
+
+.iw-screen .sc .sc-htile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.9cqw;
+  padding: 6.6cqw 9.5cqw 7cqw;
+  border-radius: 7.5cqw;
+  width: auto;
+}
+
+.sc-hicon {
+  width: 39cqw;
+  height: 39cqw;
+  border-radius: 10.5cqw;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2.1cqw 4.5cqw rgb(20 40 60 / .26);
+}
+
+.sc-hicon img {
+  width: 82%;
+  height: auto;
+  display: block;
+}
+
+.sc-hlabel {
+  font-size: 7.8cqw;
+  font-weight: 800;
+  color: #10202E;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* 아이폰 사파리 */
+.sc-iosbar {
+  flex: 0 0 auto;
+  height: 12.6cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9.6cqw;
+  background: #FFFFFF;
+  font-size: 5.8cqw;
+  font-weight: 700;
+  color: #111111;
+}
+
+.sc-iosbar-r {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8cqw;
+}
+
+.sc-iosbar-r svg {
+  height: 5.1cqw;
+  width: auto;
+  display: block;
+}
+
+.sc-safari {
+  flex: 0 0 auto;
+  background: #F2F3F5;
+  border-top: .4.5cqw solid #E1E4E8;
+  padding: 3.3cqw 7.5cqw 4.8cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 3.6cqw;
+  z-index: 4;
+}
+
+.sc-addr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+  height: 13.2cqw;
+  padding: 0 5.1cqw;
+  border-radius: 4.5cqw;
+  border: .4.5cqw solid #DDE1E6;
+  background: rgb(255 255 255 / .85);
+  font-size: 6.1cqw;
+  font-weight: 500;
+  color: #1E2328;
+}
+
+.sc-addr span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-addr-aa {
+  flex: 0 0 auto;
+  font-size: 5.1cqw;
+  font-weight: 700;
+  color: #6F767E;
+}
+
+.sc-safrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.6cqw;
+}
+
+.sc-safrow .sc-fic {
+  width: 8.1cqw;
+  height: 8.1cqw;
+  color: #1B6EF3;
+}
+
+.iw-screen .sc .sc-sharebtn {
+  width: 15.6cqw;
+  height: 14.7cqw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 아이폰 공유 시트 */
+.sc-isshare {
+  position: absolute;
+  left: 1.8cqw;
+  right: 1.8cqw;
+  bottom: 1.8cqw;
+  background: #F7F8FA;
+  border-radius: 8.1cqw;
+  padding: 6.6cqw 6cqw 7.5cqw;
+  box-shadow: 0 -3cqw 13.5cqw rgb(10 20 30 / .25);
+  display: flex;
+  flex-direction: column;
+  gap: 3.9cqw;
+  z-index: 4;
+}
+
+.sc-is-cap {
+  padding: 0 3.6cqw;
+  font-size: 6cqw;
+  font-weight: 700;
+  color: #6B7178;
+}
+
+.sc-is-list {
+  background: #FFFFFF;
+  border-radius: 6cqw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-is-row {
+  padding: 5.1cqw 5.7cqw;
+  font-size: 7.2cqw;
+  font-weight: 500;
+  color: #1D2126;
+  text-align: left;
+  border-bottom: .4.5cqw solid #E8EBEE;
+}
+
+.sc-is-row:last-child {
+  border-bottom: 0;
+}
+
+.iw-screen .sc .sc-is-row-hot {
+  font-weight: 800;
+  border-bottom-color: transparent;
+}
+
+/* 아이폰 홈 화면에 추가 시트 */
+.sc-isadd {
+  position: absolute;
+  left: 1.8cqw;
+  right: 1.8cqw;
+  top: 15cqw;
+  bottom: 1.8cqw;
+  background: #F7F8FA;
+  border-radius: 7.5cqw;
+  box-shadow: 0 3cqw 12cqw rgb(10 20 30 / .28);
+  display: flex;
+  flex-direction: column;
+  z-index: 4;
+}
+
+.sc-isadd-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+  padding: 4.8cqw 6cqw;
+  background: #FFFFFF;
+  border-bottom: .4.5cqw solid #E5E8EC;
+  border-radius: 7.5cqw 7.5cqw 0 0;
+}
+
+.sc-isadd-cancel {
+  font-size: 6.8cqw;
+  font-weight: 500;
+  color: #4A6FA5;
+}
+
+.sc-isadd-title {
+  font-size: 7.1cqw;
+  font-weight: 700;
+  color: #14181C;
+  white-space: nowrap;
+}
+
+.iw-screen .sc .sc-isadd-ok {
+  font-size: 7.1cqw;
+  font-weight: 800;
+  color: #14181C;
+  padding: 2.7cqw 4.5cqw;
+  border-radius: 3.6cqw;
+  flex: 0 0 auto;
+}
+
+.sc-isadd-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.6cqw;
+  padding: 9cqw 7.5cqw;
+}
+
+.sc-isadd-icon {
+  width: 27cqw;
+  height: 27cqw;
+  border-radius: 6.9cqw;
+  background: #FFFFFF;
+  box-shadow: 0 1.5cqw 3.6cqw rgb(20 40 60 / .18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sc-isadd-icon img {
+  width: 82%;
+  height: auto;
+  display: block;
+}
+
+.sc-isadd-name {
+  font-size: 7.5cqw;
+  font-weight: 800;
+  color: #14181C;
+}
+
+.sc-isadd-url {
+  font-size: 5.4cqw;
+  color: #7B828A;
+}
+
+@media (max-height: 640px) {
+  .iw-sheet {
+    gap: 6px;
+    padding-top: 12px;
+  }
+  .iw-desc {
+    min-height: 0;
+  }
+}
+/* 위저드 색상을 비투텍 브랜드(네이비·블루)로 맞춤 — 위저드 CSS 뒤에 선언해 다크 모드에서도 동일하게 유지 */
+.iw-modal {
+  --iw-accent: #0F2342; --iw-accent-ink: #FFFFFF; --iw-heading: #0F2342; --iw-accent-soft: #E7EFFC;
+  --iw-sheet: #FFFFFF; --iw-text: #111214; --iw-quiet: #47566D; --iw-note: #66758A;
+  --iw-fill: #E7EDF6; --iw-fill-ink: #3C444B;
+}
+.iw-screen .sc .sc-bidstats b { font-size: 5.0cqw; letter-spacing: -.04em; }
+@media (prefers-color-scheme: dark) {
+  .iw-modal {
+    --iw-accent: #0F2342; --iw-accent-ink: #FFFFFF; --iw-heading: #0F2342; --iw-accent-soft: #E7EFFC;
+    --iw-sheet: #FFFFFF; --iw-text: #111214; --iw-quiet: #47566D; --iw-note: #66758A;
+    --iw-fill: #E7EDF6; --iw-fill-ink: #3C444B;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-col">
+
+  <header class="appbar">
+    <div class="appbar-in">
+      <a class="appbrand" href="#home" data-goto="home" aria-label="비투텍 홈페이지 홈으로">
+        <img src="b2tech-logo.png" alt="주식회사 비투텍 B2TECH" width="960" height="240">
+      </a>
+      <div class="appbar-actions">
+        <button id="installAppBtn" class="abtn install" type="button" aria-label="앱 설치 안내">📲 설치 안내</button>
+        <a class="abtn" href="https://inuni2002-code.github.io/b2tech-brief/home/" aria-label="웹 전용 버전 보기">웹 버전 보기</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain" class="app-main">
+
+    <!-- ═══════════ 홈 ═══════════ -->
+    <section class="panel" id="panel-home" data-panel="home" aria-labelledby="home-title">
+      <div class="hero-card">
+        <span class="hero-kicker">건설물류 · 공동주택 방재 피난</span>
+        <h1 id="home-title">건설의 흐름을 디지털로,<br><span>피난의 안전</span>을 가깝게.</h1>
+        <p>(주)비투텍은 건설현장 토사·폐기물 운반 관제 <b>스마트송장</b>과 국토교통부 인정 공동주택 피난시설 <b>살리고(SALIGO)</b>를 운영합니다.</p>
+        <div class="hero-btns">
+          <button class="hbtn solid" type="button" data-goto="invoice">스마트송장</button>
+          <button class="hbtn" type="button" data-goto="saligo">살리고</button>
+        </div>
+      </div>
+
+      <div class="kpi2">
+        <div class="kcard"><b>1,100<em>+</em></b><span>도입 현장</span><small>전국 누적</small></div>
+        <div class="kcard"><b>2,000만㎥<em>+</em></b><span>누적 반출</span><small>토사·폐기물·오염토</small></div>
+        <div class="kcard"><b>0<em>건</em></b><span>불법투기</span><small>서울시 도기본 도입 후</small></div>
+        <div class="kcard"><b>2만<em>+</em></b><span>가구 수주</span><small>살리고 피난시설</small></div>
+      </div>
+
+      <h2 class="pt">주력 사업</h2>
+      <button class="jump-card" type="button" data-goto="invoice">
+        <span class="jc-no">사업 ①</span>
+        <strong>스마트송장</strong>
+        <span class="jc-desc">건설현장 토사·폐기물 덤프 운송 관제 플랫폼</span>
+        <span class="jc-go">자세히 보기 →</span>
+      </button>
+      <button class="jump-card" type="button" data-goto="saligo">
+        <span class="jc-no">사업 ②</span>
+        <strong>살리고 (SALIGO)</strong>
+        <span class="jc-desc">국토교통부 인정 공동주택 방재 피난시설</span>
+        <span class="jc-go">자세히 보기 →</span>
+      </button>
+
+      <div class="qrow">
+        <button class="qbtn" type="button" data-goto="track">📊 실적·연혁</button>
+        <button class="qbtn" type="button" data-goto="contact">☎️ 도입문의</button>
+      </div>
+
+      <p class="afoot">2013년 설립 · 대표이사 이봉운<br>서울시 금천구 가산디지털1로 145, 408호</p>
+    </section>
+
+    <!-- ═══════════ 스마트송장 ═══════════ -->
+    <section class="panel" id="panel-invoice" data-panel="invoice" aria-labelledby="invoice-title" hidden>
+      <div class="phead">
+        <span class="pbadge blue">사업 ①</span>
+        <h2 id="invoice-title">스마트송장</h2>
+        <p>토사·사토·암(발파암)·준설토·건설폐기물·오염토의 상차부터 운송·하차·처리 전 과정을 GPS·지오펜싱·AI로 실시간 데이터화하는 스마트 건설물류 솔루션입니다.</p>
+      </div>
+
+      <div class="imgcard">
+        <img src="assets/smart-invoice-site.jpg" alt="드론으로 내려다본 대규모 토공 현장과 운반 도로" width="1344" height="756">
+        <div class="imgcap">상차·운송·하차·처리 전 과정을 GPS·지오펜싱·AI로 실시간 관제합니다.</div>
+      </div>
+
+      <h2 class="pt">왜 필요한가 — 종이 송장 vs 스마트송장</h2>
+      <div class="why old">
+        <h3><span class="wtag">AS-IS</span> 종이 송장</h3>
+        <ul class="wlist">
+          <li>기사님이 직접 적고 모아야 하는 운행·회차 증빙</li>
+          <li>운반 위치를 혼동해 생기는 재회수·오배송</li>
+          <li>누락된 정산 서류와 원청·기사 간 정산 분쟁</li>
+          <li>과속·지정 하차지 이탈·불법 투기의 사각지대</li>
+        </ul>
+      </div>
+      <div class="why new">
+        <h3><span class="wtag">TO-BE</span> 스마트송장</h3>
+        <ul class="wlist">
+          <li>기사앱 운행 설정, 지오펜싱 기반 상·하차 자동 인식</li>
+          <li>실시간 GPS 차량 관제와 관리자 대시보드</li>
+          <li>승인 완료 건만 월대·운반비 기성 자동 산출</li>
+          <li>과속 감지, 이탈·무단투기 원천 차단, 실시간 공지</li>
+        </ul>
+      </div>
+
+      <h2 class="pt">4대 핵심 기능</h2>
+      <div class="fcard">
+        <span class="fno">01</span>
+        <h4>스마트배차</h4>
+        <p class="fsub">공기단축</p>
+        <p>다중 절토(N) ↔ 성토(M) 구역을 실시간 매칭하고, 하차지 혼잡도·공정률에 따라 투입 대수를 조정해 공기를 단축합니다.</p>
+        <div class="tags"><span class="tag">실시간 매칭</span><span class="tag">혼잡도 관리</span></div>
+      </div>
+      <div class="fcard">
+        <span class="fno">02</span>
+        <h4>자동정산</h4>
+        <p class="fsub">정산 분쟁 차단</p>
+        <p>지오펜싱으로 상·하차를 자동 인식해 온라인 송장을 발행하고, 승인 완료된 건만 월대·만보지·운반비 기성을 자동 산출합니다.</p>
+        <div class="tags"><span class="tag">지오펜싱 인식</span><span class="tag">월대·만보지</span></div>
+      </div>
+      <div class="fcard">
+        <span class="fno">03</span>
+        <h4>안전·환경 관제</h4>
+        <p class="fsub">실시간 감시</p>
+        <p>구간별 제한속도·과속 감지, 지정 하차지 이탈·불법 무단투기를 원천 차단하고 기사앱·알림방으로 실시간 공지합니다.</p>
+        <div class="tags"><span class="tag">과속 감지</span><span class="tag">무단투기 차단</span><span class="tag">알림방</span></div>
+      </div>
+      <div class="fcard">
+        <span class="fno">04</span>
+        <h4>대형 국책 현장 특화</h4>
+        <p class="fsub">발파 피항 · 매립 추적</p>
+        <p>발파 일정 연동 위험반경 경보와 잔류차량 0대 확인, 매립 셀(Cell) 단위 물량·공정률 추적, 국토부 토석정보공유시스템(Tocycle) 연계를 지원합니다.</p>
+        <div class="tags"><span class="tag solid">가덕도신공항</span><span class="tag solid">용인 반도체 국가산단</span><span class="tag">Tocycle 연계</span></div>
+      </div>
+
+      <div class="card">
+        <h3>운반 대상 품목</h3>
+        <div class="chips">
+          <span class="chip">토사</span><span class="chip">사토</span><span class="chip">암(발파암)</span>
+          <span class="chip">준설토</span><span class="chip">건설폐기물</span><span class="chip">오염토</span>
+        </div>
+        <p class="chip-note">덤프트럭 중심의 토사·폐기물 운반이 대상이며, 레미콘·설계용역·전기·기계·설비 공사는 비대상입니다.</p>
+      </div>
+
+      <h2 class="pt">특허 · 인증 · 공공 과제</h2>
+      <div class="mini2">
+        <div class="mini"><h4>특허 3건</h4><p>서울시 공동특허(2016) 포함 · 특허 제10-2361722호 · 제10-2368084호</p></div>
+        <div class="mini"><h4>상표 등록</h4><p>'B2T 스마트송장'</p></div>
+        <div class="mini"><h4>위치기반서비스사업자</h4><p>위치기반서비스사업자 등록</p></div>
+        <div class="mini"><h4>공공 과제</h4><p>한국환경공단 올바로(Allbaro) 시스템 모바일 버전 과제사업 수주</p></div>
+      </div>
+
+      <div class="nextrow">
+        <button class="nextbtn ghost" type="button" data-goto="home">← 홈</button>
+        <button class="nextbtn" type="button" data-goto="saligo">다음 · 살리고 →</button>
+      </div>
+      <p class="afoot">스마트송장 · 건설현장 토사·폐기물 운반 관제</p>
+    </section>
+
+    <!-- ═══════════ 살리고 ═══════════ -->
+    <section class="panel" id="panel-saligo" data-panel="saligo" aria-labelledby="saligo-title" hidden>
+      <div class="phead">
+        <span class="pbadge blue">사업 ②</span>
+        <h2 id="saligo-title">살리고(SALIGO)</h2>
+        <p>국토교통부 인정 공동주택 피난시설. 대피공간·차열방화문·완강기 부담은 줄이고 주거공간은 넓히는 화재 대피 솔루션입니다. 전국 2만여 가구가 살리고를 선택했습니다.</p>
+      </div>
+
+      <article class="prod">
+        <span class="prod-badge">국토교통부 인정 제8호 · KFI 성능인증</span>
+        <h3>살리고 승강기</h3>
+        <p class="prod-sub">무동력·무전원 승강식 피난기</p>
+        <ul class="spec">
+          <li>페달 한 번으로 1인당 7초 이내 아래층 대피</li>
+          <li>고령자·어린이·장애인 등 피난약자 이용 가능</li>
+          <li>와이어-에어스프링 방식 속도 조절</li>
+          <li>5,000회 내구성 테스트 통과</li>
+        </ul>
+      </article>
+
+      <article class="prod">
+        <span class="prod-badge">국토교통부 인정 제3호</span>
+        <h3>살리고 고정형 사다리</h3>
+        <p class="prod-sub">아파트 외벽 바닥일체형 고정형 피난사다리</p>
+        <ul class="spec">
+          <li>아파트 외벽 바닥일체형 본체틀에 탑재되는 고정형 피난사다리</li>
+          <li>POSMAC 고내식강 소재, 실외기일체형 포함</li>
+          <li>외부형·내부형 Type 모두 대응 — 신축·재건축·리모델링</li>
+        </ul>
+      </article>
+
+      <h2 class="pt">한눈에 비교</h2>
+      <div class="cmp2" role="table" aria-label="살리고 승강기와 고정형 사다리 비교">
+        <div class="cmp2-head" role="row">
+          <span class="cmp2-lab" role="columnheader">구분</span>
+          <span class="cmp2-a" role="columnheader">살리고 승강기</span>
+          <span class="cmp2-b" role="columnheader">고정형 사다리</span>
+        </div>
+        <div class="cmp2-row" role="row"><span class="cmp2-lab" role="rowheader">국토부 인정</span><span role="cell"><strong>제8호</strong> · KFI 성능인증</span><span role="cell"><strong>제3호</strong></span></div>
+        <div class="cmp2-row" role="row"><span class="cmp2-lab" role="rowheader">제품 유형</span><span role="cell">무동력·무전원 승강식 피난기</span><span role="cell">외벽 바닥일체형 고정형 피난사다리</span></div>
+        <div class="cmp2-row" role="row"><span class="cmp2-lab" role="rowheader">소재·구성</span><span role="cell">와이어-에어스프링 속도 조절</span><span role="cell">POSMAC 고내식강 · 실외기일체형 포함</span></div>
+        <div class="cmp2-row" role="row"><span class="cmp2-lab" role="rowheader">대피·이용</span><span role="cell">1인당 <strong>7초 이내</strong> 대피, 피난약자 이용 가능</span><span role="cell">외부형·내부형 모두 대응, 신축·재건축·리모델링</span></div>
+        <div class="cmp2-row" role="row"><span class="cmp2-lab" role="rowheader">내구성 검증</span><span role="cell">5,000회 내구성 테스트 통과</span><span role="cell">—</span></div>
+      </div>
+
+      <h2 class="pt">살리고 공통 특장점</h2>
+      <div class="benefit">
+        <h4>대피공간·차열방화문·완강기 면제</h4>
+        <p>대피공간(2㎡ 이상)·차열방화문·완강기 설치 부담을 덜어 드립니다.</p>
+      </div>
+      <div class="benefit fig">
+        <span class="fbig">2.3~3㎡<span aria-hidden="true">+</span></span>
+        <h4>주거공간 추가 확보</h4>
+        <p>건축·바닥면적 산입 제외로 발코니·실외기실 등에 약 2.3~3㎡ 이상의 공간을 확보합니다.</p>
+      </div>
+      <div class="benefit">
+        <h4>이중 보호 &amp; 무단 개방 경보</h4>
+        <p>방화문·층간 내화덮개 이중 보호, 무단 개방 시 경보로 안전을 지킵니다.</p>
+      </div>
+      <div class="benefit">
+        <h4>외부형·내부형 모두 대응</h4>
+        <p>외부형·내부형 Type 모두 대응해 신축과 재건축·리모델링 현장에 적용합니다.</p>
+      </div>
+
+      <h2 class="pt" id="saligo-videos">시연 영상</h2>
+      <p class="pt-desc">살리고 승강기·고정형 사다리의 실제 사용 모습과 일반 접이식 사다리와의 차이를 영상으로 비교해 보세요.</p>
+
+      <div class="vtabs" role="tablist" aria-label="살리고 시연 영상 분류">
+        <button class="vtab" type="button" role="tab" id="avg-tab-lift" data-group="lift" aria-selected="true" aria-controls="avg-panel-lift">살리고 승강기 <span>3</span></button>
+        <button class="vtab" type="button" role="tab" id="avg-tab-ladder" data-group="ladder" aria-selected="false" aria-controls="avg-panel-ladder" tabindex="-1">고정형 사다리 <span>3</span></button>
+        <button class="vtab" type="button" role="tab" id="avg-tab-folding" data-group="folding" aria-selected="false" aria-controls="avg-panel-folding" tabindex="-1">일반 접이식 사다리 <span>2</span></button>
+      </div>
+
+      <div class="vpanel" id="avg-panel-lift" role="tabpanel" aria-labelledby="avg-tab-lift" data-group="lift">
+        <div class="vlist">
+          <article class="vcard">
+            <div class="vwrap portrait">
+              <a class="vlink" href="https://inuni2002-code.github.io/b2tech-brief/home/app/assets/videos/saligo-lift-kimbyungman.mp4" target="_blank" rel="noopener" aria-label="브라우저에서 영상 재생: 달인 김병만 VS 여고생 살리고 승강기 시연 영상"><img src="assets/videos/saligo-lift-kimbyungman.jpg" alt="달인 김병만 VS 여고생 살리고 승강기 시연 영상" loading="lazy"><span class="vplay" aria-hidden="true">▶</span><span class="vbrowser">브라우저에서 재생</span></a>
+            </div>
+            <div class="vbody">
+              <div class="vtop"><span class="vkind">살리고 승강기</span><span class="vlen">0:21 · 세로</span></div>
+              <h4>달인 김병만 VS 여고생 — 7초 만에 탈출</h4>
+              <p>페달 한 번으로 7초 만에 아래층으로 대피하는 살리고 승강기 시연.</p>
+            </div>
+          </article>
+          <article class="vcard">
+            <div class="vwrap portrait">
+              <a class="vlink" href="https://inuni2002-code.github.io/b2tech-brief/home/app/assets/videos/saligo-lift-senior-7sec.mp4" target="_blank" rel="noopener" aria-label="브라우저에서 영상 재생: 화재 시 할머니도 7초 만에 탈출 가능 살리고 승강기 시연 영상"><img src="assets/videos/saligo-lift-senior-7sec.jpg" alt="화재 시 할머니도 7초 만에 탈출 가능 살리고 승강기 시연 영상" loading="lazy"><span class="vplay" aria-hidden="true">▶</span><span class="vbrowser">브라우저에서 재생</span></a>
+            </div>
+            <div class="vbody">
+              <div class="vtop"><span class="vkind">살리고 승강기</span><span class="vlen">0:16 · 세로</span></div>
+              <h4>화재 시 할머니도 7초 만에 탈출 가능?</h4>
+              <p>고령자도 7초면 충분합니다. 살리고 승강기 대피 시연 영상.</p>
+            </div>
+          </article>
+          <article class="vcard">
+            <div class="vwrap portrait">
+              <a class="vlink" href="https://inuni2002-code.github.io/b2tech-brief/home/app/assets/videos/saligo-lift-apartment.mp4" target="_blank" rel="noopener" aria-label="브라우저에서 영상 재생: 실제 아파트 설치 현장 살리고 승강기 시연 영상"><img src="assets/videos/saligo-lift-apartment.jpg" alt="실제 아파트 설치 현장 살리고 승강기 시연 영상" loading="lazy"><span class="vplay" aria-hidden="true">▶</span><span class="vbrowser">브라우저에서 재생</span></a>
+            </div>
+            <div class="vbody">
+              <div class="vtop"><span class="vkind">살리고 승강기</span><span class="vlen">0:25 · 세로</span></div>
+              <h4>실제 아파트 설치 현장 시연</h4>
+              <p>발코니 바닥 해치를 열고 아래층으로 내려가는 실제 설치 사례.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="vpanel" id="avg-panel-ladder" role="tabpanel" aria-labelledby="avg-tab-ladder" data-group="ladder" hidden>
+        <div class="vlist">
+          <article class="vcard">
+            <div class="vwrap landscape">
+              <a class="vlink" href="https://inuni2002-code.github.io/b2tech-brief/home/app/assets/videos/saligo-ladder-ddd-promo.mp4" target="_blank" rel="noopener" aria-label="브라우저에서 영상 재생: DDD X SALIGO 고정형 사다리 시연 영상"><img src="assets/videos/saligo-ladder-ddd-promo.jpg" alt="DDD X SALIGO 고정형 사다리 시연 영상" loading="lazy"><span class="vplay" aria-hidden="true">▶</span><span class="vbrowser">브라우저에서 재생</span></a>
+            </div>
+            <div class="vbody">
+              <div class="vtop"><span class="vkind">살리고 고정형 사다리</span><span class="vlen">0:23 · 가로</span></div>
+              <h4>DDD X SALIGO — 김병만과 수제자들</h4>
+              <p>김병만과 수제자들이 함께한 DDD X SALIGO 협업 영상. 고정형 사다리의 구조를 확인할 수 있습니다.</p>
+            </div>
+          </article>
+          <article class="vcard">
+            <div class="vwrap landscape">
+              <a class="vlink" href="https://inuni2002-code.github.io/b2tech-brief/home/app/assets/videos/saligo-ladder-shaft.mp4" target="_blank" rel="noopener" aria-label="브라우저에서 영상 재생: 설치 현장 수직형 고정 사다리 시연 영상"><img src="assets/videos/saligo-ladder-shaft.jpg" alt="설치 현장 수직형 고정 사다리 시연 영상" loading="lazy"><span class="vplay" aria-hidden="true">▶</span><span class="vbrowser">브라우저에서 재생</span></a>
+            </div>
+            <div class="vbody">
+              <div class="vtop"><span class="vkind">살리고 고정형 사다리</span><span class="vlen">0:14 · 가로</span></div>
+              <h4>설치 현장 시연 — 수직형 고정 사다리</h4>
+              <p>실제 설치된 수직형 고정 사다리를 이용해 아래층으로 내려가는 모습.</p>
+            </div>
+          </article>
+          <article class="vcard">
+            <div class="vwrap portrait">
+              <a class="vlink" href="https://inuni2002-code.github.io/b2tech-brief/home/app/assets/videos/saligo-ladder-mockup.mp4" target="_blank" rel="noopener" aria-label="브라우저에서 영상 재생: 시험동 경사형 고정 사다리 시연 영상"><img src="assets/videos/saligo-ladder-mockup.jpg" alt="시험동 경사형 고정 사다리 시연 영상" loading="lazy"><span class="vplay" aria-hidden="true">▶</span><span class="vbrowser">브라우저에서 재생</span></a>
+            </div>
+            <div class="vbody">
+              <div class="vtop"><span class="vkind">살리고 고정형 사다리</span><span class="vlen">0:24 · 세로</span></div>
+              <h4>시험동 시연 — 경사형 고정 사다리</h4>
+              <p>상부 바닥 개구부에 고정된 사다리를 타고 안전하게 내려오는 시연.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="vpanel" id="avg-panel-folding" role="tabpanel" aria-labelledby="avg-tab-folding" data-group="folding" hidden>
+        <div class="vlist">
+          <article class="vcard">
+            <div class="vwrap portrait">
+              <a class="vlink" href="https://inuni2002-code.github.io/b2tech-brief/home/app/assets/videos/compare-folding-climb.mp4" target="_blank" rel="noopener" aria-label="브라우저에서 영상 재생: 일반 접이식 사다리로 올라가는 모습"><img src="assets/videos/compare-folding-climb.jpg" alt="일반 접이식 사다리로 올라가는 모습" loading="lazy"><span class="vplay" aria-hidden="true">▶</span><span class="vbrowser">브라우저에서 재생</span></a>
+            </div>
+            <div class="vbody">
+              <div class="vtop"><span class="vkind warn">일반 접이식 사다리</span><span class="vlen">0:13 · 세로</span></div>
+              <h4>흔들리는 접이식 사다리로 대피</h4>
+              <p>접이식 사다리를 세워 오르는 모습. 오르내릴 때 흔들려 몸을 계속 지탱해야 합니다.</p>
+            </div>
+          </article>
+          <article class="vcard">
+            <div class="vwrap portrait">
+              <a class="vlink" href="https://inuni2002-code.github.io/b2tech-brief/home/app/assets/videos/compare-folding-setup.mp4" target="_blank" rel="noopener" aria-label="브라우저에서 영상 재생: 바닥 해치를 열고 접이식 사다리를 옮겨 설치하는 모습"><img src="assets/videos/compare-folding-setup.jpg" alt="바닥 해치를 열고 접이식 사다리를 옮겨 설치하는 모습" loading="lazy"><span class="vplay" aria-hidden="true">▶</span><span class="vbrowser">브라우저에서 재생</span></a>
+            </div>
+            <div class="vbody">
+              <div class="vtop"><span class="vkind warn">일반 접이식 사다리</span><span class="vlen">0:14 · 세로</span></div>
+              <h4>해치를 열고 사다리를 옮겨 설치</h4>
+              <p>대피하려면 바닥 개구부를 열고 사다리를 직접 옮겨 세워야 합니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="vnote">※ 영상은 실제 시연을 촬영한 비교 자료입니다. 피클 미니앱에서는 영상을 누르면 휴대폰 브라우저에서 바로 재생되고, 웹 버전에서는 앱 안에서 바로 재생됩니다.</p>
+
+      <h2 class="pt">왜 일반 접이식 사다리보다 안전한가</h2>
+      <div class="vs bad">
+        <span class="vsl">비교</span>
+        <h4>일반 접이식 사다리</h4>
+        <p class="vsr">직접 옮겨 세워야 하는 임시 사다리</p>
+        <p>펼쳐 세워야 하고, 오르내릴 때 흔들림이 커 손과 발로 계속 지탱해야 합니다.</p>
+      </div>
+      <div class="vs good">
+        <span class="vsl">살리고</span>
+        <h4>살리고 고정형 사다리</h4>
+        <p>아파트 외벽 바닥일체형(POSMAC 고내식강) 본체틀에 고정 설치되어 흔들림 없이 바로 사용할 수 있습니다. 국토교통부 인정 제3호.</p>
+      </div>
+      <div class="vs good">
+        <span class="vsl">살리고</span>
+        <h4>살리고 승강기</h4>
+        <p>페달 한 번으로 1인당 7초 이내 아래층 대피. 무동력·무전원으로 고령자·어린이·장애인 등 피난약자도 이용할 수 있습니다. 국토교통부 인정 제8호.</p>
+      </div>
+
+      <div class="nextrow">
+        <button class="nextbtn ghost" type="button" data-goto="invoice">← 스마트송장</button>
+        <button class="nextbtn" type="button" data-goto="track">다음 · 실적 →</button>
+      </div>
+      <p class="afoot">살리고(SALIGO) · 국토교통부 인정 공동주택 피난시설</p>
+    </section>
+
+    <!-- ═══════════ 실적·연혁 ═══════════ -->
+    <section class="panel" id="panel-track" data-panel="track" aria-labelledby="track-title" hidden>
+      <div class="phead">
+        <span class="pbadge">실적·연혁</span>
+        <h2 id="track-title">전국 1,100+ 현장</h2>
+        <p>누적 반출 2,000만㎥+. 하루 2,000여 대(최대 4,200+대)의 덤프트럭이 스마트송장으로 운행합니다.</p>
+      </div>
+
+      <div class="card">
+        <h3>공종별 도입 현장</h3>
+        <p class="csub">스마트송장이 적용된 누적 현장 분포</p>
+        <div class="brow"><span class="blabel">도로</span><span class="btrack"><span class="bfill" style="width:100%"></span></span><span class="bval">747</span></div>
+        <div class="brow"><span class="blabel">폐기물</span><span class="btrack"><span class="bfill" style="width:31.5%"></span></span><span class="bval">235</span></div>
+        <div class="brow"><span class="blabel">건축</span><span class="btrack"><span class="bfill" style="width:7.2%"></span></span><span class="bval">54</span></div>
+        <div class="brow"><span class="blabel">택지</span><span class="btrack"><span class="bfill" style="width:5.1%"></span></span><span class="bval">38</span></div>
+        <div class="brow"><span class="blabel">철도</span><span class="btrack"><span class="bfill" style="width:2.4%"></span></span><span class="bval">18</span></div>
+        <div class="brow"><span class="blabel">기타</span><span class="btrack"><span class="bfill" style="width:1.3%"></span></span><span class="bval">10</span></div>
+        <p class="bnote">공종별 합계 1,102개소 · 도로 747개소가 약 68%</p>
+      </div>
+
+      <div class="card">
+        <h3>주요 발주처 · 고객</h3>
+        <p class="csub">공공 발주처와 대형 건설사가 함께하고 있습니다</p>
+        <div class="orgs">
+          <span class="org">서울시 도기본</span>
+          <span class="org">서울아리수본부</span>
+          <span class="org">SH공사</span>
+          <span class="org">LH</span>
+          <span class="org">GH</span>
+          <span class="org">한국수자원공사</span>
+          <span class="org">현대건설</span>
+          <span class="org">삼성물산</span>
+        </div>
+        <p class="orgnote"><b>공공</b> 서울시 도기본(강남순환·동부간선 지하화·영동대로 복합환승센터·서울역고가 7017), SH(전 현장 100% 의무), LH(파주·별내·영종·안양매곡·경산대임 등), K-water(송산그린시티·계양산단), GH, 부산시 건설본부, 용인도시공사<br><b>민간</b> 현대건설(GBC·잠실주경기장 리모델링), 삼성물산(안인화력), GS건설, DL건설, 남광토건, 대보건설, 극동건설, 태영건설 등</p>
+      </div>
+
+      <h2 class="pt">2026년 최신 도입 · 추진 현장</h2>
+      <div class="sites">
+        <div class="site">
+          <span class="who">서울시 도기본</span>
+          <ul>
+            <li><b>동부간선도로 지하화 민간투자사업(3공구)</b></li>
+            <li><b>국회대로 지하차도 및 상부공원화(2단계)</b></li>
+          </ul>
+        </div>
+        <div class="site">
+          <span class="who">SH공사</span>
+          <ul><li>전 현장 사토 운반 <b>100% 전면 의무 도입</b></li></ul>
+        </div>
+        <div class="site">
+          <span class="who blue">LH</span>
+          <ul>
+            <li><b>성남복정2A-1BL 아파트건설공사 1공구</b></li>
+            <li>부산진해사업단 전면 도입</li>
+            <li>안양매곡 · 경산대임 · 화성병점 · 의정부우정 · 여수국동 확대</li>
+          </ul>
+        </div>
+        <div class="site">
+          <span class="who blue">지자체</span>
+          <ul>
+            <li>전북 화산-경천(2공구) 지방도 확포장</li>
+            <li>창원시 내서도서관 · 충무동 행정복지센터</li>
+            <li>부천 오정동 군부대 비오염 토양 반출</li>
+            <li>광명 충훈대교 진입도로 옹벽 재가설</li>
+          </ul>
+        </div>
+        <div class="site">
+          <span class="who">주요 타깃</span>
+          <ul>
+            <li><b>용인 반도체 국가산단</b> (대우건설 등)</li>
+            <li><b>가덕도신공항 부지조성</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="pt">2014 ~ 2026 연혁</h2>
+      <ol class="tl">
+        <li class="tli"><span class="tly">2014</span><span class="tlb">비투덤프 운반관리 서비스 시스템 개발</span></li>
+        <li class="tli"><span class="tly">2015</span><span class="tlb">비투덤프 스마트송장 개발 착수</span></li>
+        <li class="tli"><span class="tly">2016</span><span class="tlb">서울역고가 7017 건설폐기물 시범 적용 · 서울시 공동특허</span></li>
+        <li class="tli"><span class="tly">2017</span><span class="tlb">서울시 발주 토공/폐기물 현장 의무도입 및 산하기관 확대 적용</span></li>
+        <li class="tli"><span class="tly">2018</span><span class="tlb">서울시 도시기반시설본부 72개 시공사 87개소 현장 적용</span></li>
+        <li class="tli"><span class="tly">2019</span><span class="tlb">한국토지주택공사(LH) 파주사업본부 적용</span></li>
+        <li class="tli"><span class="tly">2020</span><span class="tlb">삼성물산 안인화력발전소 1·2호기 현장 적용</span></li>
+        <li class="tli"><span class="tly">2021</span><span class="tlb">경기주택도시공사(GH) 성과공유제 계약</span></li>
+        <li class="tli"><span class="tly">2022</span><span class="tlb">광명시청 건설폐기물 관제시스템</span></li>
+        <li class="tli"><span class="tly">2023</span><span class="tlb">GH 고양 일산테크노밸리 조성 공사</span></li>
+        <li class="tli"><span class="tly">2024</span><span class="tlb">K-water 송산그린시티 3개 공구 · 경기 용인 플랫폼시티 외 100개소 이상 현장 적용</span></li>
+        <li class="tli"><span class="tly">2025</span><span class="tlb">현대건설 GBC · 서울아리수본부 현장 90여 개소 이상 적용</span></li>
+        <li class="tli"><span class="tly">2026</span><span class="tlb"><b>동부간선도로 지하화(3공구) · 국회대로(2단계) · SH 전 현장 100% 의무 도입 · LH 성남복정2A-1BL · 용인 반도체 국가산단·가덕도신공항 타깃</b></span></li>
+      </ol>
+
+      <h2 class="pt">도입 후기</h2>
+      <article class="rev">
+        <span class="revrole">시공사</span>
+        <blockquote>“토사, 폐기물의 반입·반출지를 정확하게 추적하고 알 수 있게 되어서, 보다 높은 공사 기준을 충족하여 안전하게 공사를 마무리 지을 수 있었습니다.”</blockquote>
+        <p class="revwho">OO건설 · 시공사</p>
+      </article>
+      <article class="rev">
+        <span class="revrole">기사</span>
+        <blockquote>“불편하게 종이 송장으로 증빙했던 것보다 훨씬 쉽고 알아보기 좋았습니다. 운반 위치를 혼동하지 않게 되어 토사, 폐기물을 다시 회수해 가는 일이 줄어들었습니다.”</blockquote>
+        <p class="revwho">박OO님 · 기사</p>
+      </article>
+      <article class="rev">
+        <span class="revrole">발주처</span>
+        <blockquote>“운반 진행률과 통계를 한눈에 볼 수 있어서 토공운반 현황을 실시간으로 확인할 수 있게 되어, 효율적인 현장 관리가 가능해졌습니다.”</blockquote>
+        <p class="revwho">OO시 · 발주처</p>
+      </article>
+
+      <div class="nextrow">
+        <button class="nextbtn ghost" type="button" data-goto="saligo">← 살리고</button>
+        <button class="nextbtn" type="button" data-goto="contact">다음 · 문의 →</button>
+      </div>
+      <p class="afoot">실적·연혁 · 스마트송장 도입 현장</p>
+    </section>
+
+    <!-- ═══════════ 문의 ═══════════ -->
+    <section class="panel" id="panel-contact" data-panel="contact" aria-labelledby="contact-title" hidden>
+      <div class="phead">
+        <span class="pbadge">도입문의</span>
+        <h2 id="contact-title">빠른 문의</h2>
+        <p>도입 상담, 견적, 현장 적용 문의를 환영합니다. 평일 09:00 ~ 18:00.</p>
+      </div>
+
+      <a class="bigbtn primary" href="tel:0226241806">
+        <span class="bbico" aria-hidden="true">📞</span>
+        <span class="bbtxt"><b>전화 걸기</b><small>02-2624-1806</small></span>
+      </a>
+      <button class="bigbtn" type="button" data-copy="services@b2groups.com" data-copy-label="이메일 주소">
+        <span class="bbico" aria-hidden="true">✉️</span>
+        <span class="bbtxt"><b>이메일 복사</b><small>services@b2groups.com</small></span>
+      </button>
+      <button class="bigbtn" type="button" data-copy="서울특별시 금천구 가산디지털1로 145, 408호 (에이스하이엔드타워 3차)" data-copy-label="주소">
+        <span class="bbico" aria-hidden="true">📍</span>
+        <span class="bbtxt"><b>주소 복사</b><small>가산디지털1로 145, 408호</small></span>
+      </button>
+      <a class="bigbtn" href="prompt:비투텍 홈페이지 앱에서 도입 문의 이메일을 보내려고 해요. services@b2groups.com 로 연락처와 현장 정보를 정리해 메일 초안을 보내 주세요.">
+        <span class="bbico" aria-hidden="true">📨</span>
+        <span class="bbtxt"><b>이메일 문의 보내기</b><small>피차이에게 채팅으로 요청</small></span>
+      </a>
+      <a class="bigbtn" href="https://blog.naver.com/b2tech1119" target="_blank" rel="noopener">
+        <span class="bbico" aria-hidden="true">📝</span>
+        <span class="bbtxt"><b>공식 블로그</b><small>blog.naver.com/b2tech1119</small></span>
+      </a>
+      <button class="bigbtn" type="button" data-open-install>
+        <span class="bbico" aria-hidden="true">📲</span>
+        <span class="bbtxt"><b>앱 설치 안내</b><small>홈 화면에 추가하는 방법 보기</small></span>
+      </button>
+      <a class="bigbtn" href="https://inuni2002-code.github.io/b2tech-brief/home/">
+        <span class="bbico" aria-hidden="true">🌐</span>
+        <span class="bbtxt"><b>웹 버전 보기</b><small>PC·태블릿용 전체 화면 홈페이지</small></span>
+      </a>
+
+      <div class="card">
+        <h3>회사 정보</h3>
+        <p class="csub">(주)비투텍 · B2TECH</p>
+        <dl class="info">
+          <dt>법인명</dt><dd>주식회사 비투텍 (B2TECH)</dd>
+          <dt>대표이사</dt><dd>이봉운</dd>
+          <dt>설립일</dt><dd>2013. 11. 19</dd>
+          <dt>사업자번호</dt><dd>119-86-80641</dd>
+          <dt>주소</dt><dd>서울특별시 금천구 가산디지털1로 145, 408호 (에이스하이엔드타워 3차)</dd>
+          <dt>대표전화</dt><dd><a href="tel:0226241806">02-2624-1806</a></dd>
+          <dt>팩스</dt><dd>02-2624-1805</dd>
+          <dt>이메일</dt><dd><span>services@b2groups.com</span></dd>
+          <dt>운영시간</dt><dd>평일 09:00 ~ 18:00 (주말·공휴일 휴무)</dd>
+        </dl>
+      </div>
+
+      <div class="nextrow">
+        <button class="nextbtn ghost" type="button" data-goto="track">← 실적</button>
+        <button class="nextbtn" type="button" data-goto="home">홈으로 →</button>
+      </div>
+      <p class="afoot">© 2026 B2TECH. All rights reserved.</p>
+    </section>
+
+  </main>
+
+  <div class="iw-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" aria-hidden="true">
+  <div class="iw-sheet">
+    <div class="iw-head">
+      <h2 class="iw-title" id="installModalTitle">설치안내</h2>
+      <button class="iw-close" id="installCloseBtn" type="button" aria-label="설치 안내 닫기">닫기 ✕</button>
+    </div>
+    <p class="iw-lead" id="installLead">'비투텍 홈페이지 앱'을 설치하면 홈 화면에서 바로 열어 스마트송장·살리고·실적·문의를 한 손으로 볼 수 있습니다.</p>
+    <div class="iw-tabs" role="tablist" aria-label="기기별 설치 방법">
+      <button class="iw-tab" type="button" role="tab" data-platform="android" aria-selected="false" tabindex="-1">안드로이드</button>
+      <button class="iw-tab" type="button" role="tab" data-platform="ios" aria-selected="false" tabindex="-1">아이폰</button>
+      <button class="iw-tab" type="button" role="tab" data-platform="kakao" aria-selected="true" tabindex="0">카카오톡에서 열 때</button>
+    </div>
+    <div class="iw-stepbox" aria-live="polite">
+      <div class="iw-stephead"><span class="iw-count" id="iwCount">1 / 7</span><span class="iw-steptitle" id="iwStepTitle"></span></div>
+      <p class="iw-desc" id="iwDesc"></p>
+    </div>
+    <div class="iw-stage">
+      <div class="iw-phone">
+        <div class="iw-frame">
+          <div class="iw-screen" id="iwScreen"></div>
+          <span class="iw-cam" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <button class="iw-quick" id="installQuickBtn" type="button" hidden>⚡ 지금 바로 설치하기</button>
+    <div class="iw-nav">
+      <button class="iw-prev" id="iwPrev" type="button" disabled>이전</button>
+      <button class="iw-next" id="iwNext" type="button">다음 단계 ›</button>
+    </div>
+    <p class="iw-note">예시 화면입니다. 빨간 테두리를 누르면 다음 설명이 나옵니다. 실제 설치는 휴대전화 메뉴에서 진행하세요.</p>
+  </div>
+</div>
+
+  <nav class="tabbar" aria-label="주요 메뉴">
+    <div class="tabbar-in" role="tablist" aria-label="화면 전환">
+      <button class="tab" type="button" role="tab" id="tab-home" data-goto="home" aria-selected="true" aria-controls="panel-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v7.4A1.6 1.6 0 0 1 18.4 20H5.6A1.6 1.6 0 0 1 4 18.4z"/></svg>
+        <span>홈</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-invoice" data-goto="invoice" aria-selected="false" aria-controls="panel-invoice" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+        <span>스마트송장</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-saligo" data-goto="saligo" aria-selected="false" aria-controls="panel-saligo" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10"/></svg>
+        <span>살리고</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-track" data-goto="track" aria-selected="false" aria-controls="panel-track" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V4"/><path d="M19 20v-6"/><path d="M3 20h18"/></svg>
+        <span>실적</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-contact" data-goto="contact" aria-selected="false" aria-controls="panel-contact" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h3.2l1.9 4.7-2.3 1.5a12.5 12.5 0 0 0 6 6l1.5-2.3 4.7 1.9v3.2a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2z"/></svg>
+        <span>문의</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="copysheet" id="copysheet" hidden>
+    <div class="cs-card" role="dialog" aria-modal="true" aria-labelledby="csTitle">
+      <h3 id="csTitle">복사할 내용</h3>
+      <p class="cs-hint">아래 내용을 길게 눌러 전체를 선택한 뒤 복사하세요.</p>
+      <textarea id="csValue" readonly rows="3" aria-label="복사할 내용"></textarea>
+      <button class="cs-close" id="csClose" type="button">닫기</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  /* ───── 토스트 · 복사 ───── */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
+  }
+  window.showToast = showToast;
+  function copyText(text) {
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      ta.style.top = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) { return false; }
+  }
+  var copySheet = document.getElementById("copysheet");
+  var csTitle = document.getElementById("csTitle");
+  var csValue = document.getElementById("csValue");
+  function openCopySheet(label, val) {
+    if (!copySheet) return;
+    csTitle.textContent = label;
+    csValue.value = val;
+    copySheet.hidden = false;
+    setTimeout(function () { try { csValue.focus(); csValue.select(); } catch (_) {} }, 30);
+  }
+  document.addEventListener("click", function (e) {
+    if (!copySheet) return;
+    if (e.target && (e.target.id === "csClose" || e.target === copySheet)) copySheet.hidden = true;
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.getAttribute && t.getAttribute("data-copy") !== null) {
+        var label = t.getAttribute("data-copy-label") || "내용";
+        var val = t.getAttribute("data-copy");
+        copyText(val).then(function (ok) {
+          if (ok) { showToast(label + "가 복사되었습니다."); }
+          else { showToast(label + "를 길게 눌러 복사해 주세요."); openCopySheet(label, val); }
+        });
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+
+  /* ───── 하단 탭 전환 ───── */
+  var panels = {};
+  Array.prototype.slice.call(document.querySelectorAll(".panel[data-panel]")).forEach(function (p) { panels[p.getAttribute("data-panel")] = p; });
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab[data-goto]"));
+  var NAMES = ["home", "invoice", "saligo", "track", "contact"];
+  function pauseIn(el) {
+    if (!el) return;
+    Array.prototype.slice.call(el.querySelectorAll("video")).forEach(function (v) { try { v.pause(); } catch (_) {} });
+  }
+  function activate(name, keepScroll) {
+    if (!panels[name]) name = "home";
+    Object.keys(panels).forEach(function (k) {
+      var on = k === name;
+      if (!on) pauseIn(panels[k]);
+      panels[k].hidden = !on;
+    });
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-goto") === name;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    if (!keepScroll) { try { window.scrollTo(0, 0); } catch (_) {} }
+    try { history.replaceState(null, "", "#" + name); } catch (_) {}
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.getAttribute && t.getAttribute("data-goto") !== null && !(t.classList && t.classList.contains("tab"))) {
+        activate(t.getAttribute("data-goto"));
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { activate(tab.getAttribute("data-goto")); });
+    tab.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+      e.preventDefault();
+      var n = tabs.length, ni = i;
+      if (e.key === "ArrowRight") ni = (i + 1) % n;
+      else if (e.key === "ArrowLeft") ni = (i + n - 1) % n;
+      else if (e.key === "Home") ni = 0;
+      else if (e.key === "End") ni = n - 1;
+      tabs[ni].focus();
+      activate(tabs[ni].getAttribute("data-goto"));
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    var h = String(location.hash || "").replace("#", "");
+    if (panels[h]) activate(h, true);
+  });
+  var startHash = String(location.hash || "").replace("#", "");
+  activate(panels[startHash] ? startHash : "home", true);
+
+  /* ───── 살리고 시연 영상 탭 ───── */
+  var vtabs = Array.prototype.slice.call(document.querySelectorAll(".vtabs .vtab"));
+  var vpanels = Array.prototype.slice.call(document.querySelectorAll(".vtabs ~ .vpanel"));
+  function selectVTab(group) {
+    vtabs.forEach(function (tab) {
+      var on = tab.getAttribute("data-group") === group;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+    });
+    vpanels.forEach(function (p) {
+      var on = p.getAttribute("data-group") === group;
+      if (!on) pauseIn(p);
+      p.hidden = !on;
+    });
+  }
+  vtabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { selectVTab(tab.getAttribute("data-group")); });
+    tab.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var ni = e.key === "ArrowRight" ? (i + 1) % vtabs.length : (i + vtabs.length - 1) % vtabs.length;
+      vtabs[ni].focus();
+      selectVTab(vtabs[ni].getAttribute("data-group"));
+    });
+  });
+
+  /* ───── 동시에 영상 하나만 재생 ───── */
+  var allVideos = Array.prototype.slice.call(document.querySelectorAll("video"));
+  allVideos.forEach(function (v) {
+    v.addEventListener("play", function () {
+      allVideos.forEach(function (o) { if (o !== v && !o.paused) { try { o.pause(); } catch (_) {} } });
+    });
+  });
+
+  /* ───── 설치 안내 보조 버튼 ───── */
+  Array.prototype.slice.call(document.querySelectorAll("[data-open-install]")).forEach(function (b) {
+    b.addEventListener("click", function () {
+      var ib = document.getElementById("installAppBtn");
+      if (ib) ib.click();
+    });
+  });
+})();
+</script>
+<script>
+/* ───────────── PWA: 설치 안내 위저드(스마트폰 목업) · 서비스 워커 등록 ───────────── */
+(function () {
+  try {
+    if ("serviceWorker" in navigator && /^https?:$/.test(String(window.location.protocol || ""))) {
+      window.addEventListener("load", function () {
+        try {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        } catch (_) {}
+      });
+    }
+  } catch (_) {}
+
+  var installBtn = document.getElementById("installAppBtn");
+  var modal = document.getElementById("installModal");
+  if (!installBtn || !modal) return;
+
+  var CFG = {
+    appName: "비투텍 홈페이지",
+    heroTitle: "비투텍",
+    cover: "assets/hero-earthwork.jpg",
+    logo: "b2tech-logo.png",
+    addr: "b2tech.../home/app",
+    site: "inuni2002-code.github.io",
+    page: "app",
+    noun: "홈페이지",
+    backLabel: "홈페이지로 돌아가기"
+  };
+
+  var closeBtn = document.getElementById("installCloseBtn");
+  var prevBtn = document.getElementById("iwPrev");
+  var nextBtn = document.getElementById("iwNext");
+  var countEl = document.getElementById("iwCount");
+  var titleEl = document.getElementById("iwStepTitle");
+  var descEl = document.getElementById("iwDesc");
+  var screenEl = document.getElementById("iwScreen");
+  var quickBtn = document.getElementById("installQuickBtn");
+  var tabs = Array.prototype.slice.call(modal.querySelectorAll(".iw-tab"));
+  var deferredPrompt = null;
+  var platform = "kakao";
+  var step = 0;
+
+  /* ── 스마트폰 목업 아이콘 ── */
+  var IC = {
+    x: '<svg class="sc-kbar-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    back: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+    fwd: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    reload: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>',
+    ext: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16l8-8"/><path d="M9 8h7v7"/></svg>',
+    dotsV: '<svg viewBox="0 0 8 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4.5" r="2"/><circle cx="4" cy="12" r="2"/><circle cx="4" cy="19.5" r="2"/></svg>',
+    home: '<svg class="sc-cbar-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v7.4A1.6 1.6 0 0 1 18.4 20H5.6A1.6 1.6 0 0 1 4 18.4z"/></svg>',
+    tabbox: '<svg class="sc-cbar-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.6"/></svg>',
+    share: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+    book: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v14l-6.5-3.8L6 20z"/></svg>',
+    tabs: '<svg class="sc-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2.6"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>',
+    signal: '<svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>',
+    wifi: '<svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.2a11 11 0 0 1 15 0"/><path d="M4.4 7a7 7 0 0 1 9.2 0"/><circle cx="9" cy="10.4" r="1" fill="currentColor" stroke="none"/></svg>',
+    batt: '<svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="21" height="10" rx="2.6"/><rect x="3" y="3" width="15" height="6" rx="1.2" fill="currentColor" stroke="none"/><path d="M24 4.2v3.6" stroke-linecap="round"/></svg>'
+  };
+
+  /* ── 앱 화면(목업 속 페이지) ── */
+  function pageApp() {
+    return '<div class="sc-page">' +
+      '<div class="sc-bidhero">' +
+        '<img class="sc-bidcover" src="' + CFG.cover + '" alt="">' +
+        '<span class="sc-bidshade"></span>' +
+        '<span class="sc-bidlogo"><img src="' + CFG.logo + '" alt="B2Tech"></span>' +
+        '<div class="sc-bidtitle">' + CFG.heroTitle + '</div>' +
+        '<div class="sc-bidstats"><span>도입 현장<b>1,100+</b></span><span>누적 반출<b>2,000만㎥+</b></span><span>불법투기<b>0건</b></span></div>' +
+      '</div>' +
+      '<div class="sc-bidbody">' +
+        '<div class="sc-search">스마트송장 · 살리고 · 실적 · 문의</div>' +
+        '<div class="sc-skel"><i style="width:72%"></i><i style="width:54%"></i><i style="width:63%"></i></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function pageHTML() {
+    return pageApp();
+  }
+
+  function iosStatusBar() {
+    return '<div class="sc-iosbar"><span>9:41</span><span class="sc-iosbar-r">' + IC.signal + IC.wifi + IC.batt + '</span></div>';
+  }
+
+  /* ── 단계별 스마트폰 화면 ── */
+  function screenKakaoMenu() {
+    return '<div class="sc">' +
+      '<div class="sc-kbar">' + IC.x + '<span class="sc-kbar-title">카카오톡</span></div>' +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-kfoot">' + IC.back + IC.fwd + IC.reload + IC.ext +
+        '<button type="button" class="sc-hot sc-hot-dots" data-iw-hot aria-label="오른쪽 아래 점 세 개 메뉴">' + IC.dotsV +
+          '<span class="sc-finger sc-f-down" aria-hidden="true">👇</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenKakaoMenuOpen() {
+    return '<div class="sc">' +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-kmenu">' +
+        '<div class="sc-kmi">공유하기</div>' +
+        '<div class="sc-kmi">새로고침</div>' +
+        '<button type="button" class="sc-hot sc-kmi sc-kmi-hot" data-iw-hot>다른 브라우저로 열기' +
+          '<span class="sc-finger sc-f-down" aria-hidden="true">👇</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenAppChooser() {
+    return '<div class="sc">' +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-chooser">' +
+        '<div class="sc-chooser-cap">연결 프로그램</div>' +
+        '<button type="button" class="sc-hot sc-choice" data-iw-hot><span class="sc-radio"></span><span class="sc-choice-name">Chrome</span>' +
+          '<span class="sc-finger sc-f-up" aria-hidden="true">👆</span>' +
+        '</button>' +
+        '<div class="sc-chooser-foot"><span>한 번만</span><span>항상</span></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenChrome() {
+    return '<div class="sc">' +
+      '<div class="sc-cbar">' + IC.home +
+        '<span class="sc-url">' + CFG.addr + '</span>' + IC.tabbox +
+        '<button type="button" class="sc-hot sc-hot-dots" data-iw-hot aria-label="주소창 옆 점 세 개 메뉴">' + IC.dotsV +
+          '<span class="sc-finger sc-f-down" aria-hidden="true">👇</span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+    '</div>';
+  }
+
+  function screenChromeMenu() {
+    return '<div class="sc">' +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-cmenu">' +
+        '<div class="sc-cmi">새 탭</div>' +
+        '<div class="sc-cmi">방문 기록</div>' +
+        '<div class="sc-cmi">다운로드</div>' +
+        '<div class="sc-cmi">공유...</div>' +
+        '<button type="button" class="sc-hot sc-cmi sc-cmi-hot" data-iw-hot>설치 및 바로가기 만들기' +
+          '<span class="sc-finger sc-f-up" aria-hidden="true">👆</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenInstallSheet() {
+    return '<div class="sc">' +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-dimmer"></div>' +
+      '<div class="sc-isheet">' +
+        '<img class="sc-ilogo" src="' + CFG.logo + '" alt="B2Tech">' +
+        '<div class="sc-iname">' + CFG.appName + '</div>' +
+        '<button type="button" class="sc-hot sc-ibtn" data-iw-hot>설치' +
+          '<span class="sc-finger sc-f-up" aria-hidden="true">👆</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenHome() {
+    return '<div class="sc sc-home">' +
+      '<button type="button" class="sc-hot sc-htile" data-iw-hot aria-label="' + CFG.appName + ' 아이콘 열기">' +
+        '<span class="sc-hicon"><img src="' + CFG.logo + '" alt=""></span>' +
+        '<span class="sc-hlabel">' + CFG.appName + '</span>' +
+        '<span class="sc-finger sc-f-home" aria-hidden="true">👆</span>' +
+      '</button>' +
+    '</div>';
+  }
+
+  function screenSafari() {
+    return '<div class="sc">' +
+      iosStatusBar() +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-safari">' +
+        '<div class="sc-addr"><span>' + CFG.site + '</span><span class="sc-addr-aa">가가</span></div>' +
+        '<div class="sc-safrow">' + IC.back + IC.fwd +
+          '<button type="button" class="sc-hot sc-sharebtn" data-iw-hot aria-label="하단 공유 버튼">' + IC.share +
+            '<span class="sc-finger sc-f-share" aria-hidden="true">👆</span>' +
+          '</button>' +
+          IC.book + IC.tabs +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenIosShare() {
+    return '<div class="sc">' +
+      iosStatusBar() +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-dimmer"></div>' +
+      '<div class="sc-isshare">' +
+        '<div class="sc-is-cap">공유</div>' +
+        '<div class="sc-is-list">' +
+          '<div class="sc-is-row">링크 복사</div>' +
+          '<button type="button" class="sc-hot sc-is-row sc-is-row-hot" data-iw-hot>홈 화면에 추가' +
+            '<span class="sc-finger sc-f-down" aria-hidden="true">👇</span>' +
+          '</button>' +
+          '<div class="sc-is-row">북마크 추가</div>' +
+          '<div class="sc-is-row">읽기 목록에 추가</div>' +
+          '<div class="sc-is-row">인쇄</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenIosAdd() {
+    return '<div class="sc">' +
+      iosStatusBar() +
+      '<div class="sc-view">' + pageHTML() + '</div>' +
+      '<div class="sc-dimmer"></div>' +
+      '<div class="sc-isadd">' +
+        '<div class="sc-isadd-bar">' +
+          '<span class="sc-isadd-cancel">취소</span>' +
+          '<span class="sc-isadd-title">홈 화면에 추가</span>' +
+          '<button type="button" class="sc-hot sc-isadd-ok" data-iw-hot>추가' +
+            '<span class="sc-finger sc-f-down" aria-hidden="true">👇</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="sc-isadd-body">' +
+          '<span class="sc-isadd-icon"><img src="' + CFG.logo + '" alt=""></span>' +
+          '<div class="sc-isadd-name">' + CFG.appName + '</div>' +
+          '<div class="sc-isadd-url">' + CFG.site + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  var HOME_DESC = '휴대전화 홈 화면이나 앱 목록에서 ' + CFG.appName + ' 아이콘을 누르면 됩니다.';
+
+  var STEPS = {
+    android: [
+      { title: '브라우저 메뉴 열기', desc: '주소창 오른쪽(또는 아래)의 점 세 개(⋮)를 누르세요.', screen: screenChrome },
+      { title: '설치 메뉴 찾기', desc: '메뉴에서 ‘설치 및 바로가기 만들기’(또는 ‘홈 화면에 추가’)를 누르세요.', screen: screenChromeMenu },
+      { title: '설치 누르기', desc: '안내 창에서 ‘설치’(또는 ‘추가’)를 누르세요.', screen: screenInstallSheet },
+      { title: '홈 화면에서 열기', desc: HOME_DESC, screen: screenHome }
+    ],
+    ios: [
+      { title: '하단 공유 버튼 열기', desc: '사파리 화면 아래쪽의 공유 버튼(□↑)을 누르세요.', screen: screenSafari },
+      { title: '홈 화면에 추가 찾기', desc: '메뉴를 아래로 내려 ‘홈 화면에 추가’를 누르세요.', screen: screenIosShare },
+      { title: '오른쪽 위 추가 누르기', desc: '이름을 확인한 뒤 오른쪽 위의 ‘추가’를 누르세요.', screen: screenIosAdd },
+      { title: '홈 화면에서 열기', desc: HOME_DESC, screen: screenHome }
+    ],
+    kakao: [
+      { title: '카카오톡 메뉴 열기', desc: CFG.noun + '를 연 화면 오른쪽 아래의 점 세 개를 누르세요.', screen: screenKakaoMenu },
+      { title: '다른 브라우저로 열기', desc: '메뉴에서 ‘다른 브라우저로 열기’를 누르세요. 기기에 따라 ‘외부 브라우저로 열기’로 표시됩니다.', screen: screenKakaoMenuOpen },
+      { title: 'Chrome 선택하기', desc: '연결 프로그램 창에서 Chrome(또는 삼성 인터넷)을 누르세요.', screen: screenAppChooser },
+      { title: '크롬 메뉴 열기', desc: '크롬에서 ' + CFG.noun + '를 연 뒤 주소창 오른쪽(또는 아래) 점 세 개를 누르세요.', screen: screenChrome },
+      { title: '설치 메뉴 찾기', desc: '‘설치 및 바로가기 만들기’를 누르세요. ‘홈 화면에 추가’ 또는 ‘앱 설치’로 보일 수도 있습니다.', screen: screenChromeMenu },
+      { title: '설치 누르기', desc: '‘설치’를 선택하세요. 확인 창이 한 번 더 뜨면 ‘설치’ 또는 ‘추가’를 누르세요.', screen: screenInstallSheet },
+      { title: '홈 화면에서 열기', desc: HOME_DESC, screen: screenHome }
+    ]
+  };
+
+  function currentSteps() {
+    return STEPS[platform] || STEPS.kakao;
+  }
+
+  function render() {
+    var list = currentSteps();
+    if (step < 0) step = 0;
+    if (step > list.length - 1) step = list.length - 1;
+    var s = list[step];
+    if (countEl) countEl.textContent = (step + 1) + " / " + list.length;
+    if (titleEl) titleEl.textContent = s.title;
+    if (descEl) descEl.textContent = s.desc;
+    if (screenEl) screenEl.innerHTML = s.screen();
+    var last = step === list.length - 1;
+    if (prevBtn) {
+      prevBtn.disabled = step === 0;
+      prevBtn.setAttribute("aria-disabled", step === 0 ? "true" : "false");
+    }
+    if (nextBtn) nextBtn.textContent = last ? CFG.backLabel : "다음 단계 ›";
+  }
+
+  function selectPlatform(p) {
+    if (!STEPS[p]) p = "kakao";
+    platform = p;
+    step = 0;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-platform") === p;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    render();
+  }
+
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    } catch (_) { return false; }
+  }
+
+  function detectPlatform() {
+    var ua = String(navigator.userAgent || "");
+    if (/KAKAOTALK/i.test(ua)) return "kakao";
+    if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+    if (/android/i.test(ua)) return "android";
+    return "kakao";
+  }
+
+  function updateQuick() {
+    if (!quickBtn) return;
+    quickBtn.hidden = !(deferredPrompt && !isStandalone());
+  }
+
+  function openModal(p) {
+    selectPlatform(p || detectPlatform());
+    updateQuick();
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeModal() {
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  function goNext() {
+    var list = currentSteps();
+    if (step >= list.length - 1) {
+      closeModal();
+      return;
+    }
+    step += 1;
+    render();
+  }
+
+  function goPrev() {
+    if (step <= 0) return;
+    step -= 1;
+    render();
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (modal.classList.contains("show")) updateQuick();
+  });
+
+  window.addEventListener("appinstalled", function () {
+    deferredPrompt = null;
+    updateQuick();
+  });
+
+  /* ‘설치 안내’ 버튼은 항상 목업 위저드를 연다. 바로 설치가 가능한 브라우저면 ‘지금 바로 설치하기’ 버튼을 함께 보여 준다. */
+  installBtn.addEventListener("click", function () {
+    openModal();
+  });
+
+  if (quickBtn) {
+    quickBtn.addEventListener("click", function () {
+      if (!deferredPrompt) return;
+      var ev = deferredPrompt;
+      deferredPrompt = null;
+      updateQuick();
+      try {
+        ev.prompt();
+        if (ev.userChoice && typeof ev.userChoice.then === "function") {
+          ev.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") {
+              if (typeof showToast === "function") showToast("앱 설치를 시작했어요. 홈 화면에서 바로 열 수 있습니다.");
+              closeModal();
+            }
+          }).catch(function () {});
+        }
+      } catch (_) {}
+    });
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () {
+      selectPlatform(t.getAttribute("data-platform"));
+    });
+    t.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+      e.preventDefault();
+      var n = tabs.length, ni = i;
+      if (e.key === "ArrowRight") ni = (i + 1) % n;
+      else if (e.key === "ArrowLeft") ni = (i + n - 1) % n;
+      else if (e.key === "Home") ni = 0;
+      else if (e.key === "End") ni = n - 1;
+      tabs[ni].focus();
+      selectPlatform(tabs[ni].getAttribute("data-platform"));
+    });
+  });
+
+  if (prevBtn) prevBtn.addEventListener("click", goPrev);
+  if (nextBtn) nextBtn.addEventListener("click", goNext);
+
+  /* 그림 속 빨간 테두리(눌러야 할 곳)를 눌러도 다음 단계로 넘어간다. 마지막 단계에서는 안내창을 닫는다. */
+  if (screenEl) {
+    screenEl.addEventListener("click", function (e) {
+      var t = e.target;
+      while (t && t !== screenEl) {
+        if (t.getAttribute && t.getAttribute("data-iw-hot") !== null) {
+          e.preventDefault();
+          goNext();
+          return;
+        }
+        t = t.parentNode;
+      }
+    });
+  }
+
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!modal.classList.contains("show")) return;
+    if (e.key === "Escape") closeModal();
+    else if (e.key === "ArrowRight") goNext();
+    else if (e.key === "ArrowLeft") goPrev();
+  });
+
+  selectPlatform("kakao");
+})();
+</script>
+</body>
+</html>
