@@ -1185,6 +1185,18 @@ body {
 .reset-all-btn[hidden] { display: none; }
 .reset-all-btn:active { transform: scale(.97); }
 
+/* ───────────── 누적 현황(지난호 누적 풀) · 링크 축약 ───────────── */
+.link-plain {
+  font-size: 12.5px;
+  color: var(--quiet);
+  line-height: 1.45;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+.link-plain .link-url { color: var(--quiet); font-weight: 600; }
+.site-card.is-done .link-plain { opacity: .78; }
+.pill.cum-pill { color: var(--quiet); }
+
 .sites-grid[hidden] { display: none !important; }
 
 .empty-state p { margin: 0 0 14px; }
@@ -1306,15 +1318,15 @@ body {
       <button class="chip" data-stage="예정·계획" type="button">예정·계획</button>
     </div>
     <div class="status-row">
-      <span class="status-label">진행 상태</span>
-      <div class="chips" id="statusChips" role="group" aria-label="진행 상태 필터">
-        <button class="chip active" data-status="all" type="button" aria-pressed="true">전체 <span class="chip-count" data-status-count="all">21</span></button>
+      <span class="status-label">영업 현황</span>
+      <div class="chips" id="statusChips" role="group" aria-label="영업 현황 필터">
+        <button class="chip active" data-status="all" type="button" aria-pressed="true">누적 현황 <span class="chip-count" data-status-count="all">21</span></button>
         <button class="chip" data-status="open" type="button" aria-pressed="false">진행 중 <span class="chip-count" data-status-count="open">21</span></button>
         <button class="chip" data-status="done" type="button" aria-pressed="false">완료 <span class="chip-count" data-status-count="done">0</span></button>
       </div>
     </div>
     <div class="result-bar">
-      <span class="result-count" id="resultCount" role="status" aria-live="polite">전체 21건</span>
+      <span class="result-count" id="resultCount" role="status" aria-live="polite">누적 현황 21건</span>
       <button id="resetAllBtn" class="reset-all-btn" type="button" hidden>검색·필터 초기화</button>
     </div>
   </section>
@@ -3184,6 +3196,9 @@ body {
   </section>
 <!-- BID_ARCHIVE_END -->
 
+  <!-- BID_CUMULATIVE_START -->
+<!-- BID_CUMULATIVE_END -->
+
   <section class="footer-card">
     <div class="footer-row">
       <a class="secondary-link" href="https://www.b2tech.co.kr">
@@ -3246,6 +3261,54 @@ function readArchiveSections() {
 }
 
 const archiveMetas = readArchiveSections();
+
+/* ───────────── 누적 현황: 첫 추출일(2026-12-19)부터의 고유 현장 풀 ───────────── */
+const cumulativeGridEl = document.getElementById("cumulativeGrid");
+const cumulativePoolCards = cumulativeGridEl ? Array.prototype.slice.call(cumulativeGridEl.querySelectorAll(".site-card")) : [];
+let cumulativeExtraCount = 0;
+
+function siteKeyOf(card) {
+  const id = (card.dataset.id || "").trim();
+  if (id) return "id:" + id;
+  const t = card.querySelector(".site-title");
+  return "t:" + compactText(t ? t.textContent : (card.textContent || ""));
+}
+
+/* 오늘 호 카드 + 과거 아카이브에만 있던 누적 고유 현장(중복 제거) */
+const cumulativeCards = (function () {
+  const out = [];
+  const seen = Object.create(null);
+  const todayCards = todayGridEl ? Array.prototype.slice.call(todayGridEl.querySelectorAll(".site-card")) : [];
+  for (let i = 0; i < todayCards.length; i++) {
+    const k = siteKeyOf(todayCards[i]);
+    if (seen[k]) continue;
+    seen[k] = true;
+    out.push(todayCards[i]);
+  }
+  for (let i = 0; i < cumulativePoolCards.length; i++) {
+    const c = cumulativePoolCards[i];
+    const k = siteKeyOf(c);
+    if (seen[k]) { c.style.display = "none"; continue; }
+    seen[k] = true;
+    out.push(c);
+    cumulativeExtraCount++;
+  }
+  return out;
+})();
+
+(function decorateCumulativePool() {
+  for (let i = 0; i < cumulativePoolCards.length; i++) {
+    const c = cumulativePoolCards[i];
+    if (c.style.display === "none") continue;
+    const badges = c.querySelector(".site-top .badges");
+    if (!badges || badges.querySelector(".cum-pill")) continue;
+    const mm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(c.dataset.firstSeen || "");
+    const pill = document.createElement("span");
+    pill.className = "pill cum-pill";
+    pill.textContent = mm ? "지난호 누적 · " + Number(mm[2]) + "." + Number(mm[3]) : "지난호 누적";
+    badges.appendChild(pill);
+  }
+})();
 
 function getArchiveMeta(date) {
   for (let i = 0; i < archiveMetas.length; i++) {
@@ -3324,12 +3387,18 @@ function applyFilter() {
   }
 
   const tokens = queryTokens();
-  const grid = getActiveGrid();
+  const inToday = !activeIssue;
+  let cards;
+  if (inToday) {
+    cards = cumulativeCards;
+  } else {
+    const grid = getActiveGrid();
+    cards = grid ? Array.prototype.slice.call(grid.querySelectorAll(".site-card")) : [];
+  }
   let visibleCount = 0;
   let totalCount = 0;
   let openCount = 0;
   let doneCount = 0;
-  const cards = grid.querySelectorAll(".site-card");
   for (let i = 0; i < cards.length; i++) {
     const card = cards[i];
     totalCount++;
@@ -3362,14 +3431,22 @@ function applyFilter() {
   const resultCountEl = document.getElementById("resultCount");
   if (resultCountEl) {
     if (!filtered) {
-      resultCountEl.innerHTML = "전체 <b>" + totalCount + "건</b>";
+      resultCountEl.innerHTML = inToday
+        ? "누적 현황 <b>" + totalCount + "건</b>"
+        : "전체 <b>" + totalCount + "건</b>";
     } else {
       const parts = [];
       const q = queryText.trim();
       if (q) parts.push("'" + escapeHtmlText(q) + "' 검색");
       if (activeStatus === "open") parts.push("진행 중");
       if (activeStatus === "done") parts.push("완료");
-      resultCountEl.innerHTML = (parts.length ? parts.join(" · ") + " " : "") + "결과 <b>" + visibleCount + "건</b> / 전체 " + totalCount + "건";
+      if (activeStage !== "all") parts.push(activeStage === "공고중" ? "진행 공고" : activeStage);
+      if (activeCat > 0 && catMap[activeCat]) parts.push(catMap[activeCat].name);
+      if (inToday) {
+        resultCountEl.innerHTML = "영업 현황: " + parts.join(" · ") + " <b>" + visibleCount + "건</b> / 누적 현황 " + totalCount + "건";
+      } else {
+        resultCountEl.innerHTML = (parts.length ? parts.join(" · ") + " " : "") + "결과 <b>" + visibleCount + "건</b> / 전체 " + totalCount + "건";
+      }
     }
   }
   const resetBtn = document.getElementById("resetAllBtn");
@@ -3497,7 +3574,7 @@ function ensureStatusToggle(card) {
   const wrap = document.createElement("div");
   wrap.className = "status-toggle";
   wrap.setAttribute("role", "group");
-  wrap.setAttribute("aria-label", "진행 상태");
+  wrap.setAttribute("aria-label", "영업 현황");
   [["open", "진행 중"], ["done", "✓ 완료"]].forEach(function (pair) {
     const b = document.createElement("button");
     b.type = "button";
@@ -3648,7 +3725,9 @@ function mergeRemoteDates() {
 
 function syncIssueView() {
   const meta = getActiveMeta();
-  todayGridEl.hidden = !!activeIssue;
+  const inToday = !activeIssue;
+  todayGridEl.hidden = !inToday;
+  if (cumulativeGridEl) cumulativeGridEl.hidden = !inToday || cumulativeExtraCount <= 0;
   for (let i = 0; i < archiveMetas.length; i++) {
     archiveMetas[i].grid.hidden = archiveMetas[i].date !== activeIssue;
   }
@@ -3660,9 +3739,13 @@ function syncIssueView() {
   if (statYeEl) statYeEl.textContent = meta.ye;
 
   if (archiveCaption) {
-    archiveCaption.textContent = activeIssue
-      ? "지난호 · " + dateShort(activeIssue)
-      : "오늘 호" + (todayMeta.date ? " · " + dateShort(todayMeta.date) : "");
+    if (activeIssue) {
+      archiveCaption.textContent = "지난호 · " + dateShort(activeIssue);
+    } else {
+      let cap = "오늘 호" + (todayMeta.date ? " · " + dateShort(todayMeta.date) : "");
+      if (cumulativeExtraCount > 0) cap += " · 누적 " + cumulativeCards.length + "건";
+      archiveCaption.textContent = cap;
+    }
   }
   if (archiveBackBtn) archiveBackBtn.hidden = !activeIssue;
 
