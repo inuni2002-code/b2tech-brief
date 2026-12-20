@@ -2216,6 +2216,161 @@ button { font-family: inherit; }
 }
 
 
+
+/* ───────────── 스마트송장 2026.06 제안서 확장 (스마트송장이란? · 관리자 기능 · 옵션 · 입찰문구 · 도입사례 · 특허) ───────────── */
+.sm-def { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; align-items: stretch; }
+.sm-def-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+.sm-def-list li { display: flex; align-items: flex-start; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+.sm-def-ic { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 11px; background: var(--sm-sky); color: var(--sm-blue); font-size: 20px; }
+.sm-def-list b { display: block; font-size: 15.5px; color: var(--sm-navy); line-height: 1.4; }
+.sm-def-list p { margin: 2px 0 0; font-size: 13.8px; line-height: 1.55; color: var(--muted); }
+.sm-platform { position: relative; overflow: hidden; background: radial-gradient(120% 130% at 100% 0%, #123E8A 0%, #0A2A5E 46%, #051B45 100%); border-radius: 24px; padding: 24px 22px 20px; color: #fff; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 48px -28px rgb(5 27 69 / .75); }
+.sm-platform::after { content: ""; position: absolute; right: -90px; top: -90px; width: 220px; height: 220px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .14); box-shadow: 0 0 0 34px rgb(255 255 255 / .045), 0 0 0 74px rgb(255 255 255 / .03); pointer-events: none; }
+.sm-platform > * { position: relative; z-index: 1; }
+.sm-pf-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .05em; color: #9FC0F5; }
+.sm-pf-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; }
+.sm-pf-node { background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .2); border-radius: 16px; padding: 14px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.sm-pf-node.sys { background: linear-gradient(135deg, #2C7BE5, #1461D2); border-color: rgb(255 255 255 / .35); box-shadow: 0 14px 26px -16px rgb(44 123 229 / .9); }
+.sm-pf-ic { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: rgb(255 255 255 / .14); font-size: 20px; margin-bottom: 4px; }
+.sm-pf-node b { font-size: 14px; line-height: 1.3; font-weight: 800; }
+.sm-pf-node small { font-size: 11.5px; color: rgb(255 255 255 / .75); line-height: 1.35; }
+.sm-pf-link { width: 26px; height: 2px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .6) 0 5px, transparent 5px 9px); position: relative; }
+.sm-pf-link::after { content: ""; position: absolute; right: -1px; top: 50%; width: 6px; height: 6px; border-top: 2px solid rgb(255 255 255 / .7); border-right: 2px solid rgb(255 255 255 / .7); transform: translateY(-50%) rotate(45deg); }
+.sm-pf-servers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sm-pf-servers span { display: inline-flex; padding: 7px 14px; border-radius: 999px; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .22); font-size: 12.5px; font-weight: 800; color: #DCEBFF; }
+
+.sm-tiles { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.sm-tile { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 15px 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+.sm-tile-ic { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 12px; background: var(--sm-sky); color: var(--sm-blue); font-size: 20px; margin-bottom: 9px; }
+.sm-tile h4 { margin: 0 0 4px; font-size: 15.5px; line-height: 1.35; color: var(--sm-navy); font-weight: 800; letter-spacing: -.015em; }
+.sm-tile p { margin: 0; font-size: 13.2px; line-height: 1.55; color: var(--muted); }
+
+.sm-steps { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.sm-step2 { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 12px 13px; box-shadow: var(--shadow-sm); }
+.sm-step2 .n { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #2C7BE5, #1461D2); color: #fff; font-size: 12.5px; font-weight: 900; margin-bottom: 8px; }
+.sm-step2 b { display: block; font-size: 14.5px; line-height: 1.35; color: var(--sm-navy); font-weight: 800; }
+.sm-step2 small { display: block; margin-top: 3px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+
+.sm-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.sm-opt { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px 20px 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+.sm-opt-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.sm-opt-ic { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; background: var(--sm-sky); color: var(--sm-blue); font-size: 23px; }
+.sm-opt-badge { margin-left: auto; display: inline-flex; padding: 4px 9px; border-radius: 999px; background: #FFF0D6; color: var(--sm-amber); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.sm-opt h4 { margin: 0 0 2px; font-size: 18px; line-height: 1.35; color: var(--sm-navy); letter-spacing: -.02em; }
+.sm-opt-en { display: block; font-size: 12px; font-weight: 700; color: var(--faint); letter-spacing: .01em; }
+.sm-opt ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sm-opt li { position: relative; padding-left: 15px; font-size: 13.8px; line-height: 1.58; color: var(--ink); }
+.sm-opt li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--sm-blue); }
+
+.sm-bid { margin-top: 20px; background: linear-gradient(160deg, #0C3F92 0%, #06214F 70%, #04173A 100%); border-radius: 24px; padding: 26px 26px 24px; color: #fff; box-shadow: 0 26px 52px -30px rgb(5 27 69 / .8); }
+.sm-bid-head { display: flex; align-items: flex-start; gap: 12px; }
+.sm-bid-ic { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(135deg, #FFE47C, #F7BC1C); color: #3A2800; font-size: 23px; }
+.sm-bid h4 { margin: 0; font-size: 20px; line-height: 1.35; letter-spacing: -.02em; font-weight: 900; }
+.sm-bid-head p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.55; color: #CFE3FF; }
+.sm-bid-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+.sm-bid-list li { display: flex; gap: 9px; align-items: flex-start; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .16); border-radius: 12px; padding: 10px 12px; font-size: 13.8px; line-height: 1.55; color: rgb(255 255 255 / .92); }
+.sm-bid-list li b { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sm-gold); color: #3A2800; font-size: 11.5px; font-weight: 900; margin-top: 1px; }
+.sm-bid-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.55; color: #9FC0F5; }
+
+.sm-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.sm-case { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 20px 20px 18px; box-shadow: var(--shadow-sm); }
+.sm-case-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.sm-case-em { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--bc, #1461D2), var(--bc2, #2FB7E8)); color: #fff; font-size: 11.5px; font-weight: 900; letter-spacing: -.02em; }
+.sm-case-em.sm { font-size: 9px; }
+.sm-case-who { font-size: 16.5px; font-weight: 900; color: var(--sm-navy); letter-spacing: -.02em; }
+.sm-case-when { margin-left: auto; display: inline-flex; padding: 4px 9px; border-radius: 999px; background: var(--sm-sky); color: var(--sm-blue); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.sm-case p { margin: 0; font-size: 13.8px; line-height: 1.6; color: var(--muted); }
+.sm-case p b { color: var(--sm-navy); }
+.sm-case-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sm-case-stats span { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: #F1F5FB; border: 1px solid #DCE6F4; font-size: 12px; font-weight: 700; color: var(--muted); }
+.sm-case-stats span b { font-weight: 900; color: var(--sm-navy); }
+.sm-case-stats span em { font-style: normal; font-weight: 800; color: var(--sm-blue); }
+
+.sm-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.sm-proof-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px 22px 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+.sm-proof-tag { align-self: flex-start; display: inline-flex; padding: 4px 10px; border-radius: 999px; background: var(--sm-navy); color: #fff; font-size: 11.5px; font-weight: 800; }
+.sm-proof-card h4 { margin: 10px 0 2px; font-size: 18px; line-height: 1.35; color: var(--sm-navy); letter-spacing: -.02em; }
+.sm-proof-sub { margin: 0; font-size: 12.5px; color: var(--faint); font-weight: 700; }
+.sm-proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.sm-proof-grid div { border-radius: 12px; background: #F4F8FE; border: 1px solid #E1EBF9; padding: 10px 9px; text-align: center; }
+.sm-proof-grid b { display: block; font-size: 18px; font-weight: 900; letter-spacing: -.03em; color: var(--sm-navy); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.sm-proof-grid div > small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); line-height: 1.35; }
+.sm-proof-grid b small { display: inline; font-size: .62em; margin-left: 1px; color: var(--sm-navy); }
+.sm-chart { margin-top: 14px; }
+.sm-chart-bars { display: flex; align-items: flex-end; gap: 5px; height: 68px; padding: 0 2px; border-bottom: 1.5px solid var(--line); }
+.sm-chart-bars i { flex: 1; display: block; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, #4B9BEE, #1461D2); min-height: 3px; }
+.sm-chart-axis { display: flex; gap: 5px; margin-top: 5px; padding: 0 2px; }
+.sm-chart-axis span { flex: 1; text-align: center; font-size: 10.5px; color: var(--faint); white-space: nowrap; }
+.sm-proof-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+
+.sm-patents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.sm-patent { position: relative; display: flex; flex-direction: column; gap: 14px; background: linear-gradient(160deg, #F8FBFF, #EEF5FE); border: 1px solid #C9DCF7; border-radius: 24px; padding: 22px 22px 20px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.sm-patent.gold { background: linear-gradient(160deg, #FFF9E8, #FFF2CC); border-color: #F0D58A; }
+.sm-patent-seal { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 86px; height: 86px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #3C8CF0, #0C3F92 70%); color: #fff; border: 3px solid #fff; box-shadow: 0 0 0 2px #9CC0F2, 0 14px 24px -14px rgb(12 63 146 / .7); text-align: center; gap: 2px; }
+.sm-patent.gold .sm-patent-seal { background: radial-gradient(circle at 30% 25%, #FFE47C, #F0A800 75%); color: #3A2800; box-shadow: 0 0 0 2px #F0C45A, 0 14px 24px -14px rgb(240 168 0 / .7); }
+.sm-patent-seal .sm-ic { font-size: 24px; }
+.sm-seal-top { font-size: 10.5px; font-weight: 900; letter-spacing: .08em; opacity: .9; }
+.sm-seal-bot { font-size: 10px; font-weight: 800; opacity: .9; line-height: 1.2; padding: 0 8px; }
+.sm-patent-meta { font-size: 12px; font-weight: 800; color: var(--sm-blue); letter-spacing: .01em; line-height: 1.45; }
+.sm-patent.gold .sm-patent-meta { color: #8A5A00; }
+.sm-patent h4 { margin: 6px 0 6px; font-size: 18.5px; line-height: 1.36; color: var(--sm-navy); letter-spacing: -.02em; font-weight: 900; }
+.sm-patent p { margin: 0; font-size: 13.8px; line-height: 1.62; color: var(--muted); }
+.sm-patent p b { color: var(--sm-navy); }
+.sm-patent .sm-tags { margin-top: 12px; }
+
+@media (max-width: 980px) {
+  .sm-def { grid-template-columns: 1fr; }
+  .sm-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm-opts { grid-template-columns: 1fr; }
+  .sm-bid-list { grid-template-columns: 1fr; }
+  .sm-cases { grid-template-columns: 1fr; }
+  .sm-proof { grid-template-columns: 1fr; }
+  .sm-patents { grid-template-columns: 1fr; }
+  .sm-step2 { padding: 12px 9px 11px; }
+  .sm-step2 b { font-size: 13.5px; }
+}
+@media (max-width: 640px) {
+  .sm-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .sm-tile { padding: 13px 11px 12px; border-radius: 16px; }
+  .sm-tile-ic { width: 34px; height: 34px; font-size: 18px; margin-bottom: 7px; border-radius: 10px; }
+  .sm-tile h4 { font-size: 14px; }
+  .sm-tile p { font-size: 12.2px; line-height: 1.5; }
+  .sm-steps { grid-template-columns: 1fr; gap: 8px; }
+  .sm-step2 { display: flex; align-items: center; gap: 10px; padding: 11px 12px; }
+  .sm-step2 .n { margin-bottom: 0; flex: 0 0 auto; }
+  .sm-step2 b { flex: 0 0 auto; }
+  .sm-step2 small { margin-top: 0; margin-left: auto; text-align: right; }
+  .sm-def { gap: 10px; }
+  .sm-def-list li { padding: 12px 12px; }
+  .sm-platform { padding: 18px 14px 16px; border-radius: 20px; }
+  .sm-pf-row { grid-template-columns: 1fr; gap: 6px; }
+  .sm-pf-link { width: 2px; height: 18px; margin: 0 auto; background: repeating-linear-gradient(180deg, rgb(255 255 255 / .6) 0 5px, transparent 5px 9px); }
+  .sm-pf-link::after { right: auto; left: 50%; top: auto; bottom: -1px; transform: translateX(-50%) rotate(135deg); }
+  .sm-pf-node { flex-direction: row; justify-content: flex-start; text-align: left; padding: 10px 12px; gap: 10px; }
+  .sm-pf-ic { margin-bottom: 0; width: 34px; height: 34px; font-size: 18px; }
+  .sm-pf-node b { font-size: 14px; }
+  .sm-pf-node small { margin-left: auto; font-size: 11px; text-align: right; }
+  .sm-opts { gap: 10px; }
+  .sm-opt { padding: 16px 14px 14px; border-radius: 18px; }
+  .sm-opt h4 { font-size: 17px; }
+  .sm-bid { padding: 18px 15px 16px; border-radius: 20px; }
+  .sm-bid h4 { font-size: 18px; }
+  .sm-bid-list { gap: 6px; }
+  .sm-bid-list li { font-size: 13.2px; padding: 9px 10px; }
+  .sm-cases { gap: 10px; }
+  .sm-case { padding: 15px 14px 14px; border-radius: 18px; }
+  .sm-case-who { font-size: 15.5px; }
+  .sm-proof { gap: 10px; }
+  .sm-proof-card { padding: 16px 14px 15px; border-radius: 18px; }
+  .sm-proof-card h4 { font-size: 16.5px; }
+  .sm-proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm-patents { gap: 10px; }
+  .sm-patent { padding: 16px 15px 15px; border-radius: 20px; gap: 10px; }
+  .sm-patent-seal { width: 72px; height: 72px; }
+  .sm-patent-seal .sm-ic { font-size: 20px; }
+  .sm-patent h4 { font-size: 17px; }
+}
+
 /* ───────────── 스마트송장 2026 리디자인 (앱·미니앱 전용 오버라이드) ───────────── */
 #panel-invoice { --shadow-sm: 0 1px 2px rgb(15 35 66 / .05), 0 6px 18px -10px rgb(15 35 66 / .14); --shadow-md: 0 24px 48px -28px rgb(15 35 66 / .38); }
 #panel-invoice .sm-sub { margin: 16px 2px 2px; }
@@ -2314,6 +2469,48 @@ button { font-family: inherit; }
 #panel-saligo .sh-quick { min-height: 44px; padding: 7px 12px; font-size: 13px; gap: 5px; box-shadow: 0 8px 18px -10px rgb(255 190 30 / .85); }
 #panel-saligo .sh-quick-ic { font-size: 14px; }
 
+
+/* ───────────── 스마트송장 2026.06 제안서 확장 (앱·미니앱 전용 오버라이드) ───────────── */
+#panel-invoice .sm-def { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+#panel-invoice .sm-def-list li { padding: 12px 12px; }
+#panel-invoice .sm-def-list b { font-size: 14.5px; }
+#panel-invoice .sm-def-list p { font-size: 13px; }
+#panel-invoice .sm-platform { padding: 18px 14px 16px; border-radius: 20px; }
+#panel-invoice .sm-pf-row { grid-template-columns: 1fr; gap: 6px; }
+#panel-invoice .sm-pf-link { width: 2px; height: 18px; margin: 0 auto; background: repeating-linear-gradient(180deg, rgb(255 255 255 / .6) 0 5px, transparent 5px 9px); }
+#panel-invoice .sm-pf-link::after { right: auto; left: 50%; top: auto; bottom: -1px; transform: translateX(-50%) rotate(135deg); }
+#panel-invoice .sm-pf-node { flex-direction: row; justify-content: flex-start; text-align: left; padding: 10px 12px; gap: 10px; }
+#panel-invoice .sm-pf-ic { margin-bottom: 0; width: 34px; height: 34px; font-size: 18px; }
+#panel-invoice .sm-pf-node small { margin-left: auto; font-size: 11px; text-align: right; }
+#panel-invoice .sm-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+#panel-invoice .sm-tile { padding: 13px 11px 12px; border-radius: 16px; }
+#panel-invoice .sm-tile-ic { width: 34px; height: 34px; font-size: 18px; margin-bottom: 7px; border-radius: 10px; }
+#panel-invoice .sm-tile h4 { font-size: 13.8px; }
+#panel-invoice .sm-tile p { font-size: 12px; line-height: 1.5; }
+#panel-invoice .sm-steps { grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+#panel-invoice .sm-step2 { display: flex; align-items: center; gap: 10px; padding: 11px 12px; }
+#panel-invoice .sm-step2 .n { margin-bottom: 0; flex: 0 0 auto; }
+#panel-invoice .sm-step2 b { flex: 0 0 auto; font-size: 14px; }
+#panel-invoice .sm-step2 small { margin-top: 0; margin-left: auto; text-align: right; font-size: 11.5px; }
+#panel-invoice .sm-opts { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+#panel-invoice .sm-opt { padding: 16px 14px 14px; border-radius: 18px; }
+#panel-invoice .sm-opt h4 { font-size: 17px; }
+#panel-invoice .sm-bid { margin-top: 12px; padding: 18px 15px 16px; border-radius: 20px; }
+#panel-invoice .sm-bid h4 { font-size: 18px; }
+#panel-invoice .sm-bid-list { grid-template-columns: 1fr; gap: 6px; margin-top: 14px; }
+#panel-invoice .sm-bid-list li { font-size: 13.2px; padding: 9px 10px; }
+#panel-invoice .sm-cases { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+#panel-invoice .sm-case { padding: 15px 14px 14px; border-radius: 18px; }
+#panel-invoice .sm-case-who { font-size: 15.5px; }
+#panel-invoice .sm-proof { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+#panel-invoice .sm-proof-card { padding: 16px 14px 15px; border-radius: 18px; }
+#panel-invoice .sm-proof-card h4 { font-size: 16.5px; }
+#panel-invoice .sm-proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#panel-invoice .sm-patents { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+#panel-invoice .sm-patent { padding: 16px 15px 15px; border-radius: 20px; gap: 10px; }
+#panel-invoice .sm-patent-seal { width: 72px; height: 72px; }
+#panel-invoice .sm-patent h4 { font-size: 17px; }
+
 </style>
 </head>
 <body>
@@ -2401,6 +2598,16 @@ button { font-family: inherit; }
         <symbol id="sm-s-helmet" viewBox="0 0 24 24"><path d="M4.5 15a7.5 7.5 0 0 1 15 0"/><path d="M8 15a4 4 0 0 1 8 0"/><path d="M3 15h18v2H3z"/></symbol>
         <symbol id="sm-s-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
         <symbol id="sm-s-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+        <symbol id="sm-s-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+        <symbol id="sm-s-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></symbol>
+        <symbol id="sm-s-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></symbol>
+        <symbol id="sm-s-crossover" viewBox="0 0 24 24"><path d="M4 7h13"/><path d="m13 3 4 4-4 4"/><path d="M20 17H7"/><path d="m11 13-4 4 4 4"/></symbol>
+        <symbol id="sm-s-fence" viewBox="0 0 24 24"><path d="M4 7v10M8 7v10M12 7v10M16 7v10M20 7v10"/><path d="M3 10h18M3 14h18"/></symbol>
+        <symbol id="sm-s-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+        <symbol id="sm-s-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></symbol>
+        <symbol id="sm-s-scale" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M5 8h14"/><path d="M5 8 2.5 14a3 3 0 0 0 5 0z"/><path d="M19 8l-2.5 6a3 3 0 0 0 5 0z"/><path d="M8 20h8"/></symbol>
+        <symbol id="sm-s-cctv" viewBox="0 0 24 24"><rect x="3" y="5" width="12" height="7" rx="1.5"/><path d="m15 7.5 6-2.5v8l-6-2.5"/><path d="M8 12v4h5"/></symbol>
+        <symbol id="sm-s-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 15 4-5"/><circle cx="12" cy="16" r="1.2"/></symbol>
       </defs>
       </svg>
 
@@ -2506,6 +2713,31 @@ button { font-family: inherit; }
       </ul>
       <p class="sm-note">※ 자사 적용 현장(서울시·SH·LH 등) 운영 기준. 현장 적용 시 실증을 통한 재검증이 필요합니다.</p>
 
+      <div class="sm-sub">
+        <span class="sm-kicker">WHAT IS · 스마트송장이란?</span>
+        <h3>스마트폰과 위치정보(LBS)로 자동 기록하는 전자송장</h3>
+        <p>운반(덤프) 차량의 운행 경로·횟수·상하차 내역을 실시간으로 파악·자동 집계하는 모바일 기반의 운반관리 위치정보 시스템입니다. 수기 송장(전표)을 자동 기록되는 전자송장으로 대체해 임의 작업·부당 청구의 소지를 원천적으로 예방합니다.</p>
+      </div>
+      <div class="sm-def">
+        <ul class="sm-def-list">
+          <li><span class="sm-def-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-doc"/></svg></span><div><b>수기 전표 → 전자송장 자동 기록</b><p>상·하차지·운반내역을 자동으로 기록하고 사후 보관이 용이합니다.</p></div></li>
+          <li><span class="sm-def-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-radar"/></svg></span><div><b>실시간 운반 현황 · 자동 집계</b><p>운행경로·운행기록·운반횟수를 실시간으로 파악하고 자동 집계합니다.</p></div></li>
+          <li><span class="sm-def-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-chart"/></svg></span><div><b>업무 간소화 · 비용 절감</b><p>상·하차 확인, 전표 수불, 집계, 보고를 간소화해 현장 관리 편의성과 비용 절감을 높입니다.</p></div></li>
+          <li><span class="sm-def-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-shield"/></svg></span><div><b>비정상 관행 · 민원 원천 예방</b><p>임의 작업·부당 청구·불법 무단투기 소지를 원천적으로 예방하고 분쟁을 줄입니다.</p></div></li>
+        </ul>
+        <div class="sm-platform">
+          <span class="sm-pf-label">SMART INVOICE PLATFORM · 플랫폼 구성</span>
+          <div class="sm-pf-row" role="img" aria-label="스마트송장 플랫폼 구성도: 관리자, B2TECH 관제시스템, 현장 사용자(덤프기사 스마트폰 앱), 관제·DB·GIS·Web 서버">
+            <div class="sm-pf-node user"><span class="sm-pf-ic"><svg class="sm-ic"><use href="#sm-s-monitor"/></svg></span><b>관리자</b><small>발주처·시공사·운송사</small></div>
+            <div class="sm-pf-link" aria-hidden="true"></div>
+            <div class="sm-pf-node sys"><span class="sm-pf-ic"><svg class="sm-ic"><use href="#sm-s-radar"/></svg></span><b>B2TECH 관제시스템</b><small>스마트송장 플랫폼</small></div>
+            <div class="sm-pf-link" aria-hidden="true"></div>
+            <div class="sm-pf-node user"><span class="sm-pf-ic"><svg class="sm-ic"><use href="#sm-s-truck"/></svg></span><b>현장 사용자</b><small>덤프기사 스마트폰 앱</small></div>
+          </div>
+          <div class="sm-pf-servers"><span>관제서버</span><span>DB서버</span><span>GIS서버</span><span>Web서버</span></div>
+        </div>
+      </div>
+
       <div class="sm-sub" id="si-process">
         <span class="sm-kicker">PROCESS · 4단계 디지털 운반</span>
         <h3>4단계 디지털 운반 프로세스</h3>
@@ -2588,6 +2820,37 @@ button { font-family: inherit; }
         </div>
         <p class="sm-note">※ 통합 관제 비주얼은 이해를 돕기 위한 연출 이미지이며, 작은 화면 3종은 b2tech.co.kr에 공개된 실제 제품 화면입니다.</p>
       </div>
+
+      <div class="sm-sub">
+        <span class="sm-kicker">ADMIN · 관리자 페이지</span>
+        <h3>관리자 페이지 주요 기능 10</h3>
+        <p>실시간 전체 현황판부터 개별 차량 추적, 작업 통계, 이상징후 관리까지 — 발주처·시공사·운송회사·중간처리업체의 권한별 현장 기능을 하나의 관리자 페이지에서 제공합니다.</p>
+      </div>
+      <ul class="sm-tiles">
+        <li class="sm-tile"><span class="sm-tile-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-monitor"/></svg></span><h4>실시간 전체 현황판</h4><p>차량 위치·상태·상/하차지 위치·차량정보를 한 화면에서 확인합니다.</p></li>
+        <li class="sm-tile"><span class="sm-tile-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-pin"/></svg></span><h4>개별 차량 추적</h4><p>차량을 클릭하면 일간 운행 내용(노선·운반내용 등)을 추적·관리합니다.</p></li>
+        <li class="sm-tile"><span class="sm-tile-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-chart"/></svg></span><h4>작업 통계 (연/월/일)</h4><p>그래프·표 형식으로 연간·월간·일간 작업량을 상세 조회합니다.</p></li>
+        <li class="sm-tile"><span class="sm-tile-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-doc"/></svg></span><h4>대시보드 · 운행실적 리포트</h4><p>현장별 실적·현장상황과 상/하차 정보·운행 노선을 리포트로 표시합니다.</p></li>
+        <li class="sm-tile"><span class="sm-tile-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-bell"/></svg></span><h4>이상징후 관리</h4><p>기준시간·거리를 초과하거나 이상좌표가 들어오면 관리자에게 즉시 알립니다.</p></li>
+        <li class="sm-tile"><span class="sm-tile-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-crossover"/></svg></span><h4>크로스오버</h4><p>차량이 여러 공구에서 운행할 경우 하차지를 기준으로 해당 현장 데이터로 변경합니다.</p></li>
+        <li class="sm-tile"><span class="sm-tile-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-fence"/></svg></span><h4>지오펜싱</h4><p>실제 위치 기반 가상 경계로 상·하차지를 지정해 이동 중 오작동을 방지합니다.</p></li>
+        <li class="sm-tile"><span class="sm-tile-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-qr"/></svg></span><h4>QR코드 상·하차</h4><p>QR코드로 상·하차를 기록해 스마트송장 인식과 취득률을 높입니다.</p></li>
+        <li class="sm-tile"><span class="sm-tile-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-download"/></svg></span><h4>엑셀 다운로드 · 프린트</h4><p>기간별 운행 내역을 엑셀로 다운로드하거나 바로 출력할 수 있습니다.</p></li>
+        <li class="sm-tile"><span class="sm-tile-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-helmet"/></svg></span><h4>현장별 맞춤 · 고령 사용자 UI</h4><p>지정 장소에서만 동작하는 자동화, 반품 시스템, 고령 사용자를 위한 UI/UX를 제공합니다.</p></li>
+      </ul>
+
+      <div class="sm-sub">
+        <span class="sm-kicker">DRIVER APP · 기사용 모바일 앱</span>
+        <h3>기사님 모바일 앱 — 도착 알림부터 하차 버튼까지 5단계</h3>
+      </div>
+      <ol class="sm-steps" aria-label="기사용 모바일 앱 5단계">
+        <li class="sm-step2"><span class="n">1</span><b>상차지 도착 알림</b><small>지오펜싱 자동 감지</small></li>
+        <li class="sm-step2"><span class="n">2</span><b>상차 버튼 터치</b><small>상차 내역 자동 기록</small></li>
+        <li class="sm-step2"><span class="n">3</span><b>운행 중 다른 앱 위에 표시</b><small>OTW 도착 알림</small></li>
+        <li class="sm-step2"><span class="n">4</span><b>하차지 도착 알림</b><small>지오펜싱 자동 감지</small></li>
+        <li class="sm-step2"><span class="n">5</span><b>하차 버튼 터치</b><small>전자송장 자동 발행</small></li>
+      </ol>
+      <p class="sm-note">※ 첫 실행 시 위치정보 관련 개인정보보호 동의 후 사용합니다. 다른 앱을 사용 중이어도 상·하차지 도착 알림이 화면 위에 표시됩니다.</p>
 
       <div class="sm-sub">
         <span class="sm-kicker">KEY FEATURE · 4대 핵심 기능</span>
@@ -2713,6 +2976,63 @@ button { font-family: inherit; }
         </details>
       </div>
 
+      <div class="sm-sub">
+        <span class="sm-kicker">OPTION · 옵션 기능 3종</span>
+        <h3>현장에 맞춰 확장하는 옵션 기능</h3>
+        <p>계근대·CCTV·과속 감지까지 — 스마트송장과 연동해 현장 특성에 맞게 확장할 수 있는 별도 옵션입니다.</p>
+      </div>
+      <div class="sm-opts">
+        <article class="sm-opt">
+          <div class="sm-opt-top"><span class="sm-opt-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-scale"/></svg></span><span class="sm-opt-badge">별도 옵션</span></div>
+          <h4>계근대 + 스마트송장</h4>
+          <span class="sm-opt-en">Truck scale + Smart Invoice</span>
+          <ul>
+            <li>차량 진입 이미지·적재함 이미지·계량값을 스마트송장에서 확인</li>
+            <li>계근대에 설치된 계근 소프트웨어와 연동</li>
+            <li>계근 중량·사진을 스마트송장 증빙과 함께 관리</li>
+          </ul>
+        </article>
+        <article class="sm-opt">
+          <div class="sm-opt-top"><span class="sm-opt-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-cctv"/></svg></span><span class="sm-opt-badge">별도 옵션</span></div>
+          <h4>CCTV + 스마트송장</h4>
+          <span class="sm-opt-en">CCTV + Smart Invoice</span>
+          <ul>
+            <li>차량 진입 시 차량번호·차량종류·적재함 이미지를 추출·수집</li>
+            <li>차량·성상 이미지, 운행경로, 상/하차지 도착시간 파악</li>
+            <li>운행시간·운행거리를 함께 확인</li>
+          </ul>
+        </article>
+        <article class="sm-opt">
+          <div class="sm-opt-top"><span class="sm-opt-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-gauge"/></svg></span><span class="sm-opt-badge">별도 옵션</span></div>
+          <h4>과속차량 모니터링</h4>
+          <span class="sm-opt-en">Speeding Monitoring</span>
+          <ul>
+            <li>지도 내 과속 영역과 영역 내 진입·과속 차량을 실시간 확인</li>
+            <li>차량별 운행 상세·주행상태별 건수·실시간 차량 상태 확인</li>
+            <li>과속 발생 시 화면 알림 표출 및 등록된 스마트폰으로 알림 수신</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="sm-bid">
+        <div class="sm-bid-head">
+          <span class="sm-bid-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-doc"/></svg></span>
+          <div>
+            <h4>입찰공고서 · 과업내용서 의무 적용 표준 문구</h4>
+            <p>스마트송장이 서울시 발주 토공·폐기물 현장 의무 도입을 거쳐, 입찰공고서·과업내용서·시방서·입찰안내서에 표준 문구로 반영되고 있습니다.</p>
+          </div>
+        </div>
+        <ul class="sm-bid-list">
+          <li><b>1</b><span>차량운행 기사의 스마트폰 앱 실행으로 GPS 운행정보를 자동으로 기록</span></li>
+          <li><b>2</b><span>차량별 상하차지의 실시간 차량운행기록 서비스 시스템으로 상차지·하차지 운행 시 자동 인식</span></li>
+          <li><b>3</b><span>실시간 관제소로 실적을 집계</span></li>
+          <li><b>4</b><span>실시간 현장별 실적 관리, 차량별 실적 정산서 제출(송장 출력)</span></li>
+          <li><b>5</b><span>년/월/일자별 운행기록, 검색, 통계분석, 출력 기능 제공</span></li>
+          <li><b>6</b><span>반품 처리, 배차관리, 상하차지 승인, 화물관리가 가능한 스마트송장 서비스 도입</span></li>
+        </ul>
+        <p class="sm-bid-note">※ 예시: 부산항만공사 부산항신항 북컨 2단계 과업지시서 반영 · 서울시 발주 토공/폐기물 현장 의무 도입(2017) · 서울시 도기본 스마트송장 활용 안내 공문(2025.04.07)</p>
+      </div>
+
       <div class="sm-strip">
         <div class="sm-strip-head">
           <span class="sm-strip-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-layers"/></svg></span>
@@ -2725,16 +3045,133 @@ button { font-family: inherit; }
       </div>
 
       <div class="sm-sub">
+        <span class="sm-kicker">CASE · 도입 사례</span>
+        <h3>전국 공공기관·지자체·시공사의 도입 사례</h3>
+        <p>서울시를 시작으로 LH·SH·K-water·GH·용인도시공사·부산광역시·창원시 등 공공기관과 현대건설·삼성물산 등 대형 건설사의 현장에서 검증되었습니다.</p>
+      </div>
+      <div class="sm-cases">
+        <article class="sm-case">
+          <div class="sm-case-top"><span class="sm-case-em" aria-hidden="true">서울</span><span class="sm-case-who">서울시 도시기반시설본부</span><span class="sm-case-when">2016~ · 서울시 전 현장</span></div>
+          <p>서울시와 <b>공동 개발·공동 특허출원</b>한 제품으로 2017년부터 서울시 전 현장에 도입·운영 중입니다. 동부간선 지하화(영동대로), 국회대로(2단계), 영동대로 지하공간 복합개발, 9호선 4단계, 동북선, 위례선 등.</p>
+          <div class="sm-case-stats"><span>사토/암 <b>47개소</b></span><span>폐기물 <b>72개소</b></span><span>불법투기 <b>0건</b></span></div>
+        </article>
+        <article class="sm-case">
+          <div class="sm-case-top"><span class="sm-case-em" aria-hidden="true">아리수</span><span class="sm-case-who">서울시 아리수본부</span><span class="sm-case-when">2021~ · 전 현장</span></div>
+          <p>상수도 공사 현장 약 100개소(약 110개소)에 적용하고, 상수도 생산 정수 슬러지 6개소(암사·구의·뚝도·영등포·광암·강북정수사업소)까지 관리합니다.</p>
+          <div class="sm-case-stats"><span>상수도 현장 <b>약 100개소</b></span><span>정수 슬러지 <b>6개소</b></span></div>
+        </article>
+        <article class="sm-case">
+          <div class="sm-case-top"><span class="sm-case-em" aria-hidden="true">K-water</span><span class="sm-case-who">한국수자원공사</span><span class="sm-case-when">2021~</span></div>
+          <p>송산그린시티 서측 연결도로 도입(2021) 이후 <b>서측지구 조성공사 1단계 전 현장(1·2·3공구, 선도지구)</b>으로 확대했습니다. 부산에코델타시티 2단계, MTV 사업단 적용.</p>
+          <div class="sm-case-stats"><span>송산그린시티 <b>4개 공구</b></span><span>부산에코델타 <b>2단계</b></span></div>
+        </article>
+        <article class="sm-case">
+          <div class="sm-case-top"><span class="sm-case-em" aria-hidden="true">SH</span><span class="sm-case-who">SH 서울주택도시공사</span><span class="sm-case-when">2026.06 · 전면 도입</span></div>
+          <p>건설현장 사토 반출 이력 관리를 위해 <b>사토운반관리시스템 스마트송장 전면 도입</b>. 세곡2지구, 신내4, 홍릉 R&amp;D지원센터, 마곡16단지 공공주택 등 적용.</p>
+          <div class="sm-case-stats"><span>전면 도입 <b>2026.06</b></span><span>현장 <b>세곡2·신내4·홍릉·마곡16</b></span></div>
+        </article>
+        <article class="sm-case">
+          <div class="sm-case-top"><span class="sm-case-em sm" aria-hidden="true">GH·용인</span><span class="sm-case-who">경기주택도시공사 · 용인도시공사</span><span class="sm-case-when">성과공유제</span></div>
+          <p>GH는 2021년 10월 성과공유제 계약 후 2022년부터 발주사업에 도입해 폐기물 반출 법적 분쟁의 근거자료로 활용합니다. 용인도시공사도 2021년 12월 성과공유제 추진(상갈1구역 등).</p>
+          <div class="sm-case-stats"><span>GH <b>안양광양고·광명시흥·일산테크노밸리</b></span><span>용인 <b>신갈1·상갈2</b></span></div>
+        </article>
+        <article class="sm-case">
+          <div class="sm-case-top"><span class="sm-case-em" aria-hidden="true">LH</span><span class="sm-case-who">LH 한국토지주택공사</span><span class="sm-case-when">2019~</span></div>
+          <p>영종하늘도시, 부천괴안, 부산명지 2단계(오염토), 남양주별내 16공구, 검단택지 3-2, 성남복정 1·2, 안산신길2, 안양매곡, 화성태안3(오염토), 김포마송 B7BL, 파주운정3, 세종행복도시 등.</p>
+          <div class="sm-case-stats"><span>주요 현장 <b>12+</b></span><span>사토·폐기물·오염토</span></div>
+        </article>
+        <article class="sm-case">
+          <div class="sm-case-top"><span class="sm-case-em sm" aria-hidden="true">현대·삼성</span><span class="sm-case-who">현대건설 · 삼성물산</span><span class="sm-case-when">2020~</span></div>
+          <p>현대건설 — 현대자동차 GBC, 잠실 올림픽주경기장 리모델링, 평택고덕, 용인둔전, 방배5구역, 시화더웨이브시티. 삼성물산 — 안인화력 1·2호기(해상운반), 평택 반도체 공장, 기흥 SDR·HPC·GH.</p>
+          <div class="sm-case-stats"><span>현대건설 <b>GBC·잠실·방배5구역</b></span><span>삼성물산 <b>평택 반도체·안인화력</b></span></div>
+        </article>
+        <article class="sm-case">
+          <div class="sm-case-top"><span class="sm-case-em sm" aria-hidden="true">공공·지자체</span><span class="sm-case-who">부산·창원·가락시장 · 오염토</span><span class="sm-case-when">2021~</span></div>
+          <p>한국도로공사 대구순환 4공구, 부산광역시 건설본부, 부산항만공사(부산항신항 서컨테이너터미널), 서울농수산식품공사(가락시장 현대화), 창원시청, 재개발·재건축 오염토(방배5구역 · 방배삼익아파트).</p>
+          <div class="sm-case-stats"><span>대구순환 <b>4공구</b></span><span>가락시장 <b>계근대 연동</b></span><span>오염토 <b>방배5·삼익</b></span></div>
+        </article>
+      </div>
+
+      <div class="sm-sub">
+        <span class="sm-kicker">PROOF · 추진 실적</span>
+        <h3>숫자로 증명하는 추진 실적</h3>
+        <p>제안서 2026.06에 수록된 실제 운영 실적 예시입니다. 운반 취득률과 불량토 반입 감소로 비용 손실을 줄였습니다.</p>
+      </div>
+      <div class="sm-proof">
+        <article class="sm-proof-card">
+          <span class="sm-proof-tag">K-water · 부산에코델타시티 2단계</span>
+          <h4>6개월간 80,554회 · 1,127,756㎥ 운반</h4>
+          <p class="sm-proof-sub">2020.10 ~ 2021.3 (시범테스트 포함) · 약 87개 토취장</p>
+          <div class="sm-proof-grid">
+            <div><b>80,554<small>회</small></b><small>정상 운반 횟수</small></div>
+            <div><b>1,127,756<small>㎥</small></b><small>운반 물량</small></div>
+            <div><b>92~93<small>%</small></b><small>운반 취득률</small></div>
+            <div><b>&lt;1<small>%</small></b><small>불량토 반입 비율</small></div>
+          </div>
+          <div class="sm-chart" aria-hidden="true">
+            <div class="sm-chart-bars">
+              <i style="height:10%"></i><i style="height:60%"></i><i style="height:100%"></i><i style="height:91%"></i><i style="height:61%"></i><i style="height:42%"></i>
+            </div>
+            <div class="sm-chart-axis"><span>20.10</span><span>20.11</span><span>20.12</span><span>21.1</span><span>21.2</span><span>21.3</span></div>
+          </div>
+          <p class="sm-proof-note">지정되지 않은 토취장에서의 불량토 반입을 선제적으로 차단해 부당 청구·비용 손실을 억제했습니다.</p>
+        </article>
+        <article class="sm-proof-card">
+          <span class="sm-proof-tag">서울농수산식품공사 · 가락시장 현대화사업</span>
+          <h4>7개월간 4,008회 · 93,538.54톤 운반</h4>
+          <p class="sm-proof-sub">2021.5.20 ~ 12.15 · 계근대 연동 현장(중량·사진 확인)</p>
+          <div class="sm-proof-grid">
+            <div><b>3,998<small>회</small></b><small>정상 운반 횟수</small></div>
+            <div><b>93,538<small>톤</small></b><small>운반 물량</small></div>
+            <div><b>99.8<small>%</small></b><small>운반 취득률</small></div>
+            <div><b>4,008<small>회</small></b><small>총 운행 횟수</small></div>
+          </div>
+          <div class="sm-chart" aria-hidden="true">
+            <div class="sm-chart-bars">
+              <i style="height:10%"></i><i style="height:28%"></i><i style="height:28%"></i><i style="height:4%"></i><i style="height:100%"></i><i style="height:33%"></i><i style="height:43%"></i><i style="height:3%"></i>
+            </div>
+            <div class="sm-chart-axis"><span>5월</span><span>6월</span><span>7월</span><span>8월</span><span>9월</span><span>10월</span><span>11월</span><span>12월</span></div>
+          </div>
+          <p class="sm-proof-note">채소 2동 건립공사 토사·건설폐기물 반출을 투명·효율적으로 관리했습니다.</p>
+        </article>
+      </div>
+
+      <div class="sm-sub">
         <span class="sm-kicker">CERTIFICATION · 특허·인증</span>
-        <h3>특허 · 인증 · 공공 과제</h3>
+        <h3>특허 · 기술 인증 · 공공 과제</h3>
+        <p>스마트송장은 서울시 공동특허를 포함한 특허 3건과 상표 등록, 위치기반서비스사업자 등록, 한국환경공단 올바로(Allbaro) 공공 과제 수주 실적을 보유합니다.</p>
+      </div>
+      <div class="sm-patents">
+        <article class="sm-patent gold">
+          <span class="sm-patent-seal" aria-hidden="true"><span class="sm-seal-top">PATENT 01</span><svg class="sm-ic"><use href="#sm-s-medal"/></svg><span class="sm-seal-bot">서울시 공동특허</span></span>
+          <div>
+            <span class="sm-patent-meta">2016 · 서울시 공동특허 · 서울시 특허등록 제10-1669975호</span>
+            <h4>차량의 비정상운행 관리시스템 및 관리방법</h4>
+            <p>모바일기기 기반 차량운행 관제시스템 — <b>전자송장을 통한 운행관리 시스템</b>. 서울시와 공동 개발·공동 특허출원한 제품으로 2017년부터 서울시 전 현장에 도입·운영 중입니다.</p>
+            <div class="sm-tags"><span class="sm-tag">서울시 공동특허</span><span class="sm-tag">제10-1669975호</span></div>
+          </div>
+        </article>
+        <article class="sm-patent">
+          <span class="sm-patent-seal" aria-hidden="true"><span class="sm-seal-top">PATENT 02</span><svg class="sm-ic"><use href="#sm-s-medal"/></svg><span class="sm-seal-bot">운송작업관리</span></span>
+          <div>
+            <span class="sm-patent-meta">운송작업관리시스템 · Transit Management System for Construction materials and Waste materials</span>
+            <h4>상차 사진·번호판 인식·계근대 중량 비교 분석</h4>
+            <p>스마트송장 운반경로 기반 상차 시 사진촬영·번호판 인식으로 차량번호와 스마트송장 차량 데이터를 상호 분석·리포트합니다. 계근대 화물 사진의 중량·성상을 실제 계근 중량값과 비교 분석합니다.</p>
+            <div class="sm-tags"><span class="sm-tag">특허 제10-2361722호</span><span class="sm-tag">특허 제10-2368084호</span></div>
+          </div>
+        </article>
+        <article class="sm-patent">
+          <span class="sm-patent-seal" aria-hidden="true"><span class="sm-seal-top">PATENT 03</span><svg class="sm-ic"><use href="#sm-s-medal"/></svg><span class="sm-seal-bot">운송차량관리</span></span>
+          <div>
+            <span class="sm-patent-meta">운송차량관리시스템 · Transit Management System</span>
+            <h4>OBD 차량 상태정보 연동 · 비정상운행 관리 고도화</h4>
+            <p>운송 차량의 OBD에서 속도·연비·차량고장 등 상태정보를 취득해 스마트송장과 연동·리포트합니다. 서울시 공동특허(제10-1669975호) 비정상운행 관리에 차량 상태정보를 더해 분석 기능을 고도화합니다.</p>
+            <div class="sm-tags"><span class="sm-tag">OBD 연동</span><span class="sm-tag">비정상운행 관리</span></div>
+          </div>
+        </article>
       </div>
       <div class="sm-certs">
         <div class="sm-cert gold">
-          <span class="sm-cert-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-medal"/></svg></span>
-          <h4>특허 3건</h4>
-          <p>서울시 공동특허(2016) 포함<br>특허 제10-2361722호 · 제10-2368084호</p>
-        </div>
-        <div class="sm-cert">
           <span class="sm-cert-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-ribbon"/></svg></span>
           <h4>상표 등록</h4>
           <p>'B2T 스마트송장'</p>
@@ -2748,6 +3185,11 @@ button { font-family: inherit; }
           <span class="sm-cert-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-leaf"/></svg></span>
           <h4>공공 과제</h4>
           <p>한국환경공단 올바로(Allbaro) 시스템 모바일 버전 과제사업 수주</p>
+        </div>
+        <div class="sm-cert">
+          <span class="sm-cert-ic" aria-hidden="true"><svg class="sm-ic"><use href="#sm-s-check"/></svg></span>
+          <h4>서울시 활용 안내 공문</h4>
+          <p>2025.04.07 서울시 도기본 스마트송장 활용 안내 공문 발송 — 도입 후 <b>불법투기 0건</b></p>
         </div>
       </div>
 
@@ -2869,17 +3311,17 @@ button { font-family: inherit; }
       <ol class="tl">
         <li class="tli"><span class="tly">2014</span><span class="tlb">비투덤프 운반관리 서비스 시스템 개발</span></li>
         <li class="tli"><span class="tly">2015</span><span class="tlb">비투덤프 스마트송장 개발 착수</span></li>
-        <li class="tli"><span class="tly">2016</span><span class="tlb">서울역고가 7017 건설폐기물 시범 적용 · 서울시 공동특허</span></li>
+        <li class="tli"><span class="tly">2016</span><span class="tlb">서울역고가 7017 건설폐기물 시범 적용 · 서울시 공동특허(서울시 특허등록 제10-1669975호)</span></li>
         <li class="tli"><span class="tly">2017</span><span class="tlb">서울시 발주 토공/폐기물 현장 의무도입 및 산하기관 확대 적용</span></li>
-        <li class="tli"><span class="tly">2018</span><span class="tlb">서울시 도시기반시설본부 72개 시공사 87개소 현장 적용</span></li>
-        <li class="tli"><span class="tly">2019</span><span class="tlb">한국토지주택공사(LH) 파주사업본부 적용</span></li>
-        <li class="tli"><span class="tly">2020</span><span class="tlb">삼성물산 안인화력발전소 1·2호기 현장 적용</span></li>
-        <li class="tli"><span class="tly">2021</span><span class="tlb">경기주택도시공사(GH) 성과공유제 계약</span></li>
-        <li class="tli"><span class="tly">2022</span><span class="tlb">광명시청 건설폐기물 관제시스템</span></li>
-        <li class="tli"><span class="tly">2023</span><span class="tlb">GH 고양 일산테크노밸리 조성 공사</span></li>
-        <li class="tli"><span class="tly">2024</span><span class="tlb">K-water 송산그린시티 3개 공구 · 경기 용인 플랫폼시티 외 100개소 이상 현장 적용</span></li>
-        <li class="tli"><span class="tly">2025</span><span class="tlb">현대건설 GBC · 서울아리수본부 현장 90여 개소 이상 적용</span></li>
-        <li class="tli"><span class="tly">2026</span><span class="tlb"><b>동부간선도로 지하화(3공구) · 국회대로(2단계) · SH 전 현장 100% 의무 도입 · LH 성남복정2A-1BL · 용인 반도체 국가산단·가덕도신공항 타깃</b></span></li>
+        <li class="tli"><span class="tly">2018</span><span class="tlb">서울시 도시기반시설본부 72개 시공사 87개소 현장 적용 · 차량 4,200대 운행</span></li>
+        <li class="tli"><span class="tly">2019</span><span class="tlb">한국토지주택공사(LH) 파주사업본부 · K-water MTV·송산사업단 적용</span></li>
+        <li class="tli"><span class="tly">2020</span><span class="tlb">삼성물산 안인화력발전소 1·2호기 현장 적용 · 스마트송장 신규 버전 개발 착수(올바로 신고 + 운행경로 전자송장)</span></li>
+        <li class="tli"><span class="tly">2021</span><span class="tlb">경기주택도시공사(GH) 성과공유제 계약 · 서울 상수도사업본부·SH·부산교통공사·서울농수산식품공사·부산항만공사·용인도시공사 도입</span></li>
+        <li class="tli"><span class="tly">2022</span><span class="tlb">광명시청 건설폐기물 관제시스템 · 운송작업관리시스템·운송차량관리시스템 특허 등록(제10-2361722호·제10-2368084호)</span></li>
+        <li class="tli"><span class="tly">2023</span><span class="tlb">GH 고양 일산테크노밸리 조성 공사 · 현대건설 현대차 GBC</span></li>
+        <li class="tli"><span class="tly">2024</span><span class="tlb">K-water 송산그린시티 3개 공구(1·2·3공구·선도지구) · 용인 플랫폼시티 외 100개소 이상 적용 · 누적 반출 2,000만㎥+ 달성</span></li>
+        <li class="tli"><span class="tly">2025</span><span class="tlb">현대건설 GBC·잠실 올림픽주경기장 리모델링 · 서울아리수본부 현장 90여 개소 이상 적용</span></li>
+        <li class="tli"><span class="tly">2026</span><span class="tlb"><b>동부간선도로 지하화(3공구) · 국회대로(2단계) · SH 전 현장 100% 의무 도입(2026.06) · LH 성남복정2A-1BL · 송산그린시티 서측지구 도시물순환(1·2공구) · 용인 반도체 국가산단·가덕도신공항 타깃</b></span></li>
       </ol>
 
       <div class="sm-sub">
