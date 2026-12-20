@@ -2006,8 +2006,19 @@ body {
 
 .sc-f-home {
   top: auto;
-  right: -1.8cqw;
-  bottom: 5.4cqw;
+  right: -5cqw;
+  bottom: 0.6cqw;
+}
+
+.sc-sharebtn .sc-f-share {
+  top: calc(100% - 9.6cqw);
+  right: -4.4cqw;
+  bottom: auto;
+  font-size: 13.5cqw;
+}
+
+.sc-isadd-ok .sc-f-down {
+  right: -1.6cqw;
 }
 
 /* 공통 화면 조각 */
@@ -2357,7 +2368,7 @@ body {
 /* 크롬 메뉴 */
 .sc-cmenu {
   position: absolute;
-  left: 6cqw;
+  left: 4.4cqw;
   right: 2.4cqw;
   top: 5.1cqw;
   background: #FFFFFF;
@@ -2372,7 +2383,7 @@ body {
 
 .sc-cmi {
   padding: 4.4cqw 3cqw;
-  font-size: 6.4cqw;
+  font-size: 6.2cqw;
   font-weight: 500;
   color: #1D2126;
   border-radius: 4.5cqw;
@@ -2446,7 +2457,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 3.9cqw;
-  padding: 6cqw 7.5cqw 6.6cqw;
+  padding: 6.6cqw 9.5cqw 7cqw;
   border-radius: 7.5cqw;
   width: auto;
 }
@@ -4662,7 +4673,7 @@ if (copyLinkBtn) {
         '<div class="sc-addr"><span>' + CFG.site + '</span><span class="sc-addr-aa">가가</span></div>' +
         '<div class="sc-safrow">' + IC.back + IC.fwd +
           '<button type="button" class="sc-hot sc-sharebtn" data-iw-hot aria-label="하단 공유 버튼">' + IC.share +
-            '<span class="sc-finger sc-f-down" aria-hidden="true">👇</span>' +
+            '<span class="sc-finger sc-f-share" aria-hidden="true">👆</span>' +
           '</button>' +
           IC.book + IC.tabs +
         '</div>' +
