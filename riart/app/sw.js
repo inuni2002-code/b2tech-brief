@@ -1,4 +1,4 @@
-/* 리아트컴퍼니 앱 — 최소 PWA 서비스 워커
+/* LeeArt company 앱 — 최소 PWA 서비스 워커
    설치 요건(오프라인 대응 fetch 핸들러)만 충족하는 가벼운 패스스루.
    캐시를 사용하지 않는 네트워크 우선 방식이라 홈페이지 내용이 항상 최신으로 보입니다. */
 self.addEventListener("install", function () {

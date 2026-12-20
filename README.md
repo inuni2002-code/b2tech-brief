@@ -13,9 +13,9 @@
   - 영업 현황: 카드별 `진행 중` / `✓ 완료` 토글(localStorage `b2tech_bid_status_<ID>`), 완료 카드는 회색 음영, 상태 필터(누적 현황/진행 중/완료). `누적 현황`은 첫 추출일(2026-12-19)부터의 모든 고유 현장(data-id 중복 제거: 오늘 호 + 과거 아카이브에만 있는 누적 풀 `<!-- BID_CUMULATIVE_START -->`~`<!-- BID_CUMULATIVE_END -->`) 기준으로 집계하며, 지난호 보기는 선택한 날짜의 호 기준으로 표시
   - 지난호 아카이브: `bid/archive/dates.json`, `bid/archive/YYYY-MM-DD.html` (표지 아래 `지난호 보기` → 미니앱은 페이지 안 인라인 전환, 웹은 별도 아카이브 페이지도 열림)
   - 아카이브 스크립트: `scripts/b2tech-archive-bid.py` (`snapshot` → `embed`, 지난호 인라인 + 누적 고유 현장 풀 임베드, 정적 `<a href>` 95개 안전 상한 초과 시 오래된 카드 링크를 일반 텍스트 URL로 자동 축약)
-- 리아트컴퍼니 홈페이지: https://inuni2002-code.github.io/b2tech-brief/riart/
-  - 웹 전용: `riart/index.html`, `riart/assets/` (AI 생성 에디토리얼 비주얼 7종 WebP: hero, hero-m, office, eap, teambuilding, event, still-life)
+- LeeArt company 홈페이지: https://inuni2002-code.github.io/b2tech-brief/riart/
+  - 웹 전용: `riart/index.html`, `riart/assets/` (AI 생성 에디토리얼 비주얼 7종 WebP: hero, hero-m, office, eap, teambuilding, event, still-life + 공식 로고 자산: leart-logo-cream/rose/wine, leart-lockup-cream, leart-short-cream/rose, leart-mark-cream/rose/wine, leart-icon-192)
   - 앱 전용(PWA): `riart/app/index.html` — 모바일 하단 4탭(홈·프로그램·강사진/대표·문의), 인터랙티브 설치 안내 위저드(안드로이드/아이폰/카카오톡), `웹 버전 보기` 버튼, `manifest.webmanifest`, `sw.js`, 아이콘 3종
-  - 피클 미니앱 `리아트컴퍼니` (`mini-apps/riart-company-app/index.html`, id `81ebe9b2-768f-48a4-a19a-a1ca0075f607`)
+  - 피클 미니앱 `LeeArt company` (`mini-apps/riart-company-app/index.html`, id `81ebe9b2-768f-48a4-a19a-a1ca0075f607`)
 
-비투텍 페이지들은 외부 스크립트 없이 단일 HTML이며, 표지 오른쪽 위 `📲 설치 안내`·`주소 복사` 버튼과 카톡 미리보기용 Open Graph 메타를 포함합니다. `sw.js`는 설치 요건만 충족하는 캐시 없는 네트워크 우선 패스스루입니다. 리아트컴퍼니 페이지는 Google Fonts(Noto Serif KR 계열)를 쓰고, 문의 폼은 메일 앱(`mailto:jjssieei@naver.com`)을 엽니다.
+비투텍 페이지들은 외부 스크립트 없이 단일 HTML이며, 표지 오른쪽 위 `📲 설치 안내`·`주소 복사` 버튼과 카톡 미리보기용 Open Graph 메타를 포함합니다. `sw.js`는 설치 요건만 충족하는 캐시 없는 네트워크 우선 패스스루입니다. LeeArt company 페이지는 Google Fonts(Hahmlet·Noto Serif KR·Playfair Display — 로고 워드마크와 같은 세리프)를 쓰고, 문의 폼은 메일 앱(`mailto:jjssieei@naver.com`)을 엽니다.
