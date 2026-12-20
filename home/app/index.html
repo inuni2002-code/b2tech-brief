@@ -1101,6 +1101,36 @@ a { color: inherit; text-decoration: none; }
   object-fit: cover !important; object-position: center 30% !important;
 }
 
+
+/* 살리고 v2.9: 모든 카드(sh-ben, sh-cert, sh-use, sh-adv) 아이콘 좌측 가로 배치 + 여백 절반 이하 축소 */
+#saligo .sh-bens, #saligo .sh-certs, #saligo .sh-uses, #saligo .sh-advs {
+  gap: 6px !important; margin-top: 8px !important;
+}
+#saligo .sh-ben, #saligo .sh-cert, #saligo .sh-use, #saligo .sh-adv {
+  display: grid !important; grid-template-columns: 30px 1fr !important;
+  column-gap: 10px !important; row-gap: 2px !important; align-items: start !important;
+  padding: 9px 12px !important; border-radius: 12px !important; margin: 0 !important; min-height: 0 !important;
+}
+#saligo .sh-ben-ic, #saligo .sh-cert-ic, #saligo .sh-use-ic, #saligo .sh-adv-ic {
+  grid-column: 1 !important; grid-row: 1 / span 2 !important;
+  width: 30px !important; height: 30px !important; margin: 2px 0 0 !important; border-radius: 8px !important;
+}
+#saligo .sh-ben-ic svg, #saligo .sh-cert-ic svg, #saligo .sh-use-ic svg, #saligo .sh-adv-ic svg {
+  width: 15px !important; height: 15px !important;
+}
+#saligo .sh-ben h4, #saligo .sh-cert h4, #saligo .sh-use h4, #saligo .sh-adv h4 {
+  grid-column: 2 !important; font-size: 14px !important; margin: 0 !important; line-height: 1.28 !important;
+}
+#saligo .sh-ben p, #saligo .sh-cert p, #saligo .sh-use p, #saligo .sh-adv p {
+  grid-column: 2 !important; font-size: 12px !important; margin: 1px 0 0 !important; line-height: 1.38 !important;
+}
+#saligo .sh-ben-big {
+  grid-column: 1 / -1 !important; font-size: 17px !important; margin-bottom: 2px !important;
+}
+#saligo .sh-ben.sh-ben-hl {
+  display: block !important; padding: 11px 13px !important;
+}
+
 </style>
 </head>
 <body class="is-app">
@@ -1559,24 +1589,7 @@ a { color: inherit; text-decoration: none; }
             <div class="sh-ucard-cap"><span class="sh-ucard-badge"><svg class="si" aria-hidden="true"><use href="#si-paw"/></svg></span><span><b>반려동물</b><small>함께 탑승해 함께 대피</small></span></div>
           </div>
         </div>
-        <div class="uni-cols">
-          <div class="uni-col bad">
-            <h4>기존 피난사다리의 한계</h4>
-            <ul class="dg-list">
-              <li>체력이 약한 노약자·영유아 등 몸이 불편한 사람은 사용하기에 부적합</li>
-              <li>반려동물과 함께 탈출하기가 현실적으로 어려움</li>
-              <li>탈출 시간이 오래 걸리고 동시에 많은 사람이 사용하기에 부적합</li>
-            </ul>
-          </div>
-          <div class="uni-col good">
-            <h4>‘SALIGO’ 피난승강기의 솔루션</h4>
-            <ul class="dg-list">
-              <li>연령·성별·장애 유무와 관계없이 누구나 안전하게 이용하는 <b>유니버설 디자인</b>(Barrier Free) 설계</li>
-              <li>복잡한 조작 없이 <b>버튼·페달 하나</b>로 누구나 쉽고 안전하게 탈출</li>
-              <li><b>고령자 · 임산부 · 장애인 · 어린이 · 반려동물</b>까지 함께 대피</li>
-            </ul>
-          </div>
-        </div>
+        
       </div>
 
       
