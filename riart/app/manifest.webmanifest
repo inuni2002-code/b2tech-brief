@@ -1,0 +1,19 @@
+{
+  "name": "리아트컴퍼니",
+  "short_name": "리아트컴퍼니",
+  "description": "발레·필라테스·맞춤 운동부터 건강관리 교육, 심리상담 EAP, 팀빌딩 워크숍과 사내 행사까지 한 번에 기획·운영하는 기업 웰니스 파트너. 기업, 결국 사람이다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7F0",
+  "theme_color": "#4A1A2C",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
