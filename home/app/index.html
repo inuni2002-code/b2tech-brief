@@ -87,9 +87,7 @@ button { font-family: inherit; }
   border: 1px solid var(--line); background: #fff; color: var(--navy);
   font-size: 13px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; cursor: pointer;
 }
-.abtn.install { background: var(--blue-soft); border-color: #C6D7F4; color: var(--blue-dark); }
 .abtn:hover, .abtn:active { text-decoration: none; background: var(--blue-soft-2); }
-.abtn.install:hover, .abtn.install:active { background: #DCE8FB; }
 
 /* ───────────── 상단 사업 전환 바 ───────────── */
 .switchbar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 14px 10px; }
@@ -2549,7 +2547,6 @@ button { font-family: inherit; }
         <img src="b2tech-logo.png" alt="주식회사 비투텍 B2TECH" width="960" height="240">
       </a>
       <div class="appbar-actions">
-        <button id="installAppBtn" class="abtn install" type="button" aria-label="앱 설치 안내">📲 설치 안내</button>
         <a class="abtn" href="https://inuni2002-code.github.io/b2tech-brief/home/" aria-label="웹 전용 버전 보기">웹 버전 보기</a>
       </div>
     </div>
@@ -4230,13 +4227,6 @@ button { font-family: inherit; }
     });
   });
 
-  /* ───── 설치 안내 보조 버튼 ───── */
-  Array.prototype.slice.call(document.querySelectorAll("[data-open-install]")).forEach(function (b) {
-    b.addEventListener("click", function () {
-      var ib = document.getElementById("installAppBtn");
-      if (ib) ib.click();
-    });
-  });
 })();
 </script>
 <script>
@@ -4252,9 +4242,8 @@ button { font-family: inherit; }
     }
   } catch (_) {}
 
-  var installBtn = document.getElementById("installAppBtn");
   var modal = document.getElementById("installModal");
-  if (!installBtn || !modal) return;
+  if (!modal) return;
 
   var CFG = {
     appName: "비투텍 홈페이지",
@@ -4589,9 +4578,11 @@ button { font-family: inherit; }
     updateQuick();
   });
 
-  /* ‘설치 안내’ 버튼은 항상 목업 위저드를 연다. 바로 설치가 가능한 브라우저면 ‘지금 바로 설치하기’ 버튼을 함께 보여 준다. */
-  installBtn.addEventListener("click", function () {
-    openModal();
+  /* 문의 화면의 ‘앱 설치 안내’ 버튼은 항상 목업 위저드를 연다. 바로 설치가 가능한 브라우저면 ‘지금 바로 설치하기’ 버튼을 함께 보여 준다. */
+  Array.prototype.slice.call(document.querySelectorAll("[data-open-install]")).forEach(function (b) {
+    b.addEventListener("click", function () {
+      openModal();
+    });
   });
 
   if (quickBtn) {
