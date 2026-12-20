@@ -1040,6 +1040,21 @@ a { color: inherit; text-decoration: none; }
   .saligo-tech-banner, .saligo-mid-band { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
+
+#saligo .vg-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+#saligo .vcard { max-width: 100% !important; min-width: 0 !important; overflow: hidden !important; border-radius: 16px !important; }
+#saligo .vwrap, #saligo .vwrap.portrait {
+  position: relative !important; width: 100% !important; aspect-ratio: 16 / 9 !important;
+  height: auto !important; max-height: none !important; overflow: hidden !important;
+  background: #0F172A !important; border-radius: 12px !important;
+}
+#saligo .vwrap video, #saligo .vwrap a, #saligo .vwrap img {
+  width: 100% !important; height: 100% !important; object-fit: contain !important; display: block !important;
+}
+@media (max-width: 820px) {
+  #saligo .vg-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
 </style>
 </head>
 <body>
@@ -1616,6 +1631,68 @@ a { color: inherit; text-decoration: none; }
             </article>
           </div>
         </section>
+
+        <!-- 살리고 고정형 사다리 -->
+        <section class="vg-group" id="vg-group-ladder">
+          <div class="vg-ghead">
+            <span class="vg-gnum" aria-hidden="true">②</span>
+            <div><h4>살리고 고정형 사다리 시연 영상 <em>3편</em></h4><p>해치 개방·전개와 하강 시연, 설치 현장의 고정형 사다리 모습입니다.</p></div>
+          </div>
+          <div class="vg-grid">
+            <article class="vcard">
+              <div class="vwrap landscape">
+                <video controls playsinline preload="metadata" poster="assets/videos/saligo-ladder-shaft.jpg" src="assets/videos/saligo-ladder-shaft.mp4" aria-label="설치 현장 수직형 고정 사다리 시연 영상"></video>
+              </div>
+              <div class="vbody">
+                <div class="vtop"><span class="vkind good">살리고 고정형 사다리</span><span class="vlen">0:14 · 가로</span></div>
+                <h4>설치 현장 시연 — 수직형 고정 사다리</h4>
+                <p>실제 설치된 수직형 고정 사다리를 이용해 아래층으로 내려가는 모습입니다.</p>
+              </div>
+            </article>
+            <article class="vcard">
+              <div class="vwrap portrait">
+                <video controls playsinline preload="metadata" poster="assets/videos/saligo-ladder-hatch.jpg" src="assets/videos/saligo-ladder-hatch.mp4" aria-label="살리고 고정형 사다리 해치 개방·전개 시연 영상"></video>
+              </div>
+              <div class="vbody">
+                <div class="vtop"><span class="vkind good">살리고 고정형 사다리</span><span class="vlen">0:14 · 세로</span></div>
+                <h4>살리고 고정형 사다리 해치 개방·전개 시연</h4>
+                <p>상부 바닥 해치를 열고 살리고 고정형 사다리를 펼쳐 아래층으로 내려보내는 시연입니다.</p>
+              </div>
+            </article>
+            <article class="vcard">
+              <div class="vwrap portrait">
+                <video controls playsinline preload="metadata" poster="assets/videos/saligo-ladder-descent.jpg" src="assets/videos/saligo-ladder-descent.mp4" aria-label="살리고 고정형 사다리 하강 시연 영상"></video>
+              </div>
+              <div class="vbody">
+                <div class="vtop"><span class="vkind good">살리고 고정형 사다리</span><span class="vlen">0:13 · 세로</span></div>
+                <h4>살리고 고정형 사다리 하강 시연</h4>
+                <p>해치를 열고 살리고 고정형 사다리를 타고 아래층으로 안전하게 내려오는 모습입니다.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 일반 접이식 사다리 -->
+        <section class="vg-group" id="vg-group-folding">
+          <div class="vg-ghead">
+            <span class="vg-gnum" aria-hidden="true">③</span>
+            <div><h4>일반 접이식 사다리 비교 영상 <em>1편</em></h4><p>자바라식으로 흔들리고 발판이 좁아 위험한 일반 접이식 사다리 영상입니다.</p></div>
+          </div>
+          <div class="vg-grid">
+            <article class="vcard">
+              <div class="vwrap portrait">
+                <video controls playsinline preload="metadata" poster="assets/videos/compare-folding-accordion.jpg" src="assets/videos/compare-folding-accordion.mp4" aria-label="자바라식 일반 접이식 사다리를 타고 올라가는 모습"></video>
+              </div>
+              <div class="vbody">
+                <div class="vtop"><span class="vkind warn">일반 접이식 사다리</span><span class="vlen">0:24 · 세로</span></div>
+                <h4>흔들리는 자바라식 일반 접이식 사다리</h4>
+                <p>가느다란 X자(자바라) 접이식 사다리를 타고 오르는 모습입니다. 발판이 좁고 사다리가 크게 흔들려 대피 중 몸을 지탱하기 어렵습니다.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
 
   <section class="contact-card" id="contact">
     <div>
