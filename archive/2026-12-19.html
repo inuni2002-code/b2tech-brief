@@ -208,18 +208,37 @@ body {
 }
 
 .hero-views {
-  font-size: 12px;
-  font-weight: 500;
-  color: rgb(255 255 255 / .58);
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  display: none;
 }
 
 .hero-views.show {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
+}
+
+.hero-views-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: rgb(255 255 255 / .62);
+}
+
+.hero-views-line[hidden] {
+  display: none;
+}
+
+.hero-views-num {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgb(255 255 255 / .94);
 }
 
 .hero-title-row {
@@ -819,7 +838,10 @@ body {
     <div class="hero-body">
       <div class="hero-date-row">
         <div class="hero-date">2026.12.19 토요일</div>
-        <div id="liveViews" class="hero-views" aria-label="오늘 조회수"></div>
+        <div id="liveViews" class="hero-views" aria-label="총 조회수와 그날 조회수">
+          <span class="hero-views-line" id="viewsTotalLine" hidden><span class="hero-views-label">총 조회수</span><b class="hero-views-num" id="viewsTotal">0</b></span>
+          <span class="hero-views-line" id="viewsTodayLine" hidden><span class="hero-views-label" id="viewsTodayLabel">그날 조회수</span><b class="hero-views-num" id="viewsToday">0</b></span>
+        </div>
       </div>
       <div class="hero-title-row">
         <h1 class="hero-title">비투텍 아침 브리핑</h1>
@@ -1974,61 +1996,39 @@ if (copyLinkBtn) {
   });
 }
 </script>
-<script>
-/* 일일 조회수(PV)·방문자(UV)·기사별 클릭 수 집계 — HTTPS 웹에서 열렸을 때만 동작 */
+<script id="archiveStats">
+/* 아카이브(지난호) 조회수 표시 — 카운터를 올리지 않고 읽기만 한다: 총 조회수(pv-total) + 그날 조회수(pv-2026-12-19) */
 (function () {
   try {
     if (!window.location || !String(window.location.protocol || "").startsWith("http")) return;
     var COUNTER_BASE = "https://abacus.jasoncameron.dev";
     var COUNTER_NS = "b2tech-brief";
-    function kstDate() {
-      return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-    }
-    function hitCounter(key, onResult) {
+    var ARCHIVE_DATE = "2026-12-19";
+    function getCounter(key, onResult) {
       try {
-        var url = COUNTER_BASE + "/hit/" + COUNTER_NS + "/" + encodeURIComponent(key);
         if (typeof window.fetch === "function") {
-          window.fetch(url, { mode: "cors", cache: "no-store", keepalive: true })
+          window.fetch(COUNTER_BASE + "/get/" + COUNTER_NS + "/" + encodeURIComponent(key), { mode: "cors", cache: "no-store" })
             .then(function (res) { return res.ok ? res.json() : null; })
-            .then(function (data) { if (onResult && data) onResult(data); })
-            .catch(function () {});
+            .then(function (data) { onResult(data && typeof data.value === "number" ? data.value : null); })
+            .catch(function () { onResult(null); });
         }
       } catch (_) {}
     }
-    var today = kstDate();
-    /* 일일 페이지뷰(PV) + 표지 상단 표시 */
-    hitCounter("pv-" + today, function (data) {
+    function showViews(kind, value) {
       try {
-        if (typeof data.value === "number") {
-          var el = document.getElementById("liveViews");
-          if (el) {
-            el.textContent = "오늘 조회 " + data.value.toLocaleString("ko-KR");
-            el.classList.add("show");
-          }
-        }
+        if (typeof value !== "number" || !isFinite(value)) return;
+        var isTotal = kind === "total";
+        var numEl = document.getElementById(isTotal ? "viewsTotal" : "viewsToday");
+        var lineEl = document.getElementById(isTotal ? "viewsTotalLine" : "viewsTodayLine");
+        var box = document.getElementById("liveViews");
+        if (!numEl || !lineEl || !box) return;
+        numEl.textContent = value.toLocaleString("ko-KR");
+        lineEl.hidden = false;
+        box.classList.add("show");
       } catch (_) {}
-    });
-    /* 일일 방문자(UV) — 이 브라우저에서 오늘 처음 열었을 때만 */
-    try {
-      var uvKey = "b2tech-brief-uv-" + today;
-      if (!window.localStorage.getItem(uvKey)) {
-        window.localStorage.setItem(uvKey, "1");
-        hitCounter("uv-" + today);
-      }
-    } catch (_) {}
-    /* 일일 기사별 클릭 수 — 원문 보기 링크 클릭 시 */
-    document.addEventListener("click", function (e) {
-      try {
-        var t = e.target;
-        var a = t && t.closest ? t.closest("a.link-btn") : null;
-        if (!a) return;
-        var card = a.closest ? a.closest(".article-card") : null;
-        if (!card) return;
-        var id = card.getAttribute("data-id");
-        if (!id) return;
-        hitCounter("click-" + today + "-" + id);
-      } catch (_) {}
-    }, true);
+    }
+    getCounter("pv-total", function (v) { showViews("total", v); });
+    getCounter("pv-" + ARCHIVE_DATE, function (v) { showViews("today", v === null ? 0 : v); });
   } catch (_) {}
 })();
 </script>

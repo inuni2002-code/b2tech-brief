@@ -215,18 +215,37 @@ body {
 }
 
 .hero-views {
-  font-size: 12px;
-  font-weight: 500;
-  color: rgb(255 255 255 / .58);
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  display: none;
 }
 
 .hero-views.show {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
+}
+
+.hero-views-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: rgb(255 255 255 / .62);
+}
+
+.hero-views-line[hidden] {
+  display: none;
+}
+
+.hero-views-num {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgb(255 255 255 / .94);
 }
 
 .hero-title-row {
@@ -1059,7 +1078,209 @@ body {
   justify-content: center;
 }
 
-.install-steps {
+/* 설치 안내: 기기별 탭 */
+.install-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+
+.install-tab {
+  appearance: none;
+  border: 0;
+  min-height: 50px;
+  padding: 6px 3px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  line-height: 1.25;
+  transition: background-color 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+}
+
+.install-tab strong {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.install-tab small {
+  font-size: 10.5px;
+  font-weight: 500;
+  opacity: .8;
+  white-space: nowrap;
+}
+
+.install-tab[aria-selected="true"] {
+  background: var(--key);
+  color: var(--on-key);
+}
+
+.install-tab:active {
+  transform: scale(.97);
+}
+
+.install-quick-btn {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  background: var(--key);
+  color: var(--on-key);
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+.install-quick-btn[hidden] {
+  display: none;
+}
+
+.install-quick-btn:active {
+  transform: scale(.98);
+}
+
+.install-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.install-panel[hidden] {
+  display: none;
+}
+
+/* 갤럭시: 실제 화면 캡처 단계 카드 */
+.install-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.install-flow-step {
+  background: var(--fill);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.install-flow-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.install-flow-num {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 15px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.install-flow-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.install-flow-title b,
+.install-option-title b,
+.install-simple-title b {
+  font-weight: 800;
+}
+
+.install-flow-desc {
+  margin: 3px 0 0;
+  font-size: 14px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+
+.install-flow-desc b,
+.install-option-desc b,
+.install-simple-desc b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.install-shot {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 0 0 0 1px rgb(128 128 128 / .22), 0 12px 26px -18px rgb(0 0 0 / .6);
+}
+
+.install-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.install-option {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed rgb(128 128 128 / .38);
+}
+
+.install-option-tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px rgb(128 128 128 / .32);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.install-option-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.install-option-desc {
+  margin: -4px 0 0;
+  font-size: 13.5px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+
+/* 아이폰 · 카카오톡: 번호 아이콘 스텝 카드 */
+.install-simple-steps {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1068,34 +1289,72 @@ body {
   gap: 10px;
 }
 
-.install-step {
+.install-simple-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
   background: var(--fill);
-  border-radius: 14px;
-  padding: 12px 14px;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.install-simple-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--key);
+  color: var(--on-key);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.install-simple-icon svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+}
+
+.install-simple-body {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  box-shadow: inset 0 0 0 1px transparent;
+  gap: 2px;
 }
 
-.install-step.recommended {
-  background: var(--card);
-  box-shadow: inset 0 0 0 2px var(--key);
-}
-
-.install-step-title {
-  font-size: 14px;
+.install-simple-num {
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: .02em;
+  color: var(--quiet);
 }
 
-.install-step-body {
+.install-simple-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.install-simple-desc {
+  margin: 3px 0 0;
   font-size: 13.5px;
   color: var(--quiet);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
-.install-step-body b {
+.install-tip {
+  margin: 0;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--fill);
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+
+.install-tip b {
   color: var(--text);
   font-weight: 700;
 }
@@ -1105,6 +1364,11 @@ body {
   font-size: 12.5px;
   color: var(--faint);
   line-height: 1.5;
+}
+
+.install-note b {
+  color: var(--quiet);
+  font-weight: 700;
 }
 </style>
 </head>
@@ -1126,7 +1390,10 @@ body {
     <div class="hero-body">
       <div class="hero-date-row">
         <div class="hero-date">2026.12.20 일요일</div>
-        <div id="liveViews" class="hero-views" aria-label="오늘 조회수"></div>
+        <div id="liveViews" class="hero-views" aria-label="총 조회수와 오늘 조회수">
+          <span class="hero-views-line" id="viewsTotalLine" hidden><span class="hero-views-label">총 조회수</span><b class="hero-views-num" id="viewsTotal">0</b></span>
+          <span class="hero-views-line" id="viewsTodayLine" hidden><span class="hero-views-label" id="viewsTodayLabel">오늘 조회수</span><b class="hero-views-num" id="viewsToday">0</b></span>
+        </div>
       </div>
       <div class="hero-title-row">
         <h1 class="hero-title">비투텍 아침 브리핑</h1>
@@ -2073,8 +2340,8 @@ if (copyLinkBtn) {
   });
 }
 </script>
-<script>
-/* 일일 조회수(PV)·방문자(UV)·기사별 클릭 수 집계 — HTTPS 웹에서 열렸을 때만 동작 */
+<script id="b2techStats">
+/* 조회수 집계 — 총 조회수(pv-total) · 오늘 조회수(pv-YYYY-MM-DD) · 방문자(UV) · 기사별 클릭 수. HTTPS 웹에서 열렸을 때만 동작 */
 (function () {
   try {
     if (!window.location || !String(window.location.protocol || "").startsWith("http")) return;
@@ -2083,29 +2350,40 @@ if (copyLinkBtn) {
     function kstDate() {
       return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
     }
+    function counterUrl(action, key) {
+      return COUNTER_BASE + "/" + action + "/" + COUNTER_NS + "/" + encodeURIComponent(key);
+    }
     function hitCounter(key, onResult) {
       try {
-        var url = COUNTER_BASE + "/hit/" + COUNTER_NS + "/" + encodeURIComponent(key);
         if (typeof window.fetch === "function") {
-          window.fetch(url, { mode: "cors", cache: "no-store", keepalive: true })
+          window.fetch(counterUrl("hit", key), { mode: "cors", cache: "no-store", keepalive: true })
             .then(function (res) { return res.ok ? res.json() : null; })
             .then(function (data) { if (onResult && data) onResult(data); })
             .catch(function () {});
         }
       } catch (_) {}
     }
-    var today = kstDate();
-    /* 일일 페이지뷰(PV) + 표지 상단 표시 */
-    hitCounter("pv-" + today, function (data) {
+    function showViews(kind, value) {
       try {
-        if (typeof data.value === "number") {
-          var el = document.getElementById("liveViews");
-          if (el) {
-            el.textContent = "조회수 " + data.value.toLocaleString("ko-KR");
-            el.classList.add("show");
-          }
-        }
+        if (typeof value !== "number" || !isFinite(value)) return;
+        var isTotal = kind === "total";
+        var numEl = document.getElementById(isTotal ? "viewsTotal" : "viewsToday");
+        var lineEl = document.getElementById(isTotal ? "viewsTotalLine" : "viewsTodayLine");
+        var box = document.getElementById("liveViews");
+        if (!numEl || !lineEl || !box) return;
+        numEl.textContent = value.toLocaleString("ko-KR");
+        lineEl.hidden = false;
+        box.classList.add("show");
       } catch (_) {}
+    }
+    var today = kstDate();
+    /* 총 조회수 — 모든 날짜를 합산한 누적 페이지뷰(pv-total) */
+    hitCounter("pv-total", function (data) {
+      if (typeof data.value === "number") showViews("total", data.value);
+    });
+    /* 오늘 조회수 — 오늘 날짜의 하루치 페이지뷰(pv-YYYY-MM-DD) */
+    hitCounter("pv-" + today, function (data) {
+      if (typeof data.value === "number") showViews("today", data.value);
     });
     /* 일일 방문자(UV) — 이 브라우저에서 오늘 처음 열었을 때만 */
     try {
@@ -2136,24 +2414,132 @@ if (copyLinkBtn) {
     <div class="install-sheet-head">
       <div>
         <h2 class="install-sheet-title" id="installModalTitle">📲 홈 화면에 앱 설치</h2>
-        <p class="install-sheet-sub" id="installModalSub">홈 화면에 추가하면 앱처럼 한 번에 열려요.</p>
+        <p class="install-sheet-sub" id="installModalSub">아래 화면 순서대로만 누르면 홈 화면에 앱처럼 설치됩니다.</p>
       </div>
       <button class="install-close" id="installCloseBtn" type="button" aria-label="설치 안내 닫기">✕</button>
     </div>
-    <ul class="install-steps">
-      <li class="install-step" id="installStepAndroid">
-        <span class="install-step-title">갤럭시 · 크롬 / 삼성 인터넷</span>
-        <span class="install-step-body">오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → <b>추가</b>를 누르세요.</span>
-      </li>
-      <li class="install-step" id="installStepIos">
-        <span class="install-step-title">아이폰 · 사파리</span>
-        <span class="install-step-body">하단 <b>공유(□↑)</b> → <b>홈 화면에 추가</b> → <b>추가</b>를 누르세요.</span>
-      </li>
-      <li class="install-step" id="installStepKakao">
-        <span class="install-step-title">카카오톡 안에서 열었을 때</span>
-        <span class="install-step-body">오른쪽 위(또는 아래) <b>⋮</b> → <b>다른 브라우저로 열기</b>로 크롬·삼성 인터넷·사파리에서 연 뒤 위 방법을 따라 하세요.</span>
-      </li>
-    </ul>
+    <button class="install-quick-btn" id="installQuickBtn" type="button" hidden>⚡ 지금 바로 설치하기</button>
+    <div class="install-tabs" role="tablist" aria-label="기기별 설치 방법">
+      <button class="install-tab" id="installTabAndroid" type="button" role="tab" aria-selected="true" aria-controls="installPanelAndroid" data-platform="android"><strong>갤럭시</strong><small>크롬 · 삼성 인터넷</small></button>
+      <button class="install-tab" id="installTabIos" type="button" role="tab" aria-selected="false" aria-controls="installPanelIos" tabindex="-1" data-platform="ios"><strong>아이폰</strong><small>사파리</small></button>
+      <button class="install-tab" id="installTabKakao" type="button" role="tab" aria-selected="false" aria-controls="installPanelKakao" tabindex="-1" data-platform="kakao"><strong>카카오톡</strong><small>에서 열었을 때</small></button>
+    </div>
+
+    <section class="install-panel" id="installPanelAndroid" role="tabpanel" aria-labelledby="installTabAndroid">
+      <ol class="install-flow">
+        <li class="install-flow-step">
+          <div class="install-flow-head">
+            <span class="install-flow-num" aria-hidden="true">1</span>
+            <div>
+              <div class="install-flow-title">오른쪽 아래 <b>⋮</b> 메뉴 누르기</div>
+              <p class="install-flow-desc">크롬 화면 맨 아래 오른쪽의 점 세 개(<b>⋮</b>)를 누르세요. 삼성 인터넷은 맨 아래 오른쪽 <b>≡</b> 메뉴예요.</p>
+            </div>
+          </div>
+          <figure class="install-shot"><img src="assets/install-guide/step1-menu.webp" alt="크롬 오른쪽 아래 ⋮ 메뉴 버튼을 누르는 화면" width="560" height="1166" loading="lazy" decoding="async"></figure>
+        </li>
+        <li class="install-flow-step">
+          <div class="install-flow-head">
+            <span class="install-flow-num" aria-hidden="true">2</span>
+            <div>
+              <div class="install-flow-title">메뉴에서 <b>「설치 및 바로가기 만들기」</b> 누르기</div>
+              <p class="install-flow-desc">메뉴를 아래로 내리면 있는 <b>설치 및 바로가기 만들기</b>를 누르세요.</p>
+            </div>
+          </div>
+          <figure class="install-shot"><img src="assets/install-guide/step2-menu-item.webp" alt="크롬 메뉴에서 설치 및 바로가기 만들기를 누르는 화면" width="560" height="1101" loading="lazy" decoding="async"></figure>
+        </li>
+        <li class="install-flow-step">
+          <div class="install-flow-head">
+            <span class="install-flow-num" aria-hidden="true">3</span>
+            <div>
+              <div class="install-flow-title"><b>「설치」</b> 또는 <b>「바로가기 만들기」</b> 고르기</div>
+              <p class="install-flow-desc"><b>설치</b>는 앱처럼 열리는 아이콘을 만들고, <b>바로가기 만들기</b>는 홈 화면에 바로가기 아이콘을 만듭니다. 어느 쪽이든 좋아요.</p>
+            </div>
+          </div>
+          <figure class="install-shot"><img src="assets/install-guide/step3-choose.webp" alt="설치 또는 바로가기 만들기를 고르는 화면" width="560" height="1214" loading="lazy" decoding="async"></figure>
+        </li>
+        <li class="install-flow-step">
+          <div class="install-flow-head">
+            <span class="install-flow-num" aria-hidden="true">4</span>
+            <div>
+              <div class="install-flow-title">고른 방법에 따라 <b>한 번 더</b> 누르면 끝!</div>
+            </div>
+          </div>
+          <div class="install-option">
+            <span class="install-option-tag">4-A · 「설치」를 골랐다면</span>
+            <div class="install-option-title"><b>「앱 설치」</b> 창에서 <b>「설치」</b>를 누르면 완료!</div>
+            <figure class="install-shot"><img src="assets/install-guide/step4a-install-app.webp" alt="앱 설치 창에서 설치를 누르는 화면" width="560" height="1101" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="install-option">
+            <span class="install-option-tag">4-B · 「바로가기 만들기」를 골랐다면</span>
+            <div class="install-option-title">이름을 확인하고 <b>「추가」</b> 누르기</div>
+            <p class="install-option-desc">이름은 그대로 두고 <b>추가</b>를 누르세요.</p>
+            <figure class="install-shot"><img src="assets/install-guide/step4b-shortcut-name.webp" alt="바로가기 만들기 창에서 추가를 누르는 화면" width="560" height="1214" loading="lazy" decoding="async"></figure>
+            <div class="install-option-title"><b>「홈 화면에 추가」</b>에서 <b>「추가」</b>를 누르면 완료!</div>
+            <figure class="install-shot"><img src="assets/install-guide/step4b-home-screen-add.webp" alt="홈 화면에 추가 창에서 추가를 누르는 화면" width="560" height="1214" loading="lazy" decoding="async"></figure>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="install-panel" id="installPanelIos" role="tabpanel" aria-labelledby="installTabIos" hidden>
+      <ol class="install-simple-steps">
+        <li class="install-simple-step">
+          <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M8 7l4-4 4 4"></path><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg></span>
+          <div class="install-simple-body">
+            <span class="install-simple-num">1단계</span>
+            <div class="install-simple-title">하단 <b>공유(□↑)</b> 버튼 누르기</div>
+            <p class="install-simple-desc">사파리 화면 맨 아래 가운데의 <b>공유(□↑)</b> 버튼을 누르세요.</p>
+          </div>
+        </li>
+        <li class="install-simple-step">
+          <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10"></path><path d="M8 13l4 4 4-4"></path></svg></span>
+          <div class="install-simple-body">
+            <span class="install-simple-num">2단계</span>
+            <div class="install-simple-title">아래로 내려 <b>「홈 화면에 추가」</b> 누르기</div>
+            <p class="install-simple-desc">공유 메뉴를 아래로 내리면 <b>홈 화면에 추가</b>가 보입니다.</p>
+          </div>
+        </li>
+        <li class="install-simple-step">
+          <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M12 8v8"></path><path d="M8 12h8"></path></svg></span>
+          <div class="install-simple-body">
+            <span class="install-simple-num">3단계</span>
+            <div class="install-simple-title">오른쪽 위 <b>「추가」</b> 누르면 완료!</div>
+            <p class="install-simple-desc">「홈 화면에 추가」 창 오른쪽 위의 <b>추가</b>를 누르면 홈 화면에 아이콘이 생깁니다.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="install-panel" id="installPanelKakao" role="tabpanel" aria-labelledby="installTabKakao" hidden>
+      <ol class="install-simple-steps">
+        <li class="install-simple-step">
+          <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"></circle><circle cx="12" cy="12" r="1.9"></circle><circle cx="12" cy="19" r="1.9"></circle></svg></span>
+          <div class="install-simple-body">
+            <span class="install-simple-num">1단계</span>
+            <div class="install-simple-title">오른쪽 위(또는 아래) <b>⋮</b> 메뉴 누르기</div>
+            <p class="install-simple-desc">카카오톡 안에서 열었다면 먼저 바깥 브라우저로 나가야 해요.</p>
+          </div>
+        </li>
+        <li class="install-simple-step">
+          <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></span>
+          <div class="install-simple-body">
+            <span class="install-simple-num">2단계</span>
+            <div class="install-simple-title"><b>「다른 브라우저로 열기」</b> 누르기</div>
+            <p class="install-simple-desc">메뉴에서 <b>다른 브라우저로 열기</b>를 고르세요.</p>
+          </div>
+        </li>
+        <li class="install-simple-step">
+          <span class="install-simple-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse></svg></span>
+          <div class="install-simple-body">
+            <span class="install-simple-num">3단계</span>
+            <div class="install-simple-title">열린 브라우저에서 설치하기</div>
+            <p class="install-simple-desc">크롬·삼성 인터넷·사파리에서 열리면 위 <b>갤럭시</b> 또는 <b>아이폰</b> 탭의 순서대로 누르세요.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="install-tip">카카오톡 안에서는 바로 설치할 수 없어요. <b>다른 브라우저로 열기</b>로 크롬·삼성 인터넷·사파리에서 연 뒤 설치해 주세요.</p>
+    </section>
+
     <p class="install-note" id="installNote">이미 설치되어 있다면 홈 화면의 <b>비투텍 아침 브리핑</b> 아이콘으로 여세요.</p>
   </div>
 </div>
@@ -2175,6 +2561,14 @@ if (copyLinkBtn) {
   if (!installBtn || !modal) return;
   var closeBtn = document.getElementById("installCloseBtn");
   var subText = document.getElementById("installModalSub");
+  var quickBtn = document.getElementById("installQuickBtn");
+  var tabs = Array.prototype.slice.call(modal.querySelectorAll(".install-tab"));
+  var panels = {
+    android: document.getElementById("installPanelAndroid"),
+    ios: document.getElementById("installPanelIos"),
+    kakao: document.getElementById("installPanelKakao")
+  };
+  var currentPlatform = "android";
   var deferredPrompt = null;
 
   function isStandalone() {
@@ -2191,24 +2585,42 @@ if (copyLinkBtn) {
     return "";
   }
 
-  function openModal() {
-    var p = detectPlatform();
-    var map = { android: "installStepAndroid", ios: "installStepIos", kakao: "installStepKakao" };
-    Object.keys(map).forEach(function (k) {
-      var el = document.getElementById(map[k]);
-      if (el) el.classList.toggle("recommended", p === k);
-    });
-    if (subText) {
-      if (isStandalone()) {
-        subText.textContent = "이미 홈 화면에 앱으로 설치되어 있어요. 홈 화면 아이콘으로 바로 열 수 있습니다.";
-      } else if (p === "ios") {
-        subText.textContent = "사파리 하단 공유 버튼을 눌러 홈 화면에 추가하세요.";
-      } else if (p === "kakao") {
-        subText.textContent = "카카오톡 밖의 브라우저로 열면 홈 화면에 설치할 수 있어요.";
-      } else {
-        subText.textContent = "홈 화면에 추가하면 앱처럼 한 번에 열려요.";
-      }
+  function updateSub() {
+    if (!subText) return;
+    if (isStandalone()) {
+      subText.textContent = "이미 홈 화면에 앱으로 설치되어 있어요. 홈 화면 아이콘으로 바로 열 수 있습니다.";
+    } else if (currentPlatform === "ios") {
+      subText.textContent = "사파리 하단 공유 버튼을 눌러 홈 화면에 추가하세요. 아래 순서대로 따라 하면 쉬워요.";
+    } else if (currentPlatform === "kakao") {
+      subText.textContent = "카카오톡 밖의 브라우저로 열면 홈 화면에 설치할 수 있어요.";
+    } else {
+      subText.textContent = "아래 화면 순서대로만 누르면 홈 화면에 앱처럼 설치됩니다.";
     }
+  }
+
+  function selectPlatform(p) {
+    if (!panels[p]) p = "android";
+    currentPlatform = p;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-platform") === p;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    Object.keys(panels).forEach(function (k) {
+      if (panels[k]) panels[k].hidden = k !== p;
+    });
+    updateSub();
+  }
+
+  function updateQuick() {
+    if (!quickBtn) return;
+    quickBtn.hidden = !(deferredPrompt && !isStandalone());
+  }
+
+  function openModal(platform) {
+    var detected = detectPlatform();
+    selectPlatform(platform || detected || "android");
+    updateQuick();
     modal.classList.add("show");
     modal.setAttribute("aria-hidden", "false");
   }
@@ -2221,33 +2633,54 @@ if (copyLinkBtn) {
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferredPrompt = e;
+    if (modal.classList.contains("show")) updateQuick();
   });
 
   window.addEventListener("appinstalled", function () {
     deferredPrompt = null;
+    updateQuick();
   });
 
+  /* '설치 안내' 버튼은 항상 화면 캡처 가이드를 연다. 바로 설치가 가능한 브라우저면 모달 안에 설치 버튼을 함께 보여 준다. */
   installBtn.addEventListener("click", function () {
-    if (deferredPrompt) {
+    openModal();
+  });
+
+  if (quickBtn) {
+    quickBtn.addEventListener("click", function () {
+      if (!deferredPrompt) return;
       var ev = deferredPrompt;
       deferredPrompt = null;
+      updateQuick();
       try {
         ev.prompt();
         if (ev.userChoice && typeof ev.userChoice.then === "function") {
           ev.userChoice.then(function (choice) {
             if (choice && choice.outcome === "accepted") {
               showToast("앱 설치를 시작했어요. 홈 화면에서 바로 열 수 있습니다.");
-            } else {
-              openModal();
+              closeModal();
             }
-          }).catch(function () { openModal(); });
+          }).catch(function () {});
         }
-      } catch (_) {
-        openModal();
-      }
-      return;
-    }
-    openModal();
+      } catch (_) {}
+    });
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () {
+      selectPlatform(t.getAttribute("data-platform"));
+    });
+    t.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+      e.preventDefault();
+      var n = tabs.length, ni = i;
+      if (e.key === "ArrowRight") ni = (i + 1) % n;
+      else if (e.key === "ArrowLeft") ni = (i + n - 1) % n;
+      else if (e.key === "Home") ni = 0;
+      else if (e.key === "End") ni = n - 1;
+      tabs[ni].focus();
+      selectPlatform(tabs[ni].getAttribute("data-platform"));
+    });
   });
 
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
@@ -2257,119 +2690,6 @@ if (copyLinkBtn) {
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeModal();
   });
-})();
-
-/* ───────────── 지난호 보기 (날짜별 아카이브) ───────────── */
-(function () {
-  var btn = document.getElementById("archiveBtn");
-  var panel = document.getElementById("archivePanel");
-  var list = document.getElementById("archiveList");
-  var empty = document.getElementById("archiveEmpty");
-  if (!btn || !panel || !list) return;
-  var loaded = false;
-
-  function formatTitle(dateStr) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
-    if (!m) return String(dateStr || "");
-    return Number(m[2]) + "월 " + Number(m[3]) + "일 비투텍 아침 브리핑";
-  }
-
-  function showNotice(msg) {
-    list.innerHTML = "";
-    if (empty) {
-      empty.textContent = msg;
-      empty.style.display = "block";
-    }
-  }
-
-  function renderItems(arr) {
-    list.innerHTML = "";
-    if (!arr.length) {
-      showNotice("아직 저장된 지난 브리핑이 없습니다. 내일부터 이곳에 쌓입니다.");
-      return;
-    }
-    if (empty) empty.style.display = "none";
-    arr.forEach(function (it) {
-      if (!it || !it.file) return;
-      var li = document.createElement("li");
-      li.className = "archive-item";
-      var a = document.createElement("a");
-      a.className = "archive-link";
-      a.href = String(it.file);
-      var left = document.createElement("span");
-      var main = document.createElement("span");
-      main.className = "archive-link-main";
-      main.textContent = formatTitle(it.date);
-      left.appendChild(main);
-      if (it.label) {
-        var sub = document.createElement("span");
-        sub.className = "archive-link-sub";
-        sub.textContent = String(it.label);
-        left.appendChild(sub);
-      }
-      a.appendChild(left);
-      if (typeof it.count === "number" && it.count > 0) {
-        var cnt = document.createElement("span");
-        cnt.className = "archive-link-count";
-        cnt.textContent = it.count.toLocaleString("ko-KR") + "건";
-        a.appendChild(cnt);
-      }
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-  }
-
-  function loadArchive() {
-    if (loaded) return;
-    var proto = String((window.location && window.location.protocol) || "");
-    if (proto !== "http:" && proto !== "https:") {
-      showNotice("웹 주소에서 지난 날짜별 브리핑을 모두 보실 수 있어요.");
-      return;
-    }
-    if (typeof window.fetch !== "function") {
-      showNotice("웹 주소에서 지난 날짜별 브리핑을 모두 보실 수 있어요.");
-      return;
-    }
-    if (empty) {
-      empty.textContent = "불러오는 중…";
-      empty.style.display = "block";
-    }
-    window.fetch("archive/dates.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        if (!Array.isArray(data)) throw new Error("bad archive list");
-        data.sort(function (a, b) {
-          return String((b && b.date) || "").localeCompare(String((a && a.date) || ""));
-        });
-        loaded = true;
-        renderItems(data);
-      })
-      .catch(function () {
-        showNotice("웹 주소에서 지난 날짜별 브리핑을 모두 보실 수 있어요.");
-      });
-  }
-
-  function setOpen(open) {
-    if (open) {
-      panel.removeAttribute("hidden");
-      panel.classList.add("show");
-    } else {
-      panel.setAttribute("hidden", "");
-      panel.classList.remove("show");
-    }
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.classList.toggle("open", open);
-    btn.textContent = open ? "지난호 보기 ▴" : "지난호 보기 ▾";
-    if (open) loadArchive();
-  }
-
-  btn.addEventListener("click", function () {
-    setOpen(!panel.classList.contains("show"));
-  });
-  setOpen(false);
 })();
 </script>
 <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
