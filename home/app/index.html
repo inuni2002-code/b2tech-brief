@@ -450,6 +450,112 @@ button { font-family: inherit; }
 .sf2-pill.field { background: #EEF2F8; color: #46566C; }
 .sf2-empty { margin: 0; font-size: 13.5px; color: var(--muted); }
 
+
+/* ───────────── 스마트송장 비주얼(플로우 · 목업 · 대비) ───────────── */
+.sv-kpis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sv-kpis li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
+.sv-kpis b { display: block; font-size: 20px; line-height: 1.15; color: var(--navy); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.sv-kpis span { display: block; margin-top: 3px; font-size: 10.5px; line-height: 1.3; color: var(--muted); }
+.sv-kpinote { margin: -4px 2px 0; font-size: 11.5px; line-height: 1.45; color: var(--faint); }
+
+.sv-contrast { display: flex; flex-direction: column; gap: 0; }
+.sv-ccard { border-radius: 18px; padding: 15px 15px 14px; border: 1px solid var(--line); background: #fff; box-shadow: 0 1px 2px rgb(15 35 66 / .04); }
+.sv-ccard.old { background: linear-gradient(180deg, #FBF6F4 0%, #F6F1EF 100%); border-color: #EADAD2; }
+.sv-ccard.new { background: linear-gradient(180deg, #F3F8FF 0%, #EAF2FF 100%); border-color: #BCD3F5; box-shadow: 0 10px 24px -20px rgb(27 95 208 / .6); }
+.sv-chead { margin-bottom: 10px; }
+.sv-ctag { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .015em; }
+.sv-ccard.old .sv-ctag { background: #E8D8D2; color: #8A3A26; }
+.sv-ccard.new .sv-ctag { background: var(--blue); color: #fff; }
+.sv-chead h4 { margin: 7px 0 0; font-size: 16.5px; line-height: 1.4; letter-spacing: -.02em; color: var(--navy); }
+.sv-clist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.sv-clist li { display: flex; gap: 9px; align-items: flex-start; background: rgb(255 255 255 / .7); border: 1px solid #E8D8D2; border-radius: 11px; padding: 9px 10px; }
+.sv-ccard.new .sv-clist li { border-color: #C9DBF6; background: rgb(255 255 255 / .85); }
+.sv-cmark { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 21px; height: 21px; border-radius: 50%; font-size: 11px; font-weight: 800; margin-top: 1px; }
+.sv-ccard.old .sv-cmark { background: #E2C9C0; color: #8A3A26; }
+.sv-ccard.new .sv-cmark { background: var(--ok); color: #fff; }
+.sv-clist b { display: block; font-size: 14px; line-height: 1.4; color: var(--navy); }
+.sv-clist p { margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.sv-cfoot { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.sv-cpill { display: inline-flex; padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+.sv-ccard.old .sv-cpill { background: #FBEAE5; color: #B6472F; }
+.sv-ccard.new .sv-cpill { background: var(--ok-soft); color: var(--ok); }
+.sv-vs { align-self: center; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin: -9px 0; z-index: 1; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 800; box-shadow: 0 0 0 4px var(--bg); }
+
+.sv-flow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.sv-step { position: relative; display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; box-shadow: 0 1px 2px rgb(15 35 66 / .04); }
+.sv-step:not(:last-child)::after { content: ""; position: absolute; left: 31px; bottom: -10px; width: 10px; height: 10px; border-right: 2.5px solid #A9BAD4; border-bottom: 2.5px solid #A9BAD4; transform: rotate(45deg); z-index: 1; background: transparent; }
+.sv-ico { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; }
+.sv-step:nth-child(1) .sv-ico { background: #E7EFFC; color: #1B5FD0; }
+.sv-step:nth-child(2) .sv-ico { background: #E7EEF9; color: #0F2342; }
+.sv-step:nth-child(3) .sv-ico { background: #E5F4F0; color: #0E7A6B; }
+.sv-step:nth-child(4) .sv-ico { background: #FFF2DD; color: #A15C00; }
+.sv-sbody { min-width: 0; }
+.sv-no { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .07em; color: var(--blue-dark); }
+.sv-step h4 { margin: 1px 0 3px; font-size: 16.5px; line-height: 1.35; color: var(--navy); letter-spacing: -.02em; }
+.sv-step p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.sv-step p b { color: var(--navy); }
+.sv-chip { display: inline-flex; margin-top: 7px; padding: 4px 9px; border-radius: 999px; background: #F3F7FC; color: var(--navy); font-size: 11.5px; font-weight: 800; }
+
+.sv-mockcard { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: 0 1px 2px rgb(15 35 66 / .04), 0 10px 24px -20px rgb(15 35 66 / .35); display: flex; flex-direction: column; gap: 10px; }
+.sv-mocktitle { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: var(--navy); }
+.sv-dots { display: inline-flex; gap: 4px; margin-right: 2px; }
+.sv-dots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.sv-dots i:nth-child(1) { background: #E9756B; } .sv-dots i:nth-child(2) { background: #F2C14E; } .sv-dots i:nth-child(3) { background: #4CAF7A; }
+.sv-live { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--ok); }
+.sv-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgb(15 107 69 / .15); }
+.sv-dh { padding-bottom: 9px; border-bottom: 1px solid var(--line-2); }
+.sv-dh b { font-size: 13.5px; color: var(--navy); }
+.sv-dstats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sv-dstat { border-radius: 11px; background: #F5F8FD; border: 1px solid var(--line-2); padding: 9px 10px; }
+.sv-dstat span { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.sv-dstat b { display: block; margin-top: 1px; font-size: 20px; line-height: 1.15; color: var(--navy); font-weight: 800; font-variant-numeric: tabular-nums; }
+.sv-dstat em { font-style: normal; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-left: 2px; }
+.sv-dstat.good { background: var(--ok-soft); border-color: #C4E4D2; }
+.sv-dstat.good b { color: var(--ok); }
+.sv-map { position: relative; border-radius: 13px; overflow: hidden; border: 1px solid var(--line); min-height: 150px; background: #0F2342 url("assets/smart-invoice-site.jpg") center / cover no-repeat; }
+.sv-map::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(15 35 66 / .22), rgb(15 35 66 / .74)); }
+.sv-pin { position: absolute; z-index: 1; display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 999px; background: rgb(255 255 255 / .93); color: var(--navy); font-size: 10.5px; font-weight: 800; box-shadow: 0 5px 12px rgb(0 0 0 / .25); white-space: nowrap; }
+.sv-pin::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+.sv-pin.p1 { left: 6%; top: 12%; } .sv-pin.p2 { right: 5%; top: 38%; } .sv-pin.p3 { left: 18%; bottom: 12%; }
+.sv-pin.p2::before { background: #0E7A6B; } .sv-pin.p3::before { background: #A15C00; }
+.sv-feed { display: flex; flex-direction: column; gap: 6px; }
+.sv-feedrow { display: flex; align-items: center; gap: 6px; background: #F7F9FD; border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; }
+.sv-feedrow b { color: var(--navy); font-size: 12.5px; }
+.sv-fstate { margin-left: auto; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+.sv-fstate.run { background: var(--blue-soft); color: var(--blue-dark); }
+.sv-fstate.done { background: var(--ok-soft); color: var(--ok); }
+.sv-dfoot { display: flex; flex-wrap: wrap; gap: 5px; }
+.sv-dpill { display: inline-flex; padding: 4px 9px; border-radius: 999px; background: #F3F7FC; color: var(--navy); font-size: 11px; font-weight: 800; }
+.sv-dpill.good { background: var(--ok-soft); color: var(--ok); }
+
+.sv-phone { width: 100%; max-width: 320px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 13px; box-shadow: 0 1px 2px rgb(15 35 66 / .04), 0 12px 26px -20px rgb(15 35 66 / .4); display: flex; flex-direction: column; gap: 9px; }
+.sv-phonetop { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: var(--faint); }
+.sv-phonetop b { color: var(--navy); font-size: 13.5px; }
+.sv-phonescreen { border-radius: 16px; background: #F4F7FC; border: 1px solid var(--line-2); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.sv-route { display: flex; align-items: center; gap: 7px; background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 9px; font-size: 12px; font-weight: 800; color: var(--navy); }
+.sv-route .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.sv-route .dot.end { background: #0E7A6B; }
+.sv-route i { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, #B9C7DC 0 5px, transparent 5px 9px); }
+.sv-trip { background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 8px 9px; display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; line-height: 1.4; color: var(--muted); }
+.sv-trip b { color: var(--navy); font-size: 12.5px; display: block; }
+.sv-trip em { flex: 0 0 auto; font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--ok); background: var(--ok-soft); padding: 2px 7px; border-radius: 999px; }
+.sv-pbtn { border-radius: 11px; background: var(--blue); color: #fff; text-align: center; padding: 10px; font-size: 13px; font-weight: 800; box-shadow: 0 10px 18px -12px rgb(27 95 208 / .85); }
+.sv-psteps { display: flex; justify-content: space-between; gap: 3px; }
+.sv-psteps span { flex: 1; text-align: center; font-size: 9.5px; line-height: 1.25; font-weight: 800; color: var(--faint); padding-top: 20px; position: relative; }
+.sv-psteps span::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 13px; height: 13px; border-radius: 50%; background: #DCE5F2; border: 2px solid #fff; box-shadow: 0 0 0 1px #DCE5F2; }
+.sv-psteps span.on { color: var(--blue-dark); }
+.sv-psteps span.on::before { background: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 0 3px rgb(27 95 208 / .15); }
+.sv-mocknote { margin: 0 2px; font-size: 11.5px; line-height: 1.45; color: var(--faint); }
+
+.sv-fhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sv-fico { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 13px; }
+.sv-fico.blue { background: #E7EFFC; color: #1B5FD0; }
+.sv-fico.green { background: #E6F4EC; color: #0F6B45; }
+.sv-fico.navy { background: #E7EEF9; color: #0F2342; }
+.sv-fico.amber { background: #FFF2DD; color: #A15C00; }
+.sv-fkpi { display: inline-flex; align-items: center; margin-top: 9px; padding: 4px 10px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 800; }
+.fcard .sv-fhead + h4 { margin-top: 2px; }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* ───────────── 설치 안내 위저드 (기존 두 앱과 동일한 스마트폰 목업 위저드) ───────────── */
@@ -1703,52 +1809,151 @@ button { font-family: inherit; }
       </div>
 
       <h2 class="pt">왜 필요한가 — 종이 송장 vs 스마트송장</h2>
-      <div class="why old">
-        <h3><span class="wtag">AS-IS</span> 종이 송장</h3>
-        <ul class="wlist">
-          <li>기사님이 직접 적고 모아야 하는 운행·회차 증빙</li>
-          <li>운반 위치를 혼동해 생기는 재회수·오배송</li>
-          <li>누락된 정산 서류와 원청·기사 간 정산 분쟁</li>
-          <li>과속·지정 하차지 이탈·불법 투기의 사각지대</li>
-        </ul>
+      <p class="pt-desc">수기 입력·위치 파악 불가·정산 오류 — 스마트송장은 모든 과정을 자동으로 기록·시각화합니다.</p>
+      <ul class="sv-kpis" aria-label="스마트송장 도입 효과">
+        <li><b>90%↓</b><span>운행 서류 작성시간 감소</span></li>
+        <li><b>24/7</b><span>실시간 위치·경로 추적</span></li>
+        <li><b>100%</b><span>운행 이력 자동 기록</span></li>
+      </ul>
+      <p class="sv-kpinote">※ 자사 적용 현장(서울시·SH·LH 등) 운영 기준. 현장 적용 시 실증을 통한 재검증이 필요합니다.</p>
+
+      <div class="sv-contrast app">
+        <article class="sv-ccard old">
+          <div class="sv-chead"><span class="sv-ctag">AS-IS · 종이 송장</span><h4>수기로 적고, 잃어버리고, 정산에서 다툰다</h4></div>
+          <ul class="sv-clist">
+            <li><span class="sv-cmark" aria-hidden="true">✕</span><div><b>수기 입력·분실</b><p>운행마다 손으로 기록하고 종이 송장을 모아야 합니다.</p></div></li>
+            <li><span class="sv-cmark" aria-hidden="true">✕</span><div><b>이탈 미감지</b><p>지정 하차지 이탈·불법 무단투기의 사각지대가 생깁니다.</p></div></li>
+            <li><span class="sv-cmark" aria-hidden="true">✕</span><div><b>정산 분쟁</b><p>누락·오기재로 월말마다 재확인, 원청·기사 간 다툼이 생깁니다.</p></div></li>
+            <li><span class="sv-cmark" aria-hidden="true">✕</span><div><b>위치 파악 불가</b><p>지금 어느 현장에 있는지 전화로 확인해야 합니다.</p></div></li>
+          </ul>
+          <div class="sv-cfoot"><span class="sv-cpill">수기 분실</span><span class="sv-cpill">이탈 미감지</span><span class="sv-cpill">정산 분쟁</span><span class="sv-cpill">사후 확인 불가</span></div>
+        </article>
+        <div class="sv-vs" aria-hidden="true">VS</div>
+        <article class="sv-ccard new">
+          <div class="sv-chead"><span class="sv-ctag">TO-BE · 스마트송장</span><h4>자동으로 기록하고, 원천 차단하고, 즉시 정산한다</h4></div>
+          <ul class="sv-clist">
+            <li><span class="sv-cmark" aria-hidden="true">✓</span><div><b>자동 증빙</b><p>기사앱 '운행 시작' 한 번으로 위치·시간·상하차·송장이 자동 저장됩니다.</p></div></li>
+            <li><span class="sv-cmark" aria-hidden="true">✓</span><div><b>0건 무단투기</b><p>지정 하차지 이탈·무단투기를 원천 차단 — 서울시 도기본 도입 후 0건.</p></div></li>
+            <li><span class="sv-cmark" aria-hidden="true">✓</span><div><b>즉시 기성</b><p>승인 완료 건만 월대·운반비·기성을 자동 산출해 정산 분쟁을 없앱니다.</p></div></li>
+            <li><span class="sv-cmark" aria-hidden="true">✓</span><div><b>24/7 실시간 관제</b><p>전 차량 위치·경로와 하차지 혼잡도를 지도에서 바로 확인합니다.</p></div></li>
+          </ul>
+          <div class="sv-cfoot"><span class="sv-cpill">자동 증빙</span><span class="sv-cpill">0건 무단투기</span><span class="sv-cpill">즉시 기성</span><span class="sv-cpill">실시간 관제</span></div>
+        </article>
       </div>
-      <div class="why new">
-        <h3><span class="wtag">TO-BE</span> 스마트송장</h3>
-        <ul class="wlist">
-          <li>기사앱 운행 설정, 지오펜싱 기반 상·하차 자동 인식</li>
-          <li>실시간 GPS 차량 관제와 관리자 대시보드</li>
-          <li>승인 완료 건만 월대·운반비 기성 자동 산출</li>
-          <li>과속 감지, 이탈·무단투기 원천 차단, 실시간 공지</li>
-        </ul>
+
+      <h2 class="pt">4단계 디지털 운반 프로세스</h2>
+      <p class="pt-desc">'운행 시작' 한 번이면 상차부터 정산까지 자동으로 처리됩니다.</p>
+      <ol class="sv-flow" aria-label="스마트송장 4단계 디지털 운반 프로세스">
+        <li class="sv-step">
+          <span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+          <div class="sv-sbody">
+            <span class="sv-no">STEP 01</span>
+            <h4>① 상차</h4>
+            <p><b>지오펜싱 자동인식</b> — 상차지 진입을 자동 감지해 상차 데이터를 입력합니다.</p>
+            <span class="sv-chip">도착 감지 → 자동 기록</span>
+          </div>
+        </li>
+        <li class="sv-step">
+          <span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
+          <div class="sv-sbody">
+            <span class="sv-no">STEP 02</span>
+            <h4>② 운행</h4>
+            <p><b>GPS·속도·이탈 관제</b> — 실시간 위치·경로 추적, 과속·이탈 즉시 알림.</p>
+            <span class="sv-chip">실시간 관제 → 이상 알림</span>
+          </div>
+        </li>
+        <li class="sv-step">
+          <span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14"/><path d="M14 4l4 4-4 4"/><path d="M20 16H6"/><path d="M10 12l-4 4 4 4"/></svg></span>
+          <div class="sv-sbody">
+            <span class="sv-no">STEP 03</span>
+            <h4>③ 하차·배차</h4>
+            <p><b>N:M 스마트배차</b> — 하차지 혼잡도·잔여 공정률 기반 절토(N) ↔ 성토(M) 실시간 매칭.</p>
+            <span class="sv-chip">혼잡도 분산 → 공기단축</span>
+          </div>
+        </li>
+        <li class="sv-step">
+          <span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6L8.4 20.5 6 18.9z"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h3.5"/></svg></span>
+          <div class="sv-sbody">
+            <span class="sv-no">STEP 04</span>
+            <h4>④ 자동정산</h4>
+            <p><b>기성·만보지 자동 산출</b> — 승인 완료 건만 월대·운반비·기성을 자동 계산.</p>
+            <span class="sv-chip">승인 완료 → 기성 자동 산출</span>
+          </div>
+        </li>
+      </ol>
+
+      <h2 class="pt">미리 보는 관제 화면</h2>
+      <p class="pt-desc">관리자 대시보드와 기사앱은 이렇게 동작합니다. (구성 예시)</p>
+      <div class="sv-mockcard">
+        <div class="sv-mocktitle"><span class="sv-dots" aria-hidden="true"><i></i><i></i><i></i></span>관리자 대시보드 <span class="sv-live">LIVE</span></div>
+        <div class="sv-dh"><b>스마트송장 통합관제 — OO도로 지하화 3공구</b></div>
+        <div class="sv-dstats">
+          <div class="sv-dstat"><span>실시간 운행</span><b>42<em>대</em></b></div>
+          <div class="sv-dstat"><span>완료 운행</span><b>128<em>건</em></b></div>
+          <div class="sv-dstat"><span>진행 중</span><b>86<em>건</em></b></div>
+          <div class="sv-dstat good"><span>지연</span><b>0<em>건</em></b></div>
+        </div>
+        <div class="sv-map" role="img" aria-label="대규모 토공 현장 지도에 표시된 운행 차량과 지오펜스 위치">
+          <span class="sv-pin p1">상차 A · 지오펜스</span>
+          <span class="sv-pin p2">하차 D · 정상</span>
+          <span class="sv-pin p3">운행 42대 · 실시간</span>
+        </div>
+        <div class="sv-feed">
+          <div class="sv-feedrow"><b>현장A → 하차지D</b><span class="sv-fstate run">운행</span></div>
+          <div class="sv-feedrow"><b>현장C → 하차지E</b><span class="sv-fstate done">송장발행</span></div>
+          <div class="sv-feedrow"><b>현장B → 하차지E</b><span class="sv-fstate done">승인 대기</span></div>
+          <div class="sv-feedrow"><b>과속·무단투기</b><span class="sv-fstate done">0건</span></div>
+        </div>
+        <div class="sv-dfoot">
+          <span class="sv-dpill good">무단투기 0건</span>
+          <span class="sv-dpill good">과속 0건</span>
+          <span class="sv-dpill">발파 피항 잔류 0대</span>
+          <span class="sv-dpill">매립 셀 공정률 68%</span>
+        </div>
       </div>
+      <div class="sv-phone" role="img" aria-label="기사앱 화면 목업: 운행 시작, 상차지에서 하차지 이동, 6단계 자동 처리">
+        <div class="sv-phonetop"><b>기사앱</b><span>만보지 7회차 · 10:42</span></div>
+        <div class="sv-phonescreen">
+          <div class="sv-route"><span class="dot"></span>상차지 A<i></i><span class="dot end"></span>하차지 D</div>
+          <div class="sv-trip"><div><b>운행 시작</b>위치·시간 자동 기록</div><em>대기</em></div>
+          <div class="sv-pbtn">▶ 운행 시작 (원터치)</div>
+          <div class="sv-psteps"><span class="on">운행<br>시작</span><span class="on">상차<br>감지</span><span>경로<br>검증</span><span>하차<br>감지</span><span>송장<br>발행</span><span>승인<br>정산</span></div>
+          <div class="sv-trip"><div><b>알림</b>하차지 D 도착 — 하차 버튼을 눌러주세요</div><em>수신</em></div>
+        </div>
+      </div>
+      <p class="sv-mocknote">※ 위 화면은 실제 관제 화면의 구성을 돕기 위한 미니 목업 예시이며, 수치는 예시입니다.</p>
 
       <h2 class="pt">4대 핵심 기능</h2>
       <div class="fcard">
-        <span class="fno">01</span>
+        <div class="sv-fhead"><span class="sv-fico blue" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M5 8c0 5 7 3 7 8"/><path d="M19 8c0 5-7 3-7 8"/></svg></span><span class="fno">01</span></div>
         <h4>스마트배차</h4>
         <p class="fsub">공기단축</p>
         <p>다중 절토(N) ↔ 성토(M) 구역을 실시간 매칭하고, 하차지 혼잡도·공정률에 따라 투입 대수를 조정해 공기를 단축합니다.</p>
+        <span class="sv-fkpi">N:M 실시간 매칭 · 혼잡도 분산</span>
         <div class="tags"><span class="tag">실시간 매칭</span><span class="tag">혼잡도 관리</span></div>
       </div>
       <div class="fcard">
-        <span class="fno">02</span>
+        <div class="sv-fhead"><span class="sv-fico green" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M8 14.5l2.4 2.4L15 12.5"/></svg></span><span class="fno">02</span></div>
         <h4>자동정산</h4>
         <p class="fsub">정산 분쟁 차단</p>
         <p>지오펜싱으로 상·하차를 자동 인식해 온라인 송장을 발행하고, 승인 완료된 건만 월대·만보지·운반비 기성을 자동 산출합니다.</p>
+        <span class="sv-fkpi">승인 완료 건만 기성 자동 산출</span>
         <div class="tags"><span class="tag">지오펜싱 인식</span><span class="tag">월대·만보지</span></div>
       </div>
       <div class="fcard">
-        <span class="fno">03</span>
+        <div class="sv-fhead"><span class="sv-fico navy" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12h2l1.3-2.6 1.6 4.6 1.2-2h1.9"/></svg></span><span class="fno">03</span></div>
         <h4>안전·환경 관제</h4>
         <p class="fsub">실시간 감시</p>
         <p>구간별 제한속도·과속 감지, 지정 하차지 이탈·불법 무단투기를 원천 차단하고 기사앱·알림방으로 실시간 공지합니다.</p>
+        <span class="sv-fkpi">도기본 도입 후 불법투기 0건</span>
         <div class="tags"><span class="tag">과속 감지</span><span class="tag">무단투기 차단</span><span class="tag">알림방</span></div>
       </div>
       <div class="fcard">
-        <span class="fno">04</span>
+        <div class="sv-fhead"><span class="sv-fico amber" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 12l5.5-5.5"/></svg></span><span class="fno">04</span></div>
         <h4>대형 국책 현장 특화</h4>
         <p class="fsub">발파 피항 · 매립 추적</p>
         <p>발파 일정 연동 위험반경 경보와 잔류차량 0대 확인, 매립 셀(Cell) 단위 물량·공정률 추적, 국토부 토석정보공유시스템(Tocycle) 연계를 지원합니다.</p>
+        <span class="sv-fkpi">발파 피항 잔류차량 0대 확인</span>
         <div class="tags"><span class="tag solid">가덕도신공항</span><span class="tag solid">용인 반도체 국가산단</span><span class="tag">Tocycle 연계</span></div>
       </div>
 
