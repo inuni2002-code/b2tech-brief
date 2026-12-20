@@ -430,6 +430,35 @@ body {
   min-width: 0;
 }
 
+.stat-jump {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  border-radius: 10px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stat-jump:hover {
+  background: rgb(255 255 255 / .08);
+}
+
+.stat-jump:active {
+  transform: scale(.96);
+  background: rgb(255 255 255 / .14);
+}
+
+.article-card.is-jump-highlight {
+  box-shadow: 0 0 0 2px #38BDF8, 0 8px 24px rgb(15 35 66 / .18);
+  transition: box-shadow 250ms ease;
+}
+
 .stat-val {
   font-size: 22px;
   font-weight: 700;
@@ -2971,22 +3000,22 @@ body[data-b2tech-archive] .new-badge { display: none !important; }
       </div>
       <div class="hero-stats-wrap">
         <div class="hero-stats">
-          <div class="stat">
+          <button type="button" class="stat stat-jump" data-jump-cat="re" aria-label="부동산 뉴스로 이동">
             <span class="stat-val">10<span class="unit">건</span></span>
-            <span class="stat-label">부동산 주요</span>
-          </div>
-          <div class="stat">
+            <span class="stat-label">부동산</span>
+          </button>
+          <button type="button" class="stat stat-jump" data-jump-cat="rd" aria-label="정비사업 뉴스로 이동">
             <span class="stat-val">10<span class="unit">건</span></span>
             <span class="stat-label">정비사업</span>
-          </div>
-          <div class="stat">
+          </button>
+          <button type="button" class="stat stat-jump" data-jump-cat="cv" aria-label="토목·건설 뉴스로 이동">
             <span class="stat-val">10<span class="unit">건</span></span>
             <span class="stat-label">토목·건설</span>
-          </div>
-          <div class="stat">
+          </button>
+          <button type="button" class="stat stat-jump" data-jump-cat="koda" aria-label="KODA 뉴스로 이동">
             <span class="stat-val">0<span class="unit">건</span></span>
             <span class="stat-label">KODA 뉴스</span>
-          </div>
+          </button>
         </div>
         <div class="hero-links">
           <a class="hero-link" href="https://www.b2tech.co.kr" target="_blank" rel="noopener">
@@ -5876,6 +5905,39 @@ if (copyLinkBtn) {
     var backBtn = document.getElementById("archiveBackBtn");
     if (backBtn && !backBtn.hidden) setPastView(true); else syncHero();
   } catch (_) {}
+})();
+</script>
+<script id="b2techCategoryJump">
+(function () {
+  var stats = document.querySelector(".hero-stats");
+  if (!stats) return;
+  function showJumpToast(msg) {
+    var t = document.getElementById("copyToast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("is-show");
+    clearTimeout(t._jumpTimer);
+    t._jumpTimer = setTimeout(function () { t.classList.remove("is-show"); }, 2200);
+  }
+  stats.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("[data-jump-cat]") : null;
+    if (!btn) return;
+    var cat = btn.getAttribute("data-jump-cat");
+    var todayGrid = document.getElementById("articlesGrid");
+    var pastGrid = document.getElementById("archiveGrid");
+    var activeGrid = (pastGrid && !pastGrid.hidden) ? pastGrid : todayGrid;
+    if (!activeGrid) return;
+    var target = activeGrid.querySelector('.article-card[data-cat="' + cat + '"]');
+    if (!target) {
+      var labelEl = btn.querySelector(".stat-label");
+      var label = labelEl ? labelEl.textContent.trim() : "해당 분야";
+      showJumpToast(label + " 기사가 오늘은 없습니다.");
+      return;
+    }
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    target.classList.add("is-jump-highlight");
+    setTimeout(function () { target.classList.remove("is-jump-highlight"); }, 1400);
+  });
 })();
 </script>
 <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
