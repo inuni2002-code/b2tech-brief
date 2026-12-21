@@ -6534,6 +6534,20 @@ if (copyLinkBtn) {
         hitCounter("uv-" + today);
       }
     } catch (_) {}
+    /* 앱 다운로드(설치) 수 집계 — 총(install-total) & 일일(install-YYYY-MM-DD), 기기당 최초 1회 */
+    api.recordInstall = function () {
+      try {
+        var ik = "b2tech-brief-installed";
+        if (window.localStorage.getItem(ik)) return;
+        window.localStorage.setItem(ik, today);
+        hitCounter("install-total");
+        hitCounter("install-" + today);
+      } catch (_) {}
+    };
+    try {
+      var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      if (isStandalone) api.recordInstall();
+    } catch (_) {}
     /* 일일 기사별 클릭 수 — 원문 보기 링크 클릭 시 */
     document.addEventListener("click", function (e) {
       try {
@@ -6993,6 +7007,9 @@ if (copyLinkBtn) {
   window.addEventListener("appinstalled", function () {
     deferredPrompt = null;
     updateQuick();
+    if (window.__b2techBriefViews && typeof window.__b2techBriefViews.recordInstall === "function") {
+      window.__b2techBriefViews.recordInstall();
+    }
   });
 
   /* ‘설치 안내’ 버튼은 항상 목업 위저드를 연다. 바로 설치가 가능한 브라우저면 ‘지금 바로 설치하기’ 버튼을 함께 보여 준다. */
