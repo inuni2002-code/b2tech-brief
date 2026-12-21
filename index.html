@@ -3199,8 +3199,8 @@ body[data-b2tech-archive] .new-badge { display: none !important; }
           <div class="hero-date">2026.12.21 월요일</div>
         </div>
         <div id="liveViews" class="hero-views show" aria-label="총 조회수와 오늘호 조회수">
-          <span class="hero-views-line" id="viewsTotalLine"><span class="hero-views-label">총 조회수</span><b class="hero-views-num" id="viewsTotal">211</b></span>
-          <span class="hero-views-line" id="viewsTodayLine"><span class="hero-views-label" id="viewsTodayLabel">오늘호 조회수</span><b class="hero-views-num" id="viewsToday">48</b></span>
+          <span class="hero-views-line" id="viewsTotalLine"><span class="hero-views-label">총 조회수</span><b class="hero-views-num" id="viewsTotal">294</b></span>
+          <span class="hero-views-line" id="viewsTodayLine"><span class="hero-views-label" id="viewsTodayLabel">오늘호 조회수</span><b class="hero-views-num" id="viewsToday">130</b></span>
         </div>
       </div>
       <div class="hero-title-row">
@@ -6441,28 +6441,42 @@ if (copyLinkBtn) {
     function counterUrl(action, key) {
       return COUNTER_BASE + "/" + action + "/" + COUNTER_NS + "/" + encodeURIComponent(key);
     }
+    function fetchWithRetry(url, retries, onJson) {
+      if (typeof window.fetch !== "function") { if (onJson) onJson(null); return; }
+      var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 10000) : null;
+      var opts = { mode: "cors", cache: "no-store" };
+      if (ctrl) opts.signal = ctrl.signal;
+      window.fetch(url, opts)
+        .then(function (res) {
+          if (timer) clearTimeout(timer);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) { if (onJson) onJson(data || null); })
+        .catch(function () {
+          if (timer) clearTimeout(timer);
+          if (retries > 0) {
+            setTimeout(function () { fetchWithRetry(url, retries - 1, onJson); }, 1200);
+          } else if (onJson) {
+            onJson(null);
+          }
+        });
+    }
     function hitCounter(key, onResult) {
       try {
-        if (typeof window.fetch === "function") {
-          window.fetch(counterUrl("hit", key), { mode: "cors", cache: "no-store", keepalive: true })
-            .then(function (res) { return res.ok ? res.json() : null; })
-            .then(function (data) { if (onResult && data) onResult(data); })
-            .catch(function () {});
-        }
+        fetchWithRetry(counterUrl("hit", key), 2, function (data) {
+          if (onResult && data) onResult(data);
+        });
       } catch (_) {}
     }
     function getCounter(key, onResult) {
       try {
-        if (typeof window.fetch === "function") {
-          window.fetch(counterUrl("get", key), { mode: "cors", cache: "no-store" })
-            .then(function (res) { return res.ok ? res.json() : null; })
-            .then(function (data) {
-              if (!onResult) return;
-              var v = data && typeof data.value === "number" ? data.value : null;
-              onResult(v);
-            })
-            .catch(function () { if (onResult) onResult(null); });
-        }
+        fetchWithRetry(counterUrl("get", key), 2, function (data) {
+          if (!onResult) return;
+          var v = data && typeof data.value === "number" ? data.value : null;
+          onResult(v);
+        });
       } catch (_) {}
     }
     function showViews(kind, value) {
