@@ -1487,9 +1487,9 @@ a { color: inherit; text-decoration: none; }
       <p id="sf-empty" style="display:none;text-align:center;color:#64748B;font-size:13px;">검색 결과가 없습니다.</p>
     </div>
 
-    <a class="blog-cta blog-cta-bottom" href="https://blog.naver.com/b2tech1119" target="_blank" rel="noopener" aria-label="스마트송장 네이버 공식 블로그 바로가기 (새 창)">
+    <a class="blog-cta blog-cta-bottom" href="https://blog.naver.com/b2tech1119" target="_blank" rel="noopener" aria-label="스마트송장 공식 블로그 바로가기 (새 창)">
       <span class="blog-cta-ic" aria-hidden="true">N</span>
-      <span class="blog-cta-txt"><b>스마트송장 네이버 공식 블로그 바로가기 ↗</b><small>스마트송장_(주)비투텍 · 최신 도입 소식과 현장 이야기</small></span>
+      <span class="blog-cta-txt"><b>스마트송장 공식 블로그 바로가기 ↗</b><small>스마트송장_(주)비투텍 · 최신 도입 소식과 현장 이야기</small></span>
       <span class="blog-cta-arr" aria-hidden="true">바로가기</span>
     </a>
   </section>
@@ -1875,7 +1875,7 @@ a { color: inherit; text-decoration: none; }
       <div class="co-hero-media"><img src="assets/company-hero-v2.webp" alt="비투텍 첨단 IoT 스마트건설 관제 및 방재안전 사이버 비주얼"></div>
       <div class="co-hero-body">
       <span class="co-badge">ABOUT B2TECH · 주식회사 비투텍</span>
-      <h2>현장의 데이터와 생명의 안전을 연결하는 스마트 방재·물류 기업</h2>
+      <h2>현장의 데이터와 생명의 안전을 연결하는 스마트 방재·건설IoT 기업</h2>
       <p>IoT·위치기반(LBS) 건설물류 관제 「스마트송장」과 무동력 화재대피시설 「살리고」로 건설 현장과 공동주택 안전의 표준을 만듭니다.</p>
       <div class="co-facts">
         <div class="co-fact"><span>설립일</span><strong>2013. 11. 19</strong></div>
@@ -3561,6 +3561,33 @@ body { font-size: 16.5px; line-height: 1.65; }
   .tech-visual-band.tv-iot { grid-template-columns: 1fr !important; }
   .tech-visual-band.tv-iot .tv-copy { padding: 14px 18px !important; }
 }
+</style>
+
+<style id="b2tech-v10-css">
+/* ── v10 빨간펜 반영 (2026-12-22) ── */
+/* 1) 스마트송장 공식 블로그 배너: '바로가기' 줄바꿈 방지 + 카드 라인에 맞춘 폭·정렬 */
+.blog-cta.blog-cta-bottom {
+  box-sizing: border-box !important; width: 100% !important; max-width: 100% !important;
+  margin-left: 0 !important; margin-right: 0 !important; overflow: hidden;
+}
+.blog-cta.blog-cta-bottom .blog-cta-txt b { white-space: nowrap; }
+@media (max-width: 640px) {
+  .blog-cta.blog-cta-bottom .blog-cta-txt b { font-size: clamp(13px, 4vw, 17px); letter-spacing: -.035em; }
+  .blog-cta.blog-cta-bottom .blog-cta-txt small { font-size: clamp(12.5px, 3.5vw, 14px); }
+}
+
+/* 2) 도입 현장 검색 카드: 가로 스크롤바 제거 + 좌우 라인 정렬 */
+.sf-list { grid-template-columns: minmax(0, 1fr) !important; overflow-x: hidden !important; max-width: 100% !important; box-sizing: border-box !important; }
+.sf-item { min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; }
+.sf-item > * { min-width: 0; }
+.sf-name { overflow-wrap: anywhere; word-break: keep-all; }
+.sf-meta { max-width: 100%; }
+.sf-pill { max-width: 100%; }
+
+/* 3) 회사소개 히어로 제목: 좁은 화면에서 카드 밖으로 넘치지 않게 */
+#company .co-wrap, #tab-company .co-wrap,
+#company .co-hero, #tab-company .co-hero { box-sizing: border-box !important; max-width: 100% !important; }
+#company .co-hero h2, #tab-company .co-hero h2 { max-width: 100%; overflow-wrap: anywhere; }
 </style>
 
 </body>
