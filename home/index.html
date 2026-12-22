@@ -1578,7 +1578,7 @@ a { color: inherit; text-decoration: none; }
         </div>
         <div class="sh-kpi k-teal">
           <span class="sh-kpi-ic"><svg class="si" aria-hidden="true"><use href="#si-area"/></svg></span>
-          <b>약 3<small>㎡ · 약 1평</small></b>
+          <b>약 3<small>㎡ · <span style="white-space:nowrap">약 1평</span></small></b>
           <strong>바닥면적 확대</strong>
           <p>건축법 시행령 제119조 — 세대별 최대 3㎡까지 산입 제외, 발코니 면적과 별도.</p>
         </div>
@@ -3445,9 +3445,9 @@ body { font-size: 16.5px; line-height: 1.65; }
 .c-saligo .biz-metric small { font-size: clamp(12px, 1.15vw, 13.5px) !important; letter-spacing: -.02em !important; }
 @media (max-width: 640px) {
   .c-saligo .biz-metrics { gap: 7px !important; }
-  .c-saligo .biz-metric { padding: 10px 3px !important; }
-  .c-saligo .biz-metric b { font-size: 14.5px !important; }
-  .c-saligo .biz-metric small { font-size: 12px !important; }
+  .c-saligo .biz-metric { padding: 9px 2px !important; }
+  .c-saligo .biz-metric b { font-size: 13px !important; }
+  .c-saligo .biz-metric small { font-size: 11.5px !important; }
 }
 
 /* 2) 도입 현장 검색 헤더 '전체 1,161개소' 줄바꿈 교정 */
@@ -3487,6 +3487,14 @@ body { font-size: 16.5px; line-height: 1.65; }
 /* 9) 살리고 섹션 한글 단어 줄바꿈 보강 */
 #saligo, #saligo * { word-break: keep-all; overflow-wrap: break-word; }
 #saligo .saligo-visual-hero .svh-line, #saligo .saligo-lift-photo .sh-prod-tag, #saligo .sh-quick { word-break: keep-all; }
+#saligo .sh-kpi b small span { white-space: nowrap; }
+
+/* 10) 모바일에서 사다리 특징 카드 가독성 확보(한글 단어 줄바꿈 보강에 따른 세로 쪼개짐 방지) */
+@media (max-width: 680px) {
+  #saligo #sp-ladder .sh-mini4 { grid-template-columns: 1fr !important; }
+  #saligo .vg-ghead { gap: 8px !important; }
+  #saligo .vg-ghead h4 { font-size: 19px !important; letter-spacing: -.04em !important; }
+}
 </style>
 
 </body>
