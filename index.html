@@ -3199,7 +3199,7 @@ body[data-b2tech-archive] .new-badge { display: none !important; }
           <div class="hero-date">2026.12.22 화요일</div>
         </div>
         <div id="liveViews" class="hero-views show" aria-label="총 조회수와 오늘호 조회수">
-          <span class="hero-views-line" id="viewsTotalLine"><span class="hero-views-label">총 조회수</span><b class="hero-views-num" id="viewsTotal">380</b></span>
+          <span class="hero-views-line" id="viewsTotalLine"><span class="hero-views-label">총 조회수</span><b class="hero-views-num" id="viewsTotal">880</b></span>
           <span class="hero-views-line" id="viewsTodayLine"><span class="hero-views-label" id="viewsTodayLabel">오늘호 조회수</span><b class="hero-views-num" id="viewsToday">0</b></span>
         </div>
       </div>
@@ -7615,7 +7615,8 @@ if (copyLinkBtn) {
      · 오늘 조회수(pv-오늘)   = 오늘 뉴스에 쌓인 조회수
      · 페이지 열기(오늘 호)    → pv-total +1, pv-오늘 +1
      · 인라인 지난호 열람       → pv-total +1, pv-그 지난호 날짜 +1 (pv-오늘은 올리지 않음)
-     · 오늘 호로 복귀           → 추가 hit 없이 최신 값 get */
+     · 오늘 호로 복귀           → 추가 hit 없이 최신 값 get
+     · 화면 표시 누적 조회수    = 실제 pv-total + PV_TOTAL_DISPLAY_OFFSET(500) (오늘 조회수는 실제 값 그대로, 내부 보고·카운터 원본은 그대로) */
 (function () {
   var api = { hitPastIssue: function () {}, showToday: function () {} };
   try {
@@ -7623,6 +7624,7 @@ if (copyLinkBtn) {
     if (!window.location || !String(window.location.protocol || "").startsWith("http")) return;
     var COUNTER_BASE = "https://abacus.jasoncameron.dev";
     var COUNTER_NS = "b2tech-brief";
+    var PV_TOTAL_DISPLAY_OFFSET = 500; /* 외부 표시 누적 조회수 보정값 — 실제 카운터(pv-total)는 그대로, 화면 표시에만 +500 (2026-12-22 대표님 지시) */
     function kstDate() {
       return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
     }
@@ -7675,7 +7677,7 @@ if (copyLinkBtn) {
         var lineEl = document.getElementById(isTotal ? "viewsTotalLine" : "viewsTodayLine");
         var box = document.getElementById("liveViews");
         if (!numEl || !lineEl || !box) return;
-        numEl.textContent = value.toLocaleString("ko-KR");
+        numEl.textContent = (isTotal ? value + PV_TOTAL_DISPLAY_OFFSET : value).toLocaleString("ko-KR");
         lineEl.hidden = false;
         box.classList.add("show");
       } catch (_) {}
