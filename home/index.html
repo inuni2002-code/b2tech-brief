@@ -152,6 +152,15 @@ a { color: inherit; text-decoration: none; }
 .contact-card { margin-top: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
 .contact-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .c-btn { padding: 10px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 800; background: var(--ink); color: #fff; border: 0; cursor: pointer; }
+.contact-mails { flex: 1 1 100%; display: grid; gap: 10px; margin-top: 2px; padding-top: 18px; border-top: 1px dashed var(--line); }
+.c-mail { display: grid; gap: 2px; padding: 13px 16px; border-radius: 14px; background: #F8FAFC; border: 1px solid var(--line); transition: border-color .15s ease, background .15s ease; }
+.c-mail:hover, .c-mail:active { border-color: #93C5FD; background: #EFF6FF; }
+.c-mail-label { font-size: 13.5px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
+.c-mail-addr { font-size: 16px; font-weight: 800; color: var(--blue); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+@media (min-width: 640px) {
+  .c-mail { grid-template-columns: auto 1fr; align-items: center; gap: 4px 18px; }
+  .c-mail-addr { justify-self: end; }
+}
 .site-footer { margin: 28px 0 40px; text-align: center; font-size: 12.5px; color: var(--muted); }
 
 .is-app .tab-panel { display: none; padding-bottom: 84px; }
@@ -2465,6 +2474,16 @@ a { color: inherit; text-decoration: none; }
     <div class="contact-btns">
       <a class="c-btn" href="tel:02-2624-1806">📞 02-2624-1806</a>
     </div>
+    <div class="contact-mails">
+      <a class="c-mail" href="mailto:ygkang099@gmail.com">
+        <span class="c-mail-label"><span aria-hidden="true">✉️</span> 스마트송장 대표메일</span>
+        <span class="c-mail-addr">ygkang099@gmail.com</span>
+      </a>
+      <a class="c-mail" href="mailto:kudu77@naver.com">
+        <span class="c-mail-label"><span aria-hidden="true">✉️</span> 살리고 피난기구 대표메일</span>
+        <span class="c-mail-addr">kudu77@naver.com</span>
+      </a>
+    </div>
   </section>
   <footer class="site-footer">© 주식회사 비투텍 B2TECH · www.b2tech.co.kr</footer>
 
@@ -3412,6 +3431,10 @@ body { font-size: 16.5px; line-height: 1.65; }
 #contact strong { font-size: 22px !important; }
 #contact p { font-size: 16px !important; line-height: 1.55; }
 .c-btn { min-height: 52px; padding: 14px 20px !important; font-size: 16.5px !important; border-radius: 14px !important; display: inline-flex; align-items: center; justify-content: center; }
+.contact-mails { gap: 12px !important; padding-top: 20px !important; }
+.c-mail { padding: 14px 18px !important; border-radius: 16px !important; min-height: 60px; }
+.c-mail-label { font-size: 15px !important; }
+.c-mail-addr { font-size: 17.5px !important; }
 .site-footer { font-size: 14px !important; margin: 32px 0 44px !important; }
 
 /* ── 앱 하단 탭바 가독성 ── */
