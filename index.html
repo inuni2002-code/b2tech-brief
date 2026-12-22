@@ -309,9 +309,8 @@ body {
 }
 
 .hero-links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: max-content;
   gap: 8px;
   min-width: 0;
   justify-self: end;
@@ -320,15 +319,15 @@ body {
 
 .hero-link {
   position: relative;
-  align-self: flex-end;
-  width: fit-content;
+  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 5px;
   min-height: 36px;
   padding: 0 9px 0 11px;
   border-radius: 10px;
+  text-align: center;
   background: rgb(255 255 255 / .09);
   border: 1px solid rgb(255 255 255 / .18);
   -webkit-backdrop-filter: blur(8px);
@@ -364,6 +363,7 @@ body {
   appearance: none;
   -webkit-appearance: none;
   align-self: flex-end;
+  justify-self: end;
   display: inline-flex;
   align-items: center;
   gap: 4px;
