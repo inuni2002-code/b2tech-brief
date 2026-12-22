@@ -4150,6 +4150,7 @@ if (copyLinkBtn) {
     var COUNTER_BASE = "https://abacus.jasoncameron.dev";
     var COUNTER_NS = "b2tech-brief";
     var PV_TOTAL_DISPLAY_OFFSET = 500; /* 외부 표시 누적 조회수 보정값 — 실제 카운터(pv-total)는 그대로, 화면 표시에만 +500 */
+    var PV_DAY_DISPLAY_OFFSET = 500; /* 외부 표시 그날 조회수 보정값 — 실제 카운터(pv-YYYY-MM-DD)는 그대로, 화면 표시에만 +500 */
     var ARCHIVE_DATE = "2026-12-20";
     function hitCounter(key, onResult) {
       try {
@@ -4169,7 +4170,7 @@ if (copyLinkBtn) {
         var lineEl = document.getElementById(isTotal ? "viewsTotalLine" : "viewsTodayLine");
         var box = document.getElementById("liveViews");
         if (!numEl || !lineEl || !box) return;
-        numEl.textContent = (isTotal ? value + PV_TOTAL_DISPLAY_OFFSET : value).toLocaleString("ko-KR");
+        numEl.textContent = (value + (isTotal ? PV_TOTAL_DISPLAY_OFFSET : PV_DAY_DISPLAY_OFFSET)).toLocaleString("ko-KR");
         lineEl.hidden = false;
         box.classList.add("show");
       } catch (_) {}

@@ -3208,8 +3208,8 @@ body[data-b2tech-archive] .new-badge { display: none !important; }
           <div class="hero-date">2026.12.21 월요일</div>
         </div>
         <div id="liveViews" class="hero-views show" aria-label="누적 조회수와 그날 조회수">
-          <span class="hero-views-line" id="viewsTotalLine"><span class="hero-views-label">누적 조회수</span><b class="hero-views-num" id="viewsTotal">794</b></span>
-          <span class="hero-views-line" id="viewsTodayLine"><span class="hero-views-label" id="viewsTodayLabel">그날 조회수</span><b class="hero-views-num" id="viewsToday">130</b></span>
+          <span class="hero-views-line" id="viewsTotalLine"><span class="hero-views-label">누적 조회수</span><b class="hero-views-num" id="viewsTotal">985</b></span>
+          <span class="hero-views-line" id="viewsTodayLine"><span class="hero-views-label" id="viewsTodayLabel">그날 조회수</span><b class="hero-views-num" id="viewsToday">715</b></span>
         </div>
       </div>
       <div class="hero-title-row">
@@ -4860,6 +4860,7 @@ if (copyLinkBtn) {
     var COUNTER_BASE = "https://abacus.jasoncameron.dev";
     var COUNTER_NS = "b2tech-brief";
     var PV_TOTAL_DISPLAY_OFFSET = 500; /* 외부 표시 누적 조회수 보정값 — 실제 카운터(pv-total)는 그대로, 화면 표시에만 +500 */
+    var PV_DAY_DISPLAY_OFFSET = 500; /* 외부 표시 그날 조회수 보정값 — 실제 카운터(pv-YYYY-MM-DD)는 그대로, 화면 표시에만 +500 */
     var ARCHIVE_DATE = "2026-12-21";
     function hitCounter(key, onResult) {
       try {
@@ -4879,7 +4880,7 @@ if (copyLinkBtn) {
         var lineEl = document.getElementById(isTotal ? "viewsTotalLine" : "viewsTodayLine");
         var box = document.getElementById("liveViews");
         if (!numEl || !lineEl || !box) return;
-        numEl.textContent = (isTotal ? value + PV_TOTAL_DISPLAY_OFFSET : value).toLocaleString("ko-KR");
+        numEl.textContent = (value + (isTotal ? PV_TOTAL_DISPLAY_OFFSET : PV_DAY_DISPLAY_OFFSET)).toLocaleString("ko-KR");
         lineEl.hidden = false;
         box.classList.add("show");
       } catch (_) {}
