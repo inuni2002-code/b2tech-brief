@@ -2018,12 +2018,10 @@ a { color: inherit; text-decoration: none; }
         </div>
       </div>
 
-      <div class="tech-visual-band">
+      <div class="tech-visual-band tv-iot">
         <img src="assets/smart/dashboard-visual.webp" alt="IoT 실시간 통합 관제 대시보드">
         <div class="tv-copy">
           <span class="tv-tag">IoT CONTROL CENTER</span>
-          <h4>전 현장 차량 위치 · 공구별 물량 실시간 통합 관제</h4>
-          <p>권한별 현황판과 차량별 운행 이력을 24시간 실시간 관제합니다.</p>
         </div>
       </div>
 
@@ -3597,6 +3595,13 @@ body { font-size: 16.5px; line-height: 1.65; }
 #smart-invoice .step-card h4,
 #smart-invoice .smart-hero-banner h3,
 #smart-invoice .smart-hero-banner p { word-break: keep-all; }
+/* 7) v9.4 빨간펜: IoT CONTROL CENTER 카드 — 제목·본문 삭제, 사진·배지만 남기고 여백 정리 */
+.tech-visual-band.tv-iot { grid-template-columns: minmax(0, 1.5fr) minmax(0, .5fr) !important; }
+.tech-visual-band.tv-iot .tv-copy { padding: 16px 22px !important; display: flex; align-items: center; }
+@media (max-width: 820px) {
+  .tech-visual-band.tv-iot { grid-template-columns: 1fr !important; }
+  .tech-visual-band.tv-iot .tv-copy { padding: 14px 18px !important; }
+}
 </style>
 
 </body>
