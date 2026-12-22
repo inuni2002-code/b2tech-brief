@@ -311,6 +311,7 @@ body {
 .hero-links {
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
   min-width: 0;
   justify-self: end;
@@ -318,19 +319,22 @@ body {
 }
 
 .hero-link {
+  position: relative;
+  align-self: flex-end;
+  width: fit-content;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 11px 0 14px;
-  border-radius: 12px;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 9px 0 11px;
+  border-radius: 10px;
   background: rgb(255 255 255 / .09);
   border: 1px solid rgb(255 255 255 / .18);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: #FFFFFF;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -344,9 +348,15 @@ body {
 }
 
 .hero-link .glyph {
-  width: 16px;
-  height: 16px;
+  width: 13px;
+  height: 13px;
   opacity: .72;
+}
+
+.hero-link::after {
+  content: "";
+  position: absolute;
+  inset: -4px -2px;
 }
 
 .hero-guide-mini {
@@ -400,16 +410,20 @@ body {
   }
 
   .hero-link {
-    min-height: 44px;
-    padding: 0 6px 0 9px;
-    gap: 4px;
-    border-radius: 10px;
-    font-size: clamp(10px, 2.95vw, 13px);
+    min-height: 36px;
+    padding: 0 5px 0 7px;
+    gap: 3px;
+    border-radius: 9px;
+    font-size: clamp(9.5px, 2.7vw, 11.5px);
   }
 
   .hero-link .glyph {
-    width: 13px;
-    height: 13px;
+    width: 11px;
+    height: 11px;
+  }
+
+  .hero-link::after {
+    inset: -3px -1px;
   }
 }
 
