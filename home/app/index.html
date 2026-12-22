@@ -1336,7 +1336,7 @@ a { color: inherit; text-decoration: none; }
     <div>
       <span class="eyebrow">(주)비투텍 · SMART LOGISTICS &amp; LIFE SAFETY</span>
       <h1 class="hero-title">기술로 현장을 혁신하고,<br><em>안전</em>으로 내일을 지킵니다</h1>
-      <p class="hero-sub">IoT 건설물류 관제 <b>스마트송장</b>과 무동력 피난설비 <b>살리고</b>로 산업·주거 안전의 새 기준을 만듭니다.</p>
+      <p class="hero-sub">IoT 건설물류 관제 <b class="hs-smart">스마트송장</b>과 무동력 피난설비 <b class="hs-saligo">살리고</b>로 산업·주거 안전의 새 기준을 만듭니다.</p>
     </div>
     <div class="hero-img-box">
       <img src="assets/smart/hero-poster.webp" alt="비투텍 스마트송장 및 살리고 통합 3D 비주얼">
@@ -1976,7 +1976,7 @@ a { color: inherit; text-decoration: none; }
       <div>
         <span class="sec-badge">BIZ ① · SMART INVOICE</span>
         <h2 class="sec-title">스마트 차량운행관제(덤프) 시스템 — 스마트송장</h2>
-        <p class="sec-lead">종이 송장 없는 원클릭 운행으로 상차부터 반입·기성 정산까지 실시간 자동 처리합니다.</p>
+        <p class="sec-lead"><span class="lead-hl">종이 송장 없는 원클릭 운행</span>으로 상차부터 반입·기성 정산까지 <span class="lead-hl">실시간 자동 처리</span>합니다.</p>
       </div>
     </div>
 
@@ -3061,6 +3061,14 @@ body { font-size: 16.5px; line-height: 1.65; }
   margin-top: 18px !important; font-size: clamp(16px, 1.55vw, 19px) !important;
   line-height: 1.62 !important; color: #DCE7FA !important; font-weight: 500;
 }
+/* v9.2: 히어로 부제 핵심 문구 강조 (스마트송장·살리고) */
+.hero-sub .hs-smart,
+.hero-sub .hs-saligo {
+  font-weight: 900 !important; font-size: 1.08em; padding: 0 1px 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.hero-sub .hs-smart { color: #5CE1FF !important; border-bottom: 2px solid rgba(92,225,255,.65); text-shadow: 0 0 18px rgba(92,225,255,.32); }
+.hero-sub .hs-saligo { color: #FFD43B !important; border-bottom: 2px solid rgba(255,212,59,.65); text-shadow: 0 0 18px rgba(255,212,59,.28); }
 .hero-img-box { border-radius: 24px !important; box-shadow: 0 30px 54px -20px rgba(0,0,0,.55) !important; }
 .hero-img-box img { width: 100%; display: block; }
 .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
@@ -3089,6 +3097,14 @@ body { font-size: 16.5px; line-height: 1.65; }
 .sec-title { margin-top: 10px !important; font-size: clamp(27px, 3.4vw, 42px) !important; font-weight: 900 !important; letter-spacing: -.035em !important; line-height: 1.22 !important; color: #0B1324 !important; }
 .sec-lead { margin-top: 10px !important; font-size: clamp(16px, 1.5vw, 18.5px) !important; line-height: 1.6 !important; color: #334155 !important; font-weight: 500; }
 #saligo .sec-lead { display: block !important; }
+/* v9.2: 스마트송장 상단 설명 핵심 문구 강조 */
+.sec-lead .lead-hl {
+  color: #0E52B8 !important; font-weight: 900;
+  padding: 1px 2px 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(transparent 62%, rgba(20,97,210,.14) 62%);
+  border-bottom: 2px solid rgba(20,97,210,.32);
+}
 .sec-title-row { margin-top: 10px !important; }
 
 /* ── 메인 사업 카드 (스마트송장 · 살리고) ── */
