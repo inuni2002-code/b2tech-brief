@@ -167,11 +167,16 @@ body {
 .hero-cover::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 44%;
-  background: linear-gradient(to bottom, rgb(14 26 41 / 0) 0%, rgb(14 26 41 / .62) 52%, #0E1A29 100%);
+  inset: 0;
+  background:
+    linear-gradient(to bottom,
+      rgb(8 16 28 / .58) 0%,
+      rgb(8 16 28 / .22) 14%,
+      rgb(8 16 28 / 0) 30%,
+      rgb(8 16 28 / 0) 46%,
+      rgb(14 26 41 / .46) 68%,
+      rgb(14 26 41 / .88) 86%,
+      #0E1A29 100%);
   pointer-events: none;
 }
 
@@ -8560,6 +8565,115 @@ if (copyLinkBtn) {
 
   applyIssueView();
   mergeRemoteDates();
+})();
+</script>
+<script id="b2techCoverRotation">
+/* ───────────── 겨울·연말연시 표지 자동 로테이션 (한국시간 Asia/Seoul 기준) ─────────────
+   · 스페셜 4종(12-24 / 12-25 / 12-31 / 01-01)이 요일보다 우선 적용된다.
+   · 그 외 날짜는 요일별 7종(일=0, 월=1 … 토=6) 자동 적용.
+   · 미리보기 전용: 주소에 ?cover=12-25 또는 ?cover=wed 를 붙이면 해당 표지를 강제로 보여 준다(UI에는 표시하지 않음).
+   · 지난호를 보는 중에는 그 지난호 날짜의 표지를, 오늘 호에서는 한국시간 오늘 날짜의 표지를 보여 준다.
+   · 이미지는 assets/covers/ 상대 경로에서 불러오며, 실패 시 CSS의 기존 기본 표지(base64)를 그대로 유지한다. */
+(function () {
+  try {
+    var heroCover = document.querySelector(".hero-cover");
+    if (!heroCover) return;
+
+    var SPECIAL = {
+      "12-24": "special-1224.jpg",
+      "12-25": "special-1225.jpg",
+      "12-31": "special-1231.jpg",
+      "01-01": "special-0101.jpg"
+    };
+    var WEEKDAY_ALIAS = {
+      sun: 0, sunday: 0, "일": 0, "0": 0,
+      mon: 1, monday: 1, "월": 1, "1": 1,
+      tue: 2, tuesday: 2, "화": 2, "2": 2,
+      wed: 3, wednesday: 3, "수": 3, "3": 3,
+      thu: 4, thursday: 4, "목": 4, "4": 4,
+      fri: 5, friday: 5, "금": 5, "5": 5,
+      sat: 6, saturday: 6, "토": 6, "6": 6, "7": 6
+    };
+    var COVER_BASE = "assets/covers/";
+    var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+    function tokenToFile(token) {
+      var key = String(token || "").trim().toLowerCase();
+      if (!key) return null;
+      if (/^\d{4}$/.test(key)) key = key.slice(0, 2) + "-" + key.slice(2);
+      if (Object.prototype.hasOwnProperty.call(SPECIAL, key)) return SPECIAL[key];
+      if (Object.prototype.hasOwnProperty.call(WEEKDAY_ALIAS, key)) return "weekday-" + WEEKDAY_ALIAS[key] + ".jpg";
+      return null;
+    }
+    function kstTodayInfo() {
+      var d = new Date(Date.now() + KST_OFFSET_MS);
+      return {
+        md: pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate()),
+        dow: d.getUTCDay()
+      };
+    }
+    function heroDateInfo() {
+      var el = document.querySelector(".hero-date");
+      var m = /(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})/.exec(el ? el.textContent : "");
+      if (!m) return null;
+      var y = Number(m[1]), mo = Number(m[2]), da = Number(m[3]);
+      return {
+        md: pad2(mo) + "-" + pad2(da),
+        dow: new Date(Date.UTC(y, mo - 1, da)).getUTCDay()
+      };
+    }
+    function fileForInfo(info) {
+      if (!info) return null;
+      if (Object.prototype.hasOwnProperty.call(SPECIAL, info.md)) return SPECIAL[info.md];
+      return "weekday-" + info.dow + ".jpg";
+    }
+    function previewFile() {
+      try {
+        if (!window.URLSearchParams) return null;
+        var q = new URLSearchParams(window.location.search).get("cover");
+        return q ? tokenToFile(q) : null;
+      } catch (_) { return null; }
+    }
+
+    var preview = previewFile();
+    var loaded = {};
+    var applied = "";
+
+    function applyCover(file) {
+      if (!file || applied === file) return;
+      applied = file;
+      heroCover.setAttribute("data-cover", file);
+      var url = COVER_BASE + file;
+      var setBg = function () {
+        heroCover.style.backgroundImage = 'url("' + url + '")';
+        heroCover.classList.add("has-cover");
+      };
+      if (loaded[url] === true) { setBg(); return; }
+      var img = new Image();
+      img.onload = function () { loaded[url] = true; setBg(); };
+      img.onerror = function () { loaded[url] = false; applied = ""; /* 로드 실패 시 CSS 기본 표지 유지 */ };
+      img.src = url;
+    }
+
+    function pick() {
+      if (preview) { applyCover(preview); return; }
+      var back = document.getElementById("archiveBackBtn");
+      var inPast = !!(back && !back.hidden);
+      applyCover(fileForInfo(inPast ? heroDateInfo() : kstTodayInfo()));
+    }
+
+    pick();
+
+    var dateEl = document.querySelector(".hero-date");
+    if (dateEl && window.MutationObserver) {
+      new MutationObserver(function () { pick(); }).observe(dateEl, { childList: true, characterData: true, subtree: true });
+    }
+    var backBtn = document.getElementById("archiveBackBtn");
+    if (backBtn && window.MutationObserver) {
+      new MutationObserver(function () { pick(); }).observe(backBtn, { attributes: true, attributeFilter: ["hidden"] });
+    }
+  } catch (_) {}
 })();
 </script>
 <script id="b2techNewBadges">
