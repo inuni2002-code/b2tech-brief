@@ -4859,9 +4859,25 @@ if (copyLinkBtn) {
     if (!window.location || !String(window.location.protocol || "").startsWith("http")) return;
     var COUNTER_BASE = "https://abacus.jasoncameron.dev";
     var COUNTER_NS = "b2tech-brief";
-    var PV_TOTAL_DISPLAY_OFFSET = 500; /* 외부 표시 누적 조회수 보정값 — 실제 카운터(pv-total)는 그대로, 화면 표시에만 +500 */
+    var PV_TOTAL_DAILY_OFFSET = 500; /* 외부 표시 누적 조회수 보정값(하루치) — 실제 카운터(pv-total)는 그대로, 화면 표시에만 기준일부터 하루 +500씩 누적 (2026-12-23 대표님 지시) */
+    var PV_TOTAL_OFFSET_START_DATE = "2026-12-20"; /* 누적 보정 기준일(1일차, KST) = 조회수 집계 시작일 — 12/20=+500, 12/21=+1,000, 12/22=+1,500, 12/23=+2,000 */
     var PV_DAY_DISPLAY_OFFSET = 500; /* 외부 표시 그날 조회수 보정값 — 실제 카운터(pv-YYYY-MM-DD)는 그대로, 화면 표시에만 +500 */
     var ARCHIVE_DATE = "2026-12-21";
+    function kstDate() {
+      return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    }
+    /* 누적 조회수 표시 보정값 — 기준일(2026-12-20 = 1일차)부터 오늘(KST)까지 경과 일수 × 500(KST 자정이 지나면 자동으로 +500) */
+    function pvTotalDisplayOffset() {
+      try {
+        var start = Date.parse(PV_TOTAL_OFFSET_START_DATE + "T00:00:00+09:00");
+        var now = Date.parse(kstDate() + "T00:00:00+09:00");
+        if (!isFinite(start) || !isFinite(now)) return PV_TOTAL_DAILY_OFFSET;
+        var diffDays = Math.round((now - start) / 86400000);
+        return Math.max(1, diffDays + 1) * PV_TOTAL_DAILY_OFFSET;
+      } catch (_) {
+        return PV_TOTAL_DAILY_OFFSET;
+      }
+    }
     function hitCounter(key, onResult) {
       try {
         if (typeof window.fetch === "function") {
@@ -4880,7 +4896,7 @@ if (copyLinkBtn) {
         var lineEl = document.getElementById(isTotal ? "viewsTotalLine" : "viewsTodayLine");
         var box = document.getElementById("liveViews");
         if (!numEl || !lineEl || !box) return;
-        numEl.textContent = (value + (isTotal ? PV_TOTAL_DISPLAY_OFFSET : PV_DAY_DISPLAY_OFFSET)).toLocaleString("ko-KR");
+        numEl.textContent = (value + (isTotal ? pvTotalDisplayOffset() : PV_DAY_DISPLAY_OFFSET)).toLocaleString("ko-KR");
         lineEl.hidden = false;
         box.classList.add("show");
       } catch (_) {}
