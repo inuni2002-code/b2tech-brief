@@ -17,6 +17,10 @@
   - `stock-radar/index.html` — 2호 보강판 · ETF 5종목 통합 7탭(매수 관찰 12 · ETF 5 · 매도·주의 점검 15 · 리포트 · 4자 회의 · 기준 · 사후관리), `📲 홈 화면 설치` 버튼과 안내 모달(안드로이드/아이폰/카카오톡)
   - PWA: `stock-radar/manifest.webmanifest`, `stock-radar/sw.js`(캐시 `b2tech-stock-v1`, 네트워크 우선), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`
   - 검색 차단: `<meta name="robots" content="noindex, nofollow, noarchive">` + `robots.txt` `Disallow: /stock-radar/`. 외부 공유 금지(참고용 관찰·점검 리스트, 투자 권유 아님)
+- 비투텍 토취원·사토 레이더 v1.5 (비공개 PWA): https://inuni2002-code.github.io/b2tech-brief/soil-radar/
+  - `soil-radar/index.html` — 공개 129건(기본 49건) 내부 상황판 · 거리 매칭 · 실거래 이력 2,265행 · Track B 등록 · 수익화·수집 · 영업 가이드 6탭, `📲 홈 화면 설치` 버튼과 안내 모달(안드로이드/아이폰/카카오톡)
+  - PWA: `soil-radar/manifest.webmanifest`, `soil-radar/sw.js`(캐시 `b2tech-soil-v1`, 네트워크 우선), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`
+  - 검색 차단: `<meta name="robots" content="noindex, nofollow, noarchive">` + `robots.txt` `Disallow: /soil-radar/`. 내부 전용 · 외부 공유 금지(실거래 상·하차지 이력 포함). 정적 배포본에서는 미니앱 `/api/` 호출을 hostname 체크로 차단
 - LeeArt company 홈페이지: https://inuni2002-code.github.io/b2tech-brief/riart/
   - 웹 전용: `riart/index.html`, `riart/assets/` (AI 생성 에디토리얼 비주얼 7종 WebP: hero, hero-m, office, eap, teambuilding, event, still-life + 공식 로고 자산: leart-logo-cream/rose/wine, leart-lockup-cream, leart-short-cream/rose, leart-mark-cream/rose/wine, leart-icon-192)
   - 앱 전용(PWA): `riart/app/index.html` — 모바일 하단 4탭(홈·프로그램·강사진/대표·문의), 인터랙티브 설치 안내 위저드(안드로이드/아이폰/카카오톡), `웹 버전 보기` 버튼, `manifest.webmanifest`, `sw.js`, 아이콘 3종

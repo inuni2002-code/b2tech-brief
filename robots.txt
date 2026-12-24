@@ -9,3 +9,7 @@ Disallow: /friday-cinema/
 # 데일리 주식 레이더 (비공개 PWA) — 검색엔진 수집 차단
 User-agent: *
 Disallow: /stock-radar/
+
+# 비투텍 토취원·사토 레이더 (비공개 PWA) — 검색엔진 수집 차단
+User-agent: *
+Disallow: /soil-radar/
