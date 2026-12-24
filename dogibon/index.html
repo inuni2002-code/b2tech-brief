@@ -8981,9 +8981,9 @@ window.__STATIC_CSV_SH__="﻿연번,분야,자치구,공정단계,원문 추진�
   function updateHeaderKpi(cntSh){
     try {
       if (state.org === "sh") {
-        setText("kTotal", SH_TOTAL); setText("kTotalLbl", "SH 운반현장");
+        setText("kTotal", SH_TOTAL); setText("kTotalLbl", "SH 설계·입찰 전");
         setText("kUnclaimed", (SH_KPI && SH_KPI.stage_pre) || 0); setText("kUnclaimedLbl", "설계·발주전");
-        setText("kDesign", (SH_KPI && SH_KPI.stage_work) || 0); setText("kDesignLbl", "철거·토공 진행중");
+        setText("kDesign", (SH_KPI && SH_KPI.stage_bid) || 0); setText("kDesignLbl", "입찰·선정 전");
         setText("kUnpaid", (cntSh && cntSh["미지급 관리"]) || 0); setText("kUnpaidLbl", "미지급");
       } else {
         setText("kTotal", TOTAL); setText("kTotalLbl", "전체 현장");
