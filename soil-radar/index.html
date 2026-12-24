@@ -729,7 +729,7 @@ body.modal-open{overflow:hidden}
       <div class="result-line"><span id="pairCount"></span></div>
       <div class="pair-list" id="pairList"></div>
       <button class="pair-more hidden" id="pairMore" type="button">더 보기</button>
-      <p class="ref-note">※ 덤프 회분은 <b>25.5톤급 덤프 1대 약 15㎥ 가정 참고치</b>입니다(차종·토질에 따라 변동, 정산·계약용 아님).</p>
+      <p class="ref-note">※ 덤프 회분은 <b>25.5톤급 덤프 1대 약 14㎥ 가정 참고치</b>입니다(차종·토질에 따라 변동, 정산·계약용 아님).</p>
     </div>
 
     <!-- ②③ 줄 곳 / 받을 곳 리스트 : 900px+ 좌우 2단 비교 -->
@@ -975,7 +975,7 @@ body.modal-open{overflow:hidden}
       <div class="guide-steps" id="guideSteps">
         <div class="guide-step"><span class="guide-no">1</span><div class="guide-body">
           <div class="guide-t">물량 큰 현장부터</div>
-          <div class="guide-d">카드의 <b>토석량(㎥)</b>과 <b>참고회분 약 N회분(15㎥/대 가정)</b>이 곧 운반·스마트송장 수요입니다. 우선순위 점수의 물량 점수(0~60)는 1,000㎥=0점 → 10,000㎥=20점 → 100,000㎥=40점 → 1,000,000㎥ 이상=60점(로그 스케일)입니다. 물량(㎥)이 확인되지 않은 현장은 0점 처리로 묻히지 않도록 <b>판정보류</b>로 따로 표시합니다.</div>
+          <div class="guide-d">카드의 <b>토석량(㎥)</b>과 <b>참고회분 약 N회분(14㎥/대 가정)</b>이 곧 운반·스마트송장 수요입니다. 우선순위 점수의 물량 점수(0~60)는 1,000㎥=0점 → 10,000㎥=20점 → 100,000㎥=40점 → 1,000,000㎥ 이상=60점(로그 스케일)입니다. 물량(㎥)이 확인되지 않은 현장은 0점 처리로 묻히지 않도록 <b>판정보류</b>로 따로 표시합니다.</div>
           <div class="guide-tip">확인 방법: 상단 <b>우선 공략 TOP 5</b> → 점수 높은 현장부터 상세 열기</div>
         </div></div>
         <div class="guide-step"><span class="guide-no">2</span><div class="guide-body">
@@ -1009,7 +1009,7 @@ body.modal-open{overflow:hidden}
         <div class="gst-row"><span class="gst-k">임박도 — 진행 중</span><span class="gst-v">착공 경과 30일 이내 <b>40</b> · 31~90일 34 · 91~180일 28 · 181~365일 22 · 1년 초과 16</span></div>
         <div class="gst-row"><span class="gst-k">임박도 — 그 외</span><span class="gst-v">시기 미입력 10 · 종료 0</span></div>
         <div class="gst-row"><span class="gst-k">등급</span><span class="gst-v"><b>85점 이상 S</b> · <b>70점 이상 A</b> · <b>55점 이상 B</b> · 미만 C · <b>㎥ 미확인은 판정보류(등급 미부여)</b></span></div>
-        <div class="gst-row"><span class="gst-k">덤프 참고회분</span><span class="gst-v">㎥ ÷ 15 (15㎥/대 가정, 반올림) → <b>참고회분 약 N회분</b>. ※ 15㎥/대는 <b>25.5톤급 덤프 1대 약 15㎥ 가정 참고치</b>로 차종·토질에 따라 변동하며 정산·계약용이 아닙니다. 톤만 확인된 현장은 톤으로 표시하고 ㎥ 미확인으로 회분을 산정하지 않습니다.</span></div>
+        <div class="gst-row"><span class="gst-k">덤프 참고회분</span><span class="gst-v">㎥ ÷ 14 (14㎥/대 가정, 반올림) → <b>참고회분 약 N회분</b>. ※ 14㎥/대는 <b>25.5톤급 덤프 1대 약 14㎥ 가정 참고치</b>로 차종·토질에 따라 변동하며 정산·계약용이 아닙니다. 톤만 확인된 현장은 톤으로 표시하고 ㎥ 미확인으로 회분을 산정하지 않습니다.</span></div>
         <div class="gst-row"><span class="gst-k">공사단계</span><span class="gst-v">TOCYCLE <b>단계</b> 값(시공·실시설계) 우선, 그 외에는 일정 문구에 착공 사실이 명시된 경우만 시공으로 분류, 나머지는 <b>기타·확인 필요</b></span></div>
       </div>
     </div>
@@ -1308,7 +1308,7 @@ window.__INTERNAL_HAUL__={"meta":{"title":"비투텍 실거래 상·하차지 �
     if (!sc.known) return '<span class="need">물량 확인 필요 · 판정보류</span> · 임박도 ' + sc.urg + '점' + (sc.tonOnly ? " (톤만 확인)" : "");
     return "물량 " + sc.vol + "점 + 임박도 " + sc.urg + "점";
   }
-  function dumpTripsOf(m3){ return (m3 !== null && m3 !== undefined && Number(m3) > 0) ? Math.round(Number(m3) / 15) : null; }
+  function dumpTripsOf(m3){ return (m3 !== null && m3 !== undefined && Number(m3) > 0) ? Math.round(Number(m3) / 14) : null; }
   function volDumpHtml(v){
     if (v.m3 !== null && v.m3 !== undefined && v.m3 !== ""){
       var d = dumpTripsOf(v.m3);
@@ -1469,7 +1469,7 @@ window.__INTERNAL_HAUL__={"meta":{"title":"비투텍 실거래 상·하차지 �
     return c;
   }
 
-  // v1.6: 기본 노출(운반 개시 전 = 설계~입찰 전) 중 종료 제외 — ㎥ 확인분 합계 + 덤프 환산 총 회분(15㎥/대)
+  // v1.6: 기본 노출(운반 개시 전 = 설계~입찰 전) 중 종료 제외 — ㎥ 확인분 합계 + 덤프 환산 총 회분(14㎥/대)
   function defaultVolSummary(){
     var dflt = ((D && D.sites) || []).filter(function(s){ return haulGroup(s) === "pre"; });
     var sum = 0, cnt = 0, tonOnly = 0, ended = 0;
@@ -1479,7 +1479,7 @@ window.__INTERNAL_HAUL__={"meta":{"title":"비투텍 실거래 상·하차지 �
       if (v.m3 !== null && v.m3 !== "" && Number(v.m3) > 0){ sum += Number(v.m3); cnt++; }
       else if (v.ton !== null && v.ton !== ""){ tonOnly++; }
     });
-    return {sum: sum, cnt: cnt, tonOnly: tonOnly, base: dflt.length - ended, trips: Math.round(sum / 15)};
+    return {sum: sum, cnt: cnt, tonOnly: tonOnly, base: dflt.length - ended, trips: Math.round(sum / 14)};
   }
 
   /* ─────────── TAB 1 : 내부 상황판 ─────────── */
@@ -1513,7 +1513,7 @@ window.__INTERNAL_HAUL__={"meta":{"title":"비투텍 실거래 상·하차지 �
             '<div class="k-sub">계획 수립 ' + won(hc.plan) + ' · 설계 반영 ' + won(hc.design) + ' · 입찰 공고 전 ' + won(hc.pre_bid) + ' · 입찰 중·선정 전 ' + won(hc.bidding) + ' · 선정 완료·착공 전 ' + won(hc.awarded) + ' · 착공 전·운반 미개시 ' + won(hc.pre_transport) + ' &nbsp;|&nbsp; <b>단계 확인 필요 ' + won(hc.check) + '(토글)</b> · <b>제외(운반중·경과) ' + won(hc.excluded) + '(기본 숨김)</b></div></div>';
     var dv = defaultVolSummary();
     html += '<div class="kpi span2" id="volSumKpi"><div class="k-label">기본 노출 확인 토석량 합계 (운반 개시 전)</div><div class="k-val">' + won(dv.sum) + '<small>㎥</small></div>' +
-            '<div class="k-sub">덤프트럭 약 ' + won(dv.trips) + '회분 (15㎥/대 가정 참고치 · 25.5톤급 덤프 1대 약 15㎥ · 차종·토질 변동 · 정산·계약용 아님) · ㎥ 확인 ' + won(dv.cnt) + '건 / 운반 개시 전 ' + won(dv.base) + '건' + (dv.tonOnly ? ' · 톤만 확인 ' + won(dv.tonOnly) + '건' : '') + ' · 종료 제외</div></div>';
+            '<div class="k-sub">덤프트럭 약 ' + won(dv.trips) + '회분 (14㎥/대 가정 참고치 · 25.5톤급 덤프 1대 약 14㎥ · 차종·토질 변동 · 정산·계약용 아님) · ㎥ 확인 ' + won(dv.cnt) + '건 / 운반 개시 전 ' + won(dv.base) + '건' + (dv.tonOnly ? ' · 톤만 확인 ' + won(dv.tonOnly) + '건' : '') + ' · 종료 제외</div></div>';
     html += '<div class="kpi"><div class="k-label">전국 누적 확보</div><div class="k-val">' + won(k.total) + '<small>건</small></div><div class="k-sub">공급(줄 곳) ' + won(k.supply) + ' · 수요(받을 곳) ' + won(k.demand) + ' · Track A ' + won(k.track_a) + '</div></div>';
     html += '<div class="kpi"><div class="k-label">오늘 신규 확보</div><div class="k-val">' + won(k.today_new) + '<small>건</small></div><div class="k-sub">최초 수집일 ' + esc(k.latest_date || D.today) + ' 기준 · 12-24 신규 후보 11건 반영</div></div>';
     html += '<div class="kpi"><div class="k-label">전체 운반 물량 확인</div><div class="k-val">' + won(vs.ok + vs.manual) + '<small>/ ' + won(k.total) + '</small></div><div class="k-sub">공개 확인 ' + won(vs.ok) + ' · 수기 입력 ' + won(vs.manual) + ' · 확인 필요 ' + won(vs.need) + '</div></div>';
@@ -1829,7 +1829,7 @@ window.__INTERNAL_HAUL__={"meta":{"title":"비투텍 실거래 상·하차지 �
       "전체 운반 물량(㎥)", "전체 운반 물량(톤)", "물량 상태", "수기 메모", "물량 상세", "시기", "허가·상태",
       "기관·업체", "공개 업무번호", "출처", "출처 문서", "출처 URL", "확인일", "최초 수집일", "위도", "경도", "좌표 구분", "비고",
       "신선도", "신선도 코드", "개설/착공~종료", "개설/착공 시작", "종료(예정)", "장기 진행", "신선도 판정 근거",
-      "점수", "등급", "참고회분_15㎥가정", "공사단계", "참고회분_기준", "운반 단계", "운반 단계 코드", "운반 판정 근거", "제외 사유"];
+      "점수", "등급", "참고회분_14㎥가정", "공사단계", "참고회분_기준", "운반 단계", "운반 단계 코드", "운반 판정 근거", "제외 사유"];
     extra = extra || {};
     if (extra.distanceMap) head = ["기준현장ID", "직선거리(km)"].concat(head);
     var lines = [head.map(csvCell).join(",")];
@@ -1842,7 +1842,7 @@ window.__INTERNAL_HAUL__={"meta":{"title":"비투텍 실거래 상·하차지 �
         s.source_url, s.verified_date, s.first_seen_date, s.lat, s.lng, s.coord_flag, s.notes,
         freshLabel(s), tierOf(s), freshPeriod(s), s.freshness_start || "", s.freshness_end || "", isLongRun(s) ? "Y" : "", s.freshness_basis || "",
         sc.total, sc.grade === "H" ? "판정보류" : sc.grade, dt === null ? "" : dt, stageLabel(stageOf(s)),
-        "25.5톤급 덤프 1대 약 15㎥ 가정 참고치 · 차종·토질 변동 · 정산·계약용 아님",
+        "25.5톤급 덤프 1대 약 14㎥ 가정 참고치 · 차종·토질 변동 · 정산·계약용 아님",
         haulLabel(s), haulOf(s), haulBasis(s), s.exclude_reason || ""];
       if (extra.distanceMap) row = [extra.baseId || "", (extra.distanceMap[s.id] !== undefined ? Number(extra.distanceMap[s.id]).toFixed(1) : "")].concat(row);
       lines.push(row.map(csvCell).join(","));
@@ -1887,8 +1887,8 @@ window.__INTERNAL_HAUL__={"meta":{"title":"비투텍 실거래 상·하차지 �
       '<span>물량 점수(0~60) + 임박도 점수(0~40) · 등급 85+ S / 70+ A / 55+ B</span></div></div>';
     html += '<div class="detail-kv" style="margin-top:8px">';
     html += detailRow("상태", esc(siteStatus(s).label) + (siteStatus(s).code === "planned" && hasDayPrecision(s) ? ' <span class="tag st st-planned">D-' + ddayExact(s) + '</span>' : ''));
-    html += detailRow("덤프 환산", v.m3 !== null ? ('약 ' + won(dumpTripsOf(v.m3)) + '회분 (15㎥/대 기준)') : (v.ton !== null ? '㎥ 미확인으로 회분 미산정 (톤 기준)' : '물량 확인 필요'));
-    html += detailRow("환산 기준", '25.5톤급 덤프 1대 약 15㎥ 가정 참고치 · 차종·토질 변동 · 정산·계약용 아님');
+    html += detailRow("덤프 환산", v.m3 !== null ? ('약 ' + won(dumpTripsOf(v.m3)) + '회분 (14㎥/대 기준)') : (v.ton !== null ? '㎥ 미확인으로 회분 미산정 (톤 기준)' : '물량 확인 필요'));
+    html += detailRow("환산 기준", '25.5톤급 덤프 1대 약 14㎥ 가정 참고치 · 차종·토질 변동 · 정산·계약용 아님');
     html += '</div></div>';
 
     html += '<div class="detail-sec"><h3>전체 운반 물량 (㎥ · 톤)</h3>';
@@ -2092,7 +2092,7 @@ window.__INTERNAL_HAUL__={"meta":{"title":"비투텍 실거래 상·하차지 �
       '<div class="sum-box dem"><div class="sb-l">받을 곳(수요)</div><div class="sb-v">' + won(dem.length) + '<small>건</small></div><div class="sb-s">물량 확인 ' + won(volDem) + '건</div></div>' +
       '<div class="sum-box pair"><div class="sb-l">' + (state.radius === "all" ? "전체" : "반경 " + esc(rl)) + ' 매칭 쌍</div><div class="sb-v">' + won(pairs.length) + '<small>쌍</small></div><div class="sb-s">물량 매칭률 산출 ' + won(fitKnown) + '쌍</div></div>';
     $("matchSummaryMeta").textContent = (state.radius === "all" ? "전체 반경" : "반경 " + rl) + " · 매칭 쌍 " + pairs.length + "쌍";
-    $("matchSummaryNote").textContent = "운반 단계: " + haulSelText() + " · 직선거리 반경 " + rl + " · 매칭 쌍 " + pairs.length + "쌍(물량 매칭률 산출 " + fitKnown + "쌍) · 참고회분은 25.5톤급 덤프 1대 약 15㎥ 가정 참고치(차종·토질 변동 · 정산·계약용 아님)";
+    $("matchSummaryNote").textContent = "운반 단계: " + haulSelText() + " · 직선거리 반경 " + rl + " · 매칭 쌍 " + pairs.length + "쌍(물량 매칭률 산출 " + fitKnown + "쌍) · 참고회분은 25.5톤급 덤프 1대 약 14㎥ 가정 참고치(차종·토질 변동 · 정산·계약용 아님)";
     $("segCntPairs").textContent = won(pairs.length);
     $("segCntSupply").textContent = won(sup.length);
     $("segCntDemand").textContent = won(dem.length);
@@ -2219,10 +2219,10 @@ window.__INTERNAL_HAUL__={"meta":{"title":"비투텍 실거래 상·하차지 �
   function exportPairsCSV(){
     var list = sortPairs(computePairs());
     if (!list.length){ toast("내보낼 매칭 쌍이 없습니다"); return; }
-    var head = ["순위", "직선거리(km)", "줄곳ID", "줄곳명", "줄곳물량(㎥)", "줄곳물량(톤)", "줄곳물량상태", "줄곳참고회분_15㎥가정", "줄곳상태", "줄곳점수", "줄곳등급",
-      "받을곳ID", "받을곳명", "받을곳물량(㎥)", "받을곳물량(톤)", "받을곳물량상태", "받을곳참고회분_15㎥가정", "받을곳상태", "받을곳점수", "받을곳등급", "물량매칭률(%)", "합산점수",
+    var head = ["순위", "직선거리(km)", "줄곳ID", "줄곳명", "줄곳물량(㎥)", "줄곳물량(톤)", "줄곳물량상태", "줄곳참고회분_14㎥가정", "줄곳상태", "줄곳점수", "줄곳등급",
+      "받을곳ID", "받을곳명", "받을곳물량(㎥)", "받을곳물량(톤)", "받을곳물량상태", "받을곳참고회분_14㎥가정", "받을곳상태", "받을곳점수", "받을곳등급", "물량매칭률(%)", "합산점수",
       "줄곳권역", "줄곳시군구", "줄곳채널", "줄곳신선도", "받을곳권역", "받을곳시군구", "받을곳채널", "받을곳신선도", "참고회분_기준"];
-    var basis = "25.5톤급 덤프 1대 약 15㎥ 가정 참고치 · 차종·토질 변동 · 정산·계약용 아님";
+    var basis = "25.5톤급 덤프 1대 약 14㎥ 가정 참고치 · 차종·토질 변동 · 정산·계약용 아님";
     var lines = [head.map(csvCell).join(",")];
     list.forEach(function(p, i){
       var a = p.a, b = p.b, va = volInfo(a), vb = volInfo(b);
