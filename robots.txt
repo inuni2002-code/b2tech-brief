@@ -17,3 +17,7 @@ Disallow: /soil-radar/
 # 비투텍 도기본·SH공사 영업 현황판 (비공개 PWA) — 검색엔진 수집 차단
 User-agent: *
 Disallow: /dogibon/
+
+# 2027 치앙마이 골프 여행 (비공개 PWA) — 검색엔진 수집 차단
+User-agent: *
+Disallow: /chiangmai-golf/

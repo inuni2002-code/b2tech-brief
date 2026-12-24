@@ -25,6 +25,10 @@
   - `dogibon/index.html` — 도기본 39건 + SH공사 60건(준공·마감 15건 제외) · 기관 전환 · 공정단계·운반유형·물량·카테고리 필터 · 검색 · 2depth 상세 · CSV 다운로드, `📲 홈 화면 설치` 버튼과 안내 모달(안드로이드/아이폰/카카오톡)
   - PWA: `dogibon/manifest.webmanifest`, `dogibon/sw.js`(캐시 `b2tech-dogibon-v1`, 네트워크 우선), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `dogibon/assets/b2tech-logo.png`
   - 검색 차단: `<meta name="robots" content="noindex, nofollow, noarchive">` + `robots.txt` `Disallow: /dogibon/`. 내부 전용 · 외부 공유 금지(원본 그대로, 링크 아는 사람만 열람). 정적 배포본에서는 미니앱 `/api/` 호출을 hostname 체크로 차단하고, CSV 2종은 빌드 시점 응답을 인라인해 동일 동작. 상태·메모·담당자·물량 수정은 정적 배포본에서 화면에만 반영(저장은 피클 미니앱에서)
+- 2027 치앙마이 골프 여행 (비공개 PWA): https://inuni2002-code.github.io/b2tech-brief/chiangmai-golf/
+  - `chiangmai-golf/index.html` — 2027.01.20–01.25 · 4박 6일 · 4인 · 5개 구장, 하단 3탭(일정 DAY 1~6 · 구장·숙소 7곳 · 안내·체크), 밝은 골프 리조트 톤(크림 `#FAF8F2`·포레스트 그린 `#1E4D3B`·샴페인 골드 `#C29B48`), `↓ 홈 화면에 설치` 글래스 필 버튼과 3탭 설치 안내 모달(안드로이드/아이폰/카카오톡), 출국 체크리스트 localStorage 저장, 공식 홈페이지·Google Maps 링크 16개
+  - PWA: `chiangmai-golf/manifest.webmanifest`, `chiangmai-golf/sw.js`(캐시 `chiangmai-golf-v1`, 페이지 네트워크 우선 + 사진·폰트 설치 캐시), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `img/*.webp`(21장), `fonts/serif-600·700.woff2`(Noto Serif KR 서브셋)
+  - 검색 차단: `<meta name="robots" content="noindex, nofollow, noarchive">` + `robots.txt` `Disallow: /chiangmai-golf/`. 예약 확정번호·항공 예약번호·여권번호·개인 연락처 등 민감정보 0건(공식 대표번호와 몽키트래블 대표번호 `02-720-2633`·`kr@monkeytravel.com`만 수록)
 - LeeArt company 홈페이지: https://inuni2002-code.github.io/b2tech-brief/riart/
   - 웹 전용: `riart/index.html`, `riart/assets/` (AI 생성 에디토리얼 비주얼 7종 WebP: hero, hero-m, office, eap, teambuilding, event, still-life + 공식 로고 자산: leart-logo-cream/rose/wine, leart-lockup-cream, leart-short-cream/rose, leart-mark-cream/rose/wine, leart-icon-192)
   - 앱 전용(PWA): `riart/app/index.html` — 모바일 하단 4탭(홈·프로그램·강사진/대표·문의), 인터랙티브 설치 안내 위저드(안드로이드/아이폰/카카오톡), `웹 버전 보기` 버튼, `manifest.webmanifest`, `sw.js`, 아이콘 3종
