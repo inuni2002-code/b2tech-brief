@@ -1,3 +1,7 @@
 # 비투텍 재개발·재건축 영업 상황판 (내부 전용) — 검색엔진 수집 차단
 User-agent: *
 Disallow: /redev/
+
+# 불금영화 (비공개 PWA) — 검색엔진 수집 차단
+User-agent: *
+Disallow: /friday-cinema/
