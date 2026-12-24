@@ -113,23 +113,25 @@ button{cursor:pointer; touch-action:manipulation}
 
 /* 1depth compact cards */
 #cardList{display:flex;flex-direction:column;gap:7px;min-width:0}
-.card{background:var(--card);border-radius:15px;padding:9px 12px 8px;display:flex;flex-direction:column;gap:4px;min-width:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(224,190,115,.12);transition:background .12s ease, transform .08s ease}
+.card{background:var(--card);border-radius:15px;padding:9px 12px 8px;display:flex;flex-direction:column;gap:4px;min-width:0;max-width:100%;overflow-wrap:anywhere;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(224,190,115,.12);transition:background .12s ease, transform .08s ease}
 .card:active{background:var(--card2);transform:scale(.992)}
 .card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .card.hidden{display:none}
-.c-top{display:flex;align-items:flex-start;gap:6px;min-width:0}
-.c-top h3{flex:1 1 auto;min-width:0;margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:#fff}
+.c-top{display:flex;align-items:flex-start;gap:4px 6px;min-width:0;flex-wrap:wrap}
+.c-top .b{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.c-top h3{flex:1 1 0;min-width:0;margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:#fff;overflow-wrap:anywhere}
 .c-top .b{flex:0 0 auto}
-.c-row2{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.c-row2{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;max-width:100%}
+.c-row2 .b{white-space:normal;overflow-wrap:anywhere;max-width:100%}
 .c-meta{display:flex;align-items:center;gap:4px;margin:0;font-size:12px;color:var(--muted);line-height:1.4;min-width:0;flex-wrap:wrap}
 .c-meta .ctor{font-weight:700;color:var(--text)}
 .c-meta .sep{color:var(--faint)}
-.c-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin-top:1px}
+.c-foot{display:flex;align-items:center;justify-content:space-between;gap:2px 8px;min-width:0;margin-top:1px;flex-wrap:wrap}
 .c-contact{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;margin:0;font-size:11.5px;color:var(--muted);line-height:1.45;min-width:0;overflow-wrap:anywhere}
 .c-contact .cck{flex:0 0 auto;font-weight:800;font-size:10px;letter-spacing:.02em;color:var(--gold-strong);background:var(--gold-dim);border-radius:5px;padding:0 4px;line-height:1.6}
 .c-contact .ccv{min-width:0;overflow-wrap:anywhere}
-.c-stat{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;color:var(--gold-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
-.c-more{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--gold);letter-spacing:.01em;line-height:1.3}
+.c-stat{flex:1 1 140px;min-width:0;font-size:11.5px;font-weight:700;color:var(--gold-strong);white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.c-more{flex:0 0 auto;margin-left:auto;font-size:11.5px;font-weight:700;color:var(--gold);letter-spacing:.01em;line-height:1.3;white-space:nowrap}
 
 /* badges */
 .d-badges,.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -317,6 +319,15 @@ section.tabsec.active{display:flex}
 .b-vol.unknown{background:rgba(255,255,255,.03);color:var(--faint);border-color:rgba(255,255,255,.1)}
 .detail-panel .b-haultype{font-size:11.5px;padding:3px 9px}
 .detail-panel .b-vol{font-size:11.5px;padding:3px 9px}
+/* 예상 운반물량 전용 줄 (1depth 카드) — 실측/공고 물량은 초록 강조, 미확인은 정직 표기 */
+.c-vol{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 6px;min-width:0;max-width:100%;margin-top:1px;padding:5px 8px;border-radius:10px;border:1px solid rgba(244,201,93,.28);background:rgba(244,201,93,.07);line-height:1.35}
+.c-vol-lab{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:-.01em;color:var(--gold-strong);white-space:nowrap}
+.c-vol-val{min-width:0;font-size:12px;font-weight:800;color:#FFE3A0;overflow-wrap:anywhere}
+.c-vol-ref{min-width:0;font-size:11px;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.c-vol.on{border-color:rgba(90,216,148,.55);background:linear-gradient(90deg,rgba(90,216,148,.22),rgba(90,216,148,.06))}
+.c-vol.on .c-vol-lab{color:#9CF2C8}
+.c-vol.on .c-vol-val{color:#E8FFF4}
+.c-vol.on .c-vol-ref{color:#BFE9D5}
 .haul-src{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5;margin-top:3px}
 .chip-hint{font-size:11px;font-weight:700;color:var(--gold-strong);white-space:nowrap;flex:0 0 auto}
 .contact-form{display:flex;flex-direction:column;gap:7px;margin-top:7px;min-width:0}
@@ -340,11 +351,12 @@ section.tabsec.active{display:flex}
   .tabbar-inner{max-width:900px}
 }
 
-/* ══════════ PWA: 홈 화면 설치 버튼·안내 모달 (배포본 전용) ══════════ */
-.pwa-bar{display:flex;justify-content:flex-end;margin-top:8px;position:relative;z-index:1}
-.pwa-install{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(224,190,115,.10);color:var(--gold-strong);font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s ease,transform .12s ease}
+/* ══════════ PWA: ↓ 홈 화면에 설치 (헤더 바로 아래 · 중앙 정렬 글래스 필 · 불금영화·재개발 상황판과 동일) ══════════ */
+.pwa-bar{display:flex;justify-content:center;margin:2px 0 0}
+.pwa-install{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(243,223,182,.45);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(224,190,115,.08));color:#F3DFB6;font:inherit;font-size:13.5px;font-weight:800;letter-spacing:.01em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.30);transition:background .18s ease,transform .12s ease}
+.pwa-install svg{width:16px;height:16px;flex:0 0 auto}
 .pwa-install::after{content:"";position:absolute;inset:-4px;border-radius:999px}
-.pwa-install:hover{background:rgba(224,190,115,.18)}
+.pwa-install:hover{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(224,190,115,.14))}
 .pwa-install:active{transform:translateY(1px)}
 .pwa-install:focus{outline:none}
 .pwa-install:focus-visible{outline:2px solid var(--gold-strong);outline-offset:3px}
@@ -385,10 +397,15 @@ section.tabsec.active{display:flex}
       <div class="kstat"><b id="kDesign">28</b><span id="kDesignLbl">설계·발주전</span></div>
       <div class="kstat"><b id="kUnpaid">1</b><span id="kUnpaidLbl">미지급</span></div>
     </div>
-    <div class="pwa-bar">
-      <button class="pwa-install" id="installBtn" type="button" aria-label="홈 화면에 앱 설치 안내">📲 홈 화면 설치</button>
-    </div>
   </header>
+
+  <!-- ══════════ ↓ 홈 화면에 설치 (헤더 바로 아래 · 중앙 정렬 필 버튼) ══════════ -->
+    <div class="pwa-bar">
+      <button class="pwa-install" id="installBtn" type="button" aria-label="홈 화면에 앱 설치 안내">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"></rect><path d="M12 7.6v7"></path><path d="M9.1 11.9l2.9 2.9 2.9-2.9"></path></svg>
+        <span>홈 화면에 설치</span>
+      </button>
+    </div>
 
   <!-- 기관 전환: 서울시 도기본 / SH공사 -->
   <div class="org-switch" id="orgSwitch" role="tablist" aria-label="기관 선택">
@@ -442,11 +459,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">토목</span>
           <span class="b b-state cont">계속</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag wasteon">폐기물 O</span>
-          <span class="b b-haul" data-haul-badge="dg-01" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">SK에코플랜트</span><span class="sep">·</span><span>2025/1/1 ~ 2028/6/30</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 토목부 교량건설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2108</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">전용현 · 02-6438-2141</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-01"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-01">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 O)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 토공 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -461,11 +478,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">토목</span>
           <span class="b b-state pre">발주전</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-02" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">시행사: 이수과천 복합터널㈜ (대표사: 롯데건설)</span><span class="sep">·</span><span>26/??/?? ~ 32/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 토목부 터널건설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2108</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">백부현 · 02-6438-2131</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-02"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-02">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 설계·건설사업관리 및 보상 절차 진행(본격 사업화 단계) · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -480,11 +497,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">토목</span>
           <span class="b b-state pre">발주전</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-03" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>26/??/?? ~ 28/04/00</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 토목부 토목총괄과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2108</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">장종주 · 02-6438-2114</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-03"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-03">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -499,11 +516,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">방재</span>
           <span class="b b-state new">신규</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-04" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">㈜거림건설</span><span class="sep">·</span><span>2026/6/30 ~ 2029/10/5</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 방재시설부 치수시설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2424</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">이지훈</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-04"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-04">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -518,11 +535,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">방재</span>
           <span class="b b-state cont">계속</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag wasteon">폐기물 O</span>
-          <span class="b b-haul" data-haul-badge="dg-05" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">롯데건설㈜</span><span class="sep">·</span><span>2024/12/12 ~ 2032/11/2</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 방재시설부 환경시설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2424</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">도기환 · 02-6438-2433</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-05"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-05">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 O)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 토공 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -537,11 +554,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">방재</span>
           <span class="b b-state cont">계속</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-06" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">효성중공업㈜</span><span class="sep">·</span><span>2025/1/10 ~ 2029/5/8</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 방재시설부 치수시설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2424</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">김창현 · 02-6438-2423</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-06"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-06">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -556,11 +573,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도철</span>
           <span class="b b-state new">신규</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-07" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">HL디앤아이한라</span><span class="sep">·</span><span>26/10/?? ~ 32/04/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도사업부 공정관리과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2583</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">장현철 · 02-6438-2562</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-07"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-07">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 우선시공분 공기 연장 검토중 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -575,11 +592,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도철</span>
           <span class="b b-state fail">유찰</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-08" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">실시설계: 한신공영 검토중</span><span class="sep">·</span><span>27/02/?? ~ 31/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2531</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최호연 · 02-6438-2532</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-08"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-08">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 수의계약 추진 검토중 (한신공영 검토중) · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -594,11 +611,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도철</span>
           <span class="b b-state fail">유찰</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-09" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">실시설계: 현대건설 단독 유찰</span><span class="sep">·</span><span>27년 ~ 31/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2531</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최호연 · 02-6438-2532</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-09"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-09">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 수의계약 전환과 설계·시공 분리발주 검토중 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -613,11 +630,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도철</span>
           <span class="b b-state detail">실시설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-10" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">대보건설 (실시설계적격자)</span><span class="sep">·</span><span>27년 ~ 31/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2531</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최호연 · 02-6438-2532</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-10"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-10">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 실시설계 진행 중 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -632,11 +649,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도철</span>
           <span class="b b-state detail">실시설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-11" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">극동건설 (실시설계적격자)</span><span class="sep">·</span><span>27년 ~ 31/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2531</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최호연 · 02-6438-2532</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-11"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-11">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 실시설계 진행 중 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -651,11 +668,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도철</span>
           <span class="b b-state fail">유찰</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-12" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">실시설계: 진흥기업 단독 유찰</span><span class="sep">·</span><span>27년 ~ 31/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2531</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최호연 · 02-6438-2532</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-12"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-12">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 수의계약 전환과 설계·시공 분리발주 검토중 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -670,11 +687,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도철</span>
           <span class="b b-state detail">실시설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-13" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">남광토건 (실시설계적격자)</span><span class="sep">·</span><span>27년 ~ 31/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2531</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최호연 · 02-6438-2532</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-13"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-13">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 실시설계 진행 중 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -689,11 +706,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도철</span>
           <span class="b b-state fail">유찰</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-14" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">입찰 참여: 두산건설 컨소 단독 유찰</span><span class="sep">·</span><span>27년 하반기 ~ 32/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도설계부 설계총괄과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2531</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최정윤 · 02-6438-2527</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-14"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-14">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 2차례 유찰로 수의계약 추진 전망, 27년 4~5월 계약 예정 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -708,11 +725,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도철</span>
           <span class="b b-state detail">실시설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-15" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">남광토건 컨소 (실시설계적격자)</span><span class="sep">·</span><span>27년 하반기 ~ 32/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도설계부 설계총괄과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2531</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최정윤 · 02-6438-2527</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-15"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-15">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 실시설계 적격자 선정 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -727,11 +744,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도철</span>
           <span class="b b-state detail">실시설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-16" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">금광기업 컨소 (실시설계적격자)</span><span class="sep">·</span><span>27년 하반기 ~ 32/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도설계부 설계총괄과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2531</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최정윤 · 02-6438-2527</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-16"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-16">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 실시설계 적격자 선정 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -746,11 +763,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도철</span>
           <span class="b b-state detail">실시설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-17" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">극동건설 컨소 (실시설계적격자)</span><span class="sep">·</span><span>27년 하반기 ~ 32/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도설계부 설계총괄과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2531</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최정윤 · 02-6438-2527</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-17"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-17">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 실시설계 적격자 선정 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -765,11 +782,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도철</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-18" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>28/??/?? ~ 35/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2531</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최호연 · 02-6438-2532</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-18"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-18">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 기본계획 수립 중, 27년 말~28년 상반기 착공 관측, 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -784,11 +801,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">토목</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-19" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 29/12/00</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 토목부 토목설계과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2108</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-19"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-19">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -803,11 +820,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">토목</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-20" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 27/11/00</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 토목부 토목설계과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2108</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인 · 02-6438-2154</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-20"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-20">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -822,11 +839,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">토목</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-21" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 27/12/00</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 토목부 토목설계과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2108</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">허상규 · 02-6438-2155</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-21"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-21">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -841,11 +858,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">토목</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-22" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 34/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 도시철도국 도시철도설계부 경전철설계과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2531</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">조세호 · 02-6438-2542</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-22"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-22">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X, 민자 재공고 추진 및 재정사업 전환 준비 병행 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -860,11 +877,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">토목</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-23" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 30/12/00</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 토목부 토목설계과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2108</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인 · 02-6438-2151</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-23"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-23">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -879,11 +896,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">토목</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-24" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">현대건설㈜</span><span class="sep">·</span><span>미정 ~ 31/??.??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 토목부 토목설계과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2108</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">김재연 · 02-6438-2153</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-24"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-24">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -898,11 +915,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">토목</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-25" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 28/??/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 토목부 광역도로과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2108</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">강청금 · 02-6438-2123</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-25"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-25">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -917,11 +934,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state bid">입찰진행</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-26" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">계룡건설 컨소 VS 대보건설 컨소</span><span class="sep">·</span><span>일정 미정</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 건축부 의료시설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2212</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">조은주 · 02-6438-2213</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-26"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-26">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 2026.08.31 입찰게시, 2026.11.20 입찰마감 · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -936,11 +953,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-27" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>일정 미정</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 건축부 건축총괄과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2212</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">이범식 · 02-6438-2225</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-27"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-27">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -955,11 +972,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-28" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 31/01/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 건축부 환경시설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2212</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">이희영 · 02-6438-2244</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-28"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-28">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -974,11 +991,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-29" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 29/03/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 건축부 건축관리과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2212</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">김민지 · 02-6438-2273</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-29"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-29">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -993,11 +1010,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-30" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 28/09/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 건축부 환경시설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2212</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">이희영 · 02-6438-2244</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-30"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-30">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1012,11 +1029,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-31" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 29/12/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 건축부 환경시설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2212</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">이진영 · 02-6438-2242</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-31"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-31">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1031,11 +1048,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">방재</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-32" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 27/12/00</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 방재시설부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2424</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">김동조 · 02-6438-2451</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-32"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-32">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1050,11 +1067,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">방재</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-33" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 28/12/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 방재시설부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2424</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-33"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-33">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1069,11 +1086,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">방재</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-34" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 30/06/00</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 방재시설부 방재시설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2424</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인 · 02-6438-2414</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-34"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-34">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1088,11 +1105,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">방재</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-35" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 27/06/00</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 방재시설부 방재시설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2424</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인 · 02-6438-2414</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-35"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-35">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1107,11 +1124,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">방재</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-36" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">대명이십일</span><span class="sep">·</span><span>일정 미정</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 방재시설부 환경시설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2424</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최종현 · 02-6438-2434</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-36"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-36">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 공사중단</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1126,11 +1143,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">설비</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-37" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>미정 ~ 31/04/??</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 설비부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2320</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-37"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-37">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1145,11 +1162,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">설비</span>
           <span class="b b-state design">설계</span>
           <span class="b b-flag off">사토암 X</span><span class="b b-flag off">폐기물 X</span>
-          <span class="b b-haul" data-haul-badge="dg-38" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">미정</span><span class="sep">·</span><span>일정 미정</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 설비부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2320</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-38"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-38">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 X · 폐기물 X)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 입찰공고 조회 X · 미계약</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1164,11 +1181,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state done">준공</span>
           <span class="b b-flag on">사토암 O</span><span class="b b-flag wasteon">폐기물 O</span>
-          <span class="b b-haul" data-haul-badge="dg-39" hidden></span>
         </div>
         <p class="c-meta"><span class="ctor">마노종합건설 (원청) 보현산업개발 (계약업체)</span><span class="sep">·</span><span>20/01/01 ~ 25/10/24</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">서울시 도시기반시설본부 건축부 문화시설과</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6438-2212</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">여명현 · 02-6438-2231</span></p>
+        <div class="c-vol unknown" data-vol-line="dg-39"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="dg-39">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토암 O · 폐기물 O)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026.11 · 2022.01.31. 계산서 발행했으나 미지급 · (스마트송장 사용기간: 2020.12.08 ~2021.12.31)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1232,13 +1249,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-check">확인 필요</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-16">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>용산구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8846</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-16"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-16">확인 필요</span><span class="c-vol-ref" data-vol-ref>(대지 4,152.6㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">세대수 미확정 · 대지 4,152.6㎡</span>
+          <span class="c-stat">세대수 미확정</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1251,13 +1268,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-17">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>강북구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8845</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-17"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-17">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 132,387.53㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">688세대 (임대 : 298세대) · 연면적 132,387.53㎡ · 최고 48…</span>
+          <span class="c-stat">688세대 (임대 : 298세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1270,13 +1287,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-18">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>성동구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8848</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-18"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-18">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 122,916.70㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">764세대 (임대 : 206세대) · 연면적 122,916.70㎡ · 최고 25…</span>
+          <span class="c-stat">764세대 (임대 : 206세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1289,13 +1306,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-19">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>동작구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획1부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7320</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-19"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-19">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 108,912.5㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">1,046세대 (임대 : 296세대) · 연면적 108,912.5㎡ · 최고 3…</span>
+          <span class="c-stat">1,046세대 (임대 : 296세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1308,13 +1325,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-20">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>종로구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 세운정비부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">070-7705-7766</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-20"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-20">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 462,618.94㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">복합상업건축물(세대수 없음) · 연면적 462,618.94㎡ · 지하 7층, 지…</span>
+          <span class="c-stat">복합상업건축물(세대수 없음)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1327,13 +1344,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-21">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">GS건설 (공동시행 약정·공사도급계약 경위 기재…</span><span class="sep">·</span><span>영등포구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8846</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-21"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-21">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 5,460.11㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">587세대 (임대 : 182세대) · 연면적 5,460.11㎡ · 지하 5층, …</span>
+          <span class="c-stat">587세대 (임대 : 182세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1346,13 +1363,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-22">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>종로구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8849</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-22"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-22">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 17,149.21㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">180세대 (임대 : 90세대) · 연면적 17,149.21㎡ · 최고 27층 …</span>
+          <span class="c-stat">180세대 (임대 : 90세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1365,13 +1382,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-23">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>마포구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8842</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-23"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-23">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 398,543.53㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">3,479세대 (임대 : 940세대) · 연면적 398,543.53㎡ · 최고 …</span>
+          <span class="c-stat">3,479세대 (임대 : 940세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1384,13 +1401,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-25">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>영등포구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획1부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7324</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-25"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-25">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 97,526.88㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">556세대 (임대 : 203세대) · 연면적 97,526.88㎡ · 최고 36층…</span>
+          <span class="c-stat">556세대 (임대 : 203세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1403,13 +1420,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-check">확인 필요</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-26">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>영등포구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획1부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7324</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-26"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-26">확인 필요</span><span class="c-vol-ref" data-vol-ref>(대지 11,082.1㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">세대수 미확정 · 대지 11,082.1㎡</span>
+          <span class="c-stat">세대수 미확정</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1422,13 +1439,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-27">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>서대문구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8845</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-27"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-27">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 161,605.38㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">1,067세대 (임대 : 223세대) · 연면적 161,605.38㎡ · 최고 …</span>
+          <span class="c-stat">1,067세대 (임대 : 223세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1441,13 +1458,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-28">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>동대문구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8842</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-28"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-28">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 236,012.59㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">977세대 (임대 : 421세대) · 연면적 236,012.59㎡ · 최고 61…</span>
+          <span class="c-stat">977세대 (임대 : 421세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1460,13 +1477,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-29">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>은평구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8849</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-29"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-29">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 100,291.18㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">994세대 (임대 : 273세대) · 연면적 100,291.18㎡ · 최고 36…</span>
+          <span class="c-stat">994세대 (임대 : 273세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1479,13 +1496,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-30">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>성북구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8848</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-30"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-30">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 431,333.80㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">2,846세대 (임대 : 784세대) · 연면적 431,333.80㎡ · 대지 …</span>
+          <span class="c-stat">2,846세대 (임대 : 784세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1498,13 +1515,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-31">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>서대문구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8849</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-31"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-31">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 32,005.38㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">297세대 (임대 : 99세대) · 연면적 32,005.38㎡ · 최고 30층 …</span>
+          <span class="c-stat">297세대 (임대 : 99세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1517,13 +1534,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-32">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>서대문구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8848</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-32"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-32">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 59,481.89㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">329세대 (임대 : 110세대) · 연면적 59,481.89㎡ · 최고 49층…</span>
+          <span class="c-stat">329세대 (임대 : 110세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1536,13 +1553,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-33">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>동작구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획1부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7322</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-33"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-33">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 연면적 293,764.42㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">1,055세대 (임대 : 374세대) · 연면적 293,764.42㎡ · 최고 …</span>
+          <span class="c-stat">1,055세대 (임대 : 374세대)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1555,11 +1572,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-35">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>강남구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 건축설계1부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7966</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-35"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-35">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물)</span></div>
         <div class="c-foot">
           <span class="c-stat">확인 필요</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1574,13 +1591,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-36">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>구로구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 단지토목부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-8948</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-36"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-36">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물)</span></div>
         <div class="c-foot">
-          <span class="c-stat">옛 시장 부지 3,827㎡ · 공영주차장·지역 편의시설·공공주택 복합 조성</span>
+          <span class="c-stat">옛 시장 부지 3,827㎡</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1593,13 +1610,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-soil">사토 운반</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-37">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>영등포구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 건축설계2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7947</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-37"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-37">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토 운반 · 380세대)</span></div>
         <div class="c-foot">
-          <span class="c-stat">공동주택 380세대 · 지하 6층~지상 39층 · 부대복리시설·노유자시설·근린생…</span>
+          <span class="c-stat">공동주택 380세대</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1612,13 +1629,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-38">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>도봉구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 모아주택사업부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7352</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-38"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-38">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 346세대)</span></div>
         <div class="c-foot">
-          <span class="c-stat">모아주택 346세대(분양 271·임대 75) · 토지등소유자 179명 · 기존 …</span>
+          <span class="c-stat">모아주택 346세대(분양 271</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1631,11 +1648,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">택지·조성</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-soil">사토 운반</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-40">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요 (시행자: 한국토지주택공사·서울주택도…</span><span class="sep">·</span><span>서초구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 보상1부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7870</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-40"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-40">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토 운반 · 면적 2,018,074㎡)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026-02-02 ~ 2035-12-31</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1650,11 +1667,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state bid">입찰·시공사 선정 전</span>
           <span class="b b-haultype ht-soil">사토 운반</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-53">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>서초구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 건축설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7961</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">도제문</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-53"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-53">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토 운반 · 대지 30,350㎡)</span></div>
         <div class="c-foot">
           <span class="c-stat">2026-09 ~ 2029-09</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1669,11 +1686,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">택지·조성</span>
           <span class="b b-state bid">입찰·시공사 선정 전</span>
           <span class="b b-haultype ht-soil">사토 운반</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-62">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>강남구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 도시설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7601</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">조재욱</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-62"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-62">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토 운반 · 사업비 약 300.0억원)</span></div>
         <div class="c-foot">
           <span class="c-stat">도급금액 약 300.0억원 (2026년 4월 발주계획, 공종 토목)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1688,11 +1705,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">조경·공원</span>
           <span class="b b-state bid">입찰·시공사 선정 전</span>
           <span class="b b-haultype ht-check">확인 필요</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-65">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>강동구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 조경설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7744</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">장민호</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-65"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-65">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사업비 약 18.5억원)</span></div>
         <div class="c-foot">
           <span class="c-stat">도급금액 약 18.5억원 (2026년 4월 발주계획, 공종 기타)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1707,11 +1724,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도로·교량</span>
           <span class="b b-state bid">입찰·시공사 선정 전</span>
           <span class="b b-haultype ht-soil">사토 운반</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-69">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>종로구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 도시설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7604</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">손주형</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-69"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-69">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토 운반 · 사업비 약 20.0억원)</span></div>
         <div class="c-foot">
           <span class="c-stat">도급금액 약 20.0억원 (2026년 9월 발주계획, 공종 토목)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1726,11 +1743,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">조경·공원</span>
           <span class="b b-state bid">입찰·시공사 선정 전</span>
           <span class="b b-haultype ht-check">확인 필요</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-70">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>서초구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 조경설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7746</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">홍지은</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-70"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-70">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사업비 약 55.0억원)</span></div>
         <div class="c-foot">
           <span class="c-stat">도급금액 약 55.0억원 (2026년 11월 발주계획, 공종 기타)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1745,11 +1762,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도로·교량</span>
           <span class="b b-state bid">입찰·시공사 선정 전</span>
           <span class="b b-haultype ht-soil">사토 운반</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-71">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>서초구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 도시설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7604</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">손주형</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-71"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-71">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토 운반 · 사업비 약 150.0억원)</span></div>
         <div class="c-foot">
           <span class="c-stat">도급금액 약 150.0억원 (2026년 12월 발주계획, 공종 토목)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1764,11 +1781,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state bid">입찰·시공사 선정 전</span>
           <span class="b b-haultype ht-soil">사토 운반</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-72">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>강남구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 건축설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7964</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">최윤성</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-72"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-72">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토 운반 · 사업비 약 687.0억원)</span></div>
         <div class="c-foot">
           <span class="c-stat">도급금액 약 687.0억원 (2026년 12월 발주계획, 공종 건축)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1783,11 +1800,11 @@ section.tabsec.active{display:flex}
           <span class="b b-type">도로·교량</span>
           <span class="b b-state bid">입찰·시공사 선정 전</span>
           <span class="b b-haultype ht-soil">사토 운반</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-73">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>종로구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 환경사업부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8779</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">안도석</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-73"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-73">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토 운반 · 사업비 약 10.0억원)</span></div>
         <div class="c-foot">
           <span class="c-stat">도급금액 약 10.0억원 (2026년 2월 발주계획, 공종 건축)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
@@ -1802,13 +1819,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state bid">입찰·시공사 선정 전</span>
           <span class="b b-haultype ht-soil">사토 운반</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-76">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>노원구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 건축설계1부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7966</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-76"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-76">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토 운반 · 363세대)</span></div>
         <div class="c-foot">
-          <span class="c-stat">공동주택 363세대, 지하 2층~지상 19층 · 발주도급금액 810.5억원(20…</span>
+          <span class="c-stat">공동주택 363세대, 지하 2층~지상 19층</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1821,13 +1838,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-soil">사토 운반</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-77">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>중랑구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 건축설계2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7949</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-77"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-77">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토 운반 · 면적 14,000㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">면적 14.0천㎡ · 사업기간·사업비 공개 자료 확인 필요</span>
+          <span class="c-stat">면적 14.0천㎡</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1840,13 +1857,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-78">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>도봉구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 건축설계2부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7950</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-78"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-78">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 면적 10,800㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">면적 10.8천㎡ · 사업비 공개 자료 확인 필요</span>
+          <span class="c-stat">면적 10.8천㎡</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1859,13 +1876,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-79">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>금천구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 환경사업부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8779</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-79"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-79">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 면적 15,000㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">면적 15.0천㎡ · 철거 실시설계용역 사업비 1.5억원(2026년 4분기 발주…</span>
+          <span class="c-stat">면적 15.0천㎡</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1878,13 +1895,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-80">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>중구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 개발계획1부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7579</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-80"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-80">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 면적 4,400㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">면적 4.4천㎡ · 사업비 공개 자료 확인 필요</span>
+          <span class="c-stat">면적 4.4천㎡</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1897,13 +1914,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-81">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>용산구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획1부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7320</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-81"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-81">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 면적 3,800㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">면적 3.8천㎡ · 사업비 공개 자료 확인 필요</span>
+          <span class="c-stat">면적 3.8천㎡</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1916,13 +1933,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state bid">입찰·시공사 선정 전</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-82">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>동대문구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 도시정비사업부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7361</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-82"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-82">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물)</span></div>
         <div class="c-foot">
-          <span class="c-stat">사업비 공개 자료 확인 필요 · 홍릉 일대 도시재생 뉴딜사업(497천㎡) 내 사업</span>
+          <span class="c-stat">사업비 공개 자료 확인 필요</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1935,13 +1952,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-83">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>강서구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 정비계획1부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7320</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-83"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-83">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 면적 12,300㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">면적 12.3천㎡ · 사업비 공개 자료 확인 필요</span>
+          <span class="c-stat">면적 12.3천㎡</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1954,13 +1971,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-84">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>도봉구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 단지토목부(설계 참여)</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-8943</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-84"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-84">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 면적 8,700㎡)</span></div>
         <div class="c-foot">
-          <span class="c-stat">면적 8.7천㎡ · 사업비 공개 자료 확인 필요</span>
+          <span class="c-stat">면적 8.7천㎡</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1973,13 +1990,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">조경·공원</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-check">확인 필요</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-85">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>강남구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 조경설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7741</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-85"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-85">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사업비 약 11.3억원)</span></div>
         <div class="c-foot">
-          <span class="c-stat">조경 기본 및 실시설계 용역 사업비 11.3억원(2026년 4분기 발주계획) ·…</span>
+          <span class="c-stat">조경 기본 및 실시설계 용역 사업비 11.3억원(2026년 4분기 발주계획)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -1992,13 +2009,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">조경·공원</span>
           <span class="b b-state design">설계·발주전(선정 전)</span>
           <span class="b b-haultype ht-check">확인 필요</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-86">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>강동구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 조경설계부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-3410-7742</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-86"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-86">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사업비 약 8.0억원)</span></div>
         <div class="c-foot">
-          <span class="c-stat">조경 기본 및 실시설계 용역 사업비 8.0억원(2026년 4분기 발주계획) · …</span>
+          <span class="c-stat">조경 기본 및 실시설계 용역 사업비 8.0억원(2026년 4분기 발주계획)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -2011,13 +2028,13 @@ section.tabsec.active{display:flex}
           <span class="b b-type">건축</span>
           <span class="b b-state bid">입찰·시공사 선정 전</span>
           <span class="b b-haultype ht-both">사토+폐기물</span>
-          <span class="b b-vol unknown" data-haul-badge="sh-87">물량 확인 필요</span>
         </div>
         <p class="c-meta"><span class="ctor">확인 필요</span><span class="sep">·</span><span>강서구</span></p>
         <p class="c-contact"><span class="cck">발주</span><span class="ccv">SH공사 빈집사업부</span><span class="sep">·</span><span class="cck">부서</span><span class="ccv">02-6940-8630</span></p>
         <p class="c-contact"><span class="cck">담당</span><span class="ccv">공개 미확인</span></p>
+        <div class="c-vol unknown" data-vol-line="sh-87"><span class="c-vol-lab">📦 예상 운반물량</span><span class="c-vol-val" data-haul-badge="sh-87">확인 필요</span><span class="c-vol-ref" data-vol-ref>(사토+폐기물 · 사업비 약 20.6억원)</span></div>
         <div class="c-foot">
-          <span class="c-stat">건설공사 사업비 20.6억원(2026년 4분기 발주계획) · 화곡동 410-67…</span>
+          <span class="c-stat">건설공사 사업비 20.6억원(2026년 4분기 발주계획)</span>
           <span class="c-more">상세 보기 <span aria-hidden="true">›</span></span>
         </div>
       </article>
@@ -2178,7 +2195,7 @@ section.tabsec.active{display:flex}
     </div>
 
     <div class="panel">
-      <div class="notice"><b>공개 자료 수집일 2026-12-24</b> · 원천 87건 중 단계가 지난 45건(착공·철거·토공 진행, 시공사 선정·계약, 개찰 완료)을 제외하고 설계·입찰 전(업체 선정 전) 42건만 수록했습니다(이 중 공식 공개 자료에서 새로 발굴한 설계·입찰 전 사업 12건 포함). 각 현장에 발주 부서·부서 유선전화·공개 담당자를 넣었고, 공개 출처로 확인되지 않은 담당자 성명은 '공개 미확인', 운반물량·미지급은 '확인 필요'로 두었습니다.</div>
+      <div class="notice"><b>공개 자료 수집일 2026-12-24</b> · 원천 87건 중 단계가 지난 45건(착공·철거·토공 진행, 시공사 선정·계약, 개찰 완료)을 제외하고 설계·입찰 전(업체 선정 전) 42건만 수록했습니다(이 중 공식 공개 자료에서 새로 발굴한 설계·입찰 전 사업 12건 포함). 각 현장에 발주 부서·부서 유선전화·공개 담당자를 넣었고, 공개 출처로 확인되지 않은 담당자 성명은 '공개 미확인', 운반물량·미지급은 '확인 필요'로 두었습니다. 카드 첫 화면의 <b>📦 예상 운반물량</b> 줄은 공개 공고·내역서로 확인된 실측 물량만 표시하고(덤프 14㎥/대 환산), 확인되지 않은 현장은 추정하지 않고 '확인 필요'와 연면적·대지면적·세대수 참고값만 보여 줍니다.</div>
     </div>
   </div>
   </section>
@@ -8838,7 +8855,7 @@ SH 직원찾기 공개 업무분장: 단지토목부·기전설계부가 &#x27;�
 <div class="pwa-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" aria-hidden="true">
   <div class="pwa-sheet">
     <div class="pwa-sheet-head">
-      <h2 class="pwa-sheet-title" id="installModalTitle">📲 홈 화면에 앱 설치</h2>
+      <h2 class="pwa-sheet-title" id="installModalTitle">홈 화면에 앱 설치</h2>
       <button class="pwa-sheet-close" id="installClose" type="button" aria-label="설치 안내 닫기">✕</button>
     </div>
     <p class="pwa-sheet-lead">도기본·SH 영업 현황판을 휴대폰 홈 화면에 추가하면 <b>앱 아이콘</b>으로 바로 열 수 있습니다. 한 번 열어 두면 인터넷이 약해도 마지막 화면이 보입니다.</p>
@@ -9229,6 +9246,19 @@ window.__STATIC_CSV_SH__="﻿연번,분야,자치구,공정단계,원문 추진�
       } catch(e){}
     });
   });
+  // 운반물량 문구에서 ㎥ 수치를 합쳐 14㎥/대 기준 덤프 환산 문구를 만든다
+  function haulDumpNote(v){
+    try {
+      var s = String(v || ""), re = /(\d[\d,]*(?:\.\d+)?)\s*(?:㎥|m³|m3)/g, m, total = 0, any = false;
+      while ((m = re.exec(s)) !== null) {
+        any = true;
+        var n = parseFloat(String(m[1]).replace(/,/g, ""));
+        if (!isNaN(n)) total += n;
+      }
+      if (!any || !(total > 0)) return "";
+      return "덤프 약 " + Math.round(total / 14).toLocaleString("en-US") + "회(14㎥/대)";
+    } catch(e){ return ""; }
+  }
   function renderHaul(id){
     try {
       var panel = document.querySelector('.detail-panel[data-id="' + id + '"]');
@@ -9244,11 +9274,22 @@ window.__STATIC_CSV_SH__="﻿연번,분야,자치구,공정단계,원문 추진�
         }
       }
       var has = !!v && v !== "확인 필요";
-      $$('[data-haul-badge="' + id + '"]').forEach(function(b){
-        if (has) { b.textContent = "물량 " + v; b.classList.remove("unknown"); b.classList.add("on"); b.removeAttribute("hidden"); }
-        else if (b.classList.contains("b-vol")) { b.textContent = "물량 확인 필요"; b.classList.remove("on"); b.classList.add("unknown"); }
-        else { b.textContent = ""; b.setAttribute("hidden", ""); }
-      });
+      /* 1depth 카드의 '예상 운반물량' 줄 갱신 */
+      var line = document.querySelector('.c-vol[data-vol-line="' + id + '"]');
+      if (line) {
+        var val = line.querySelector("[data-haul-badge]");
+        var ref = line.querySelector("[data-vol-ref]");
+        if (has) {
+          var note = haulDumpNote(v);
+          if (val) { val.textContent = v + (note ? (" · " + note) : ""); }
+          line.classList.remove("unknown"); line.classList.add("on");
+          if (ref) ref.setAttribute("hidden", "");
+        } else {
+          if (val) { val.textContent = "확인 필요"; }
+          line.classList.remove("on"); line.classList.add("unknown");
+          if (ref && (ref.textContent || "").trim() !== "") ref.removeAttribute("hidden");
+        }
+      }
     } catch(e){}
   }
   $$("[data-haul-save]").forEach(function(btn){
@@ -9906,14 +9947,14 @@ window.__STATIC_CSV_SH__="﻿연번,분야,자치구,공정단계,원문 추진�
   var deferredPrompt = null;
   var STEPS = {
     android: [
-      "Chrome에서 이 페이지를 엽니다. (카카오톡·네이버 앱 안이면 먼저 '다른 브라우저로 열기'에서 Chrome 선택)",
-      "오른쪽 위 ⋮ 메뉴(점 3개)를 누릅니다.",
-      "'앱 설치' 또는 '홈 화면에 추가'를 누르고 '설치'를 선택합니다.",
+      "Chrome 또는 삼성 인터넷에서 이 페이지를 엽니다. (카카오톡·네이버 앱 안이면 먼저 '다른 브라우저로 열기'에서 Chrome 또는 삼성 인터넷 선택)",
+      "Chrome: 오른쪽 위 ⋮ 메뉴 → '앱 설치' 또는 '홈 화면에 추가'를 누릅니다. / 삼성 인터넷: 오른쪽 아래 ≡ 메뉴 → '현재 페이지 추가' → '홈 화면'을 누릅니다.",
+      "안내 창이 뜨면 '설치' 또는 '추가'를 선택합니다.",
       "홈 화면에 생긴 '도기본·SH' 아이콘을 누르면 앱처럼 열립니다."
     ],
     ios: [
-      "Safari에서 이 페이지를 엽니다. (인앱 브라우저면 먼저 Safari로 열기)",
-      "하단 가운데 공유 버튼을 누릅니다.",
+      "Safari에서 이 페이지를 엽니다. (앱 안 브라우저면 먼저 Safari로 열기)",
+      "하단 가운데 공유 버튼(네모 위 화살표)을 누릅니다.",
       "'홈 화면에 추가'를 선택합니다.",
       "오른쪽 위 '추가'를 누르면 홈 화면에 '도기본·SH' 아이콘이 생깁니다."
     ],
