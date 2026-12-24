@@ -463,6 +463,36 @@ section.tabsec.active{display:flex}
   .tabbar-inner{max-width:900px}
 }
 
+/* ── ↓ 홈 화면에 설치 필 버튼 · 단계별 설치 안내 모달 (불금영화 통일 디자인) ── */
+.pwa-bar{display:flex;justify-content:center;margin:1px 0}
+.pwa-install{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(243,223,182,.45);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(224,190,115,.08));color:#F3DFB6;font:inherit;font-size:13.5px;font-weight:800;letter-spacing:.01em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.30);transition:background .18s ease,transform .12s ease}
+.pwa-install::after{content:"";position:absolute;inset:-4px;border-radius:999px}
+.pwa-install svg{width:16px;height:16px;flex:0 0 auto}
+.pwa-install:hover{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(224,190,115,.14))}
+.pwa-install:active{transform:translateY(1px)}
+.pwa-install:focus{outline:none}
+.pwa-install:focus-visible{outline:2px solid var(--gold-strong);outline-offset:3px}
+.rd-modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(3,9,17,.72);padding:0}
+.rd-modal.show{display:flex}
+.rd-sheet{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0B1B31;color:var(--text);border:1px solid var(--line-strong);border-bottom:none;border-radius:20px 20px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px;box-shadow:0 -18px 50px rgba(0,0,0,.5)}
+@media (min-width:760px){
+  .rd-modal{align-items:center}
+  .rd-sheet{border-radius:20px;border-bottom:1px solid var(--line-strong);max-height:86vh}
+}
+.rd-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rd-sheet-title{margin:0;font-size:16px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.rd-sheet-close{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--fill);color:var(--muted);font-size:14px;line-height:1}
+.rd-sheet-lead{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.rd-sheet-lead b{color:var(--gold-strong)}
+.rd-sheet-note{margin:0;font-size:11px;line-height:1.5;color:var(--faint)}
+.rd-tabs{display:flex;gap:5px}
+.rd-tab{flex:1 1 0;min-width:0;min-height:36px;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--fill);color:var(--muted);font-size:11.5px;font-weight:800;white-space:nowrap}
+.rd-tab[aria-selected="true"]{background:linear-gradient(135deg,#F2D491,#D5AE5C);color:#1A1406;border-color:#F2D491}
+.rd-steps{margin:0;padding:0 0 0 2px;list-style:none;display:flex;flex-direction:column;gap:7px}
+.rd-steps li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--text)}
+.rd-steps li .num{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--line-strong);color:var(--gold-strong);font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.rd-quick{width:100%;min-height:42px;border-radius:12px;border:1px solid #F2D491;background:linear-gradient(135deg,#F2D491,#D5AE5C);color:#1A1406;font-size:13.5px;font-weight:800}
+
 .offline-note{margin:0 2px;padding:6px 10px;border-radius:10px;border:1px dashed var(--line);background:rgba(224,190,115,.07);color:var(--muted);font-size:11.5px;line-height:1.45;text-align:center;font-weight:600;letter-spacing:-.01em}
 
 /* ── PWA 배포판 추가 UI (도구 막대 · 모달 · 메모 · 수동 등록 · 동기화 배지) ── */
@@ -488,26 +518,7 @@ section.tabsec.active{display:flex}
 .d-manage{display:flex;gap:7px;flex-wrap:wrap}
 .ct-btn.del{color:var(--red);border-color:rgba(255,144,136,.4);background:rgba(255,144,136,.1)}
 
-.rd-modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(3,9,17,.72);padding:0}
-.rd-modal.show{display:flex}
-.rd-sheet{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0B1B31;color:var(--text);border:1px solid var(--line-strong);border-bottom:none;border-radius:20px 20px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px;box-shadow:0 -18px 50px rgba(0,0,0,.5)}
-@media (min-width:760px){
-  .rd-modal{align-items:center}
-  .rd-sheet{border-radius:20px;border-bottom:1px solid var(--line-strong);max-height:86vh}
-}
-.rd-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.rd-sheet-title{margin:0;font-size:16px;font-weight:800;color:#fff;letter-spacing:-.02em}
-.rd-sheet-close{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--fill);color:var(--muted);font-size:14px;line-height:1}
-.rd-sheet-lead{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted)}
-.rd-sheet-lead b{color:var(--gold-strong)}
-.rd-sheet-note{margin:0;font-size:11px;line-height:1.5;color:var(--faint)}
-.rd-tabs{display:flex;gap:5px}
-.rd-tab{flex:1 1 0;min-width:0;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--fill);color:var(--muted);font-size:11.5px;font-weight:800;white-space:nowrap}
-.rd-tab[aria-selected="true"]{background:linear-gradient(135deg,#F2D491,#D5AE5C);color:#1A1406;border-color:#F2D491}
-.rd-steps{margin:0;padding:0 0 0 2px;list-style:none;display:flex;flex-direction:column;gap:7px}
-.rd-steps li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--text)}
-.rd-steps li .num{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--line-strong);color:var(--gold-strong);font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
-.rd-quick{width:100%;min-height:40px;border-radius:12px;border:1px solid #F2D491;background:linear-gradient(135deg,#F2D491,#D5AE5C);color:#1A1406;font-size:13.5px;font-weight:800}
+/* ── 설치 안내 모달(.rd-modal/.rd-sheet/.rd-tab/.rd-steps/.rd-quick) CSS는 index_template.html 본문으로 통일 이동 ── */
 .rd-backup-box{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 .rd-btn{min-height:38px;padding:7px 10px;border-radius:11px;border:1px solid var(--line-strong);background:var(--card2);color:var(--text);font-size:12.5px;font-weight:800}
 .rd-btn.primary{background:linear-gradient(135deg,#F2D491,#D5AE5C);color:#1A1406;border-color:#F2D491}
@@ -547,17 +558,23 @@ section.tabsec.active{display:flex}
     </div>
   </header>
 
+  <!-- ══════════ ↓ 홈 화면에 설치 (헤더 바로 아래 · 중앙 정렬 필 버튼) ══════════ -->
+  <div class="pwa-bar">
+    <button class="pwa-install" id="installBtn" type="button" aria-label="홈 화면에 앱 설치 안내">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"></rect><path d="M12 7.6v7"></path><path d="M9.1 11.9l2.9 2.9 2.9-2.9"></path></svg>
+      <span>홈 화면에 설치</span>
+    </button>
+  </div>
+
+
 <!-- ══════════ PWA 도구 막대 (상단 슬림 버튼) ══════════ -->
   <div class="rd-tools" id="rdTools" role="toolbar" aria-label="상황판 도구">
     <button class="rd-tool primary" id="addSiteBtn" type="button" aria-label="현장 수동 등록">＋ 현장 수동 등록</button>
-    <button class="rd-tool" id="installBtn" type="button" aria-label="앱 설치 안내">📲 앱 설치</button>
     <button class="rd-tool" id="copyUrlBtn" type="button" aria-label="상황판 주소 복사">🔗 주소 복사</button>
     <button class="rd-tool sync" id="syncBtn" type="button" aria-label="구글 시트 동기화 설정"><span id="syncBtnText">🔄 로컬 저장 중</span></button>
   </div>
 
-
   <div class="offline-note" id="offlineNote" role="note">※ 현재 버전은 직원 각자 기기에 수동 입력·저장이 됩니다(실시간 전 직원 공용 동기화는 다음 단계에서 연결 가능).</div>
-
   <!-- ① 조합 영업 상황판 (1depth 콤팩트 목록) -->
   <section class="tabsec active" id="tab-board">
     <!-- 우리 영업 현황 5칸 스트립 (클릭 → 상태 필터) -->
@@ -17269,14 +17286,14 @@ section.tabsec.active{display:flex}
   </div>
 </div>
 
-<!-- ══════════ 앱 설치 안내 모달 ══════════ -->
+<!-- ══════════ ↓ 홈 화면에 앱 설치 안내 모달 (단계별 · 탭 3종) ══════════ -->
 <div class="rd-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" aria-hidden="true">
   <div class="rd-sheet">
     <div class="rd-sheet-head">
-      <h2 class="rd-sheet-title" id="installModalTitle">📲 홈 화면에 앱 설치</h2>
+      <h2 class="rd-sheet-title" id="installModalTitle">↓ 홈 화면에 앱 설치</h2>
       <button class="rd-sheet-close" id="installClose" type="button" aria-label="설치 안내 닫기">✕</button>
     </div>
-    <p class="rd-sheet-lead">이 상황판을 휴대폰 홈 화면에 추가하면 <b>앱 아이콘</b>으로 바로 열 수 있습니다. 인터넷이 약할 때도 마지막 화면을 보여 줍니다.</p>
+    <p class="rd-sheet-lead">재개발·재건축 영업 상황판을 휴대폰 홈 화면에 추가하면 <b>앱 아이콘</b>으로 바로 열 수 있습니다. 한 번 열어 두면 인터넷이 약해도 마지막 화면이 보입니다.</p>
     <div class="rd-tabs" role="tablist" aria-label="기기별 설치 방법">
       <button class="rd-tab" type="button" role="tab" data-platform="android" aria-selected="false">안드로이드</button>
       <button class="rd-tab" type="button" role="tab" data-platform="ios" aria-selected="false">아이폰</button>
@@ -17284,7 +17301,7 @@ section.tabsec.active{display:flex}
     </div>
     <ol class="rd-steps" id="installSteps"></ol>
     <button class="rd-quick" id="installQuickBtn" type="button" hidden>⚡ 지금 바로 설치하기</button>
-    <p class="rd-sheet-note">설치 후에도 입력 내용은 이 기기에 저장됩니다. 구글 시트 동기화를 설정하면 전 직원이 같은 내용을 볼 수 있습니다.</p>
+    <p class="rd-sheet-note">이 상황판은 내부 전용입니다. 검색엔진에 노출되지 않으며 외부 공유는 금지입니다.</p>
   </div>
 </div>
 
@@ -19615,6 +19632,108 @@ window.initialData = {"ok":true,"meta":{"building_types":["아파트","주상복
   applyFilters();
   applyStats();
   applySalesStats();
+
+  /* ══════════ 📲 ↓ 홈 화면에 설치 (필 버튼 + 기기별 단계 안내 모달 · beforeinstallprompt 원클릭) ══════════ */
+  var deferredPrompt = null;
+  var installModal = document.getElementById("installModal");
+  var installStepsEl = document.getElementById("installSteps");
+  var installQuick = document.getElementById("installQuickBtn");
+  /* 불금영화(friday-cinema)와 동일한 단계별 안내 문구 구조 */
+  var INSTALL_STEPS = {
+    android: [
+      "안드로이드 Chrome 또는 삼성 인터넷에서 이 페이지를 엽니다. (카카오톡·네이버 앱 안이면 먼저 '다른 브라우저로 열기'에서 Chrome 선택)",
+      "Chrome은 오른쪽 위 ⋮ 메뉴(점 3개), 삼성 인터넷은 오른쪽 아래 ≡ 메뉴를 누릅니다.",
+      "Chrome은 '앱 설치' 또는 '홈 화면에 추가' → '설치', 삼성 인터넷은 '페이지 추가' → '홈 화면' → '추가'를 선택합니다.",
+      "홈 화면에 생긴 '재개발 상황판' 아이콘을 누르면 앱처럼 열립니다."
+    ],
+    ios: [
+      "아이폰 Safari에서 이 페이지를 엽니다. (인앱 브라우저면 먼저 Safari로 열기)",
+      "하단 가운데 공유 버튼(⬆️)을 누릅니다.",
+      "'홈 화면에 추가'를 선택합니다.",
+      "오른쪽 위 '추가'를 누르면 홈 화면에 '재개발 상황판' 아이콘이 생깁니다."
+    ],
+    kakao: [
+      "카카오톡 안에서는 바로 설치되지 않습니다. 오른쪽 위 ⋯(더보기)를 누릅니다.",
+      "'다른 브라우저로 열기'에서 Chrome 또는 Safari를 선택합니다.",
+      "열린 브라우저에서 위 '안드로이드' 또는 '아이폰' 방법대로 홈 화면에 추가합니다."
+    ]
+  };
+  function isStandalone(){
+    try { return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; } catch(e){ return false; }
+  }
+  function detectPlatform(){
+    var ua = String(navigator.userAgent || "");
+    if (/KAKAOTALK/i.test(ua)) return "kakao";
+    if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+    return "android";
+  }
+  function renderInstall(pf){
+    try {
+      if (!installModal) return;
+      Array.prototype.forEach.call(installModal.querySelectorAll(".rd-tab"), function(t){
+        t.setAttribute("aria-selected", t.getAttribute("data-platform") === pf ? "true" : "false");
+      });
+      if (installStepsEl) {
+        var steps = INSTALL_STEPS[pf] || INSTALL_STEPS.android;
+        installStepsEl.innerHTML = steps.map(function(s, i){
+          return '<li><span class="num">' + (i + 1) + '</span><span>' + s + '</span></li>';
+        }).join("");
+      }
+      if (installQuick) installQuick.hidden = !(deferredPrompt && !isStandalone());
+    } catch(e){}
+  }
+  function openInstallModal(pf){
+    if (!installModal) return;
+    renderInstall(pf || detectPlatform());
+    installModal.classList.add("show");
+    installModal.setAttribute("aria-hidden", "false");
+  }
+  function closeInstallModal(){
+    if (!installModal) return;
+    installModal.classList.remove("show");
+    installModal.setAttribute("aria-hidden", "true");
+  }
+  window.addEventListener("beforeinstallprompt", function(e){
+    try { e.preventDefault(); deferredPrompt = e; if (installQuick) installQuick.hidden = false; } catch(e2){}
+  });
+  window.addEventListener("appinstalled", function(){
+    deferredPrompt = null; toast("앱 설치가 완료되었습니다. 홈 화면에서 열 수 있습니다.");
+  });
+  var installBtn = document.getElementById("installBtn");
+  if (installBtn) installBtn.addEventListener("click", function(){
+    if (deferredPrompt && !isStandalone()) {
+      var ev = deferredPrompt;
+      deferredPrompt = null;
+      try {
+        ev.prompt();
+        if (ev.userChoice && typeof ev.userChoice.then === "function") {
+          ev.userChoice.then(function(choice){
+            if (choice && choice.outcome === "accepted") toast("앱 설치를 시작했습니다. 홈 화면에서 열 수 있습니다.");
+          })["catch"](function(){});
+        }
+      } catch(e){ openInstallModal(); }
+    } else {
+      openInstallModal();
+    }
+  });
+  if (installModal) {
+    installModal.addEventListener("click", function(e){ if (e.target === installModal) closeInstallModal(); });
+    var installCloseBtn = document.getElementById("installClose");
+    if (installCloseBtn) installCloseBtn.addEventListener("click", closeInstallModal);
+    Array.prototype.forEach.call(installModal.querySelectorAll(".rd-tab"), function(t){
+      t.addEventListener("click", function(){ renderInstall(t.getAttribute("data-platform")); });
+    });
+    if (installQuick) installQuick.addEventListener("click", function(){
+      if (!deferredPrompt) return;
+      var ev = deferredPrompt; deferredPrompt = null; installQuick.hidden = true;
+      try { ev.prompt(); } catch(e){}
+    });
+  }
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    if (installModal && installModal.classList.contains("show")) closeInstallModal();
+  });
+
 })();
 </script>
 <script id="redev-date-badge">
@@ -19673,7 +19792,7 @@ window.initialData = {"ok":true,"meta":{"building_types":["아파트","주상복
 /* 비투텍 재개발·재건축 영업 상황판 — PWA 배포판 모듈
    (메인 스크립트 뒤에서 실행)
    · Service Worker 등록
-   · 📲 앱 설치(네이티브 프롬프트 / 기기별 안내 모달)
+   · (📲 앱 설치 필 버튼·안내 모달은 index_template.html 본문 스크립트로 통일 — 3곳 공통)
    · 🔗 주소 복사
    · 📝 상세 메모 저장(localStorage)
    · ＋ 현장 수동 등록 / 수정 / 삭제 (localStorage)
@@ -19776,110 +19895,10 @@ const SYNC_CONFIG = { endpoint: '', sheetName: '비투텍_재개발재건축_영
     copyText(PAGE_URL, "주소를 복사했습니다: " + PAGE_URL);
   });
 
-  /* ══════════ 3. 📲 앱 설치 ══════════ */
-  var deferredPrompt = null;
-  var installModal = $("installModal");
-  var installStepsEl = $("installSteps");
-  var installQuick = $("installQuickBtn");
-  var curPlatform = "android";
-
-  function isStandalone() {
-    try {
-      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
-    } catch (e) { return false; }
-  }
-  function detectPlatform() {
-    var ua = String(navigator.userAgent || "");
-    if (/KAKAOTALK/i.test(ua)) return "kakao";
-    if (/iphone|ipad|ipod/i.test(ua)) return "ios";
-    if (/android/i.test(ua)) return "android";
-    return "android";
-  }
-  var INSTALL_STEPS = {
-    android: [
-      "Chrome에서 이 페이지를 엽니다. (카카오톡·네이버 앱 안이면 먼저 '다른 브라우저로 열기'로 Chrome을 선택)",
-      "오른쪽 위 ⋮ 메뉴(점 3개)를 누릅니다.",
-      "'앱 설치' 또는 '홈 화면에 추가'를 누르고 '설치'를 선택합니다.",
-      "홈 화면에 생긴 '재개발 상황판' 아이콘을 누르면 앱처럼 열립니다."
-    ],
-    ios: [
-      "Safari에서 이 페이지를 엽니다. (인앱 브라우저면 먼저 Safari로 열기)",
-      "하단 가운데 공유 버튼(⬆️)을 누릅니다.",
-      "'홈 화면에 추가'를 선택합니다.",
-      "오른쪽 위 '추가'를 누르면 홈 화면에 '재개발 상황판' 아이콘이 생깁니다."
-    ],
-    kakao: [
-      "카카오톡 안에서는 바로 설치되지 않습니다. 오른쪽 위 ⋯(더보기)를 누릅니다.",
-      "'다른 브라우저로 열기'에서 Chrome 또는 Safari를 선택합니다.",
-      "열린 브라우저에서 왼쪽 '안드로이드' 또는 '아이폰' 방법대로 홈 화면에 추가합니다."
-    ]
-  };
-  function renderInstall(pf) {
-    curPlatform = pf;
-    try {
-      var tabs = installModal ? installModal.querySelectorAll(".rd-tab") : [];
-      Array.prototype.forEach.call(tabs, function (t) {
-        var on = t.getAttribute("data-platform") === pf;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      if (installStepsEl) {
-        var steps = INSTALL_STEPS[pf] || INSTALL_STEPS.android;
-        installStepsEl.innerHTML = steps.map(function (s, i) {
-          return '<li><span class="num">' + (i + 1) + '</span><span>' + s + '</span></li>';
-        }).join("");
-      }
-      if (installQuick) installQuick.hidden = !(deferredPrompt && !isStandalone());
-    } catch (e) {}
-  }
-  function openInstallModal(pf) {
-    if (!installModal) return;
-    renderInstall(pf || detectPlatform());
-    installModal.classList.add("show");
-    installModal.setAttribute("aria-hidden", "false");
-  }
-  function closeInstallModal() {
-    if (!installModal) return;
-    installModal.classList.remove("show");
-    installModal.setAttribute("aria-hidden", "true");
-  }
-  window.addEventListener("beforeinstallprompt", function (e) {
-    try { e.preventDefault(); deferredPrompt = e; if (installQuick) installQuick.hidden = false; } catch (e2) {}
-  });
-  window.addEventListener("appinstalled", function () {
-    deferredPrompt = null; toast("앱 설치가 완료되었습니다. 홈 화면에서 열 수 있습니다.");
-  });
-  var installBtn = $("installBtn");
-  if (installBtn) installBtn.addEventListener("click", function () {
-    if (deferredPrompt && !isStandalone()) {
-      var ev = deferredPrompt;
-      deferredPrompt = null;
-      try {
-        ev.prompt();
-        if (ev.userChoice && typeof ev.userChoice.then === "function") {
-          ev.userChoice.then(function (choice) {
-            if (choice && choice.outcome === "accepted") toast("앱 설치를 시작했습니다. 홈 화면에서 열 수 있습니다.");
-          })["catch"](function () {});
-        }
-      } catch (e) { openInstallModal(); }
-    } else {
-      openInstallModal();
-    }
-  });
-  if (installModal) {
-    installModal.addEventListener("click", function (e) { if (e.target === installModal) closeInstallModal(); });
-    var iClose = $("installClose"); if (iClose) iClose.addEventListener("click", closeInstallModal);
-    Array.prototype.forEach.call(installModal.querySelectorAll(".rd-tab"), function (t) {
-      t.addEventListener("click", function () { renderInstall(t.getAttribute("data-platform")); });
-    });
-    if (installQuick) installQuick.addEventListener("click", function () {
-      if (!deferredPrompt) return;
-      var ev = deferredPrompt; deferredPrompt = null; installQuick.hidden = true;
-      try { ev.prompt(); } catch (e) {}
-    });
-  }
+  /* ══════════ 3. (설치 안내는 본문 스크립트의 #installBtn 공통 코드가 처리) ══════════ */
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    ["installModal", "backupModal", "siteModal", "syncModal"].forEach(function (id) {
+    ["backupModal", "siteModal", "syncModal"].forEach(function (id) {
       var m = $(id);
       if (m && m.classList.contains("show")) { m.classList.remove("show"); m.setAttribute("aria-hidden", "true"); }
     });
