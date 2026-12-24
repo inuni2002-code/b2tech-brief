@@ -363,6 +363,115 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
 .m-kind-badge.etf-mb{background:#DDEFE8;color:#0B4A3C;border-color:#A9D1C4}
 .etf-nowline{margin:2px 0 6px;font-size:12px;font-weight:700;color:#0B4A3C!important;background:#EAF4F0!important;border-radius:8px;padding:5px 8px;line-height:1.45}
 
+</style>
+<style id="collapse-v3-css">
+/* ===== v3: 1depth / 2depth 접기·펼치기 (2026-12-25) ===== */
+.fold-tools{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin:0 0 8px}
+.fold-tool-btn{position:relative;border:1px solid var(--line);background:#fff;color:var(--navy);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1.2;border-radius:999px;padding:5px 11px;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:30px}
+.fold-tool-btn::after{content:"";position:absolute;inset:-7px -2px}
+.fold-tool-btn:active{transform:scale(.97)}
+
+details.fold,details.acc{display:block}
+details.fold>summary,details.acc>summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:8px}
+details.fold>summary::-webkit-details-marker,details.acc>summary::-webkit-details-marker{display:none}
+details.fold>summary::after,details.acc>summary::after{content:"▾";flex:0 0 auto;font-size:13px;color:var(--gold-dk);line-height:1}
+details.fold[open]>summary::after,details.acc[open]>summary::after{transform:rotate(180deg)}
+.fold-main,.acc-main{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto;text-align:left}
+.fold-ttl,.acc-title{font-weight:800;color:var(--navy);line-height:1.32}
+.fold-line,.acc-line{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-count{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--gold-dk);background:#F3EEDF;border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+
+/* 박스형 접기 — 시황·수급 요약 / 안내 박스 / 페이퍼 / 리포트 히어로 */
+details.box-fold{margin:0 0 12px;overflow:hidden}
+details.box-fold>summary{padding:11px 13px;min-height:50px}
+details.box-fold>.fold-body{padding:0 13px 12px}
+details.box-fold .fold-ttl{font-size:13px;color:var(--gold-dk)}
+.fold-full{margin:0 0 7px;font-size:12px;font-weight:800;line-height:1.4;color:var(--gold-dk)}
+details.paper .fold-full{color:var(--gold2)}
+details.nowbox-fold .fold-full{color:#123E6B}
+details.etf-box .fold-full{color:#0B4A3C}
+details.disc-fold .fold-full{color:#8C1D18}
+details.box-fold.mbox,details.box-fold.disclaimer-box{padding:0!important}
+details.box-fold.mbox>.fold-body>p:first-child,details.box-fold.disclaimer-box>.fold-body>p:first-child{margin-top:0}
+details.disc-fold{background:#FBEDEA!important;border-color:#E3B3AC!important}
+details.disc-fold .fold-ttl{color:#8C1D18}
+details.etf-box{background:#EAF4F0!important;border-color:#A9D1C4!important}
+details.etf-box .fold-ttl{color:#0B4A3C}
+details.nowbox-fold{background:#F7FAFD!important;border-color:#BFD3E8!important}
+details.nowbox-fold .fold-ttl{color:#123E6B}
+details.paper{background:var(--navy)!important;color:#fff;padding:0!important}
+details.paper>summary{padding:11px 14px}
+details.paper>.fold-body{padding:0 14px 12px}
+details.paper .fold-ttl{color:var(--gold2);font-size:12.5px}
+details.paper .fold-line{color:#B9C6D8}
+details.rep-hero{padding:0!important}
+details.rep-hero>summary{padding:13px 15px 12px;align-items:flex-start}
+details.rep-hero>.fold-body{padding:0 15px 13px}
+details.rep-hero .fold-ttl{font-family:Hahmlet,"Pretendard",serif;font-size:18px;color:#fff;letter-spacing:-.2px}
+details.rep-hero .fold-line{color:#CFDAE9;font-size:11.5px}
+details.rep-hero .rep-status{display:block;margin:0 0 2px;font-size:12px;font-weight:800;color:var(--gold2)}
+
+/* 카드 접기 — 1차 뎁스: 이름·현재가·태그 + '상세·지표 펼치기 ▾' */
+details.card-fold{margin:9px 0 0}
+details.card-fold>summary{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:#F7F4EC}
+details.card-fold .fold-ttl{font-size:12.5px;color:var(--navy)}
+details.card-fold>.fold-body{padding:2px 0 0}
+details.card-fold[open]>summary{border-radius:12px 12px 0 0;background:#F3EEE2}
+details.card-fold>.fold-body>.metrics{margin-top:8px}
+details.card-fold>.fold-body>.now-line:first-child,details.card-fold>.fold-body>.sigs-extra:first-child{margin-top:8px}
+.card.caution details.card-fold>summary{background:#FBF1EF;border-color:#E3B3AC}
+.card.caution details.card-fold .fold-ttl{color:#8C1D18}
+.card.etf details.card-fold>summary{background:#EEF6F2;border-color:#A9D1C4}
+.card.etf details.card-fold .fold-ttl{color:#0B4A3C}
+.sigs-extra{margin-top:8px}
+.sigs.ctags{margin:0 0 2px}
+
+/* 섹션 아코디언 — 리포트 · 4자 회의 · 기준 · 사후관리 */
+details.acc{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+details.acc>summary{padding:11px 13px;min-height:52px}
+details.acc .acc-title{font-family:Hahmlet,"Pretendard",serif;font-size:15.5px}
+details.acc>.acc-body{padding:0 13px 13px}
+details.acc[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:10px}
+details.acc>.acc-body>.sec-sub:first-child{margin-top:0;margin-bottom:8px}
+details.sp-acc>.acc-body>.sp-role{margin:0 0 2px}
+details.sp-acc .acc-title{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:15px}
+details.sp-acc .acc-title small{font-size:11.5px;color:var(--muted);font-weight:700;margin-left:3px}
+details.pers-acc .acc-title{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:13.5px}
+details.grp-acc>.acc-body>details.acc{margin-bottom:8px}
+details.kpi-acc>.acc-body>.kpi-grid{margin:0}
+details.tip-fold{background:#F7FAFD;border:1px solid #BFD3E8;border-radius:12px;margin:0 0 10px}
+details.tip-fold>summary{padding:9px 12px;min-height:44px}
+details.tip-fold .fold-ttl{font-size:12px;color:#123E6B}
+details.tip-fold>.fold-body{padding:0 12px 10px}
+details.tip-fold>.fold-body>p{margin:0;font-size:12px;line-height:1.55;color:#2A3647}
+
+/* 상단 마스트헤드·필터·카드 컴팩트(한 화면에 카드가 더 시원하게) */
+.masthead{padding:14px 16px 10px}
+.masthead h1{font-size:19px}
+.edition-pill{font-size:10px;padding:4px 8px}
+.masthead .sub{font-size:12px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.badges{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.badges::-webkit-scrollbar{display:none}
+.bdg{flex:0 0 auto}
+.disclaimer-top{margin-top:8px;padding:6px 9px;font-size:11.5px;line-height:1.45}
+.mstrip .mkt-item{padding:7px 8px 6px}
+.mstrip .mkt-val{font-size:15px}
+main{padding:10px 14px 0}
+.chips{gap:6px;margin:0 0 7px}
+.chip{min-height:38px;padding:0 12px;font-size:13px}
+.result-line{margin:2px 0 8px}
+.card{padding:12px 13px 11px;margin:0 0 11px;border-radius:15px}
+.card h3.name{font-size:18px}
+.card .price-row{margin:5px 0 7px}
+.card .price{font-size:23px}
+.ticker-line{font-size:11.5px}
+.card .sigs{margin:0 0 1px}
+details.card-fold{margin:7px 0 0}
+details.card-fold>summary{min-height:40px}
+details.acc>summary{min-height:48px}
+.v3-sum{margin:0 0 10px;background:linear-gradient(165deg,#081729,#14315A);color:#fff;border:1px solid var(--gold);border-radius:14px;padding:11px 13px}
+.v3-sum-k{font-size:11px;font-weight:800;color:var(--gold2);margin-bottom:3px}
+.v3-sum-t{font-size:14px;font-weight:800;line-height:1.45}
 /* ---------- PWA 홈 화면 설치 안내 (배포본 전용) ---------- */
 .pwa-bar{display:flex;justify-content:center;margin-top:11px}
 .pwa-install{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 18px;border-radius:999px;border:1px solid rgba(198,164,90,.7);background:rgba(198,164,90,.16);color:#F3E4BC;font:inherit;font-size:13px;font-weight:800;letter-spacing:.01em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .18s ease,transform .12s ease}
@@ -411,29 +520,26 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
 
   <main>
     <section id="tab-1" class="tab-panel">
-      <div class="mbox">
-        <h3>오늘의 시장 온도 · 2026-12-23 마감 (2호 장전 기준)</h3>
-        <p>코스피는 미래대응기금 여유자금 운용 개시에 따른 기관 순매수(+9,596억)와 외국인 순매수 전환(+59억, 14거래일 만)에 힘입어 0.97% 오른 5,223.44에 마감했습니다. 장 초반 5,312.77까지 올랐다가 오름폭을 일부 반납했습니다.</p>
+      <div class="fold-tools"><button type="button" class="fold-tool-btn" data-fold-all="open">전체 펼치기</button><button type="button" class="fold-tool-btn" data-fold-all="close">전체 접기</button></div><details class="fold box-fold mbox-fold mbox" data-fold-kind="mbox-fold"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">오늘의 시장 온도 · 2026-12-23 마감</span><span class="fold-line">코스피는 미래대응기금 여유자금 운용 개시에 따른 기관 순매수(+9,596억)와 외국인 순매수 전환(+59억, 14거래일 만)에 힘…</span></span></summary><div class="fold-body"><p class="fold-full">오늘의 시장 온도 · 2026-12-23 마감 (2호 장전 기준)</p><p>코스피는 미래대응기금 여유자금 운용 개시에 따른 기관 순매수(+9,596억)와 외국인 순매수 전환(+59억, 14거래일 만)에 힘입어 0.97% 오른 5,223.44에 마감했습니다. 장 초반 5,312.77까지 올랐다가 오름폭을 일부 반납했습니다.</p>
         <p>코스닥은 외국인·기관 순매도에 0.50% 내린 740.53. 코스피 업종 23개가 전부 오른 가운데 건설(+4.87%)·기계·장비(+4.06%)·금속(+4.03%)이 강세, 전기·전자(+0.27%)가 가장 약했습니다. 원/달러는 0.4원 내린 1,338.9원.</p>
         <p class="flow"><b>수급</b> — 코스피 외국인 <b>+59억</b> · 개인 <b>-9,839억</b> · 기관 <b>+9,596억</b> (외국인 +59억 14거래일 만 순매수 전환(연합·KRX 정규장 기준, 매체·집계 시점별 -27억~+69억), 기관 +9,596억(미래대응기금 여유자금 운용 개시), 개인 -9,839억) / 코스닥 외국인 -878억 · 기관 -534억 · 개인 +1,293억</p>
-        <p class="flow"><b>미국 12/23</b> — 다우 50,106.46 (+0.65%) · S&P500 7,378.44 (+0.82%, 하루 만에 반등, 6거래일 중 5일 상승) · 나스닥 25,028.96 (+1.14%, 반도체 반등) · 필라델피아 반도체 9,831.26 (+1.75%) — 알파벳 -0.17%, 브로드컴 +2.75%, 마이크로소프트 +0.28%, JPMorgan +0.48%, 엔비디아 +4.36%, 메타 -0.25%, 마이크론 -0.37%</p>
+        <p class="flow"><b>미국 12/23</b> — 다우 50,106.46 (+0.65%) · S&amp;P500 7,378.44 (+0.82%, 하루 만에 반등, 6거래일 중 5일 상승) · 나스닥 25,028.96 (+1.14%, 반도체 반등) · 필라델피아 반도체 9,831.26 (+1.75%) — 알파벳 -0.17%, 브로드컴 +2.75%, 마이크로소프트 +0.28%, JPMorgan +0.48%, 엔비디아 +4.36%, 메타 -0.25%, 마이크론 -0.37%</p>
         <details>
           <summary>핵심 뉴스 8건 펼치기</summary>
-          <ul class="news-list"><li><span class="tag">미중 휴전 연장</span> 베선트 미 재무장관·그리어 USTR 대표가 미중 무역휴전을 6개월 연장(2027-01-10 → 2027-07-10)한다고 발표. 중국은 반도체 접근 차단 입법 보복으로 광범위한 수출 제한을 검토 중이라는 로이터 보도도 나왔습니다.</li><li><span class="tag">미 물가·금리</span> 미 11월 PCE 3.8%(예상 3.7%), 근원 PCE 3.4%로 2023-11 이후 최고. 3분기 GDP 최종치 4.3%. 연준은 9월·12월 인상으로 기준금리 4.00~4.25%, 1월 추가 인상 경계감.</li><li><span class="tag">뉴욕 반등</span> 다우 50,106.46(+0.65%) 2주 만에 5만선 회복, S&amp;P500 7,378.44(+0.82%), 나스닥 25,028.96(+1.14%), 필라델피아 반도체 9,831.26(+1.75%). 엔비디아 +4.36%(SpaceX 2,500억달러 칩 구매 보도), 브로드컴 +2.75%.</li><li><span class="tag">수출통제 법안</span> 하원 331-0 통과된 반도체 수출통제 패키지에 트럼프 대통령이 WSJ 인터뷰에서 반대 기류(&quot;대규모 무역전쟁&quot;). 서명/거부 여부 주목. 삼성전자·SK하이닉스 중국 공장 연간 장비 반입 승인은 12/31 만료.</li><li><span class="tag">국내 수급</span> 미래대응기금 여유자금 운용 개시(12/23)로 기관 +9,596억 순매수. 외국인 +59억 순매수 전환(14거래일 만). 삼성전자 외국인 +1,757억·기관 +2,431억으로 동반 순매수 1위, SK하이닉스 외국인 +896억·기관 +1,766억.</li><li><span class="tag">반도체</span> 삼성전자 +1.06% 180,800원(장중 2%대 상승 뒤 일부 반납), SK하이닉스 -0.42% 1,177,000원(장중 1,215,000원). 외국인·기관 순매수에도 SK하이닉스는 차익 실현에 밀렸습니다.</li><li><span class="tag">금융·주주환원</span> KB금융, 771만4,012주(장내 직접 358만1,623 + 신탁 413만2,389, 약 1조3,000억원) 자사주 소각 완료. 정부 2027 경제정책방향은 고배당기업 분리과세에 &#x27;신규 매입 후 소각&#x27; 실적을 반영하는 주주환원형을 추가.</li><li><span class="tag">방산·보안</span> 방산 4종목(한화에어로 +2.20%, 한국항공우주 +2.72%, 현대로템 +1.96%, LIG디펜스 +1.63%) 3거래일 연속 상승 — 방위비 GDP 3.5% 목표·12월 수주. 안랩 +3.65% 355,000원 종가 기준 신고가, 보안주 강세.</li></ul>
+          <ul class="news-list"><li><span class="tag">미중 휴전 연장</span> 베선트 미 재무장관·그리어 USTR 대표가 미중 무역휴전을 6개월 연장(2027-01-10 → 2027-07-10)한다고 발표. 중국은 반도체 접근 차단 입법 보복으로 광범위한 수출 제한을 검토 중이라는 로이터 보도도 나왔습니다.</li><li><span class="tag">미 물가·금리</span> 미 11월 PCE 3.8%(예상 3.7%), 근원 PCE 3.4%로 2023-11 이후 최고. 3분기 GDP 최종치 4.3%. 연준은 9월·12월 인상으로 기준금리 4.00~4.25%, 1월 추가 인상 경계감.</li><li><span class="tag">뉴욕 반등</span> 다우 50,106.46(+0.65%) 2주 만에 5만선 회복, S&amp;P500 7,378.44(+0.82%), 나스닥 25,028.96(+1.14%), 필라델피아 반도체 9,831.26(+1.75%). 엔비디아 +4.36%(SpaceX 2,500억달러 칩 구매 보도), 브로드컴 +2.75%.</li><li><span class="tag">수출통제 법안</span> 하원 331-0 통과된 반도체 수출통제 패키지에 트럼프 대통령이 WSJ 인터뷰에서 반대 기류("대규모 무역전쟁"). 서명/거부 여부 주목. 삼성전자·SK하이닉스 중국 공장 연간 장비 반입 승인은 12/31 만료.</li><li><span class="tag">국내 수급</span> 미래대응기금 여유자금 운용 개시(12/23)로 기관 +9,596억 순매수. 외국인 +59억 순매수 전환(14거래일 만). 삼성전자 외국인 +1,757억·기관 +2,431억으로 동반 순매수 1위, SK하이닉스 외국인 +896억·기관 +1,766억.</li><li><span class="tag">반도체</span> 삼성전자 +1.06% 180,800원(장중 2%대 상승 뒤 일부 반납), SK하이닉스 -0.42% 1,177,000원(장중 1,215,000원). 외국인·기관 순매수에도 SK하이닉스는 차익 실현에 밀렸습니다.</li><li><span class="tag">금융·주주환원</span> KB금융, 771만4,012주(장내 직접 358만1,623 + 신탁 413만2,389, 약 1조3,000억원) 자사주 소각 완료. 정부 2027 경제정책방향은 고배당기업 분리과세에 '신규 매입 후 소각' 실적을 반영하는 주주환원형을 추가.</li><li><span class="tag">방산·보안</span> 방산 4종목(한화에어로 +2.20%, 한국항공우주 +2.72%, 현대로템 +1.96%, LIG디펜스 +1.63%) 3거래일 연속 상승 — 방위비 GDP 3.5% 목표·12월 수주. 안랩 +3.65% 355,000원 종가 기준 신고가, 보안주 강세.</li></ul>
           <p class="tiny">출처: 연합뉴스 12/22 마감 기사 · 한국경제TV 투자자별 매매동향 · 종목별 보도(각 카드 링크)</p>
         </details>
-      </div>
+      </div></details>
 
 
-      <div class="mbox nowbox">
-        <h3>12/24 장전 확인 · 2026-12-23 확정 종가 · 2026-12-24 08:00 KST 장전 (국내 12-23 확정 · 미국 12-23 현지 확정)</h3>
-        <p><b>코스피 5,223.44 (+0.97%) · 코스닥 740.53 (-0.50%)</b> — 전일(12/22) 급락 뒤 반등 — 미래대응기금 여유자금 운용 개시로 기관이 9,596억 순매수, 외국인은 14거래일 만에 순매수로 돌아섰습니다.</p>
+      <details class="fold box-fold nowbox-fold mbox nowbox" data-fold-kind="nowbox-fold"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">12/24 장전 확인 · 2026-12-23 확정 종가</span><span class="fold-line">코스피 5,223.44 (+0.97%) · 코스닥 740.53 (-0.50%)</span></span></summary><div class="fold-body"><p class="fold-full">12/24 장전 확인 · 2026-12-23 확정 종가 · 2026-12-24 08:00 KST 장전 (국내 12-23 확정 · 미국 12-23 현지 확정)</p><p><b>코스피 5,223.44 (+0.97%) · 코스닥 740.53 (-0.50%)</b> — 전일(12/22) 급락 뒤 반등 — 미래대응기금 여유자금 운용 개시로 기관이 9,596억 순매수, 외국인은 14거래일 만에 순매수로 돌아섰습니다.</p>
         <p class="flow"><b>수급</b> — 코스피 12/23 확정: 외국인 +59억(14거래일 만 순매수 전환) · 기관 +9,596억 · 개인 -9,839억 / 코스닥: 외국인 -878억 · 기관 -534억 · 개인 +1,293억</p>
         <p class="flow"><b>미국</b> — 12/23(현지): 다우 50,106.46 (+0.65%) · S&amp;P500 7,378.44 (+0.82%) · 나스닥 25,028.96 (+1.14%) · 필라델피아 반도체 9,831.26 (+1.75%)</p>
         <ul><li>미중 무역휴전 6개월 연장(2027-07-10까지) — 베선트 재무장관·그리어 USTR 대표 발표</li><li>미 11월 PCE 3.8%(예상 3.7%)·근원 PCE 3.4%(3년래 최고), 3분기 GDP 4.3% — 1월 금리 인상 경계</li><li>엔비디아 +4.36%(SpaceX 2,500억달러 칩 구매 보도), 브로드컴 +2.75% — 필라델피아 반도체 +1.75%</li><li>국내: 기관 +9,596억·외국인 +59억 순매수 전환, 삼성전자 외국인 +1,757억·기관 +2,431억 동반 1위</li><li>KB금융 771만4,012주(약 1조3,000억원) 자사주 소각 완료 · 안랩 +3.65% 종가 신고가</li></ul>
         <p class="tiny">국내 12/23 확정 종가 · 미국 12/23 현지 종가 기준입니다. 미국은 12/24 현지 조기 폐장(1pm ET)·12/25 휴장.</p>
-      </div>
-      <p class="sec-sub" style="margin:6px 0 8px"><b>🖱️ 종목 카드를 누르면 4자 AI 상세 근거(2depth)가 열립니다 — Gemini · Claude · GPT-4o · 피차이 별도 블록. 1depth의 4자 한줄은 1호 회의록·감사 원문이고, 12/23 확정 종가 반영분은 피차이 초안(12/24)으로 표시했습니다.</b></p>
+      </div></details>
+      <details class="fold tip-fold" data-fold-kind="tip"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">ℹ️ 보는 법</span><span class="fold-line">🖱️ 종목 카드를 누르면 4자 AI 상세 근거(2depth)가 열립니다</span></span></summary><div class="fold-body"><p class="sec-sub" style="margin:6px 0 8px"><b>🖱️ 종목 카드를 누르면 4자 AI 상세 근거(2depth)가 열립니다 — Gemini · Claude · GPT-4o · 피차이 별도 블록. 1depth의 4자 한줄은 1호 회의록·감사 원문이고, 12/23 확정 종가 반영분은 피차이 초안(12/24)으로 표시했습니다.</b></p>
+      </div></details>
       <div class="chips" role="group" aria-label="시장 필터">
         <button type="button" class="chip" data-region="all" aria-pressed="true">전체</button>
         <button type="button" class="chip" data-region="KR" aria-pressed="false"><span class="fb f-kr">KR</span> 국내</button>
@@ -470,7 +576,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="pdate">2026-12-23 종가</span>
   </div>
 
-  <div class="metrics">
+  <div class="sigs ctags"><span class="sig">PER 25.4</span><span class="sig">ROE 15.0%</span><span class="sig">참고 손익비 3.18배</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="metrics">
     <div><span>PER</span><b>25.4</b></div>
     <div><span>예상 PER</span><b>14.0</b></div>
     <div><span>PBR</span><b>3.3</b></div>
@@ -482,7 +588,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <div><span>Claude 감사</span><b>조건부 통과</b></div>
   </div>
 
-  <div class="blk"><h4>왜 뽑았나</h4><p>한화에어로스페이스는 최근 방위사업청의 대규모 계약 체결과 국방비 증액 기대감으로 주목받고 있습니다 (방위사업청 계약+국방비, 12/21 공시). 방위사업청 8,612억원 &#x27;천호&#x27; 3차 양산 계약(12/21 공시), 방위비 GDP 3.5% 목표(12/18 한미 정상회담), 12/23 +2.20% 742,000원 3거래일 연속 상승·기관 순매수</p></div>
+  <div class="blk"><h4>왜 뽑았나</h4><p>한화에어로스페이스는 최근 방위사업청의 대규모 계약 체결과 국방비 증액 기대감으로 주목받고 있습니다 (방위사업청 계약+국방비, 12/21 공시). 방위사업청 8,612억원 '천호' 3차 양산 계약(12/21 공시), 방위비 GDP 3.5% 목표(12/18 한미 정상회담), 12/23 +2.20% 742,000원 3거래일 연속 상승·기관 순매수</p></div>
   <div class="blk"><h4>관찰 포인트</h4><p>국방 관련 수주 증가 추세가 지속되는지, 주요 고객과의 계약 내역 확인.</p></div>
   <div class="blk"><h4>주의 리스크</h4><p>PER 25.4 배의 높은 밸류에이션과 단기 급등으로 인한 차익실현 압력. 3거래일 연속 급등(12/21 +11.48%, 12/22 +3.86%, 12/23 +2.20%) 피로, 60일 평균(746,417원) 부근, PER 25~26배, 52주 최고가 대비 -55%</p></div>
   <div class="blk"><h4>분할 접근 가이드</h4><p>1차: 외국인 및 기관 매수세 유지 여부 확인 후 관찰, 2차: 국방비 증액 논의 진척 시점 점검.</p></div>
@@ -493,7 +599,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   <details class="more">
     <summary>세부 점수·검증 데이터 보기</summary>
     <ul class="subs"><li><span class="sn">영업이익 성장성 <em>가중 5</em></span><span class="bar"><i style="width:100%"></i></span><b>100</b></li><li><span class="sn">매출액 성장성 <em>가중 5</em></span><span class="bar"><i style="width:100%"></i></span><b>100</b></li><li><span class="sn">PER 저평가 <em>가중 10</em></span><span class="bar"><i style="width:85%"></i></span><b>85</b></li><li><span class="sn">ROE 수익성 <em>가중 5</em></span><span class="bar"><i style="width:85%"></i></span><b>85</b></li><li><span class="sn">PBR 자산가치 <em>가중 5</em></span><span class="bar"><i style="width:60%"></i></span><b>60</b></li><li><span class="sn">재무건전성·현금흐름 <em>가중 5</em></span><span class="bar"><i style="width:75%"></i></span><b>75</b></li><li><span class="sn">외국인·기관 수급 <em>가중 20</em></span><span class="bar"><i style="width:90%"></i></span><b>90</b></li><li><span class="sn">거래량 증가 <em>가중 15</em></span><span class="bar"><i style="width:50%"></i></span><b>50</b></li><li><span class="sn">상승 모멘텀·미래 성장성 <em>가중 20</em></span><span class="bar"><i style="width:95%"></i></span><b>95</b></li><li><span class="sn">주가 상승 추세 <em>가중 10</em></span><span class="bar"><i style="width:75%"></i></span><b>75</b></li></ul>
-    <div class="extra"><p><b>검증된 실적·수급 메모</b> · 2025년 매출 26.6조원(+136.6% YoY), 영업이익 3.1조원; 52주 최고가 대비 -56.1%</p><p><b>촉매</b> · 방위사업청 8,612억원 &#x27;천호&#x27; 3차 양산 계약(12/21 공시), 방위비 GDP 3.5% 목표(12/18 한미 정상회담), 12/23 +2.20% 742,000원 3거래일 연속 상승·기관 순매수</p><p><b>리스크 메모</b> · 3거래일 연속 급등(12/21 +11.48%, 12/22 +3.86%, 12/23 +2.20%) 피로, 60일 평균(746,417원) 부근, PER 25~26배, 52주 최고가 대비 -55%</p><p><b>컨센서스</b> · 적극 매수 · 목표가 1,231,429원 · 52주 최고 1,655,000원 / 최저 567,000원 · 다음 실적 2027-02-12</p></div>
+    <div class="extra"><p><b>검증된 실적·수급 메모</b> · 2025년 매출 26.6조원(+136.6% YoY), 영업이익 3.1조원; 52주 최고가 대비 -56.1%</p><p><b>촉매</b> · 방위사업청 8,612억원 '천호' 3차 양산 계약(12/21 공시), 방위비 GDP 3.5% 목표(12/18 한미 정상회담), 12/23 +2.20% 742,000원 3거래일 연속 상승·기관 순매수</p><p><b>리스크 메모</b> · 3거래일 연속 급등(12/21 +11.48%, 12/22 +3.86%, 12/23 +2.20%) 피로, 60일 평균(746,417원) 부근, PER 25~26배, 52주 최고가 대비 -55%</p><p><b>컨센서스</b> · 적극 매수 · 목표가 1,231,429원 · 52주 최고 1,655,000원 / 최저 567,000원 · 다음 실적 2027-02-12</p></div>
     <p class="tiny">점수 = Σ(항목 점수 × 기간별 가중치) ÷ 100. 항목 점수는 위 검증 수치를 바탕으로 한 참고값이며, 미확인 항목은 중립(50)으로 처리했습니다. 과거 수익률로 검증된 투자모형이 아닙니다.</p>
   </details>
 
@@ -503,7 +609,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <a class="lnk" href="https://www.etoday.co.kr/news/view/2663829" target="_blank" rel="noopener">관련 보도</a>
     <button type="button" class="watch-btn" data-watch="012450" aria-pressed="false">☆ 관심</button>
   </div>
-</article>
+</div></details></article>
 
 <article class="card stock" data-horizon="단기" data-region="KR" data-ticker="000270" data-detail-key="b_000270">
   <div class="card-top">
@@ -526,7 +632,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="pdate">2026-12-23 종가</span>
   </div>
 
-  <div class="metrics">
+  <div class="sigs ctags"><span class="sig">PER 6.0</span><span class="sig">ROE 11.4%</span><span class="sig">참고 손익비 1.96배</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="metrics">
     <div><span>PER</span><b>6.0</b></div>
     <div><span>예상 PER</span><b>5.7</b></div>
     <div><span>PBR</span><b>0.7</b></div>
@@ -559,7 +665,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <a class="lnk" href="https://www.yna.co.kr/view/AKR20261222059251008" target="_blank" rel="noopener">관련 보도</a>
     <button type="button" class="watch-btn" data-watch="000270" aria-pressed="false">☆ 관심</button>
   </div>
-</article>
+</div></details></article>
 
 <article class="card stock" data-horizon="단기" data-region="US" data-ticker="GOOGL" data-detail-key="b_GOOGL">
   <div class="card-top">
@@ -582,7 +688,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="pdate">2026-12-23 (현지 종가)</span>
   </div>
 
-  <div class="metrics">
+  <div class="sigs ctags"><span class="sig">PER 15.17</span><span class="sig">ROE 44.29%</span><span class="sig">참고 손익비 3.26배</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="metrics">
     <div><span>PER</span><b>15.17</b></div>
     <div><span>예상 PER</span><b>21.05</b></div>
     <div><span>PBR</span><b>5.41</b></div>
@@ -594,7 +700,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <div><span>Claude 감사</span><b>조건부 통과</b></div>
   </div>
 
-  <div class="blk"><h4>왜 뽑았나</h4><p>Alphabet은 AI 분야의 기술적 진보와 이를 바탕으로 한 수익 증가가 기대됩니다 (&#x27;제미나이 헬륨&#x27; 모델 출시, 12/21 호재). 12/21 &#x27;제미나이 헬륨&#x27; 고효율 AI 모델 출시 호재, AI·클라우드 기대감, 2027년 AI 맞춤형 칩 출하가 GPU를 추월할 것이라는 전망과 구글 HBM 수요 주목</p></div>
+  <div class="blk"><h4>왜 뽑았나</h4><p>Alphabet은 AI 분야의 기술적 진보와 이를 바탕으로 한 수익 증가가 기대됩니다 ('제미나이 헬륨' 모델 출시, 12/21 호재). 12/21 '제미나이 헬륨' 고효율 AI 모델 출시 호재, AI·클라우드 기대감, 2027년 AI 맞춤형 칩 출하가 GPU를 추월할 것이라는 전망과 구글 HBM 수요 주목</p></div>
   <div class="blk"><h4>관찰 포인트</h4><p>20% 이상의 성장률 지속 여부와 AI 기술 개발 동향.</p></div>
   <div class="blk"><h4>주의 리스크</h4><p>설비 투자 급증으로 인한 낮은 자유 현금 흐름 및 변동성 확대 우려. 12/22 -0.08%·12/23 -0.17%로 반등 실패, 50일선($296.26) 아래, 트레일링 PER 15.17은 영업외 이익 왜곡(선행 21.05), FCF 마진 4.19%</p></div>
   <div class="blk"><h4>분할 접근 가이드</h4><p>1차: 50일 이동평균선 돌파 여부 확인 후 관찰, 2차: Helium AI 모델 관련 진행 상황 점검.</p></div>
@@ -605,7 +711,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   <details class="more">
     <summary>세부 점수·검증 데이터 보기</summary>
     <ul class="subs"><li><span class="sn">영업이익 성장성 <em>가중 5</em></span><span class="bar"><i style="width:70%"></i></span><b>70</b></li><li><span class="sn">매출액 성장성 <em>가중 5</em></span><span class="bar"><i style="width:100%"></i></span><b>100</b></li><li><span class="sn">PER 저평가 <em>가중 10</em></span><span class="bar"><i style="width:55%"></i></span><b>55</b></li><li><span class="sn">ROE 수익성 <em>가중 5</em></span><span class="bar"><i style="width:100%"></i></span><b>100</b></li><li><span class="sn">PBR 자산가치 <em>가중 5</em></span><span class="bar"><i style="width:40%"></i></span><b>40</b></li><li><span class="sn">재무건전성·현금흐름 <em>가중 5</em></span><span class="bar"><i style="width:50%"></i></span><b>50</b></li><li><span class="sn">외국인·기관 수급 <em>가중 20</em></span><span class="bar"><i style="width:50%"></i></span><b>50</b></li><li><span class="sn">거래량 증가 <em>가중 15</em></span><span class="bar"><i style="width:55%"></i></span><b>55</b></li><li><span class="sn">상승 모멘텀·미래 성장성 <em>가중 20</em></span><span class="bar"><i style="width:85%"></i></span><b>85</b></li><li><span class="sn">주가 상승 추세 <em>가중 10</em></span><span class="bar"><i style="width:45%"></i></span><b>45</b></li></ul>
-    <div class="extra"><p><b>검증된 실적·수급 메모</b> · TTM 매출 $471.10B(+22.2% YoY), TTM 순이익 $235.31B(+89.7%), EPS $19.12(+88.8%); 영업이익 $156.98B, 세전이익 $287.64B(영업외 이익이 순이익을 크게 키움); FCF $19.75B, 설비투자 $159.80B(FCF 마진 4.19%); 50일선 296.26달러·200일선 334.15달러</p><p><b>촉매</b> · 12/21 &#x27;제미나이 헬륨&#x27; 고효율 AI 모델 출시 호재, AI·클라우드 기대감, 2027년 AI 맞춤형 칩 출하가 GPU를 추월할 것이라는 전망과 구글 HBM 수요 주목</p><p><b>리스크 메모</b> · 12/22 -0.08%·12/23 -0.17%로 반등 실패, 50일선($296.26) 아래, 트레일링 PER 15.17은 영업외 이익 왜곡(선행 21.05), FCF 마진 4.19%</p><p><b>컨센서스</b> · Strong Buy · 목표가 $391.76 · 52주 최고 $408.61 / 최저 $259.00 · 다음 실적 2027-02-03</p></div>
+    <div class="extra"><p><b>검증된 실적·수급 메모</b> · TTM 매출 $471.10B(+22.2% YoY), TTM 순이익 $235.31B(+89.7%), EPS $19.12(+88.8%); 영업이익 $156.98B, 세전이익 $287.64B(영업외 이익이 순이익을 크게 키움); FCF $19.75B, 설비투자 $159.80B(FCF 마진 4.19%); 50일선 296.26달러·200일선 334.15달러</p><p><b>촉매</b> · 12/21 '제미나이 헬륨' 고효율 AI 모델 출시 호재, AI·클라우드 기대감, 2027년 AI 맞춤형 칩 출하가 GPU를 추월할 것이라는 전망과 구글 HBM 수요 주목</p><p><b>리스크 메모</b> · 12/22 -0.08%·12/23 -0.17%로 반등 실패, 50일선($296.26) 아래, 트레일링 PER 15.17은 영업외 이익 왜곡(선행 21.05), FCF 마진 4.19%</p><p><b>컨센서스</b> · Strong Buy · 목표가 $391.76 · 52주 최고 $408.61 / 최저 $259.00 · 다음 실적 2027-02-03</p></div>
     <p class="tiny">점수 = Σ(항목 점수 × 기간별 가중치) ÷ 100. 항목 점수는 위 검증 수치를 바탕으로 한 참고값이며, 미확인 항목은 중립(50)으로 처리했습니다. 과거 수익률로 검증된 투자모형이 아닙니다.</p>
   </details>
 
@@ -615,7 +721,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <a class="lnk" href="https://www.fnnews.com/news/202612220620427169" target="_blank" rel="noopener">관련 보도</a>
     <button type="button" class="watch-btn" data-watch="GOOGL" aria-pressed="false">☆ 관심</button>
   </div>
-</article>
+</div></details></article>
 
 <article class="card stock" data-horizon="중기" data-region="KR" data-ticker="267260" data-detail-key="b_267260">
   <div class="card-top">
@@ -638,7 +744,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="pdate">2026-12-23 종가</span>
   </div>
 
-  <div class="metrics">
+  <div class="sigs ctags"><span class="sig">PER 23.7</span><span class="sig">ROE 41.2%</span><span class="sig">참고 손익비 1.20배</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="metrics">
     <div><span>PER</span><b>23.7</b></div>
     <div><span>예상 PER</span><b>17.5</b></div>
     <div><span>PBR</span><b>8.6</b></div>
@@ -671,7 +777,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <a class="lnk" href="https://www.yna.co.kr/view/AKR20261215160100003" target="_blank" rel="noopener">관련 보도</a>
     <button type="button" class="watch-btn" data-watch="267260" aria-pressed="false">☆ 관심</button>
   </div>
-</article>
+</div></details></article>
 
 <article class="card stock" data-horizon="중기" data-region="KR" data-ticker="009540" data-detail-key="b_009540">
   <div class="card-top">
@@ -694,7 +800,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="pdate">2026-12-23 종가</span>
   </div>
 
-  <div class="metrics">
+  <div class="sigs ctags"><span class="sig">PER 5.5</span><span class="sig">ROE 25.8%</span><span class="sig">참고 손익비 2.51배</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="metrics">
     <div><span>PER</span><b>5.5</b></div>
     <div><span>예상 PER</span><b>4.3</b></div>
     <div><span>PBR</span><b>1.3</b></div>
@@ -727,7 +833,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <a class="lnk" href="https://www.fnnews.com/news/202612171015173567" target="_blank" rel="noopener">관련 보도</a>
     <button type="button" class="watch-btn" data-watch="009540" aria-pressed="false">☆ 관심</button>
   </div>
-</article>
+</div></details></article>
 
 <article class="card stock" data-horizon="중기" data-region="KR" data-ticker="030200" data-detail-key="b_030200">
   <div class="card-top">
@@ -750,7 +856,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="pdate">2026-12-23 종가</span>
   </div>
 
-  <div class="metrics">
+  <div class="sigs ctags"><span class="sig">PER 8.6</span><span class="sig">ROE 6.7%</span><span class="sig">참고 손익비 6.60배</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="metrics">
     <div><span>PER</span><b>8.6</b></div>
     <div><span>예상 PER</span><b>7.6</b></div>
     <div><span>PBR</span><b>0.6</b></div>
@@ -783,7 +889,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <a class="lnk" href="https://www.thevaluenews.co.kr/news/204653" target="_blank" rel="noopener">관련 보도</a>
     <button type="button" class="watch-btn" data-watch="030200" aria-pressed="false">☆ 관심</button>
   </div>
-</article>
+</div></details></article>
 
 <article class="card stock" data-horizon="중기" data-region="US" data-ticker="NVDA" data-detail-key="b_NVDA">
   <div class="card-top">
@@ -806,7 +912,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="pdate">2026-12-23 (현지 종가)</span>
   </div>
 
-  <div class="metrics">
+  <div class="sigs ctags"><span class="sig">PER 15.19</span><span class="sig">ROE 117.36%</span><span class="sig">참고 손익비 3.87배</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="metrics">
     <div><span>PER</span><b>15.19</b></div>
     <div><span>예상 PER</span><b>9.81</b></div>
     <div><span>PBR</span><b>12.76</b></div>
@@ -839,7 +945,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <a class="lnk" href="https://www.streetinsider.com/Reuters/Wall+St+posts+fourth+day+of+gains+as+Alphabet%2C+Meta+climb/27498252.html" target="_blank" rel="noopener">관련 보도</a>
     <button type="button" class="watch-btn" data-watch="NVDA" aria-pressed="false">☆ 관심</button>
   </div>
-</article>
+</div></details></article>
 
 <article class="card stock" data-horizon="중기" data-region="US" data-ticker="AVGO" data-detail-key="b_AVGO">
   <div class="card-top">
@@ -862,7 +968,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="pdate">2026-12-23 (현지 종가)</span>
   </div>
 
-  <div class="metrics">
+  <div class="sigs ctags"><span class="sig">PER 42.94</span><span class="sig">ROE 46.93%</span><span class="sig">참고 손익비 0.84배</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="metrics">
     <div><span>PER</span><b>42.94</b></div>
     <div><span>예상 PER</span><b>20.24</b></div>
     <div><span>PBR</span><b>17.0</b></div>
@@ -895,7 +1001,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <a class="lnk" href="https://www.fnnews.com/news/202612220620427169" target="_blank" rel="noopener">관련 보도</a>
     <button type="button" class="watch-btn" data-watch="AVGO" aria-pressed="false">☆ 관심</button>
   </div>
-</article>
+</div></details></article>
 
 <article class="card stock" data-horizon="장기" data-region="KR" data-ticker="005930" data-detail-key="b_005930">
   <div class="card-top">
@@ -918,7 +1024,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="pdate">2026-12-23 종가</span>
   </div>
 
-  <div class="metrics">
+  <div class="sigs ctags"><span class="sig">PER 5.5</span><span class="sig">ROE 41.6%</span><span class="sig">참고 손익비 6.10배</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="metrics">
     <div><span>PER</span><b>5.5</b></div>
     <div><span>예상 PER</span><b>2.4</b></div>
     <div><span>PBR</span><b>1.9</b></div>
@@ -951,7 +1057,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <a class="lnk" href="https://www.hankyung.com/article/2026122241826" target="_blank" rel="noopener">관련 보도</a>
     <button type="button" class="watch-btn" data-watch="005930" aria-pressed="false">☆ 관심</button>
   </div>
-</article>
+</div></details></article>
 
 <article class="card stock" data-horizon="장기" data-region="KR" data-ticker="105560" data-detail-key="b_105560">
   <div class="card-top">
@@ -974,7 +1080,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="pdate">2026-12-23 종가</span>
   </div>
 
-  <div class="metrics">
+  <div class="sigs ctags"><span class="sig">PER 7.9</span><span class="sig">ROE 10.4%</span><span class="sig">참고 손익비 4.01배</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="metrics">
     <div><span>PER</span><b>7.9</b></div>
     <div><span>예상 PER</span><b>7.0</b></div>
     <div><span>PBR</span><b>0.8</b></div>
@@ -1007,7 +1113,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <a class="lnk" href="https://www.peoplewatch.co.kr/article/view/ppw202612170012" target="_blank" rel="noopener">관련 보도</a>
     <button type="button" class="watch-btn" data-watch="105560" aria-pressed="false">☆ 관심</button>
   </div>
-</article>
+</div></details></article>
 
 <article class="card stock" data-horizon="장기" data-region="US" data-ticker="MSFT" data-detail-key="b_MSFT">
   <div class="card-top">
@@ -1030,7 +1136,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="pdate">2026-12-23 (현지 종가)</span>
   </div>
 
-  <div class="metrics">
+  <div class="sigs ctags"><span class="sig">PER 23.95</span><span class="sig">ROE 34.22%</span><span class="sig">참고 손익비 1.60배</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="metrics">
     <div><span>PER</span><b>23.95</b></div>
     <div><span>예상 PER</span><b>22.08</b></div>
     <div><span>PBR</span><b>7.24</b></div>
@@ -1063,7 +1169,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <a class="lnk" href="https://www.fnnews.com/news/202612220620427169" target="_blank" rel="noopener">관련 보도</a>
     <button type="button" class="watch-btn" data-watch="MSFT" aria-pressed="false">☆ 관심</button>
   </div>
-</article>
+</div></details></article>
 
 <article class="card stock" data-horizon="장기" data-region="US" data-ticker="JPM" data-detail-key="b_JPM">
   <div class="card-top">
@@ -1086,7 +1192,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="pdate">2026-12-23 (현지 종가)</span>
   </div>
 
-  <div class="metrics">
+  <div class="sigs ctags"><span class="sig">PER 12.85</span><span class="sig">ROE 18.01%</span><span class="sig">참고 손익비 2.39배</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="metrics">
     <div><span>PER</span><b>12.85</b></div>
     <div><span>예상 PER</span><b>12.23</b></div>
     <div><span>PBR</span><b>2.31</b></div>
@@ -1119,14 +1225,14 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <a class="lnk" href="https://www.fnnews.com/news/202612220620427169" target="_blank" rel="noopener">관련 보도</a>
     <button type="button" class="watch-btn" data-watch="JPM" aria-pressed="false">☆ 관심</button>
   </div>
-</article>
+</div></details></article>
 
 <article class="card empty" data-horizon="단기" data-region="US" data-ticker="__EMPTY__">
   <div class="empty-head">🚫 없음 — 현금 관망</div>
   <p class="empty-lead">단기 · <span class="fb f-us">US</span> 미국 두 번째 자리</p>
-  <p>감사관 Claude가 후보 AVGO(단기)와 META를 모두 제외(RSI 과열·PBR 부담·FCF 부담)해 단기 미국 두 번째 자리는 &#x27;없음(현금 관망)&#x27;을 유지했습니다. 2호 확인: 12/22 AVGO -2.71%·META +1.32% → 12/23 AVGO +2.75%(399.65달러)·META -0.25%(730.22달러). 후보 2종목의 실제 등락과 기회비용을 리포트 탭 &#x27;현금 관망 방어 효과&#x27;에 함께 기록합니다.</p>
-  <p class="tiny">조건 미충족 시 &#x27;없음(현금 관망)&#x27; 원칙 · 단기 미국 종목군 내 필터링 조건 미달 — 2호에서도 현금 관망 유지.</p>
-</article>
+  <details class="fold card-fold empty-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">현금 관망 사유 보기</span></span></summary><div class="fold-body"><p>감사관 Claude가 후보 AVGO(단기)와 META를 모두 제외(RSI 과열·PBR 부담·FCF 부담)해 단기 미국 두 번째 자리는 '없음(현금 관망)'을 유지했습니다. 2호 확인: 12/22 AVGO -2.71%·META +1.32% → 12/23 AVGO +2.75%(399.65달러)·META -0.25%(730.22달러). 후보 2종목의 실제 등락과 기회비용을 리포트 탭 '현금 관망 방어 효과'에 함께 기록합니다.</p>
+  <p class="tiny">조건 미충족 시 '없음(현금 관망)' 원칙 · 단기 미국 종목군 내 필터링 조건 미달 — 2호에서도 현금 관망 유지.</p>
+</div></details></article>
       </div>
 
       <p class="tiny">조건에 맞는 종목이 없으면 억지로 채우지 않고 '없음 — 현금 관망'으로 표시합니다. 모든 수치는 기준일 종가·공개 자료 기준이며, '미확인'은 공개 자료에서 확인하지 못한 값입니다.</p>
@@ -1134,86 +1240,60 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
 
 
 <section id="tab-2" class="tab-panel" hidden>
-  <div class="sec-head">
+  <div class="fold-tools"><button type="button" class="fold-tool-btn" data-fold-all="open">전체 펼치기</button><button type="button" class="fold-tool-btn" data-fold-all="close">전체 접기</button></div><div class="sec-head">
     <h2>4자 회의 요약 · 1호 회의록(12/23 장전)</h2>
-    <p class="sec-sub">AI 협업 단톡방 · 회의방 <code>3cbde1086a33</code> · “📈 주식 레이더 1호: 12/23 장전 4자 분석”</p>
-    <p class="sec-sub">2호는 새 4자 회의 없이 12/23 확정 종가·공개 지표로 갱신했습니다. 아래는 1호(12/23 장전) 4자 회의록 원문이며, 변경된 판단은 2depth의 &#x27;피차이 초안(12/24)&#x27;과 매도·주의 점검에 표시했습니다.</p>
-  </div>
+    </div>
 
-  <div class="speaker">
-    <div class="sp-head"><span class="sp-avatar gem">G</span><div><h3>Gemini <small>리서처</small></h3><p class="sp-role">시황·섹터·수급·주요 모멘텀 정리 · gemini-3.1-flash-lite</p></div></div>
-    <ul class="sp-list"><li>2026-12-22 KOSPI는 외국인의 13거래일 연속 순매도(-1조 1,357억 원) 여파로 2.21% 하락한 5173.41을 기록했습니다.</li><li>미 하원의 반도체 수출통제 패키지 통과와 10년물 금리 5% 재돌파에 따른 투자심리 위축이 지수 하락을 견인했습니다.</li></ul>
+  <details class="fold tip-fold" data-fold-kind="tip"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">ℹ️ 회의 안내 보기</span></span></summary><div class="fold-body"><p class="sec-sub">AI 협업 단톡방 · 회의방 <code>3cbde1086a33</code> · “📈 주식 레이더 1호: 12/23 장전 4자 분석”</p>
+    <p class="sec-sub">2호는 새 4자 회의 없이 12/23 확정 종가·공개 지표로 갱신했습니다. 아래는 1호(12/23 장전) 4자 회의록 원문이며, 변경된 판단은 2depth의 '피차이 초안(12/24)'과 매도·주의 점검에 표시했습니다.</p>
+  </div></details><div class="v3-sum"><div class="v3-sum-k">4자 회의 핵심 요약 · 1호 회의록(12/23 장전)</div><div class="v3-sum-t">국내 7 · 미국 5 = 12종목 · 감사 제외 후보 10종목 · 첫 1달 모의(페이퍼) 검증</div></div><details class="acc sp-acc" data-fold-kind="sp-acc"><summary class="acc-sum"><span class="sp-avatar gem">G</span><span class="acc-main"><span class="acc-title">Gemini <small>리서처</small></span><span class="acc-line">외국인은 KOSPI에서 13거래일간 총 13조 7,310억 원을 순매도하며 연초 이후 누적 순매도액 232조 900억 원을 기록,…</span></span></summary><div class="acc-body"><p class="sp-role">시황·섹터·수급·주요 모멘텀 정리 · gemini-3.1-flash-lite</p><ul class="sp-list"><li>2026-12-22 KOSPI는 외국인의 13거래일 연속 순매도(-1조 1,357억 원) 여파로 2.21% 하락한 5173.41을 기록했습니다.</li><li>미 하원의 반도체 수출통제 패키지 통과와 10년물 금리 5% 재돌파에 따른 투자심리 위축이 지수 하락을 견인했습니다.</li></ul>
     <p class="sp-quote">외국인은 KOSPI에서 13거래일간 총 13조 7,310억 원을 순매도하며 연초 이후 누적 순매도액 232조 900억 원을 기록, 역대 최대치를 경신했습니다.</p>
     <ul class="sp-list"><li><b>제약</b> — 시장 하락세 속에서 2.43% 상승하며 방어주로서의 매력을 확인했습니다.</li><li><b>전기·전자</b> — 반도체 수출통제 이슈와 DDR5 현물가 하락(-5.28%)으로 인해 -4.06% 급락하며 지수 하락을 주도했습니다.</li></ul>
     <ul class="sp-list"><li>CES 2027(1/6~9)을 앞둔 로봇·AI 섹터의 기술 실증 기대감</li><li>미국 반도체 수출통제 패키지 통과에 따른 공급망 재편 및 중국 생산시설 예외 조항의 영향력 확인</li></ul>
-  </div>
+  </div></details>
 
-  <div class="speaker">
-    <div class="sp-head"><span class="sp-avatar cla">C</span><div><h3>Claude Sonnet 5.6 <small>감사관</small></h3><p class="sp-role">냉철한 리스크·밸류에이션 감사 · 21종목 → 최종 12종목</p></div></div>
-    <ul class="sp-list"><li><b>[단기]</b> 국내 2·미국 1+현금 관망. 코스피 -2.21%, 외인 13일 순매도로 페이퍼 검증 우선.</li><li><b>[중기]</b> 국내 3·미국 1(조건부)+현금. KOSPI -2.21%·외인 13일 순매도, 페이퍼 검증 권장</li><li><b>[장기]</b> 삼성전자·KB·MSFT·JPM 압축. 외국인 매도·금리 부담, 페이퍼 검증 우선(투자자문 아님).</li></ul>
-    <p class="sp-quote">“단기 미국 2번째 자리는 &#x27;없음(현금 관망)&#x27; 유지, 중기 2번째 자리는 AVGO로 조건부 채움(매수 지시 아님, 조건 미충족 시 관망).”</p>
+  <details class="acc sp-acc" data-fold-kind="sp-acc"><summary class="acc-sum"><span class="sp-avatar cla">C</span><span class="acc-main"><span class="acc-title">Claude Sonnet 5.6 <small>감사관</small></span><span class="acc-line">“단기 미국 2번째 자리는 '없음(현금 관망)' 유지, 중기 2번째 자리는 AVGO로 조건부 채움(매수 지시 아님, 조건 미충족…</span></span></summary><div class="acc-body"><p class="sp-role">냉철한 리스크·밸류에이션 감사 · 21종목 → 최종 12종목</p><ul class="sp-list"><li><b>[단기]</b> 국내 2·미국 1+현금 관망. 코스피 -2.21%, 외인 13일 순매도로 페이퍼 검증 우선.</li><li><b>[중기]</b> 국내 3·미국 1(조건부)+현금. KOSPI -2.21%·외인 13일 순매도, 페이퍼 검증 권장</li><li><b>[장기]</b> 삼성전자·KB·MSFT·JPM 압축. 외국인 매도·금리 부담, 페이퍼 검증 우선(투자자문 아님).</li></ul>
+    <p class="sp-quote">“단기 미국 2번째 자리는 '없음(현금 관망)' 유지, 중기 2번째 자리는 AVGO로 조건부 채움(매수 지시 아님, 조건 미충족 시 관망).”</p>
     <p class="sp-quote">감사 제외 10종목: 한국항공우주, 안랩, 현대로템, Meta Platforms, 현대차, Amazon, Micron, SK하이닉스, 신한지주, Apple</p>
-  </div>
+  </div></details>
 
-  <div class="speaker">
-    <div class="sp-head"><span class="sp-avatar gpt">G</span><div><h3>GPT-4o <small>작가·기획</small></h3><p class="sp-role">통과 종목의 왜·관찰 포인트·리스크·분할 접근 가이드</p></div></div>
-    <p class="sp-quote">4자 공통: 최신 경제 상황과 연결된 주식별 다양한 관찰 포인트 파악 필요.</p>
+  <details class="acc sp-acc" data-fold-kind="sp-acc"><summary class="acc-sum"><span class="sp-avatar gpt">G</span><span class="acc-main"><span class="acc-title">GPT-4o <small>작가·기획</small></span><span class="acc-line">4자 공통: 최신 경제 상황과 연결된 주식별 다양한 관찰 포인트 파악 필요.</span></span></summary><div class="acc-body"><p class="sp-role">통과 종목의 왜·관찰 포인트·리스크·분할 접근 가이드</p><p class="sp-quote">4자 공통: 최신 경제 상황과 연결된 주식별 다양한 관찰 포인트 파악 필요.</p>
     <p class="sp-quote">빈 자리: 단기 2번째 미국 자리 없음(현금 관망)에 대한 4자 합의 한 줄</p>
     <p class="sp-quote">예) 한화에어로스페이스 — 한화에어로스페이스는 최근 방위사업청의 대규모 계약 체결과 국방비 증액 기대감으로 주목받고 있습니다 (방위사업청 계약+국방비, 12/21 공시).</p>
     <p class="sp-quote">예) 삼성전자 — 삼성전자는 HBM 시장에서의 점유율 확대와 D램 장기계약 증가로 장기 성장 동력이 기대됩니다 (HBM 출하 점유율 확대).</p>
-  </div>
+  </div></details>
 
-  <div class="speaker">
-    <div class="sp-head"><span class="sp-avatar pic">P</span><div><h3>피차이 <small>감독</small></h3><p class="sp-role">최종 3구간 큐레이션 확정</p></div></div>    <p class="sp-quote">단기 <b>한화에어로스페이스·기아·Alphabet</b> + <span class="fb f-us">US</span> 없음(현금 관망) · 중기 <b>HD현대일렉트릭·HD한국조선해양·KT·NVIDIA·Broadcom</b> · 장기 <b>삼성전자·KB금융·Microsoft·JPMorgan</b> — 국내 7 · 미국 5 = 12종목.</p>
+  <details class="acc sp-acc" data-fold-kind="sp-acc"><summary class="acc-sum"><span class="sp-avatar pic">P</span><span class="acc-main"><span class="acc-title">피차이 <small>감독</small></span><span class="acc-line">단기 한화에어로스페이스·기아·Alphabet + US 없음(현금 관망) · 중기 HD현대일렉트릭·HD한국조선해양·KT·NVIDIA…</span></span></summary><div class="acc-body"><p class="sp-role">최종 3구간 큐레이션 확정</p><p class="sp-quote">단기 <b>한화에어로스페이스·기아·Alphabet</b> + <span class="fb f-us">US</span> 없음(현금 관망) · 중기 <b>HD현대일렉트릭·HD한국조선해양·KT·NVIDIA·Broadcom</b> · 장기 <b>삼성전자·KB금융·Microsoft·JPMorgan</b> — 국내 7 · 미국 5 = 12종목.</p>
     <p class="sp-quote">감사관 Claude가 후보 21종목 중 10종목을 제외했습니다. 제외 사유는 <b>사후 관리</b> 탭에 그대로 보관하고, 다음 회차에 상태(유지/관망/주의/제외)를 갱신합니다.</p>
     <p class="sp-quote">첫 1달은 실제 매매 없이 기준가 대비 등락률만 누적하는 <b>모의(페이퍼) 검증</b>부터 시작합니다.</p>
-  </div>
+  </div></details>
 
-  <div class="sec-head sec-head-2">
-    <h2>대표님 개인 AI 3인 의견 → 비판적 통합</h2>
-    <p class="sec-sub">대표님이 개인 ChatGPT·Gemini·Claude에게 받은 답변 원문을 단톡방 안건으로 올려, 좋은 것은 채택하고 무리한 것은 조정했습니다.</p>
-  </div>
-  <div class="pers"><h4>ChatGPT (차이) <span class="pill">개인 조언 원문</span></h4><p>10대 선정 원칙 + 100점 만점 평가표(영업이익 성장성 20, 매출액 성장성 10, PER 10, ROE 10, PBR 5, 재무건전성·현금흐름 10, 외국인·기관 수급 10, 거래량 5, 상승 모멘텀·미래 성장성 15, 주가 상승 추세 5) + S/A/B/C/D 등급 + 기간별 가중치(단기: 수급·거래량·모멘텀·추세 / 중기: 실적 성장·밸류 / 장기: 이익 성장·ROE·PBR·재무·주주환원). &#x27;과거 수익률로 검증된 투자모형은 아님&#x27; 고지. 사후관리 5단계(신규/유지/관망/주의/제외)와 이후 등락률 추적. &#x27;억지로 추천하지 않고 현금 관망&#x27;. 반도체 쏠림(관심종목이 반도체 관련에 몰리면 위험 중복) → 업종 분산 원칙.</p></div><div class="pers"><h4>Gemini <span class="pill">개인 조언 원문</span></h4><p>10가지 기준: 이익 성장성 &amp; 컨센서스 상향, 업황·사이클 변곡점, 밸류에이션 맥락(PER·PBR·PEG), 경제적 해자 &amp; 가격 결정력, 현금흐름 &amp; 재무 건전성(OCF·FCF), 자본효율성 &amp; 주주환원(ROE·ROIC), 촉매 &amp; 수급 결합, 가격 추세 &amp; 거래량, 거버넌스 &amp; 경영진 신뢰도, 리스크 대비 보상(손익비 2~3배) &amp; 안전마진. 매매 전 3줄 체크리스트(왜 지금인가 / 틀렸을 때 어디서 접는가 / 계좌에서 감당 가능한 비중인가).</p></div><div class="pers"><h4>Claude <span class="pill">개인 조언 원문</span></h4><p>특정 종목의 매매를 단정해 권하지 않음(투자자문 아님). 기간별로 조건에 맞는 &#x27;관찰 목록&#x27;만 제시하고, 조건에 맞는 종목이 없으면 &#x27;없음(현금 관망)&#x27;. 각 종목에 충족 기준·수치·출처·기준일·위험 요인·이전 추천 이후 등락률. 단기 5~7일은 예측이 가장 어렵고 손실 위험이 큼. 처음 한 달은 돈을 넣지 말고 기록만 보며 기준을 검증(페이퍼). 장 마감 뒤 평일 아침 8시 10분경 전날 마감 기준 관찰 목록 정리 제안.</p></div>
-  <div class="pers">
-    <h4>조정·거절한 부분 <span class="pill">비판적 검토</span></h4>
-    <ul class="sp-list"><li>ChatGPT 100점 평가표는 중기 중심 배점(영업이익 20점)이므로 단기·장기에는 가중치를 재배분해 적용하고, 점수는 &#x27;관찰 우선순위&#x27; 참고용이며 과거 수익률로 검증된 모형이 아님을 화면에 고지.</li><li>ChatGPT 등급 명칭의 &#x27;검토&#x27; 표현은 &#x27;관찰&#x27; 언어로 순화(S 최우선 관찰·A 관찰 강화·B 관심 등록·C 관망·D 제외 후보).</li><li>ChatGPT 개인 관심종목 실명 나열은 외부 채팅 원문이므로 앱에 넣지 않고 &#x27;관심종목이 반도체 등 한 업종에 몰리면 위험 중복 — 업종 분산&#x27; 일반 원칙과 반도체 예시만 표기.</li><li>Gemini의 손익비 2~3배 기준은 확정 손절가가 없으므로 &#x27;참고 손익비 = (증권사 평균 목표가 − 현재가) ÷ (현재가 − 52주 최저가)&#x27; 공식의 참고치로만 표시하고, 미확인 종목은 &#x27;미확인&#x27;.</li><li>Claude의 &#x27;조건 맞는 종목 없으면 없음(현금 관망)&#x27; 원칙을 앱 로직·문구에 반영하고, 첫 1달은 실제 매매 없이 등락률만 기록하는 모의(페이퍼) 검증 배지 표시.</li><li>세 AI 모두 &#x27;단정한 매매 권유·이익 약속이 아님&#x27;에 합의 → 전 화면 상단·하단 고지 + 단정적 매매 권유 문구 0건 유지.</li></ul>
-  </div>
-</section>
+  <details class="acc grp-acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">대표님 개인 AI 3인 의견 → 비판적 통합</span><span class="acc-line">대표님이 개인 ChatGPT·Gemini·Claude에게 받은 답변 원문을 단톡방 안건으로 올려, 좋은 것은 채택하고 무리한 것은…</span></span><span class="acc-count">4개 의견</span></summary><div class="acc-body"><p class="sec-sub">대표님이 개인 ChatGPT·Gemini·Claude에게 받은 답변 원문을 단톡방 안건으로 올려, 좋은 것은 채택하고 무리한 것은 조정했습니다.</p>
+  <details class="acc pers-acc" data-fold-kind="pers-acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">ChatGPT (차이) <span class="pill">개인 조언 원문</span></span><span class="acc-line">10대 선정 원칙 + 100점 만점 평가표(영업이익 성장성 20, 매출액 성장성 10, PER 10, ROE 10, PBR 5,…</span></span></summary><div class="acc-body"><p>10대 선정 원칙 + 100점 만점 평가표(영업이익 성장성 20, 매출액 성장성 10, PER 10, ROE 10, PBR 5, 재무건전성·현금흐름 10, 외국인·기관 수급 10, 거래량 5, 상승 모멘텀·미래 성장성 15, 주가 상승 추세 5) + S/A/B/C/D 등급 + 기간별 가중치(단기: 수급·거래량·모멘텀·추세 / 중기: 실적 성장·밸류 / 장기: 이익 성장·ROE·PBR·재무·주주환원). '과거 수익률로 검증된 투자모형은 아님' 고지. 사후관리 5단계(신규/유지/관망/주의/제외)와 이후 등락률 추적. '억지로 추천하지 않고 현금 관망'. 반도체 쏠림(관심종목이 반도체 관련에 몰리면 위험 중복) → 업종 분산 원칙.</p></div></details><details class="acc pers-acc" data-fold-kind="pers-acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">Gemini <span class="pill">개인 조언 원문</span></span><span class="acc-line">10가지 기준: 이익 성장성 &amp; 컨센서스 상향, 업황·사이클 변곡점, 밸류에이션 맥락(PER·PBR·PEG), 경제적 해자 &amp; 가…</span></span></summary><div class="acc-body"><p>10가지 기준: 이익 성장성 &amp; 컨센서스 상향, 업황·사이클 변곡점, 밸류에이션 맥락(PER·PBR·PEG), 경제적 해자 &amp; 가격 결정력, 현금흐름 &amp; 재무 건전성(OCF·FCF), 자본효율성 &amp; 주주환원(ROE·ROIC), 촉매 &amp; 수급 결합, 가격 추세 &amp; 거래량, 거버넌스 &amp; 경영진 신뢰도, 리스크 대비 보상(손익비 2~3배) &amp; 안전마진. 매매 전 3줄 체크리스트(왜 지금인가 / 틀렸을 때 어디서 접는가 / 계좌에서 감당 가능한 비중인가).</p></div></details><details class="acc pers-acc" data-fold-kind="pers-acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">Claude <span class="pill">개인 조언 원문</span></span><span class="acc-line">특정 종목의 매매를 단정해 권하지 않음(투자자문 아님)</span></span></summary><div class="acc-body"><p>특정 종목의 매매를 단정해 권하지 않음(투자자문 아님). 기간별로 조건에 맞는 '관찰 목록'만 제시하고, 조건에 맞는 종목이 없으면 '없음(현금 관망)'. 각 종목에 충족 기준·수치·출처·기준일·위험 요인·이전 추천 이후 등락률. 단기 5~7일은 예측이 가장 어렵고 손실 위험이 큼. 처음 한 달은 돈을 넣지 말고 기록만 보며 기준을 검증(페이퍼). 장 마감 뒤 평일 아침 8시 10분경 전날 마감 기준 관찰 목록 정리 제안.</p></div></details><details class="acc pers-acc" data-fold-kind="pers-acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">조정·거절한 부분 <span class="pill">비판적 검토</span></span><span class="acc-line">ChatGPT 100점 평가표는 중기 중심 배점(영업이익 20점)이므로 단기·장기에는 가중치를 재배분해 적용하고, 점수는 '관찰…</span></span></summary><div class="acc-body"><ul class="sp-list"><li>ChatGPT 100점 평가표는 중기 중심 배점(영업이익 20점)이므로 단기·장기에는 가중치를 재배분해 적용하고, 점수는 '관찰 우선순위' 참고용이며 과거 수익률로 검증된 모형이 아님을 화면에 고지.</li><li>ChatGPT 등급 명칭의 '검토' 표현은 '관찰' 언어로 순화(S 최우선 관찰·A 관찰 강화·B 관심 등록·C 관망·D 제외 후보).</li><li>ChatGPT 개인 관심종목 실명 나열은 외부 채팅 원문이므로 앱에 넣지 않고 '관심종목이 반도체 등 한 업종에 몰리면 위험 중복 — 업종 분산' 일반 원칙과 반도체 예시만 표기.</li><li>Gemini의 손익비 2~3배 기준은 확정 손절가가 없으므로 '참고 손익비 = (증권사 평균 목표가 − 현재가) ÷ (현재가 − 52주 최저가)' 공식의 참고치로만 표시하고, 미확인 종목은 '미확인'.</li><li>Claude의 '조건 맞는 종목 없으면 없음(현금 관망)' 원칙을 앱 로직·문구에 반영하고, 첫 1달은 실제 매매 없이 등락률만 기록하는 모의(페이퍼) 검증 배지 표시.</li><li>세 AI 모두 '단정한 매매 권유·이익 약속이 아님'에 합의 → 전 화면 상단·하단 고지 + 단정적 매매 권유 문구 0건 유지.</li></ul>
+  </div></details></div></details></section>
 
 
 <section id="tab-3" class="tab-panel" hidden>
-  <div class="sec-head">
-    <h2>10가지 선정 기준</h2>
-    <p class="sec-sub">Gemini(개인) 10기준 + Claude(개인) 3줄 체크를 합친 공개 기준표. 모든 종목 카드의 판단 근거는 이 기준에 맞춰 적었습니다.</p>
-  </div>
+  <div class="fold-tools"><button type="button" class="fold-tool-btn" data-fold-all="open">전체 펼치기</button><button type="button" class="fold-tool-btn" data-fold-all="close">전체 접기</button></div><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">10가지 선정 기준</span><span class="acc-line">Gemini(개인) 10기준 + Claude(개인) 3줄 체크를 합친 공개 기준표</span></span></summary><div class="acc-body"><p class="sec-sub">Gemini(개인) 10기준 + Claude(개인) 3줄 체크를 합친 공개 기준표. 모든 종목 카드의 판단 근거는 이 기준에 맞춰 적었습니다.</p>
   <table class="tbl">
     <thead><tr><th>#</th><th>기준</th><th>내용</th></tr></thead>
-    <tbody><tr><td class="num">1</td><td class="cname">유동성·대형주</td><td>시가총액과 거래대금이 충분해 사고팔기 쉬운가 (코스피·코스닥 대형주 중심)</td></tr><tr><td class="num">2</td><td class="cname">실적 가시성</td><td>최근 연간·분기 매출과 영업이익이 늘고 있는가</td></tr><tr><td class="num">3</td><td class="cname">밸류에이션</td><td>PER·PBR이 시장 중앙값(PER 13.3배·PBR 1.2배)과 업종 대비 합리적인가</td></tr><tr><td class="num">4</td><td class="cname">수익성</td><td>ROE·영업이익률이 자본비용을 웃도는가</td></tr><tr><td class="num">5</td><td class="cname">재무·현금흐름</td><td>부채 부담과 잉여현금흐름이 감당 가능한가</td></tr><tr><td class="num">6</td><td class="cname">주주환원</td><td>배당수익률·자사주 소각 등 주주환원 정책이 탄탄한가</td></tr><tr><td class="num">7</td><td class="cname">수급</td><td>외국인·기관 순매수와 거래량이 동반되는가</td></tr><tr><td class="num">8</td><td class="cname">촉매</td><td>수주·정책·신제품·실적 발표 등 1~6개월 안에 작동할 이벤트가 있는가</td></tr><tr><td class="num">9</td><td class="cname">리스크 관리</td><td>규제·환율·업황 사이클·과열 여부를 감안했을 때 감당 가능한 리스크인가</td></tr><tr><td class="num">10</td><td class="cname">데이터 검증</td><td>모든 숫자에 기준일과 출처가 있고, 확인 못 한 값은 &#x27;미확인&#x27;으로 표기했는가</td></tr></tbody>
+    <tbody><tr><td class="num">1</td><td class="cname">유동성·대형주</td><td>시가총액과 거래대금이 충분해 사고팔기 쉬운가 (코스피·코스닥 대형주 중심)</td></tr><tr><td class="num">2</td><td class="cname">실적 가시성</td><td>최근 연간·분기 매출과 영업이익이 늘고 있는가</td></tr><tr><td class="num">3</td><td class="cname">밸류에이션</td><td>PER·PBR이 시장 중앙값(PER 13.3배·PBR 1.2배)과 업종 대비 합리적인가</td></tr><tr><td class="num">4</td><td class="cname">수익성</td><td>ROE·영업이익률이 자본비용을 웃도는가</td></tr><tr><td class="num">5</td><td class="cname">재무·현금흐름</td><td>부채 부담과 잉여현금흐름이 감당 가능한가</td></tr><tr><td class="num">6</td><td class="cname">주주환원</td><td>배당수익률·자사주 소각 등 주주환원 정책이 탄탄한가</td></tr><tr><td class="num">7</td><td class="cname">수급</td><td>외국인·기관 순매수와 거래량이 동반되는가</td></tr><tr><td class="num">8</td><td class="cname">촉매</td><td>수주·정책·신제품·실적 발표 등 1~6개월 안에 작동할 이벤트가 있는가</td></tr><tr><td class="num">9</td><td class="cname">리스크 관리</td><td>규제·환율·업황 사이클·과열 여부를 감안했을 때 감당 가능한 리스크인가</td></tr><tr><td class="num">10</td><td class="cname">데이터 검증</td><td>모든 숫자에 기준일과 출처가 있고, 확인 못 한 값은 '미확인'으로 표기했는가</td></tr></tbody>
   </table>
 
-  <div class="sec-head sec-head-2">
-    <h2>100점 평가표 · 기간별 가중치</h2>
-    <p class="sec-sub">ChatGPT(차이) 제안 평가표를 기간별로 재배분했습니다(단기=수급·거래량·모멘텀·추세 / 중기=실적·밸류 / 장기=이익·ROE·재무·주주환원). <b>과거 수익률로 검증된 투자모형이 아닙니다.</b></p>
-  </div>
+  </div></details><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">100점 평가표 · 기간별 가중치</span><span class="acc-line">ChatGPT(차이) 제안 평가표를 기간별로 재배분했습니다(단기=수급·거래량·모멘텀·추세 / 중기=실적·밸류 / 장기=이익·ROE…</span></span></summary><div class="acc-body"><p class="sec-sub">ChatGPT(차이) 제안 평가표를 기간별로 재배분했습니다(단기=수급·거래량·모멘텀·추세 / 중기=실적·밸류 / 장기=이익·ROE·재무·주주환원). <b>과거 수익률로 검증된 투자모형이 아닙니다.</b></p>
   <table class="tbl">
     <thead><tr><th>평가 항목</th><th class="num">단기</th><th class="num">중기</th><th class="num">장기</th></tr></thead>
     <tbody><tr><td>영업이익 성장성</td><td class="num">5</td><td class="num">20</td><td class="num">20</td></tr><tr><td>매출액 성장성</td><td class="num">5</td><td class="num">10</td><td class="num">10</td></tr><tr><td>PER 저평가</td><td class="num">10</td><td class="num">15</td><td class="num">15</td></tr><tr><td>ROE 수익성</td><td class="num">5</td><td class="num">10</td><td class="num">15</td></tr><tr><td>PBR 자산가치</td><td class="num">5</td><td class="num">5</td><td class="num">10</td></tr><tr><td>재무건전성·현금흐름</td><td class="num">5</td><td class="num">10</td><td class="num">15</td></tr><tr><td>외국인·기관 수급</td><td class="num">20</td><td class="num">10</td><td class="num">5</td></tr><tr><td>거래량 증가</td><td class="num">15</td><td class="num">5</td><td class="num">0</td></tr><tr><td>상승 모멘텀·미래 성장성</td><td class="num">20</td><td class="num">10</td><td class="num">5</td></tr><tr><td>주가 상승 추세</td><td class="num">10</td><td class="num">5</td><td class="num">5</td></tr><tr class="sum"><td>합계</td><td class="num">100</td><td class="num">100</td><td class="num">100</td></tr></tbody>
   </table>
   <p class="tiny">점수 = Σ(항목 점수 × 가중치) ÷ 100. 항목 점수는 검증 수치를 바탕으로 한 참고값(0~100), 미확인 항목은 중립 50점 처리. 미국 종목의 외국인·기관 수급은 미확인이라 보수적으로 계산됩니다.</p>
 
-  <div class="sec-head sec-head-2">
-    <h2>등급 기준</h2>
-  </div>
-  <table class="tbl">
+  </div></details><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">등급 기준</span><span class="acc-line">등급 명칭은 '관찰' 언어로만 씁니다(매수 지시가 아닙니다)</span></span></summary><div class="acc-body"><table class="tbl">
     <thead><tr><th>등급</th><th>관찰 우선순위</th><th class="num">점수</th></tr></thead>
     <tbody><tr><td><span class="grade gS">S</span></td><td>최우선 관찰</td><td class="num">90~100</td></tr><tr><td><span class="grade gA">A</span></td><td>관찰 강화</td><td class="num">80~89</td></tr><tr><td><span class="grade gB">B</span></td><td>관심 등록</td><td class="num">70~79</td></tr><tr><td><span class="grade gC">C</span></td><td>관망</td><td class="num">60~69</td></tr><tr><td><span class="grade gD">D</span></td><td>제외 후보</td><td class="num">60 미만</td></tr></tbody>
   </table>
   <p class="tiny">등급 명칭은 '관찰' 언어로만 씁니다(매수 지시가 아닙니다). 등급은 참고용이며, 최종 판단은 Claude 감사 의견·리스크·본인 상황을 함께 봅니다.</p>
 
-  <div class="sec-head sec-head-2">
-    <h2>내 관심 체크</h2>
-    <p class="sec-sub">눈여겨보는 종목을 체크해 두면 이 기기에 저장되고, 백엔드(SQLite)에도 기록됩니다. <b id="watch-count">0종목</b> 체크됨.</p>
-  </div>
+  </div></details><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">내 관심 체크</span><span class="acc-line">눈여겨보는 종목을 체크해 두면 이 기기에 저장되고, 백엔드(SQLite)에도 기록됩니다</span></span><span class="acc-count">12종목</span></summary><div class="acc-body"><p class="sec-sub">눈여겨보는 종목을 체크해 두면 이 기기에 저장되고, 백엔드(SQLite)에도 기록됩니다. <b id="watch-count">0종목</b> 체크됨.</p>
   <ul class="wlist"><li class="wl"><span>한화에어로스페이스 <em>012450 · <span class="fb f-kr">KR</span> 단기</em></span><button type="button" class="watch-btn" data-watch="012450" aria-pressed="false">☆ 관심</button></li><li class="wl"><span>기아 <em>000270 · <span class="fb f-kr">KR</span> 단기</em></span><button type="button" class="watch-btn" data-watch="000270" aria-pressed="false">☆ 관심</button></li><li class="wl"><span>Alphabet <em>GOOGL · <span class="fb f-us">US</span> 단기</em></span><button type="button" class="watch-btn" data-watch="GOOGL" aria-pressed="false">☆ 관심</button></li><li class="wl"><span>HD현대일렉트릭 <em>267260 · <span class="fb f-kr">KR</span> 중기</em></span><button type="button" class="watch-btn" data-watch="267260" aria-pressed="false">☆ 관심</button></li><li class="wl"><span>HD한국조선해양 <em>009540 · <span class="fb f-kr">KR</span> 중기</em></span><button type="button" class="watch-btn" data-watch="009540" aria-pressed="false">☆ 관심</button></li><li class="wl"><span>KT <em>030200 · <span class="fb f-kr">KR</span> 중기</em></span><button type="button" class="watch-btn" data-watch="030200" aria-pressed="false">☆ 관심</button></li><li class="wl"><span>NVIDIA <em>NVDA · <span class="fb f-us">US</span> 중기</em></span><button type="button" class="watch-btn" data-watch="NVDA" aria-pressed="false">☆ 관심</button></li><li class="wl"><span>Broadcom <em>AVGO · <span class="fb f-us">US</span> 중기</em></span><button type="button" class="watch-btn" data-watch="AVGO" aria-pressed="false">☆ 관심</button></li><li class="wl"><span>삼성전자 <em>005930 · <span class="fb f-kr">KR</span> 장기</em></span><button type="button" class="watch-btn" data-watch="005930" aria-pressed="false">☆ 관심</button></li><li class="wl"><span>KB금융 <em>105560 · <span class="fb f-kr">KR</span> 장기</em></span><button type="button" class="watch-btn" data-watch="105560" aria-pressed="false">☆ 관심</button></li><li class="wl"><span>Microsoft <em>MSFT · <span class="fb f-us">US</span> 장기</em></span><button type="button" class="watch-btn" data-watch="MSFT" aria-pressed="false">☆ 관심</button></li><li class="wl"><span>JPMorgan Chase <em>JPM · <span class="fb f-us">US</span> 장기</em></span><button type="button" class="watch-btn" data-watch="JPM" aria-pressed="false">☆ 관심</button></li></ul>
 
   <div class="warn">
@@ -1222,27 +1302,19 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </div>
 
   <p class="tiny">손익비 참고 공식: (증권사 평균 목표가 − 현재가) ÷ (현재가 − 52주 최저가). 확정 손절가가 아닌 단순 참고 계산이며, 값이 없거나 52주 최저가 아래면 '미확인'으로 표기합니다.</p>
-</section>
+</div></details></section>
 
 
 <section id="tab-4" class="tab-panel" hidden>
-  <div class="paper">
-    <div class="paper-badge">🧪 첫 1달 모의(페이퍼) 검증 · 2026-12-23 ~ 2027-01-22</div>
-    <p>실제 매매 없이 1호 기준가(국내 2026-12-22 종가 · 미국 2026-12-21 종가) 대비 등락률만 누적해 기준이 실제로 통하는지 확인합니다. 2호에서 국내 12/23 확정 종가·미국 12/23 현지 종가까지 12종목 전부의 첫 확인분을 반영했습니다.</p>
+  <div class="fold-tools"><button type="button" class="fold-tool-btn" data-fold-all="open">전체 펼치기</button><button type="button" class="fold-tool-btn" data-fold-all="close">전체 접기</button></div><details class="fold box-fold paper-fold paper" data-fold-kind="paper-fold"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">🧪 첫 1달 모의(페이퍼) 검증 · 2026-12-23 ~ 2027-01-22</span><span class="fold-line">실제 매매 없이 1호 기준가(국내 2026-12-22 종가 · 미국 2026-12-21 종가) 대비 등락률만 누적해 기준이 실제로…</span></span></summary><div class="fold-body"><p>실제 매매 없이 1호 기준가(국내 2026-12-22 종가 · 미국 2026-12-21 종가) 대비 등락률만 누적해 기준이 실제로 통하는지 확인합니다. 2호에서 국내 12/23 확정 종가·미국 12/23 현지 종가까지 12종목 전부의 첫 확인분을 반영했습니다.</p>
     <p class="tiny">이 앱에는 매매 주문·결제 기능이 없습니다. 종가 등락률만 SQLite에 누적합니다.</p>
-  </div>
+  </div></details>
 
-  <div class="sec-head">
-    <h2>사후 관리 5단계</h2>
-    <p class="sec-sub">다음 회차부터 1호 12종목의 종가 등락률과 관찰 근거를 점검해 상태를 갱신합니다.</p>
-  </div>
+  <details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">사후 관리 5단계</span><span class="acc-line">다음 회차부터 1호 12종목의 종가 등락률과 관찰 근거를 점검해 상태를 갱신합니다.</span></span><span class="acc-count">5단계</span></summary><div class="acc-body"><p class="sec-sub">다음 회차부터 1호 12종목의 종가 등락률과 관찰 근거를 점검해 상태를 갱신합니다.</p>
   <div class="st-grid"><div class="st"><span class="st-ico">🟢</span><b>신규</b><p>새로운 관찰 기회 발견</p></div><div class="st"><span class="st-ico">🔵</span><b>유지</b><p>기존 관찰 근거 유효</p></div><div class="st"><span class="st-ico">🟡</span><b>관망</b><p>추가 확인 필요</p></div><div class="st"><span class="st-ico">🟠</span><b>주의</b><p>상승 동력 약화</p></div><div class="st"><span class="st-ico">🔴</span><b>제외</b><p>기존 근거 훼손</p></div></div>
 
-  <div class="sec-head sec-head-2">
-    <h2>수익률 추적표 · 5 · 7 · 30 · 60 · 90 · 180일</h2>
-    <p class="sec-sub">기준가 = 1호 기준일 종가(국내 2026-12-22, 미국 2026-12-21). 5·7·30·60·90·180일 뒤(휴장 시 다음 거래일 종가) 수익률과 같은 기간 벤치마크(KOSPI·KOSDAQ·S&P500) 대비 초과수익(Alpha)을 기록합니다. 배당·분할·거래비용은 반영하지 않은 가격 기준입니다.</p>
-  </div>
-  <div class="bench-strip"><div><span>KOSPI 기준</span><b>5,173.41</b></div><div><span>KOSDAQ 기준</span><b>744.27</b></div><div><span>S&P500 기준</span><b>7,349.16</b></div></div>
+  </div></details><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">수익률 추적표 · 5 · 7 · 30 · 60 · 90 · 180일</span><span class="acc-line">기준가 = 1호 기준일 종가(국내 2026-12-22, 미국 2026-12-21)</span></span><span class="acc-count">12종목</span></summary><div class="acc-body"><p class="sec-sub">기준가 = 1호 기준일 종가(국내 2026-12-22, 미국 2026-12-21). 5·7·30·60·90·180일 뒤(휴장 시 다음 거래일 종가) 수익률과 같은 기간 벤치마크(KOSPI·KOSDAQ·S&amp;P500) 대비 초과수익(Alpha)을 기록합니다. 배당·분할·거래비용은 반영하지 않은 가격 기준입니다.</p>
+  <div class="bench-strip"><div><span>KOSPI 기준</span><b>5,173.41</b></div><div><span>KOSDAQ 기준</span><b>744.27</b></div><div><span>S&amp;P500 기준</span><b>7,349.16</b></div></div>
   <div class="trk-list">
 <article class="trk" data-track="012450">
   <div class="trk-head">
@@ -1342,22 +1414,17 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
 </article></div>
   <p class="tiny">다음 거래일 시가와 각 구간 수익률은 다음 회차에서 SQLite(tracking 테이블)에 누적됩니다. Alpha = 종목 수익률 − 같은 기간 벤치마크 수익률(%p).</p>
 
-  <div class="sec-head sec-head-2">
-    <h2>Claude 감사에서 제외된 후보 (10종목)</h2>
-    <p class="sec-sub">오늘 관찰 목록에서는 빠졌지만, 다음 회차에 조건이 바뀌면 다시 검토합니다.</p>
-  </div>
+  </div></details><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">Claude 감사에서 제외된 후보 (10종목)</span><span class="acc-line">오늘 관찰 목록에서는 빠졌지만, 다음 회차에 조건이 바뀌면 다시 검토합니다.</span></span><span class="acc-count">10종목</span></summary><div class="acc-body"><p class="sec-sub">오늘 관찰 목록에서는 빠졌지만, 다음 회차에 조건이 바뀌면 다시 검토합니다.</p>
   <div class="tbl-wrap">
   <table class="tbl excl">
     <thead><tr><th>종목</th><th>판정</th><th>이유</th></tr></thead>
     <tbody><tr><td class="tname">한국항공우주<em>047810 · <span class="fb f-kr">KR</span> 단기</em></td><td><span class="grade gD">제외 · D</span></td><td>PER 65.3·PBR 5.4 대비 ROE 8.3%로 과열<em>중립 의견, 계약 매출 2028년~</em></td></tr><tr><td class="tname">안랩<em>053800 · <span class="fb f-kr">KR</span> 단기</em></td><td><span class="grade gD">제외 · D</span></td><td>3개월 +383.76%, PER 67.65·PBR 7.94<em>극단 과열, 외인 -56억</em></td></tr><tr><td class="tname">현대로템<em>064350 · <span class="fb f-kr">KR</span> 단기</em></td><td><span class="grade gC">제외 · C</span></td><td>PER 9.9·ROE 24.8%이나 고점비 -74.6% 추세<em>중립 의견, 반전 신호 미확인</em></td></tr><tr><td class="tname">Meta Platforms<em>META · <span class="fb f-us">US</span> 단기</em></td><td><span class="grade gC">제외 · C</span></td><td>RSI 66.53, 52주 고점까지 7.9% 여력·목표여력 +16.4%<em>FCF 부담·규제, 보충 감사에서 제외</em></td></tr><tr><td class="tname">현대차<em>005380 · <span class="fb f-kr">KR</span> 중기</em></td><td><span class="grade gC">제외 · C</span></td><td>PBR 0.7이나 3일 +19.24% 급등, ROE 6.8%<em>급등 피로, 로봇 기대 과열</em></td></tr><tr><td class="tname">Amazon<em>AMZN · <span class="fb f-us">US</span> 중기</em></td><td><span class="grade gC">제외 · C</span></td><td>FCF -$46.89B, 선행PER 27.24&gt;후행 21.79<em>영업외이익 왜곡, 부채 $304.84B</em></td></tr><tr><td class="tname">Micron<em>MU · <span class="fb f-us">US</span> 중기</em></td><td><span class="grade gC">제외 · C</span></td><td>선행PER 4.17이나 52주 +200.84% 급등<em>정점이익, 27년 D램 과잉 전망</em></td></tr><tr><td class="tname">SK하이닉스<em>000660 · <span class="fb f-kr">KR</span> 장기</em></td><td><span class="grade gC">제외 · C</span></td><td>ROE 92.5%는 정점 우려, 고점 대비 -60.4%<em>PER 4.4 착시, 이익률 불일치</em></td></tr><tr><td class="tname">신한지주<em>055550 · <span class="fb f-kr">KR</span> 장기</em></td><td><span class="grade gB">제외 · B</span></td><td>PBR 0.7이나 ROE 9.2%&lt;KB 10.4%, 업종 중복<em>금융 편중, 연체·금리</em></td></tr><tr><td class="tname">Apple<em>AAPL · <span class="fb f-us">US</span> 장기</em></td><td><span class="grade gC">제외 · C</span></td><td>PER 38.09·PBR 44.34, 목표가 여력 +2.4%<em>고평가, PEG 4.11</em></td></tr></tbody>
   </table>
   </div>
-</section>
+</div></details></section>
 <section id="tab-5" class="tab-panel" hidden>
-  <div class="disclaimer-box">
-    <h3>⚠️ 매도·주의 점검 — 투자 권유·매도 지시 아님</h3>
-    <p>과열 신호, 수급 이탈, 저항선·손절선 근접, 실적·락업·이벤트 리스크 등 <b>객관적 지표</b>를 기준으로 <b>점검 시점</b>만 알려주는 참고용 목록입니다. 매도·비중 축소를 지시하지 않습니다. <b>주식 10종목 + ETF 5종목 = 15종목</b>이며, 종목·ETF 카드를 누르면 <b>4자 AI별 상세 근거와 무효화(유지·재진입) 조건</b>이 열립니다.</p>
-  </div>
+  <div class="fold-tools"><button type="button" class="fold-tool-btn" data-fold-all="open">전체 펼치기</button><button type="button" class="fold-tool-btn" data-fold-all="close">전체 접기</button></div><details class="fold box-fold disc-fold disclaimer-box" data-fold-kind="disc-fold"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">⚠️ 매도·주의 점검 — 투자 권유·매도 지시 아님</span><span class="fold-line">과열 신호, 수급 이탈, 저항선·손절선 근접, 실적·락업·이벤트 리스크 등 객관적 지표를 기준으로 점검 시점만 알려…</span></span></summary><div class="fold-body"><p>과열 신호, 수급 이탈, 저항선·손절선 근접, 실적·락업·이벤트 리스크 등 <b>객관적 지표</b>를 기준으로 <b>점검 시점</b>만 알려주는 참고용 목록입니다. 매도·비중 축소를 지시하지 않습니다. <b>주식 10종목 + ETF 5종목 = 15종목</b>이며, 종목·ETF 카드를 누르면 <b>4자 AI별 상세 근거와 무효화(유지·재진입) 조건</b>이 열립니다.</p>
+  </div></details>
   <div class="sum-strip">
     <div><span>3일 이내 점검</span><b>4종목</b></div>
     <div><span>1주일 이내 점검</span><b>4종목</b></div>
@@ -1400,18 +1467,17 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg down">▼ 0.42%</span>
     <span class="pdate">2026-12-23 종가</span>
   </div>
-  <p class="now-line">12/23 확정: 1,177,000원(-0.42%) · 외국인 +896억 · 기관 +1,766억 동반 순매수 · 개인 -2,586억</p>
-  <div class="sigs"><span class="sig">수급 전환 시도</span><span class="sig">고점 대비 -60.6%</span><span class="sig">수출통제 이벤트</span></div>
+  <div class="sigs"><span class="sig">수급 전환 시도</span><span class="sig">고점 대비 -60.6%</span><span class="sig">수출통제 이벤트</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/23 확정: 1,177,000원(-0.42%) · 외국인 +896억 · 기관 +1,766억 동반 순매수 · 개인 -2,586억</p>
   <div class="trig"><h4>점검 트리거</h4><p>12/22 -5.21% 급락 뒤 12/23 -0.42% 1,177,000원(장중 고 1,215,000원). 외국인 +896억·기관 +1,766억 동반 순매수가 들어왔지만 1,182,000원(12/22 종가) 회복에는 실패 — 3거래일 안에 추세 전환인지 확인이 필요합니다.</p></div>
   <div class="metrics"><div><span>PER</span><b>4.4</b></div><div><span>예상 PER</span><b>2.2</b></div><div><span>PBR</span><b>2.7</b></div><div><span>ROE</span><b>92.5%</b></div><div><span>52주 고점</span><b>2,987,000원</b></div><div><span>고점 대비</span><b>-60.6%</b></div><div><span>시가총액</span><b>831.9조 원</b></div><div><span>영업이익률</span><b>74.5%</b></div><div><span>다음 실적</span><b>2027-01-27</b></div></div>
   <details class="more">
     <summary>객관 지표 · 무효화 조건 보기</summary>
     <div class="m-facts"><div class="m-fact"><b>과열 신호</b><p>52주 고점 대비 -60.6% — 급락 추세. ROE 92.5%·영업이익률 74.5%는 정점 이익 지표로 PER 4.4배가 착시일 수 있음.</p></div><div class="m-fact"><b>수급 이탈</b><p>12/22 -5.21%(외국인 -1조1,357억, 13거래일 연속) → 12/23 -0.42%, 외국인 +896억·기관 +1,766억 순매수. 그러나 종가는 1,182,000원 아래(장중 1,215,000원까지 상승 뒤 되밀림).</p></div><div class="m-fact"><b>저항선·지지선</b><p>12/22 종가 1,182,000원이 1차 저항, 12/23 저가 1,172,000원이 1차 지지. 50·200일선 수치는 미확인.</p></div><div class="m-fact"><b>실적·락업·이벤트</b><p>미 하원 반도체 수출통제 패키지(331-0) 통과 후 트럼프 서명 반대 기류, 중국 공장 장비 승인(12/31 만료) 불확실성, DDR5 현물가 -5.28%(주간). 다음 실적 1/27.</p></div></div>
-    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>12/24 종가가 1,182,000원 위로 안착하고 외국인·기관 순매수가 2거래일 이상 이어지면 &#x27;3일 긴급&#x27; → 관찰 완화. 반대로 1,172,000원(12/23 저가) 이탈·외국인 매도 재개 시 주의 지속.</p></div>
+    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>12/24 종가가 1,182,000원 위로 안착하고 외국인·기관 순매수가 2거래일 이상 이어지면 '3일 긴급' → 관찰 완화. 반대로 1,172,000원(12/23 저가) 이탈·외국인 매도 재개 시 주의 지속.</p></div>
   </details>
   <button type="button" class="detail-btn" data-detail="c_000660">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://jusikmae.com/korea-stocks/000660/" target="_blank" rel="noopener">시세·재무</a><a class="lnk" href="https://www.yna.co.kr/view/AKR20261223037651008" target="_blank" rel="noopener">마감 시황</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution" data-ctype="stock" data-window="3d" data-cwindow="3d" data-region="KR" data-ticker="053800" data-detail-key="c_053800">
   <div class="card-top">
@@ -1432,8 +1498,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 3.65%</span>
     <span class="pdate">2026-12-23 종가</span>
   </div>
-  <p class="now-line">12/23 확정: 355,000원(+3.65%) 종가 신고가 · 거래대금 2,245억 · 외국인 -111억 · 기관 +79억</p>
-  <div class="sigs"><span class="sig">과열 신호</span><span class="sig">종가 기준 사상 최고가</span><span class="sig">거래대금 2,200억대</span></div>
+  <div class="sigs"><span class="sig">과열 신호</span><span class="sig">종가 기준 사상 최고가</span><span class="sig">거래대금 2,200억대</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/23 확정: 355,000원(+3.65%) 종가 신고가 · 거래대금 2,245억 · 외국인 -111억 · 기관 +79억</p>
   <div class="trig"><h4>점검 트리거</h4><p>연초 +467%, 3개월 +384% 급등 — 12/23 +3.65% 355,000원으로 종가 기준 52주 신고가. PER 88.2배·PBR 8.35배(12/23) 구간으로 3일 내 추격 위험이 큰 자리입니다.</p></div>
   <div class="metrics"><div><span>PER</span><b>88.2배</b></div><div><span>PBR</span><b>8.35배</b></div><div><span>ROE</span><b>10.6%</b></div><div><span>3개월</span><b>+384%</b></div><div><span>연초 이후</span><b>+467.1%</b></div><div><span>52주 범위</span><b>50,800~395,000원</b></div><div><span>시가총액</span><b>3.9조 원</b></div><div><span>거래대금</span><b>2,245억(12/23)</b></div><div><span>3Q 영업익</span><b>109억(+38.7%)</b></div></div>
   <details class="more">
@@ -1443,7 +1508,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </details>
   <button type="button" class="detail-btn" data-detail="c_053800">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://jusikmae.com/korea-stocks/053800/" target="_blank" rel="noopener">시세·재무</a><a class="lnk" href="https://www.hankyung.com/article/2026122366386" target="_blank" rel="noopener">관련 보도</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution" data-ctype="stock" data-window="3d" data-cwindow="3d" data-region="US" data-ticker="NVDA" data-detail-key="c_NVDA">
   <div class="card-top">
@@ -1464,18 +1529,17 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 4.36%</span>
     <span class="pdate">2026-12-23 현지 종가</span>
   </div>
-  <p class="now-line">12/23 확정: $140.81(+4.36%) · 필라델피아 반도체 +1.75% · SpaceX 2,500억달러 칩 구매 보도</p>
-  <div class="sigs"><span class="sig">이벤트 리스크</span><span class="sig">신용등급 강등</span><span class="sig">50·200일선 아래</span></div>
+  <div class="sigs"><span class="sig">이벤트 리스크</span><span class="sig">신용등급 강등</span><span class="sig">50·200일선 아래</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/23 확정: $140.81(+4.36%) · 필라델피아 반도체 +1.75% · SpaceX 2,500억달러 칩 구매 보도</p>
   <div class="trig"><h4>점검 트리거</h4><p>S&amp;P가 엔비디아 장기 신용등급을 AA→AA-(전망 부정적)로 강등(12/22 현지). 12/23 +4.36% $140.81로 반등했으나 50·200일선 아래 — 3일 안에 수출통제 법안 처리와 반등 지속 여부 확인이 필요합니다.</p></div>
   <div class="metrics"><div><span>PER</span><b>14.49</b></div><div><span>예상 PER</span><b>9.36</b></div><div><span>PBR</span><b>12.18</b></div><div><span>ROE</span><b>117.36%</b></div><div><span>50일선</span><b>$170.55</b></div><div><span>200일선</span><b>$198.51</b></div><div><span>RSI</span><b>42.53(12/22)</b></div><div><span>베타</span><b>2.32</b></div><div><span>시가총액</span><b>$3.38T</b></div></div>
   <details class="more">
     <summary>객관 지표 · 무효화 조건 보기</summary>
     <div class="m-facts"><div class="m-fact"><b>과열 신호</b><p>과열 아님 — 50·200일선 아래 약세, 12/23 반등에도 52주 고점 대비 -42%.</p></div><div class="m-fact"><b>수급 이탈</b><p>12/22 -4.60% $134.93(필라델피아 반도체 -4.57%) → 12/23 +4.36% $140.81(필라델피아 반도체 +1.75%). 거래량 1억9,455만주(3개월 평균 대비 -14%).</p></div><div class="m-fact"><b>저항선·지지선</b><p>50일선 $170.55·200일선 $198.51 아래(저항), 52주 저점 $118.25(지지), 12/23 저가 $133.61.</p></div><div class="m-fact"><b>실적·락업·이벤트</b><p>S&amp;P 신용등급 AA→AA- 강등(12/22). 트럼프 수출통제 법안 서명 반대 기류, 미중 휴전 6개월 연장, 중국 희토류 수출 제한 검토 보도. TTM 매출 $361.81B·순익 $226.26B, FCF $148.72B.</p></div></div>
-    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>수출통제 법안 처리(서명/거부) 확정 + 50일선($170.55) 회복 시 &#x27;3일 긴급&#x27; → 중기 관찰 유지로 완화. $133.61(12/23 저가) 이탈 시 재점검, $118.25(52주 저점) 이탈 시 중기 관찰 근거 재검토.</p></div>
+    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>수출통제 법안 처리(서명/거부) 확정 + 50일선($170.55) 회복 시 '3일 긴급' → 중기 관찰 유지로 완화. $133.61(12/23 저가) 이탈 시 재점검, $118.25(52주 저점) 이탈 시 중기 관찰 근거 재검토.</p></div>
   </details>
   <button type="button" class="detail-btn" data-detail="c_NVDA">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://stockanalysis.com/stocks/nvda/statistics/" target="_blank" rel="noopener">시세·재무</a><a class="lnk" href="https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/" target="_blank" rel="noopener">관련 보도</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution" data-ctype="stock" data-window="7d" data-cwindow="7d" data-region="KR" data-ticker="005380" data-detail-key="c_005380">
   <div class="card-top">
@@ -1496,18 +1560,17 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 0.16%</span>
     <span class="pdate">2026-12-23 종가</span>
   </div>
-  <p class="now-line">12/23 확정: 316,500원(+0.16%) · 고 327,000원·저 307,000원 · 기관 4일 연속 순매수(+238억) · 외국인 -155.7억</p>
-  <div class="sigs"><span class="sig">급등 피로</span><span class="sig">4거래일 연속 상승</span><span class="sig">로봇 기대</span></div>
+  <div class="sigs"><span class="sig">급등 피로</span><span class="sig">4거래일 연속 상승</span><span class="sig">로봇 기대</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/23 확정: 316,500원(+0.16%) · 고 327,000원·저 307,000원 · 기관 4일 연속 순매수(+238억) · 외국인 -155.7억</p>
   <div class="trig"><h4>점검 트리거</h4><p>12/21 +15.23% 급등 뒤 12/22 +0.64%·12/23 +0.16% 316,500원으로 4거래일 연속 상승. 기관 4일 연속 순매수(+238억)가 받치지만 거래량은 줄어 — 1주일 내 되돌림 폭 확인이 필요합니다.</p></div>
   <div class="metrics"><div><span>PER</span><b>10.2</b></div><div><span>예상 PER</span><b>7.9</b></div><div><span>PBR</span><b>0.7</b></div><div><span>ROE</span><b>6.8%</b></div><div><span>영업이익률</span><b>5.2%</b></div><div><span>배당수익률</span><b>3.76%</b></div><div><span>52주 고점</span><b>783,000원</b></div><div><span>고점 대비</span><b>-59.6%</b></div><div><span>다음 실적</span><b>2027-01-28</b></div></div>
   <details class="more">
     <summary>객관 지표 · 무효화 조건 보기</summary>
     <div class="m-facts"><div class="m-fact"><b>과열 신호</b><p>4거래일 연속 상승(12/21 +15.23%, 12/22 +0.64%, 12/23 +0.16%, 직전 거래일 포함 연속) — 상승 탄력은 줄었지만 CES 2027 로봇 기대가 남아 있음.</p></div><div class="m-fact"><b>수급 이탈</b><p>12/23 기관 4거래일 연속 순매수 +238억, 외국인 -155.7억. 거래량 93.4만주(전일 149만주) 감소.</p></div><div class="m-fact"><b>저항선·지지선</b><p>12/23 고가 327,000원·저가 307,000원. 52주 고점 783,000원 대비 -59.6%, 52주 저점 255,000원 대비 +24.1%.</p></div><div class="m-fact"><b>실적·락업·이벤트</b><p>CES 2027(1/6~9) 보스턴다이내믹스 아틀라스·로봇 라인업 예고, 1/28 실적. 2025년 매출 186조(+6.3%)·영업이익률 8.1%→6.2% 하락, 잉여현금흐름 -17.1조.</p></div></div>
-    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>12/21 급등분(+15.23%)의 1/3~1/2 되돌림 후에도 300,000원 전후 지지·거래대금 회복이 확인되면 &#x27;1주일 점검&#x27; 종료. 327,000원(12/23 고가) 돌파 시 CES 전 로봇 모멘텀 재점화 여부 확인.</p></div>
+    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>12/21 급등분(+15.23%)의 1/3~1/2 되돌림 후에도 300,000원 전후 지지·거래대금 회복이 확인되면 '1주일 점검' 종료. 327,000원(12/23 고가) 돌파 시 CES 전 로봇 모멘텀 재점화 여부 확인.</p></div>
   </details>
   <button type="button" class="detail-btn" data-detail="c_005380">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://jusikmae.com/korea-stocks/005380/" target="_blank" rel="noopener">시세·재무</a><a class="lnk" href="https://www.yna.co.kr/view/AKR20261223135000008" target="_blank" rel="noopener">관련 보도</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution" data-ctype="stock" data-window="7d" data-cwindow="7d" data-region="KR" data-ticker="047810" data-detail-key="c_047810">
   <div class="card-top">
@@ -1528,8 +1591,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 2.72%</span>
     <span class="pdate">2026-12-23 종가</span>
   </div>
-  <p class="now-line">12/23 확정: 109,400원(+2.72%) · 거래대금 406억 · 기관 5일 +244억 · 외국인 5일 -133억</p>
-  <div class="sigs"><span class="sig">과열 신호</span><span class="sig">3거래일 연속 상승</span><span class="sig">고밸류</span></div>
+  <div class="sigs"><span class="sig">과열 신호</span><span class="sig">3거래일 연속 상승</span><span class="sig">고밸류</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/23 확정: 109,400원(+2.72%) · 거래대금 406억 · 기관 5일 +244억 · 외국인 5일 -133억</p>
   <div class="trig"><h4>점검 트리거</h4><p>12/22 +2.91%에 이어 12/23 +2.72% 109,400원으로 3거래일 연속 상승. 거래대금 406억으로 급증세는 진정됐지만 PER 57~65배 — 1주일 내 거래량 정상화 확인이 필요합니다.</p></div>
   <div class="metrics"><div><span>PER</span><b>57.4~65.3</b></div><div><span>PBR</span><b>5.4</b></div><div><span>ROE</span><b>8.3%</b></div><div><span>시가총액</span><b>11조 원</b></div><div><span>거래대금</span><b>406억(12/23)</b></div><div><span>250일 고점 대비</span><b>-45.8%</b></div><div><span>최근 60일</span><b>-16.47%</b></div><div><span>다음 실적</span><b>미확인</b></div></div>
   <details class="more">
@@ -1539,7 +1601,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </details>
   <button type="button" class="detail-btn" data-detail="c_047810">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://jusikmae.com/korea-stocks/047810/" target="_blank" rel="noopener">시세·재무</a><a class="lnk" href="https://www.fnnews.com/news/202612231824468876" target="_blank" rel="noopener">관련 보도</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution" data-ctype="stock" data-window="7d" data-cwindow="7d" data-region="US" data-ticker="META" data-detail-key="c_META">
   <div class="card-top">
@@ -1560,18 +1622,17 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg down">▼ 0.25%</span>
     <span class="pdate">2026-12-23 현지 종가</span>
   </div>
-  <p class="now-line">12/23 확정: $730.22(-0.25%) · 52주 범위 $520.26~$779.82 · 50일선 $649.56 위</p>
-  <div class="sigs"><span class="sig">과열 신호(RSI 68)</span><span class="sig">FCF 부담</span><span class="sig">52주 고점 근접</span></div>
+  <div class="sigs"><span class="sig">과열 신호(RSI 68)</span><span class="sig">FCF 부담</span><span class="sig">52주 고점 근접</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/23 확정: $730.22(-0.25%) · 52주 범위 $520.26~$779.82 · 50일선 $649.56 위</p>
   <div class="trig"><h4>점검 트리거</h4><p>12/22 +1.32% → 12/23 -0.25% $730.22. RSI 68.11(12/22) 과열권 근접, P/FCF 65.3배 — 설비투자 $104.44B로 FCF $28.65B. 1/27 실적을 앞두고 1주일 내 과열 해소 여부 점검.</p></div>
   <div class="metrics"><div><span>PER</span><b>24.96</b></div><div><span>예상 PER</span><b>22.52</b></div><div><span>PBR</span><b>6.87</b></div><div><span>ROE</span><b>32.26%</b></div><div><span>P/FCF</span><b>65.32</b></div><div><span>FCF</span><b>$28.65B</b></div><div><span>50일선</span><b>$649.56</b></div><div><span>RSI</span><b>68.11(12/22)</b></div><div><span>다음 실적</span><b>2027-01-27(추정)</b></div></div>
   <details class="more">
     <summary>객관 지표 · 무효화 조건 보기</summary>
     <div class="m-facts"><div class="m-fact"><b>과열 신호</b><p>RSI 68.11(12/22, 과열권 근접), 50일선 649.56·200일선 628.88 위, 52주 범위 $520.26~$779.82의 상단.</p></div><div class="m-fact"><b>수급 이탈</b><p>12/22 +1.32% $732.04 → 12/23 -0.25% $730.22 — 반등장(나스닥 +1.14%)에서 소폭 하락.</p></div><div class="m-fact"><b>저항선·지지선</b><p>52주 고점 $779.82가 저항, 50일선 $649.56이 1차 지지.</p></div><div class="m-fact"><b>실적·락업·이벤트</b><p>1/27 실적(추정). FCF $28.65B vs 설비투자 $104.44B, 총부채 $114.84B. TTM 매출 $241.61B·순익 $75.25B.</p></div></div>
-    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>RSI 70 아래로 식고 50일선($649.56) 지지 확인 시 과열 해제. 1/27 실적에서 Capex 가이드·FCF 개선 확인 시 &#x27;주의&#x27; → 관찰 전환.</p></div>
+    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>RSI 70 아래로 식고 50일선($649.56) 지지 확인 시 과열 해제. 1/27 실적에서 Capex 가이드·FCF 개선 확인 시 '주의' → 관찰 전환.</p></div>
   </details>
   <button type="button" class="detail-btn" data-detail="c_META">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://stockanalysis.com/stocks/meta/statistics/" target="_blank" rel="noopener">시세·재무</a><a class="lnk" href="https://www.ieconomy.io/en/us-markets-close-2026-12-23" target="_blank" rel="noopener">관련 보도</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution" data-ctype="stock" data-window="30d" data-cwindow="30d" data-region="KR" data-ticker="005930" data-detail-key="c_005930">
   <div class="card-top">
@@ -1592,18 +1653,17 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 1.06%</span>
     <span class="pdate">2026-12-23 종가</span>
   </div>
-  <p class="now-line">12/23 확정: 180,800원(+1.06%) · 외국인 +1,757억(1위) · 기관 +2,431억(1위) · 개인 -4,199억</p>
-  <div class="sigs"><span class="sig">이벤트 리스크</span><span class="sig">12/31 장비 승인</span><span class="sig">외국인 순매수 전환</span></div>
+  <div class="sigs"><span class="sig">이벤트 리스크</span><span class="sig">12/31 장비 승인</span><span class="sig">외국인 순매수 전환</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/23 확정: 180,800원(+1.06%) · 외국인 +1,757억(1위) · 기관 +2,431억(1위) · 개인 -4,199억</p>
   <div class="trig"><h4>점검 트리거</h4><p>12/31 중국 공장 장비 반입 승인 만료·트럼프 수출통제 법안 서명 대기·1/27 실적 — 1개월 안에 3개 이벤트가 겹칩니다. 12/23 +1.06% 180,800원, 외국인 +1,757억·기관 +2,431억 동반 순매수 1위.</p></div>
   <div class="metrics"><div><span>PER</span><b>5.5</b></div><div><span>예상 PER</span><b>2.4</b></div><div><span>PBR</span><b>1.9</b></div><div><span>ROE</span><b>41.6%</b></div><div><span>52주 고점</span><b>374,500원</b></div><div><span>고점 대비</span><b>-51.7%</b></div><div><span>3개월</span><b>-31.5%</b></div><div><span>시가총액</span><b>1,165조 원</b></div><div><span>다음 실적</span><b>2027-01-27</b></div></div>
   <details class="more">
     <summary>객관 지표 · 무효화 조건 보기</summary>
     <div class="m-facts"><div class="m-fact"><b>과열 신호</b><p>과열 아님 — 52주 고점 대비 -51.7%. 다만 12/23 장중 2%대 상승 뒤 1.06%로 마감.</p></div><div class="m-fact"><b>수급 이탈</b><p>12/23 외국인 +1,757억(1위)·기관 +2,431억(1위) 동반 순매수, 개인 -4,199억. 코스피 외국인 +59억 14거래일 만 순매수 전환.</p></div><div class="m-fact"><b>저항선·지지선</b><p>52주 저점 139,000원(지지)·고점 374,500원(저항). 50·200일선 수치 미확인.</p></div><div class="m-fact"><b>실적·락업·이벤트</b><p>중국 공장 연간 장비 반입 승인 12/31 만료, 미 수출통제 서명 대기, 1/27 실적, HBM4E 2027년 3월 조기 양산.</p></div></div>
-    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>12/31 장비 승인 연장·수출통제 예외 확인 + 1/27 실적에서 HBM 매출 지속 확인 시 &#x27;주의&#x27; 해제. 178,900원(12/22 종가) 재이탈 시 장기 관찰 근거 재검토.</p></div>
+    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>12/31 장비 승인 연장·수출통제 예외 확인 + 1/27 실적에서 HBM 매출 지속 확인 시 '주의' 해제. 178,900원(12/22 종가) 재이탈 시 장기 관찰 근거 재검토.</p></div>
   </details>
   <button type="button" class="detail-btn" data-detail="c_005930">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://jusikmae.com/korea-stocks/005930/" target="_blank" rel="noopener">시세·재무</a><a class="lnk" href="https://www.yna.co.kr/view/AKR20261223037651008" target="_blank" rel="noopener">관련 보도</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution" data-ctype="stock" data-window="30d" data-cwindow="30d" data-region="US" data-ticker="JPM" data-detail-key="c_JPM">
   <div class="card-top">
@@ -1624,18 +1684,17 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 0.48%</span>
     <span class="pdate">2026-12-23 현지 종가</span>
   </div>
-  <p class="now-line">12/23 확정: $308.99(+0.48%) · 50일선 $325.40·200일선 $325.87 아래 · 1/14 실적</p>
-  <div class="sigs"><span class="sig">실적 이벤트(1/14)</span><span class="sig">50·200일선 아래</span></div>
+  <div class="sigs"><span class="sig">실적 이벤트(1/14)</span><span class="sig">50·200일선 아래</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/23 확정: $308.99(+0.48%) · 50일선 $325.40·200일선 $325.87 아래 · 1/14 실적</p>
   <div class="trig"><h4>점검 트리거</h4><p>1/14 4분기·연간 실적(확정, 장 시작 전)과 1/6 배당락 — 12/23 +0.48% $308.99로 50·200일선(325.40/325.87) 아래 약세 구간, 1개월 내 실적으로 관찰 근거 검증.</p></div>
   <div class="metrics"><div><span>PER</span><b>12.91</b></div><div><span>예상 PER</span><b>12.29</b></div><div><span>PBR</span><b>2.31</b></div><div><span>ROE</span><b>18.01%</b></div><div><span>50일선</span><b>$325.40</b></div><div><span>200일선</span><b>$325.87</b></div><div><span>RSI</span><b>44.27(12/22)</b></div><div><span>배당수익률</span><b>2.15%</b></div><div><span>다음 실적</span><b>2027-01-14(확정)</b></div></div>
   <details class="more">
     <summary>객관 지표 · 무효화 조건 보기</summary>
     <div class="m-facts"><div class="m-fact"><b>과열 신호</b><p>과열 아님 — 50·200일선 아래, 52주 범위 $279.10~$366.50.</p></div><div class="m-fact"><b>수급 이탈</b><p>12/23 +0.48% $308.99, 거래량 722만주. 주식수 1년 -3.48%(자사주 매입), 주주환원수익률 5.63%.</p></div><div class="m-fact"><b>저항선·지지선</b><p>50일선 $325.40·200일선 $325.87이 저항. 52주 저점 $279.10(지지).</p></div><div class="m-fact"><b>실적·락업·이벤트</b><p>1/14 실적 발표(확정, 장 시작 전), 1/6 배당락. FY2025 순이익 $55.68B(-2.09%), TTM 순이익 $64.53B(+13.7%). 근원 PCE 3.4%·1월 금리 인상 경계.</p></div></div>
-    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>1/14 실적에서 순이익·NII 가이드가 컨센서스를 상회하고 200일선($325.87)을 회복하면 &#x27;주의&#x27; 해제. 실적 미스 시 장기 관찰 근거 재검토.</p></div>
+    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>1/14 실적에서 순이익·NII 가이드가 컨센서스를 상회하고 200일선($325.87)을 회복하면 '주의' 해제. 실적 미스 시 장기 관찰 근거 재검토.</p></div>
   </details>
   <button type="button" class="detail-btn" data-detail="c_JPM">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://stockanalysis.com/stocks/jpm/statistics/" target="_blank" rel="noopener">시세·재무</a><a class="lnk" href="https://www.yna.co.kr/view/AKR20261224007751072" target="_blank" rel="noopener">관련 보도</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution" data-ctype="stock" data-window="30d" data-cwindow="30d" data-region="US" data-ticker="MU" data-detail-key="c_MU">
   <div class="card-top">
@@ -1656,18 +1715,17 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg down">▼ 0.37%</span>
     <span class="pdate">2026-12-23 현지 종가</span>
   </div>
-  <p class="now-line">12/23 확정: $771.03(-0.37%) · 2거래일 연속 하락 · 50일선 $782.96·200일선 $806.49 아래</p>
-  <div class="sigs"><span class="sig">정점 이익</span><span class="sig">200일선 이탈</span><span class="sig">2거래일 연속 하락</span></div>
-  <div class="trig"><h4>점검 트리거</h4><p>52주 +191%·ROE 104.5% 정점 이익 구간 — 12/22 -3.26%에 이어 12/23 -0.37% $771.03으로 2거래일 연속 하락, 50·200일선(782.96/806.49) 아래. 트렌드포스 &#x27;2027년 D램 소폭 공급과잉 전환&#x27; 전망.</p></div>
+  <div class="sigs"><span class="sig">정점 이익</span><span class="sig">200일선 이탈</span><span class="sig">2거래일 연속 하락</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/23 확정: $771.03(-0.37%) · 2거래일 연속 하락 · 50일선 $782.96·200일선 $806.49 아래</p>
+  <div class="trig"><h4>점검 트리거</h4><p>52주 +191%·ROE 104.5% 정점 이익 구간 — 12/22 -3.26%에 이어 12/23 -0.37% $771.03으로 2거래일 연속 하락, 50·200일선(782.96/806.49) 아래. 트렌드포스 '2027년 D램 소폭 공급과잉 전환' 전망.</p></div>
   <div class="metrics"><div><span>PER</span><b>6.98</b></div><div><span>예상 PER</span><b>4.03</b></div><div><span>PBR</span><b>4.77</b></div><div><span>ROE</span><b>104.48%</b></div><div><span>50일선</span><b>$782.96</b></div><div><span>200일선</span><b>$806.49</b></div><div><span>RSI</span><b>51.41(12/22)</b></div><div><span>베타</span><b>2.46</b></div><div><span>52주 변동</span><b>+191.03%</b></div></div>
   <details class="more">
     <summary>객관 지표 · 무효화 조건 보기</summary>
     <div class="m-facts"><div class="m-fact"><b>과열 신호</b><p>52주 +191.03%, ROE 104.48%, 영업이익률 79.69% — 정점 이익 기준 저PER(6.98배). 52주 범위 $272.32~$1,255.00.</p></div><div class="m-fact"><b>수급 이탈</b><p>12/22 -3.26% $773.92 → 12/23 -0.37% $771.03, 2거래일 연속 하락. 50일선 $782.96·200일선 $806.49 아래.</p></div><div class="m-fact"><b>저항선·지지선</b><p>50일선 $782.96·200일선 $806.49(저항). 12/23 저가 $755.50.</p></div><div class="m-fact"><b>실적·락업·이벤트</b><p>최근 실적 12/17. 12/23 계약·가격 조건을 둘러싼 애널리스트 논쟁. 트렌드포스 2027년 D램 소폭 공급과잉 전환 전망(12/21), 미 수출통제.</p></div></div>
-    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>50일선($782.96) 회복 + D램 현물가·계약가 반등 확인 시 &#x27;정점 우려&#x27; 완화. 200일선($806.49) 위 안착 시 제외 후보 재검토.</p></div>
+    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>50일선($782.96) 회복 + D램 현물가·계약가 반등 확인 시 '정점 우려' 완화. 200일선($806.49) 위 안착 시 제외 후보 재검토.</p></div>
   </details>
   <button type="button" class="detail-btn" data-detail="c_MU">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://stockanalysis.com/stocks/mu/statistics/" target="_blank" rel="noopener">시세·재무</a><a class="lnk" href="https://www.fnnews.com/news/202612240623455105" target="_blank" rel="noopener">관련 보도</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution" data-ctype="stock" data-window="30d" data-cwindow="30d" data-region="US" data-ticker="AAPL" data-detail-key="c_AAPL">
   <div class="card-top">
@@ -1688,18 +1746,17 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 0.26%</span>
     <span class="pdate">2026-12-23 현지 종가</span>
   </div>
-  <p class="now-line">12/23 확정: $342.43(+0.26%) · 50일선 $345.61 아래 · 52주 범위 $243.42~$360.83</p>
-  <div class="sigs"><span class="sig">고밸류</span><span class="sig">50일선 아래</span><span class="sig">목표가 여력 제한</span></div>
+  <div class="sigs"><span class="sig">고밸류</span><span class="sig">50일선 아래</span><span class="sig">목표가 여력 제한</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/23 확정: $342.43(+0.26%) · 50일선 $345.61 아래 · 52주 범위 $243.42~$360.83</p>
   <div class="trig"><h4>점검 트리거</h4><p>PER 38배·PBR 44배·PEG 4.10, 50일선($345.61) 아래 — 12/23 +0.26% $342.43으로 반등장에서도 소폭 상승에 그침. 1/28 실적(추정) 전 1개월 내 고밸류 부담 점검.</p></div>
   <div class="metrics"><div><span>PER</span><b>38.03</b></div><div><span>예상 PER</span><b>36.28</b></div><div><span>PBR</span><b>44.28</b></div><div><span>PEG</span><b>4.10</b></div><div><span>ROE</span><b>142.26%</b></div><div><span>50일선</span><b>$345.61</b></div><div><span>200일선</span><b>$311.48</b></div><div><span>RSI</span><b>48.96(12/22)</b></div><div><span>다음 실적</span><b>2027-01-28(추정)</b></div></div>
   <details class="more">
     <summary>객관 지표 · 무효화 조건 보기</summary>
     <div class="m-facts"><div class="m-fact"><b>과열 신호</b><p>PER 38.03·PBR 44.28·PEG 4.10, 50일선 $345.61 아래. 목표가 여력 제한.</p></div><div class="m-fact"><b>수급 이탈</b><p>12/23 +0.26% $342.43 — 나스닥 +1.14% 반등장 대비 약한 반등, 거래량 2,434만주.</p></div><div class="m-fact"><b>저항선·지지선</b><p>50일선 $345.61(저항)·200일선 $311.48(지지). 52주 범위 $243.42~$360.83.</p></div><div class="m-fact"><b>실적·락업·이벤트</b><p>1/28 실적(추정). 12/23 Yorkville Outperform 재확인. TTM 매출 $478.83B·순익 $132.18B, FCF $136.06B.</p></div></div>
-    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>1/28 실적이 컨센서스를 상회하고 50일선($345.61)을 회복하면 &#x27;고밸류 주의&#x27; 완화. 목표가 상향 확인 전까지 추격 관찰 보류.</p></div>
+    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>1/28 실적이 컨센서스를 상회하고 50일선($345.61)을 회복하면 '고밸류 주의' 완화. 목표가 상향 확인 전까지 추격 관찰 보류.</p></div>
   </details>
   <button type="button" class="detail-btn" data-detail="c_AAPL">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://stockanalysis.com/stocks/aapl/statistics/" target="_blank" rel="noopener">시세·재무</a><a class="lnk" href="https://www.ieconomy.io/en/us-markets-close-2026-12-23" target="_blank" rel="noopener">관련 보도</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution etf-cau" data-ctype="etf" data-window="3d" data-cwindow="3d" data-region="KR" data-ticker="091160" data-detail-key="ce_091160">
   <div class="card-top">
@@ -1720,8 +1777,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 0.43%</span>
     <span class="pdate">2026-12-24 종가</span>
   </div>
-  <p class="now-line">12/24 확정: 89,085원(+0.43%) · 장중 88,415~91,040원 · 외국인 +6,539주 · 기관 -89,603주 · 개인 +83,538주 · 거래대금 1,200억원</p>
-  <div class="sigs"><span class="sig">3일 급락 반등 신뢰도</span><span class="sig">수출통제 법안 서명 대기</span><span class="sig">기관 순매도 지속</span></div>
+  <div class="sigs"><span class="sig">3일 급락 반등 신뢰도</span><span class="sig">수출통제 법안 서명 대기</span><span class="sig">기관 순매도 지속</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/24 확정: 89,085원(+0.43%) · 장중 88,415~91,040원 · 외국인 +6,539주 · 기관 -89,603주 · 개인 +83,538주 · 거래대금 1,200억원</p>
   <div class="trig"><h4>점검 트리거</h4><p>12/22 -5.79% 급락 뒤 12/23 -0.68% → 12/24 +0.43% 89,085원으로 반등 시도 중. 12/24 기관 -89,603주 순매도, 외국인 +6,539주. 트럼프 대통령의 대중 반도체 수출통제 강화법 거부권 가능성 언급과 미·중 무역휴전 6개월 연장이 반등 재료 — 3거래일 안에 86,400원(12/15 종가) 지지 여부가 방향을 가릅니다.</p></div>
   <div class="metrics"><div><span>총보수</span><b>연 0.45%</b></div><div><span>괴리율</span><b>-0.17%</b></div><div><span>NAV</span><b>89,237원</b></div><div><span>52주 고점</span><b>188,760원</b></div><div><span>고점 대비</span><b>-52.8%</b></div><div><span>1개월(NAV, 12/23)</span><b>+6.72%</b></div><div><span>3개월(NAV, 12/23)</span><b>-36.82%</b></div><div><span>거래대금</span><b>1,200억원</b></div><div><span>환노출</span><b>해당 없음(국내)</b></div></div>
   <details class="more">
@@ -1731,7 +1787,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </details>
   <button type="button" class="detail-btn" data-detail="ce_091160">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://dexi.kr/stock/KRX-091160" target="_blank" rel="noopener">시세·수급(덱시)</a><a class="lnk" href="https://www.yna.co.kr/view/AKR20261224123251008" target="_blank" rel="noopener">12/24 마감 시황</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution etf-cau" data-ctype="etf" data-window="7d" data-cwindow="7d" data-region="US" data-ticker="QQQ" data-detail-key="ce_QQQ">
   <div class="card-top">
@@ -1752,18 +1808,17 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 1.21%</span>
     <span class="pdate">2026-12-23 현지 종가</span>
   </div>
-  <p class="now-line">12/23 확정: $677.26(+1.21%) · 장중 $666.39~677.74 · 거래량 3,068만주 · 12/24 프리마켓 $679.14(+0.28%)</p>
-  <div class="sigs"><span class="sig">$680 저항 재시험</span><span class="sig">연말 휴장·얇은 유동성</span><span class="sig">Fed 긴축 경계</span></div>
+  <div class="sigs"><span class="sig">$680 저항 재시험</span><span class="sig">연말 휴장·얇은 유동성</span><span class="sig">Fed 긴축 경계</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/23 확정: $677.26(+1.21%) · 장중 $666.39~677.74 · 거래량 3,068만주 · 12/24 프리마켓 $679.14(+0.28%)</p>
   <div class="trig"><h4>점검 트리거</h4><p>12/23 +1.21% $677.26으로 반등하며 12/21 고점 $681.60(장중) 부근을 다시 시험합니다. 12/16 $638.94 → 12/23 $677.26(+6.0%)로 5거래일 급반등한 자리 — 1주일 안에 $680선 안착 여부와 연말 휴장·조기 폐장(12/24 1pm ET) 이후 수급이 방향을 가릅니다.</p></div>
   <div class="metrics"><div><span>총보수</span><b>연 0.18%</b></div><div><span>순자산</span><b>$476.1B</b></div><div><span>PER</span><b>25.14</b></div><div><span>예상 PER</span><b>19.25</b></div><div><span>배당수익률</span><b>0.51%</b></div><div><span>52주 고점</span><b>$762.86</b></div><div><span>고점 대비</span><b>-11.2%</b></div><div><span>최근 1주</span><b>+5.99%</b></div><div><span>거래량</span><b>3,068만주</b></div></div>
   <details class="more">
     <summary>객관 지표 · 무효화 조건 보기</summary>
     <div class="m-facts"><div class="m-fact"><b>과열 신호</b><p>5거래일 +5.99%(12/16 $638.94 → 12/23 $677.26). 12/21 장중 고점 $681.60·52주 고점 $762.86이 저항. PER 25.14·예상 19.25.</p></div><div class="m-fact"><b>수급·변동성</b><p>12/22 -1.30% → 12/23 +1.21%. 거래량 3,068만주(전일 3,805만주). 12/24 프리마켓 $679.14(+0.28%).</p></div><div class="m-fact"><b>지지·저항</b><p>지지 $638.94(12/16 종가)·$627.83(12/16 장중 저가), 저항 $681.60(12/21 장중 고가)·$762.86(52주 고점).</p></div><div class="m-fact"><b>이벤트·일정</b><p>12/24 조기 폐장(1pm ET)·12/25 휴장. 나스닥100 정기변경 12/21 반영. 배당락 12/21 경과($1.18121, 지급 2027-01-11). 미 11월 PCE 3.8%·근원 3.4% — 연준 추가 인상 경계.</p></div></div>
-    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>$638.94(12/16 종가) 아래 종가 이탈하면 1주일 점검을 &#x27;주의&#x27;로 강화. $681.60(12/21 장중 고가) 위 안착 후 유지되면 관찰 유지. 12/28(월) 미국 시장 재개 후 첫 종가로 판정.</p></div>
+    <div class="inval"><b>무효화(유지·재진입) 조건</b><p>$638.94(12/16 종가) 아래 종가 이탈하면 1주일 점검을 '주의'로 강화. $681.60(12/21 장중 고가) 위 안착 후 유지되면 관찰 유지. 12/28(월) 미국 시장 재개 후 첫 종가로 판정.</p></div>
   </details>
   <button type="button" class="detail-btn" data-detail="ce_QQQ">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://stockanalysis.com/etf/qqq/" target="_blank" rel="noopener">시세·지표(stockanalysis)</a><a class="lnk" href="https://stockanalysis.com/etf/qqq/history/" target="_blank" rel="noopener">일별 종가</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution etf-cau" data-ctype="etf" data-window="30d" data-cwindow="30d" data-region="KR" data-ticker="069500" data-detail-key="ce_069500">
   <div class="card-top">
@@ -1784,8 +1839,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 0.88%</span>
     <span class="pdate">2026-12-24 종가</span>
   </div>
-  <p class="now-line">12/24 확정: 81,495원(+0.88%) · 거래대금 1조3,000억(국내 ETF 1위) · 외국인 +81,631주 · 기관 +150,187주 · 개인 -224,580주</p>
-  <div class="sigs"><span class="sig">1개월(NAV) +9.71%</span><span class="sig">외국인 하루 만에 순매도</span><span class="sig">고점 대비 -46.5%</span></div>
+  <div class="sigs"><span class="sig">1개월(NAV) +9.71%</span><span class="sig">외국인 하루 만에 순매도</span><span class="sig">고점 대비 -46.5%</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/24 확정: 81,495원(+0.88%) · 거래대금 1조3,000억(국내 ETF 1위) · 외국인 +81,631주 · 기관 +150,187주 · 개인 -224,580주</p>
   <div class="trig"><h4>점검 트리거</h4><p>12/24 81,495원(+0.88%) — 2일 연속 상승. 다만 공식 NAV 기준 1개월 +9.71%(12/23)로 반등 폭이 컸고, 12/24 코스피에서 외국인이 -3,930억으로 하루 만에 순매도 전환. 52주 고점(152,455원) 대비 -46.5%의 하락 추세 안 반등이라 1개월 시계로 추세 안착을 확인합니다.</p></div>
   <div class="metrics"><div><span>총보수</span><b>연 0.15%</b></div><div><span>괴리율</span><b>-0.02%</b></div><div><span>NAV</span><b>81,513원</b></div><div><span>순자산</span><b>21.3조원</b></div><div><span>52주 고점</span><b>152,455원</b></div><div><span>고점 대비</span><b>-46.5%</b></div><div><span>1개월(NAV, 12/23)</span><b>+9.71%</b></div><div><span>3개월(NAV, 12/23)</span><b>-28.35%</b></div><div><span>거래대금</span><b>1조3,000억원</b></div></div>
   <details class="more">
@@ -1795,7 +1849,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </details>
   <button type="button" class="detail-btn" data-detail="ce_069500">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://dexi.kr/stock/KRX-069500" target="_blank" rel="noopener">시세·수급(덱시)</a><a class="lnk" href="https://www.yna.co.kr/view/AKR20261224123700008" target="_blank" rel="noopener">투자자별 매매동향(12/24)</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution etf-cau" data-ctype="etf" data-window="30d" data-cwindow="30d" data-region="US" data-ticker="SCHD" data-detail-key="ce_SCHD">
   <div class="card-top">
@@ -1816,8 +1870,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 0.50%</span>
     <span class="pdate">2026-12-23 현지 종가</span>
   </div>
-  <p class="now-line">12/23 확정: $34.51(+0.50%) · 장중 $34.37~34.55 · 거래량 2,372만주 · 12/24 프리마켓 $34.58(+0.20%)</p>
-  <div class="sigs"><span class="sig">배당락(12/9) 직후 변동</span><span class="sig">고점 대비 -5.1%</span><span class="sig">금리 인상 경계</span></div>
+  <div class="sigs"><span class="sig">배당락(12/9) 직후 변동</span><span class="sig">고점 대비 -5.1%</span><span class="sig">금리 인상 경계</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/23 확정: $34.51(+0.50%) · 장중 $34.37~34.55 · 거래량 2,372만주 · 12/24 프리마켓 $34.58(+0.20%)</p>
   <div class="trig"><h4>점검 트리거</h4><p>12/23 $34.51(+0.50%). 11/5 52주 고점 $36.38 이후 12/15 $33.04까지 밀렸다가 반등. 12/9 배당락($0.2798)을 지났고 미 국채금리 5% 돌파 보도·Fed 추가 인상 경계가 배당주 밸류에이션 부담 — 1개월 안에 $33 지지와 배당 매력(수익률 3.06%)의 힘겨루기를 봅니다.</p></div>
   <div class="metrics"><div><span>총보수</span><b>연 0.06%</b></div><div><span>순자산</span><b>$122.8B</b></div><div><span>배당수익률</span><b>3.06%</b></div><div><span>PER</span><b>17.68</b></div><div><span>예상 PER</span><b>14.41</b></div><div><span>52주 고점</span><b>$36.38</b></div><div><span>고점 대비</span><b>-5.1%</b></div><div><span>최근 1개월</span><b>+0.35%</b></div><div><span>베타</span><b>0.68</b></div></div>
   <details class="more">
@@ -1827,7 +1880,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </details>
   <button type="button" class="detail-btn" data-detail="ce_SCHD">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://stockanalysis.com/etf/schd/" target="_blank" rel="noopener">시세·지표(stockanalysis)</a><a class="lnk" href="https://stockanalysis.com/etf/schd/history/" target="_blank" rel="noopener">일별 종가</a></div>
-</article>
+</div></details></article>
 
 <article class="card caution etf-cau" data-ctype="etf" data-window="30d" data-cwindow="30d" data-region="KR" data-ticker="471230" data-detail-key="ce_471230">
   <div class="card-top">
@@ -1848,8 +1901,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 0.15%</span>
     <span class="pdate">2026-12-24 종가</span>
   </div>
-  <p class="now-line">12/24 확정: 107,175원(+0.15%) · NAV 107,158.45원(괴리율 +0.02%) · 거래대금 13.6억원 · 국고채 10년 3.642%(-1.8bp)</p>
-  <div class="sigs"><span class="sig">52주 고점 부근(97% 지점)</span><span class="sig">한은 추가 인상 시사</span><span class="sig">거래대금 얇음(13.6억)</span></div>
+  <div class="sigs"><span class="sig">52주 고점 부근(97% 지점)</span><span class="sig">한은 추가 인상 시사</span><span class="sig">거래대금 얇음(13.6억)</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">점검 근거·지표 펼치기</span></span></summary><div class="fold-body"><p class="now-line">12/24 확정: 107,175원(+0.15%) · NAV 107,158.45원(괴리율 +0.02%) · 거래대금 13.6억원 · 국고채 10년 3.642%(-1.8bp)</p>
   <div class="trig"><h4>점검 트리거</h4><p>12/24 107,175원(+0.15%), 52주 범위의 97% 지점(고점 107,445원 대비 -0.25%). 국고채 10년 금리는 3.642%(12/24, 전일 -1.8bp)로 11/13 4.001%에서 하락했지만, 한은이 11/26 기준금리를 3.25%로 올리고 점도표에 3.50~3.75%를 찍어 추가 인상 가능성을 열어둔 상태 — 1개월 안에 금리 방향이 채권 ETF 방향을 가릅니다.</p></div>
   <div class="metrics"><div><span>총보수</span><b>연 0.015%</b></div><div><span>실부담비율</span><b>0.0372%</b></div><div><span>괴리율</span><b>+0.02%</b></div><div><span>순자산</span><b>5,203.6억원</b></div><div><span>52주 고점</span><b>107,445원</b></div><div><span>고점 대비</span><b>-0.25%</b></div><div><span>1개월(NAV, 12/23)</span><b>+1.30%</b></div><div><span>3개월(NAV, 12/23)</span><b>+6.37%</b></div><div><span>거래대금</span><b>13.6억원</b></div></div>
   <details class="more">
@@ -1859,37 +1911,23 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </details>
   <button type="button" class="detail-btn" data-detail="ce_471230">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://etfro.com/etf/471230" target="_blank" rel="noopener">시세·수익률(ETF로)</a><a class="lnk" href="https://siseboda.com/interest/market" target="_blank" rel="noopener">시장금리(한국은행 ECOS)</a></div>
-</article>
+</div></details></article>
   </div>
-  <p class="tiny">주식 10종목은 2026-12-23 국내 확정 종가(미국 2026-12-23 현지 종가), ETF 5종목은 국내 2026-12-24 확정 종가(미국 2026-12-23 현지 종가)와 공개 자료 기준입니다. &#x27;미확인&#x27;은 공개 자료에서 확인하지 못한 값입니다. 1호 회의록에 개별 코멘트가 없는 AI·ETF 블록은 &#x27;피차이 초안&#x27;으로 표시했습니다.</p>
+  <p class="tiny">주식 10종목은 2026-12-23 국내 확정 종가(미국 2026-12-23 현지 종가), ETF 5종목은 국내 2026-12-24 확정 종가(미국 2026-12-23 현지 종가)와 공개 자료 기준입니다. '미확인'은 공개 자료에서 확인하지 못한 값입니다. 1호 회의록에 개별 코멘트가 없는 AI·ETF 블록은 '피차이 초안'으로 표시했습니다.</p>
 </section>
 <section id="tab-6" class="tab-panel" hidden>
-  <div class="rep-hero">
-    <div class="rep-status">🟡 2호 · D+1 확정 반영 (국내 1거래일 · 미국 2거래일)</div>
-    <h2>주간 · 월간 성과 검증 리포트</h2>
-    <p>2호 발행 2026-12-24 장전 · 기준가 = 1호(국내 2026-12-22 종가 / 미국 2026-12-21 종가) 유지 · 이번 확인: 국내 2026-12-23 확정 종가, 미국 2026-12-23 현지 종가. 첫 주간 리포트는 2026-12-25(성탄절 휴장 시 다음 거래일) 마감 후, 첫 월간 리포트는 모의검증 종료일 2027-01-22 예정입니다.</p>
-    <p class="tiny">관찰 등록 종목의 기준가 대비 수익률과 KOSPI·KOSDAQ·S&P500 대비 초과수익(Alpha)을 주간·월간으로 검증합니다. 실패·손절 사례와 현금 관망 방어 효과도 함께 투명하게 기록합니다.</p>
-  </div>
+  <div class="fold-tools"><button type="button" class="fold-tool-btn" data-fold-all="open">전체 펼치기</button><button type="button" class="fold-tool-btn" data-fold-all="close">전체 접기</button></div><details class="fold box-fold hero-fold rep-hero" data-fold-kind="hero-fold"><summary class="fold-sum"><span class="fold-main"><span class="rep-status">🟡 2호 · D+1 확정 반영 (국내 1거래일 · 미국 2거래일)</span><span class="fold-ttl">주간 · 월간 성과 검증 리포트</span><span class="fold-line">2호 발행 2026-12-24 장전 · 기준가 = 1호(국내 2026-12-22 종가 / 미국 2026-12-21 종가) 유지 ·…</span></span></summary><div class="fold-body"><p>2호 발행 2026-12-24 장전 · 기준가 = 1호(국내 2026-12-22 종가 / 미국 2026-12-21 종가) 유지 · 이번 확인: 국내 2026-12-23 확정 종가, 미국 2026-12-23 현지 종가. 첫 주간 리포트는 2026-12-25(성탄절 휴장 시 다음 거래일) 마감 후, 첫 월간 리포트는 모의검증 종료일 2027-01-22 예정입니다.</p>
+    <p class="tiny">관찰 등록 종목의 기준가 대비 수익률과 KOSPI·KOSDAQ·S&amp;P500 대비 초과수익(Alpha)을 주간·월간으로 검증합니다. 실패·손절 사례와 현금 관망 방어 효과도 함께 투명하게 기록합니다.</p>
+  </div></details>
 
-  <div class="kpi-grid"><div class="kpi"><span>관찰 등록</span><b>12종목</b><em>국내 7 · 미국 5 + 현금 관망 1자리</em></div><div class="kpi"><span>D+1 확인</span><b>12종목</b><em>국내 7 · 미국 5 (12-23 종가 전부 확인)</em></div><div class="kpi"><span>실패·손절 사례</span><b>0건</b><em>누적 데이터 수집 중(1주차)</em></div><div class="kpi"><span>현금 관망 방어</span><b>1자리</b><em>단기·미국 2번째 자리</em></div></div>
-
-  <div class="sec-head sec-head-2">
-    <h2>① 기준가 대비 수익률 · 지수 대비 Alpha (확인분 12종목)</h2>
-    <p class="sec-sub">실제 확인된 변동분만 — 국내는 2026-12-23 확정 종가(D+1), 미국은 2026-12-23 현지 종가(12-22·12-23 2거래일 누적). 12종목 모두 확인 완료. 밸류에이션 지표는 12/22 확인값입니다.</p>
-  </div>
-  <div class="chart-wrap"><svg viewBox="0 0 360 384" width="100%" role="img" aria-label="기준가 대비 수익률과 지수 대비 알파 막대 차트" style="display:block;max-width:100%;height:auto"><rect x="0" y="0" width="360" height="384" fill="#FFFFFF"/><rect x="4" y="4" width="9" height="9" rx="2" fill="#C0392B"/><text x="16" y="12" font-size="9" fill="#5B6A7E">상승</text><rect x="44" y="4" width="9" height="9" rx="2" fill="#1B6BD1"/><text x="56" y="12" font-size="9" fill="#5B6A7E">하락</text><line x1="90" y1="8" x2="104" y2="8" stroke="#7A5E10" stroke-width="1.2" stroke-dasharray="3 2"/><text x="108" y="12" font-size="9" fill="#5B6A7E">그룹 벤치마크</text><text x="358" y="12" font-size="9" fill="#5B6A7E" text-anchor="end">마지막 열: 지수 대비 Alpha</text><line x1="151.6" y1="22" x2="151.6" y2="158" stroke="#7A5E10" stroke-width="1.1" stroke-dasharray="3 2"/><text x="4" y="35" font-size="10" font-weight="700" fill="#0A1B33">미국 · 2026-12-23 현지 종가 (2거래일 누적) · 벤치 S&amp;P500 +0.40%</text><text x="4" y="55" font-size="10" fill="#16202E">Alphabet</text><rect x="133.7" y="47" width="7.0" height="11" rx="2" fill="#1B6BD1"/><text x="254" y="56" font-size="10" font-weight="700" fill="#1B6BD1">-0.26%</text><text x="358" y="56" font-size="9.5" font-weight="700" text-anchor="end" fill="#1B6BD1">α -0.65%p</text><text x="4" y="79" font-size="10" fill="#16202E">Microsoft</text><rect x="140.7" y="71" width="8.6" height="11" rx="2" fill="#C0392B"/><text x="254" y="80" font-size="10" font-weight="700" fill="#C0392B">+0.32%</text><text x="358" y="80" font-size="9.5" font-weight="700" text-anchor="end" fill="#1B6BD1">α -0.08%p</text><text x="4" y="103" font-size="10" fill="#16202E">JPMorgan</text><rect x="140.7" y="95" width="27.3" height="11" rx="2" fill="#C0392B"/><text x="254" y="104" font-size="10" font-weight="700" fill="#C0392B">+1.00%</text><text x="358" y="104" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +0.60%p</text><text x="4" y="127" font-size="10" fill="#16202E">Broadcom</text><rect x="139.7" y="119" width="1.0" height="11" rx="2" fill="#1B6BD1"/><text x="254" y="128" font-size="10" font-weight="700" fill="#1B6BD1">-0.04%</text><text x="358" y="128" font-size="9.5" font-weight="700" text-anchor="end" fill="#1B6BD1">α -0.43%p</text><text x="4" y="151" font-size="10" fill="#16202E">NVIDIA</text><rect x="128.5" y="143" width="12.2" height="11" rx="2" fill="#1B6BD1"/><text x="254" y="152" font-size="10" font-weight="700" fill="#1B6BD1">-0.45%</text><text x="358" y="152" font-size="9.5" font-weight="700" text-anchor="end" fill="#1B6BD1">α -0.84%p</text><line x1="167.1" y1="162" x2="167.1" y2="346" stroke="#7A5E10" stroke-width="1.1" stroke-dasharray="3 2"/><text x="4" y="175" font-size="10" font-weight="700" fill="#0A1B33">국내 · 2026-12-23 확정 종가 (D+1) · 벤치 KOSPI +0.97%</text><text x="4" y="195" font-size="10" fill="#16202E">한화에어로</text><rect x="140.7" y="187" width="60.2" height="11" rx="2" fill="#C0392B"/><text x="254" y="196" font-size="10" font-weight="700" fill="#C0392B">+2.20%</text><text x="358" y="196" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +1.24%p</text><text x="4" y="219" font-size="10" fill="#16202E">기아</text><rect x="140.7" y="211" width="74.1" height="11" rx="2" fill="#C0392B"/><text x="254" y="220" font-size="10" font-weight="700" fill="#C0392B">+2.71%</text><text x="358" y="220" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +1.74%p</text><text x="4" y="243" font-size="10" fill="#16202E">HD일렉트릭</text><rect x="120.9" y="235" width="19.7" height="11" rx="2" fill="#1B6BD1"/><text x="254" y="244" font-size="10" font-weight="700" fill="#1B6BD1">-0.72%</text><text x="358" y="244" font-size="9.5" font-weight="700" text-anchor="end" fill="#1B6BD1">α -1.69%p</text><text x="4" y="267" font-size="10" fill="#16202E">HD조선해양</text><rect x="140.7" y="259" width="71.8" height="11" rx="2" fill="#C0392B"/><text x="254" y="268" font-size="10" font-weight="700" fill="#C0392B">+2.63%</text><text x="358" y="268" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +1.66%p</text><text x="4" y="291" font-size="10" fill="#16202E">KT</text><rect x="140.7" y="283" width="29.2" height="11" rx="2" fill="#C0392B"/><text x="254" y="292" font-size="10" font-weight="700" fill="#C0392B">+1.07%</text><text x="358" y="292" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +0.10%p</text><text x="4" y="315" font-size="10" fill="#16202E">삼성전자</text><rect x="140.7" y="307" width="29.0" height="11" rx="2" fill="#C0392B"/><text x="254" y="316" font-size="10" font-weight="700" fill="#C0392B">+1.06%</text><text x="358" y="316" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +0.09%p</text><text x="4" y="339" font-size="10" fill="#16202E">KB금융</text><rect x="140.7" y="331" width="50.7" height="11" rx="2" fill="#C0392B"/><text x="254" y="340" font-size="10" font-weight="700" fill="#C0392B">+1.86%</text><text x="358" y="340" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +0.89%p</text><line x1="86" y1="364" x2="250" y2="364" stroke="#B9C0CC" stroke-width="1"/><line x1="140.7" y1="360" x2="140.7" y2="368" stroke="#5B6A7E" stroke-width="1"/><text x="86.0" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">-2%</text><text x="113.3" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">-1%</text><text x="140.7" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">+0%</text><text x="168.0" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">+1%</text><text x="195.3" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">+2%</text><text x="222.7" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">+3%</text><text x="250.0" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">+4%</text><text x="4" y="377" font-size="8.5" fill="#5B6A7E">기준가 대비 수익률 (%)</text></svg></div>
+  <details class="acc kpi-acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">📊 핵심 요약 KPI</span><span class="acc-line">관찰 등록 12종목 · D+1 확인 12종목 · 실패·손절 사례 0건 · 현금 관망 방어 1자리</span></span></summary><div class="acc-body"><div class="kpi-grid"><div class="kpi"><span>관찰 등록</span><b>12종목</b><em>국내 7 · 미국 5 + 현금 관망 1자리</em></div><div class="kpi"><span>D+1 확인</span><b>12종목</b><em>국내 7 · 미국 5 (12-23 종가 전부 확인)</em></div><div class="kpi"><span>실패·손절 사례</span><b>0건</b><em>누적 데이터 수집 중(1주차)</em></div><div class="kpi"><span>현금 관망 방어</span><b>1자리</b><em>단기·미국 2번째 자리</em></div></div></div></details><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">① 기준가 대비 수익률 · 지수 대비 Alpha (확인분 12종목)</span><span class="acc-line">실제 확인된 변동분만</span></span></summary><div class="acc-body"><p class="sec-sub">실제 확인된 변동분만 — 국내는 2026-12-23 확정 종가(D+1), 미국은 2026-12-23 현지 종가(12-22·12-23 2거래일 누적). 12종목 모두 확인 완료. 밸류에이션 지표는 12/22 확인값입니다.</p>
+  <div class="chart-wrap"><svg viewbox="0 0 360 384" width="100%" role="img" aria-label="기준가 대비 수익률과 지수 대비 알파 막대 차트" style="display:block;max-width:100%;height:auto"><rect x="0" y="0" width="360" height="384" fill="#FFFFFF"></rect><rect x="4" y="4" width="9" height="9" rx="2" fill="#C0392B"></rect><text x="16" y="12" font-size="9" fill="#5B6A7E">상승</text><rect x="44" y="4" width="9" height="9" rx="2" fill="#1B6BD1"></rect><text x="56" y="12" font-size="9" fill="#5B6A7E">하락</text><line x1="90" y1="8" x2="104" y2="8" stroke="#7A5E10" stroke-width="1.2" stroke-dasharray="3 2"></line><text x="108" y="12" font-size="9" fill="#5B6A7E">그룹 벤치마크</text><text x="358" y="12" font-size="9" fill="#5B6A7E" text-anchor="end">마지막 열: 지수 대비 Alpha</text><line x1="151.6" y1="22" x2="151.6" y2="158" stroke="#7A5E10" stroke-width="1.1" stroke-dasharray="3 2"></line><text x="4" y="35" font-size="10" font-weight="700" fill="#0A1B33">미국 · 2026-12-23 현지 종가 (2거래일 누적) · 벤치 S&amp;P500 +0.40%</text><text x="4" y="55" font-size="10" fill="#16202E">Alphabet</text><rect x="133.7" y="47" width="7.0" height="11" rx="2" fill="#1B6BD1"></rect><text x="254" y="56" font-size="10" font-weight="700" fill="#1B6BD1">-0.26%</text><text x="358" y="56" font-size="9.5" font-weight="700" text-anchor="end" fill="#1B6BD1">α -0.65%p</text><text x="4" y="79" font-size="10" fill="#16202E">Microsoft</text><rect x="140.7" y="71" width="8.6" height="11" rx="2" fill="#C0392B"></rect><text x="254" y="80" font-size="10" font-weight="700" fill="#C0392B">+0.32%</text><text x="358" y="80" font-size="9.5" font-weight="700" text-anchor="end" fill="#1B6BD1">α -0.08%p</text><text x="4" y="103" font-size="10" fill="#16202E">JPMorgan</text><rect x="140.7" y="95" width="27.3" height="11" rx="2" fill="#C0392B"></rect><text x="254" y="104" font-size="10" font-weight="700" fill="#C0392B">+1.00%</text><text x="358" y="104" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +0.60%p</text><text x="4" y="127" font-size="10" fill="#16202E">Broadcom</text><rect x="139.7" y="119" width="1.0" height="11" rx="2" fill="#1B6BD1"></rect><text x="254" y="128" font-size="10" font-weight="700" fill="#1B6BD1">-0.04%</text><text x="358" y="128" font-size="9.5" font-weight="700" text-anchor="end" fill="#1B6BD1">α -0.43%p</text><text x="4" y="151" font-size="10" fill="#16202E">NVIDIA</text><rect x="128.5" y="143" width="12.2" height="11" rx="2" fill="#1B6BD1"></rect><text x="254" y="152" font-size="10" font-weight="700" fill="#1B6BD1">-0.45%</text><text x="358" y="152" font-size="9.5" font-weight="700" text-anchor="end" fill="#1B6BD1">α -0.84%p</text><line x1="167.1" y1="162" x2="167.1" y2="346" stroke="#7A5E10" stroke-width="1.1" stroke-dasharray="3 2"></line><text x="4" y="175" font-size="10" font-weight="700" fill="#0A1B33">국내 · 2026-12-23 확정 종가 (D+1) · 벤치 KOSPI +0.97%</text><text x="4" y="195" font-size="10" fill="#16202E">한화에어로</text><rect x="140.7" y="187" width="60.2" height="11" rx="2" fill="#C0392B"></rect><text x="254" y="196" font-size="10" font-weight="700" fill="#C0392B">+2.20%</text><text x="358" y="196" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +1.24%p</text><text x="4" y="219" font-size="10" fill="#16202E">기아</text><rect x="140.7" y="211" width="74.1" height="11" rx="2" fill="#C0392B"></rect><text x="254" y="220" font-size="10" font-weight="700" fill="#C0392B">+2.71%</text><text x="358" y="220" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +1.74%p</text><text x="4" y="243" font-size="10" fill="#16202E">HD일렉트릭</text><rect x="120.9" y="235" width="19.7" height="11" rx="2" fill="#1B6BD1"></rect><text x="254" y="244" font-size="10" font-weight="700" fill="#1B6BD1">-0.72%</text><text x="358" y="244" font-size="9.5" font-weight="700" text-anchor="end" fill="#1B6BD1">α -1.69%p</text><text x="4" y="267" font-size="10" fill="#16202E">HD조선해양</text><rect x="140.7" y="259" width="71.8" height="11" rx="2" fill="#C0392B"></rect><text x="254" y="268" font-size="10" font-weight="700" fill="#C0392B">+2.63%</text><text x="358" y="268" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +1.66%p</text><text x="4" y="291" font-size="10" fill="#16202E">KT</text><rect x="140.7" y="283" width="29.2" height="11" rx="2" fill="#C0392B"></rect><text x="254" y="292" font-size="10" font-weight="700" fill="#C0392B">+1.07%</text><text x="358" y="292" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +0.10%p</text><text x="4" y="315" font-size="10" fill="#16202E">삼성전자</text><rect x="140.7" y="307" width="29.0" height="11" rx="2" fill="#C0392B"></rect><text x="254" y="316" font-size="10" font-weight="700" fill="#C0392B">+1.06%</text><text x="358" y="316" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +0.09%p</text><text x="4" y="339" font-size="10" fill="#16202E">KB금융</text><rect x="140.7" y="331" width="50.7" height="11" rx="2" fill="#C0392B"></rect><text x="254" y="340" font-size="10" font-weight="700" fill="#C0392B">+1.86%</text><text x="358" y="340" font-size="9.5" font-weight="700" text-anchor="end" fill="#C0392B">α +0.89%p</text><line x1="86" y1="364" x2="250" y2="364" stroke="#B9C0CC" stroke-width="1"></line><line x1="140.7" y1="360" x2="140.7" y2="368" stroke="#5B6A7E" stroke-width="1"></line><text x="86.0" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">-2%</text><text x="113.3" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">-1%</text><text x="140.7" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">+0%</text><text x="168.0" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">+1%</text><text x="195.3" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">+2%</text><text x="222.7" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">+3%</text><text x="250.0" y="377" font-size="8.5" fill="#5B6A7E" text-anchor="middle">+4%</text><text x="4" y="377" font-size="8.5" fill="#5B6A7E">기준가 대비 수익률 (%)</text></svg></div>
   <p class="tiny">Alpha = 종목 수익률 − 같은 기간 벤치마크 수익률(%p). 미국 벤치마크 S&amp;P500 7,349.16 → 7,378.44 (+0.40%), 국내 벤치마크 KOSPI 5,173.41 → 5,223.44 (+0.97%). 배당·분할·거래비용 미반영 가격 기준.</p>
 
-  <div class="sec-head sec-head-2">
-    <h2>② 주간 · 월간 누적 수익률 트랙</h2>
-    <p class="sec-sub">1호 기준가(2026-12-22 종가 · 미국 12-21)를 0.00%로 두고 5·7·30·60·90·180일 뒤(휴장 시 다음 거래일 종가) 수익률을 누적합니다. 첫 주간 리포트는 2026-12-25(성탄절 휴장 시 다음 거래일) 마감 후, 첫 월간 리포트는 모의검증 종료일 2027-01-22입니다.</p>
-  </div>
-  <div class="chart-wrap"><svg viewBox="0 0 360 200" width="100%" role="img" aria-label="기간별 누적 수익률 추적 라인 차트 (데이터 1포인트: 기준가)" style="display:block;max-width:100%;height:auto"><rect x="0" y="0" width="360" height="200" fill="#FFFFFF"/><line x1="38" y1="26.0" x2="340" y2="26.0" stroke="#E2D9C4" stroke-width="0.8"/><text x="34" y="29.0" font-size="8.5" fill="#5B6A7E" text-anchor="end">+10%</text><line x1="38" y1="54.0" x2="340" y2="54.0" stroke="#E2D9C4" stroke-width="0.8"/><text x="34" y="57.0" font-size="8.5" fill="#5B6A7E" text-anchor="end">+5%</text><line x1="38" y1="82.0" x2="340" y2="82.0" stroke="#5B6A7E" stroke-width="1.2"/><text x="34" y="85.0" font-size="8.5" fill="#5B6A7E" text-anchor="end">+0%</text><line x1="38" y1="110.0" x2="340" y2="110.0" stroke="#E2D9C4" stroke-width="0.8"/><text x="34" y="113.0" font-size="8.5" fill="#5B6A7E" text-anchor="end">-5%</text><line x1="38" y1="138.0" x2="340" y2="138.0" stroke="#E2D9C4" stroke-width="0.8"/><text x="34" y="141.0" font-size="8.5" fill="#5B6A7E" text-anchor="end">-10%</text><line x1="44" y1="26" x2="44" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"/><text x="44" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">기준</text><line x1="94" y1="26" x2="94" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"/><text x="94" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">5일</text><line x1="126" y1="26" x2="126" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"/><text x="126" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">7일</text><line x1="190" y1="26" x2="190" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"/><text x="190" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">30일</text><line x1="244" y1="26" x2="244" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"/><text x="244" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">60일</text><line x1="286" y1="26" x2="286" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"/><text x="286" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">90일</text><line x1="334" y1="26" x2="334" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"/><text x="334" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">180일</text><rect x="163" y="26" width="54" height="112" fill="#C6A45A" opacity="0.10"/><text x="190" y="20" font-size="8.5" fill="#7A5E10" text-anchor="middle">첫 월간 검증(모의 1개월)</text><circle cx="44" cy="82.0" r="5" fill="#C6A45A" stroke="#0A1B33" stroke-width="1.4"/><text x="54" y="74.0" font-size="9.5" font-weight="700" fill="#0A1B33">0.00% (기준가, 2026-12-22)</text><circle cx="94" cy="82.0" r="4" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="1.2" stroke-dasharray="2 2"/><text x="94" y="74.0" font-size="8" fill="#9AA6B5" text-anchor="middle">—</text><circle cx="126" cy="82.0" r="4" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="1.2" stroke-dasharray="2 2"/><text x="126" y="74.0" font-size="8" fill="#9AA6B5" text-anchor="middle">—</text><circle cx="190" cy="82.0" r="4" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="1.2" stroke-dasharray="2 2"/><text x="190" y="74.0" font-size="8" fill="#9AA6B5" text-anchor="middle">—</text><circle cx="244" cy="82.0" r="4" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="1.2" stroke-dasharray="2 2"/><text x="244" y="74.0" font-size="8" fill="#9AA6B5" text-anchor="middle">—</text><circle cx="286" cy="82.0" r="4" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="1.2" stroke-dasharray="2 2"/><text x="286" y="74.0" font-size="8" fill="#9AA6B5" text-anchor="middle">—</text><circle cx="334" cy="82.0" r="4" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="1.2" stroke-dasharray="2 2"/><text x="334" y="74.0" font-size="8" fill="#9AA6B5" text-anchor="middle">—</text><text x="4" y="178" font-size="9" fill="#5B6A7E">실선 데이터: 1포인트(기준가) · 빈 원: 수집 예정 6개 구간(5·7·30·60·90·180일)</text><text x="4" y="192" font-size="9" fill="#5B6A7E">지어낸 과거 수익률 없음 · 각 구간 종료 시점의 실제 종가로 갱신</text></svg></div>
+  </div></details><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">② 주간 · 월간 누적 수익률 트랙</span><span class="acc-line">1호 기준가(2026-12-22 종가 · 미국 12-21)를 0.00%로 두고 5·7·30·60·90·180일 뒤(휴장 시 다음…</span></span></summary><div class="acc-body"><p class="sec-sub">1호 기준가(2026-12-22 종가 · 미국 12-21)를 0.00%로 두고 5·7·30·60·90·180일 뒤(휴장 시 다음 거래일 종가) 수익률을 누적합니다. 첫 주간 리포트는 2026-12-25(성탄절 휴장 시 다음 거래일) 마감 후, 첫 월간 리포트는 모의검증 종료일 2027-01-22입니다.</p>
+  <div class="chart-wrap"><svg viewbox="0 0 360 200" width="100%" role="img" aria-label="기간별 누적 수익률 추적 라인 차트 (데이터 1포인트: 기준가)" style="display:block;max-width:100%;height:auto"><rect x="0" y="0" width="360" height="200" fill="#FFFFFF"></rect><line x1="38" y1="26.0" x2="340" y2="26.0" stroke="#E2D9C4" stroke-width="0.8"></line><text x="34" y="29.0" font-size="8.5" fill="#5B6A7E" text-anchor="end">+10%</text><line x1="38" y1="54.0" x2="340" y2="54.0" stroke="#E2D9C4" stroke-width="0.8"></line><text x="34" y="57.0" font-size="8.5" fill="#5B6A7E" text-anchor="end">+5%</text><line x1="38" y1="82.0" x2="340" y2="82.0" stroke="#5B6A7E" stroke-width="1.2"></line><text x="34" y="85.0" font-size="8.5" fill="#5B6A7E" text-anchor="end">+0%</text><line x1="38" y1="110.0" x2="340" y2="110.0" stroke="#E2D9C4" stroke-width="0.8"></line><text x="34" y="113.0" font-size="8.5" fill="#5B6A7E" text-anchor="end">-5%</text><line x1="38" y1="138.0" x2="340" y2="138.0" stroke="#E2D9C4" stroke-width="0.8"></line><text x="34" y="141.0" font-size="8.5" fill="#5B6A7E" text-anchor="end">-10%</text><line x1="44" y1="26" x2="44" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"></line><text x="44" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">기준</text><line x1="94" y1="26" x2="94" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"></line><text x="94" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">5일</text><line x1="126" y1="26" x2="126" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"></line><text x="126" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">7일</text><line x1="190" y1="26" x2="190" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"></line><text x="190" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">30일</text><line x1="244" y1="26" x2="244" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"></line><text x="244" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">60일</text><line x1="286" y1="26" x2="286" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"></line><text x="286" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">90일</text><line x1="334" y1="26" x2="334" y2="138" stroke="#B9C0CC" stroke-width="0.9" stroke-dasharray="3 3"></line><text x="334" y="151" font-size="9" fill="#5B6A7E" text-anchor="middle">180일</text><rect x="163" y="26" width="54" height="112" fill="#C6A45A" opacity="0.10"></rect><text x="190" y="20" font-size="8.5" fill="#7A5E10" text-anchor="middle">첫 월간 검증(모의 1개월)</text><circle cx="44" cy="82.0" r="5" fill="#C6A45A" stroke="#0A1B33" stroke-width="1.4"></circle><text x="54" y="74.0" font-size="9.5" font-weight="700" fill="#0A1B33">0.00% (기준가, 2026-12-22)</text><circle cx="94" cy="82.0" r="4" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="1.2" stroke-dasharray="2 2"></circle><text x="94" y="74.0" font-size="8" fill="#9AA6B5" text-anchor="middle">—</text><circle cx="126" cy="82.0" r="4" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="1.2" stroke-dasharray="2 2"></circle><text x="126" y="74.0" font-size="8" fill="#9AA6B5" text-anchor="middle">—</text><circle cx="190" cy="82.0" r="4" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="1.2" stroke-dasharray="2 2"></circle><text x="190" y="74.0" font-size="8" fill="#9AA6B5" text-anchor="middle">—</text><circle cx="244" cy="82.0" r="4" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="1.2" stroke-dasharray="2 2"></circle><text x="244" y="74.0" font-size="8" fill="#9AA6B5" text-anchor="middle">—</text><circle cx="286" cy="82.0" r="4" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="1.2" stroke-dasharray="2 2"></circle><text x="286" y="74.0" font-size="8" fill="#9AA6B5" text-anchor="middle">—</text><circle cx="334" cy="82.0" r="4" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="1.2" stroke-dasharray="2 2"></circle><text x="334" y="74.0" font-size="8" fill="#9AA6B5" text-anchor="middle">—</text><text x="4" y="178" font-size="9" fill="#5B6A7E">실선 데이터: 1포인트(기준가) · 빈 원: 수집 예정 6개 구간(5·7·30·60·90·180일)</text><text x="4" y="192" font-size="9" fill="#5B6A7E">지어낸 과거 수익률 없음 · 각 구간 종료 시점의 실제 종가로 갱신</text></svg></div>
 
-  <div class="sec-head sec-head-2">
-    <h2>③ 2호 추적 데이터 현황 (확인분 12종목)</h2>
-    <p class="sec-sub">아래 스키마로 주간·월간 리포트가 자동 누적됩니다. 국내 12/23 확정 종가 · 미국 12/23 현지 종가까지 확인된 12종목입니다.</p>
-  </div>
+  </div></details><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">③ 2호 추적 데이터 현황 (확인분 12종목)</span><span class="acc-line">아래 스키마로 주간·월간 리포트가 자동 누적됩니다</span></span><span class="acc-count">12행</span></summary><div class="acc-body"><p class="sec-sub">아래 스키마로 주간·월간 리포트가 자동 누적됩니다. 국내 12/23 확정 종가 · 미국 12/23 현지 종가까지 확인된 12종목입니다.</p>
   <div class="tbl-wrap">
     <table class="tbl rep-tbl">
       <thead><tr><th>종목</th><th>기준일</th><th class="num">기준가</th><th class="num">최근 확인가</th><th class="num">수익률</th><th class="num">벤치</th><th class="num">Alpha</th><th>상태</th></tr></thead>
@@ -1898,22 +1936,16 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </div>
   <p class="tiny">참고: 1호 제외 후보 SK하이닉스(관찰 목록 밖)는 1,182,000원(12/22) → 1,177,000원(12/23, -0.42%)으로 표 밖에서 별도 기록합니다. 등락률은 가격 기준이며 배당·분할·거래비용은 반영하지 않았습니다.</p>
 
-  <div class="sec-head sec-head-2">
-    <h2>④ 성과 검증 스키마 (주간 · 월간 공통)</h2>
-  </div>
-  <div class="tbl-wrap">
+  </div></details><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">④ 성과 검증 스키마 (주간 · 월간 공통)</span><span class="acc-line">예시 1행(JSON):</span></span><span class="acc-count">7행</span></summary><div class="acc-body"><div class="tbl-wrap">
     <table class="tbl schema-tbl">
       <thead><tr><th>필드</th><th>타입</th><th>정의</th></tr></thead>
       <tbody><tr><td class="code">observed_date</td><td>string (YYYY-MM-DD)</td><td>관찰 등록일(기준일). 1호 기준일: 국내 2026-12-22, 미국 2026-12-21</td></tr><tr><td class="code">entry_price</td><td>number</td><td>기준가 — 관찰 등록일 종가</td></tr><tr><td class="code">current_price</td><td>number</td><td>검증 시점 종가(휴장 시 다음 거래일 종가)</td></tr><tr><td class="code">return_pct</td><td>number</td><td>(current_price − entry_price) ÷ entry_price × 100</td></tr><tr><td class="code">benchmark_return_pct</td><td>number</td><td>같은 기간 벤치마크(KOSPI · KOSDAQ · S&amp;P500) 수익률</td></tr><tr><td class="code">alpha_pct</td><td>number</td><td>return_pct − benchmark_return_pct (%p)</td></tr><tr><td class="code">status</td><td>enum</td><td>신규 / 유지 / 관망 / 주의 / 제외 / 손절 — 사후관리 5단계 + 손절</td></tr></tbody>
     </table>
   </div>
   <p class="tiny">예시 1행(JSON):</p>
-  <pre class="code-block">{&quot;observed_date&quot;:&quot;2026-12-22&quot;,&quot;entry_price&quot;:140100,&quot;current_price&quot;:142700,&quot;return_pct&quot;:1.86,&quot;benchmark_return_pct&quot;:0.97,&quot;alpha_pct&quot;:0.89,&quot;status&quot;:&quot;유지&quot;}</pre>
+  <pre class="code-block">{"observed_date":"2026-12-22","entry_price":140100,"current_price":142700,"return_pct":1.86,"benchmark_return_pct":0.97,"alpha_pct":0.89,"status":"유지"}</pre>
 
-  <div class="sec-head sec-head-2">
-    <h2>⑤ 실패 · 손절 사례 슬롯</h2>
-  </div>
-  <div class="slot-card">
+  </div></details><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">⑤ 실패 · 손절 사례 슬롯</span><span class="acc-line">🧯 아직 기록 0건</span></span><span class="acc-count">1행</span></summary><div class="acc-body"><div class="slot-card">
     <div class="slot-head">🧯 아직 기록 0건 — 누적 데이터 수집 1주차</div>
     <p>관찰 등록 종목이 기준가 대비 크게 이탈하거나(-8% 이하 등) 관찰 근거가 훼손돼 제외·손절로 전환되는 첫 시점부터, 숨기지 않고 이 카드와 아래 표에 그대로 기록합니다.</p>
     <div class="tbl-wrap">
@@ -1924,19 +1956,13 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     </div>
   </div>
 
-  <div class="sec-head sec-head-2">
-    <h2>⑥ 현금 관망 방어 효과</h2>
-  </div>
-  <div class="slot-card cash-card">
-    <div class="slot-head">🛡️ 단기 · 미국 2번째 자리 = &#x27;없음(현금 관망)&#x27; 1자리</div>
-    <p><b>12/22 미국장</b>: S&P500 -0.42%, 필라델피아 반도체 -4.57%. 단기 미국 후보였던 <b>Broadcom -2.71%</b>, <b>Meta +1.32%</b>.</p><p><b>12/23 미국장</b>: S&P500 +0.82%, 필라델피아 반도체 +1.75%. <b>Broadcom +2.75%</b>(399.65달러), <b>Meta -0.25%</b>(730.22달러).</p><p>현금을 보유해 12/22 Broadcom 급락(-2.71%)은 피했고, 12/23 Broadcom 반등(+2.75%)은 놓쳤습니다(기회비용). Meta는 12/22 +1.32% → 12/23 -0.25%. 유리한 쪽만 세지 않고 둘 다 적습니다 — <b>D+1~D+2 순 방어 효과: -2.71%·+1.32% 회피/기회비용, 12/23 +2.75%/-0.25% 추가</b>.</p>
-    <p class="tiny">현금 관망은 &#x27;수익을 낸 자리&#x27;가 아니라 &#x27;손실을 피한 자리&#x27;입니다. 다음 주간 리포트에서 후보 2종목의 실제 주간 등락과 함께 다시 비교합니다.</p>
+  </div></details><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">⑥ 현금 관망 방어 효과</span><span class="acc-line">🛡️ 단기 · 미국 2번째 자리 = '없음(현금 관망)' 1자리</span></span></summary><div class="acc-body"><div class="slot-card cash-card">
+    <div class="slot-head">🛡️ 단기 · 미국 2번째 자리 = '없음(현금 관망)' 1자리</div>
+    <p><b>12/22 미국장</b>: S&amp;P500 -0.42%, 필라델피아 반도체 -4.57%. 단기 미국 후보였던 <b>Broadcom -2.71%</b>, <b>Meta +1.32%</b>.</p><p><b>12/23 미국장</b>: S&amp;P500 +0.82%, 필라델피아 반도체 +1.75%. <b>Broadcom +2.75%</b>(399.65달러), <b>Meta -0.25%</b>(730.22달러).</p><p>현금을 보유해 12/22 Broadcom 급락(-2.71%)은 피했고, 12/23 Broadcom 반등(+2.75%)은 놓쳤습니다(기회비용). Meta는 12/22 +1.32% → 12/23 -0.25%. 유리한 쪽만 세지 않고 둘 다 적습니다 — <b>D+1~D+2 순 방어 효과: -2.71%·+1.32% 회피/기회비용, 12/23 +2.75%/-0.25% 추가</b>.</p>
+    <p class="tiny">현금 관망은 '수익을 낸 자리'가 아니라 '손실을 피한 자리'입니다. 다음 주간 리포트에서 후보 2종목의 실제 주간 등락과 함께 다시 비교합니다.</p>
   </div>
 
-  <div class="sec-head sec-head-2">
-    <h2>⑦ 12/23 국내 마감 · 미국 12-23 현지 마감 확인</h2>
-  </div>
-  <div class="mbox">
+  </div></details><details class="acc" data-fold-kind="acc"><summary class="acc-sum"><span class="acc-main"><span class="acc-title">⑦ 12/23 국내 마감 · 미국 12-23 현지 마감 확인</span><span class="acc-line">코스피 5,223.44 (+0.97%) · 코스닥 740.53 (-0.50%)</span></span></summary><div class="acc-body"><div class="mbox">
     <p><b>코스피 5,223.44 (+0.97%) · 코스닥 740.53 (-0.50%)</b> — 2026-12-24 08:00 KST 장전 (국내 12-23 확정 · 미국 12-23 현지 확정)</p>
     <p class="flow"><b>수급</b> — 코스피 12/23 확정: 외국인 +59억(14거래일 만 순매수 전환) · 기관 +9,596억 · 개인 -9,839억 / 코스닥: 외국인 -878억 · 기관 -534억 · 개인 +1,293억</p>
     <p class="flow"><b>미국</b> — 12/23(현지): 다우 50,106.46 (+0.65%) · S&amp;P500 7,378.44 (+0.82%) · 나스닥 25,028.96 (+1.14%) · 필라델피아 반도체 9,831.26 (+1.75%)</p>
@@ -1944,19 +1970,15 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </div>
 
   <p class="tiny">주간·월간 리포트는 평일 08:00 KST 자동 갱신 스케줄과 함께 누적됩니다. 모든 수치는 공개 데이터 기준 참고용이며 투자 권유가 아닙니다.</p>
-</section>
+</div></details></section>
 <section id="tab-7" class="tab-panel" hidden>
-  <div class="disclaimer-box etf-box">
-    <h3>🧺 ETF 5종목 관찰 — 투자 권유·매수 지시 아님</h3>
-    <p>국내·해외 ETF 5종목을 <b>단기 5~7일 1 · 중기 1~2개월 2 · 장기 3~6개월+ 2</b>로 배치한 <b>참고용 관찰·점검 목록</b>입니다. 매수를 권장하지 않으며, 각 카드에 <b>총보수·괴리율·환노출(H/UH)·배당락/리밸런싱</b>과 <b>관찰 진입/분할 체크 포인트·매도·주의 무효화 조건</b>을 담았습니다.</p>
-  </div>
-  <div class="mbox nowbox">
-    <h3>🧺 ETF 5 기준 · 국내 2026-12-24 확정 종가 / 미국 2026-12-23 현지 종가</h3>
-    <p>코스피 5,246.43 (+0.44%) · 코스닥 737.23 (-0.45%) · 원/달러 1,335.4원 (-3.5원) — 미·중 무역휴전 6개월 연장과 트럼프 대통령의 대중 반도체 수출통제 법안 거부권 가능성 언급에 투자심리 개선. 다만 코스피 외국인 -3,930억(하루 만에 순매도 전환)·개인 -1조1,824억, 기관 +1조5,442억 순매수.</p>
+  <div class="fold-tools"><button type="button" class="fold-tool-btn" data-fold-all="open">전체 펼치기</button><button type="button" class="fold-tool-btn" data-fold-all="close">전체 접기</button></div><details class="fold box-fold disc-fold etf-box disclaimer-box etf-box" data-fold-kind="disc-fold etf-box"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">🧺 ETF 5종목 관찰 — 투자 권유·매수 지시 아님</span><span class="fold-line">단기 5~7일 1 · 중기 1~2개월 2 · 장기 3~6개월+ 2</span></span></summary><div class="fold-body"><p>국내·해외 ETF 5종목을 <b>단기 5~7일 1 · 중기 1~2개월 2 · 장기 3~6개월+ 2</b>로 배치한 <b>참고용 관찰·점검 목록</b>입니다. 매수를 권장하지 않으며, 각 카드에 <b>총보수·괴리율·환노출(H/UH)·배당락/리밸런싱</b>과 <b>관찰 진입/분할 체크 포인트·매도·주의 무효화 조건</b>을 담았습니다.</p>
+  </div></details>
+  <details class="fold box-fold nowbox-fold mbox nowbox" data-fold-kind="nowbox-fold"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">🧺 ETF 5 기준</span><span class="fold-line">코스피 5,246.43 (+0.44%) · 코스닥 737.23 (-0.45%) · 원/달러 1,335.4원 (-3.5원)</span></span></summary><div class="fold-body"><p class="fold-full">🧺 ETF 5 기준 · 국내 2026-12-24 확정 종가 / 미국 2026-12-23 현지 종가</p><p>코스피 5,246.43 (+0.44%) · 코스닥 737.23 (-0.45%) · 원/달러 1,335.4원 (-3.5원) — 미·중 무역휴전 6개월 연장과 트럼프 대통령의 대중 반도체 수출통제 법안 거부권 가능성 언급에 투자심리 개선. 다만 코스피 외국인 -3,930억(하루 만에 순매도 전환)·개인 -1조1,824억, 기관 +1조5,442억 순매수.</p>
     <p class="flow">수급(12/24) — 코스피 외국인 -3,930억 · 기관 +1조5,442억 · 개인 -1조1,824억 / 코스닥 외국인 +338억 · 개인 +588억 · 기관 -507억</p>
-    <p class="flow">미국(12/23 현지) — 다우 50,106.46 (+0.65%) · S&P500 7,378.44 (+0.82%) · 나스닥 25,028.96 (+1.14%) · 필라델피아 반도체 9,831.26 (+1.75%)</p>
+    <p class="flow">미국(12/23 현지) — 다우 50,106.46 (+0.65%) · S&amp;P500 7,378.44 (+0.82%) · 나스닥 25,028.96 (+1.14%) · 필라델피아 반도체 9,831.26 (+1.75%)</p>
     <ul><li>국내 ETF 12/24 확정: KODEX 반도체 +0.43% · KODEX 200 +0.88% · KODEX 국고채10년액티브 +0.15%</li><li>미국 ETF 12/23 확정: QQQ +1.21% · SCHD +0.50% — 12/24 미국 조기 폐장(1pm ET), 12/25 성탄절 휴장</li><li>거래대금: KODEX 200 1조3,000억원(국내 ETF 1위) · KODEX 반도체 1,200억원 · KODEX 국고채10년액티브 13.6억원 — 국내 채권 ETF는 상대적으로 얇음</li><li>환율·금리: 원/달러 1,335.4원(-3.5원) · 국고채 10년 3.642%(-1.8bp) · 기준금리 3.25%(11/26 인상, 점도표 3.50~3.75%)</li></ul>
-  </div>
+  </div></details>
   <div class="sum-strip">
     <div><span>단기 5~7일</span><b>1종목</b></div>
     <div><span>중기 1~2개월</span><b>2종목</b></div>
@@ -1994,8 +2016,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 0.43%</span>
     <span class="pdate">2026-12-24 종가</span>
   </div>
-  <p class="now-line etf-nowline">기준가(관찰 1일차) 89,085원 · NAV 89,237원(괴리율 -0.17%) · 거래대금 1,200억원 · 12/24 외국인 +6,539주 · 기관 -89,603주 · 개인 +83,538주</p>
-  <div class="sigs"><span class="sig">총보수 연 0.45%</span><span class="sig">괴리율 -0.17%</span><span class="sig">환노출 해당 없음(국내)</span><span class="sig">분배 1·4·7·10월</span><span class="sig">정기변경 9월</span></div>
+  <div class="sigs"><span class="sig">총보수 연 0.45%</span><span class="sig">괴리율 -0.17%</span><span class="sig">환노출 해당 없음(국내)</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="sigs sigs-extra"><span class="sig">분배 1·4·7·10월</span><span class="sig">정기변경 9월</span></div><p class="now-line etf-nowline">기준가(관찰 1일차) 89,085원 · NAV 89,237원(괴리율 -0.17%) · 거래대금 1,200억원 · 12/24 외국인 +6,539주 · 기관 -89,603주 · 개인 +83,538주</p>
   <div class="trig"><h4>왜 단기 5~7일인가</h4><p>단기 5~7일 — 12/22 -5.79% 급락 뒤 12/23 -0.68%·12/24 +0.43%(89,085원)로 낙폭을 되돌리는 구간입니다. 트럼프 대통령의 대중 반도체 수출통제 강화법 거부권 가능성 언급과 미·중 무역휴전 6개월 연장이 반등 재료지만, 12/24 기관 -89,603주 순매도가 이어져 5~7일 안에 86,400원(12/15 종가) 지지와 91,800원(12/18 종가) 회복 여부가 방향을 가릅니다.</p></div>
   <div class="metrics"><div><span>총보수</span><b>연 0.45%</b></div><div><span>괴리율</span><b>-0.17%</b></div><div><span>NAV</span><b>89,237원</b></div><div><span>순자산</span><b>3.6조원</b></div><div><span>52주 고점</span><b>188,760원</b></div><div><span>고점 대비</span><b>-52.8%</b></div><div><span>1개월(NAV, 12/23)</span><b>+6.72%</b></div><div><span>3개월(NAV, 12/23)</span><b>-36.82%</b></div><div><span>거래대금(12/24)</span><b>1,200억원</b></div></div>
   <details class="more">
@@ -2005,7 +2026,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </details>
   <button type="button" class="detail-btn" data-detail="e_091160">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://dexi.kr/stock/KRX-091160" target="_blank" rel="noopener">시세·수급(덱시)</a><a class="lnk" href="https://www.samsungfund.com/etf/product/view.do?id=2ETF07" target="_blank" rel="noopener">운용사 상품정보</a><a class="lnk" href="https://www.yna.co.kr/view/AKR20261224123251008" target="_blank" rel="noopener">12/24 마감 시황</a></div>
-</article>
+</div></details></article>
 
 <article class="card etf" data-horizon="중기" data-region="KR" data-etf="069500" data-detail-key="e_069500">
   <div class="card-top">
@@ -2026,8 +2047,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 0.88%</span>
     <span class="pdate">2026-12-24 종가</span>
   </div>
-  <p class="now-line etf-nowline">기준가(관찰 1일차) 81,495원 · NAV 81,513원(괴리율 -0.02%) · 거래대금 1조3,000억원(국내 ETF 1위) · 12/24 외국인 +81,631주 · 기관 +150,187주 · 개인 -224,580주</p>
-  <div class="sigs"><span class="sig">총보수 연 0.15%</span><span class="sig">괴리율 -0.02%</span><span class="sig">환노출 해당 없음(국내)</span><span class="sig">분배 1·4·7·10월</span><span class="sig">정기변경 6·12월</span></div>
+  <div class="sigs"><span class="sig">총보수 연 0.15%</span><span class="sig">괴리율 -0.02%</span><span class="sig">환노출 해당 없음(국내)</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="sigs sigs-extra"><span class="sig">분배 1·4·7·10월</span><span class="sig">정기변경 6·12월</span></div><p class="now-line etf-nowline">기준가(관찰 1일차) 81,495원 · NAV 81,513원(괴리율 -0.02%) · 거래대금 1조3,000억원(국내 ETF 1위) · 12/24 외국인 +81,631주 · 기관 +150,187주 · 개인 -224,580주</p>
   <div class="trig"><h4>왜 중기 1~2개월인가</h4><p>중기 1~2개월 — 12/22 저점(80,160원)에서 12/23·12/24 이틀 연속 반등해 81,495원(+0.88%)입니다. 공식 NAV 기준 1개월 +9.71%(12/23)로 반등 폭이 컸지만 52주 고점(152,455원) 대비 -46.5%, 3개월 -28.35%의 하락 추세 안 반등이라, 2027-01 CES(1/6~9)·1월 실적 시즌·한국은행 추가 인상 여부(점도표 3.50~3.75%)를 넘기며 80,160~82,410원 박스의 방향이 확인되는 1~2개월 시계가 맞습니다.</p></div>
   <div class="metrics"><div><span>총보수</span><b>연 0.15%</b></div><div><span>괴리율</span><b>-0.02%</b></div><div><span>NAV</span><b>81,513원</b></div><div><span>순자산</span><b>21.3조원</b></div><div><span>52주 고점</span><b>152,455원</b></div><div><span>고점 대비</span><b>-46.5%</b></div><div><span>1개월(NAV, 12/23)</span><b>+9.71%</b></div><div><span>3개월(NAV, 12/23)</span><b>-28.35%</b></div><div><span>거래대금(12/24)</span><b>1조3,000억원</b></div></div>
   <details class="more">
@@ -2037,7 +2057,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </details>
   <button type="button" class="detail-btn" data-detail="e_069500">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://dexi.kr/stock/KRX-069500" target="_blank" rel="noopener">시세·수급(덱시)</a><a class="lnk" href="https://www.samsungfund.com/etf/product/view.do?id=2ETF01" target="_blank" rel="noopener">운용사 상품정보</a><a class="lnk" href="https://www.yna.co.kr/view/AKR20261224123700008" target="_blank" rel="noopener">투자자별 매매동향(12/24)</a></div>
-</article>
+</div></details></article>
 
 <article class="card etf" data-horizon="중기" data-region="US" data-etf="QQQ" data-detail-key="e_QQQ">
   <div class="card-top">
@@ -2058,8 +2078,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 1.21%</span>
     <span class="pdate">2026-12-23 현지 종가</span>
   </div>
-  <p class="now-line etf-nowline">기준가(관찰 1일차) $677.26 · 장중 $666.39~677.74 · 거래량 3,068만주 · 12/24 프리마켓 $679.14(+0.28%, 08:05 ET) · 총보수 연 0.18% · 환노출(USD)</p>
-  <div class="sigs"><span class="sig">총보수 연 0.18%</span><span class="sig">환노출(USD·헤지 없음)</span><span class="sig">배당락 12/21 경과</span><span class="sig">정기변경 12월(반영)</span><span class="sig">PER 25.14</span></div>
+  <div class="sigs"><span class="sig">총보수 연 0.18%</span><span class="sig">환노출(USD·헤지 없음)</span><span class="sig">배당락 12/21 경과</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="sigs sigs-extra"><span class="sig">정기변경 12월(반영)</span><span class="sig">PER 25.14</span></div><p class="now-line etf-nowline">기준가(관찰 1일차) $677.26 · 장중 $666.39~677.74 · 거래량 3,068만주 · 12/24 프리마켓 $679.14(+0.28%, 08:05 ET) · 총보수 연 0.18% · 환노출(USD)</p>
   <div class="trig"><h4>왜 중기 1~2개월인가</h4><p>중기 1~2개월 — 12/23 +1.21%($677.26)로 12/22 하락(-1.30%)을 되돌리며 12/21 고점($681.60 장중)을 재시험합니다. 12/16 $638.94에서 5거래일 +5.99% 급반등한 자리라 추격보다 확인이 필요한 구간이고, 1월 CES(1/6~9)·4분기 빅테크 실적·연준 1월 회의(기준금리 4.00~4.25%, 추가 인상 경계)가 방향을 정하는 1~2개월 시계입니다.</p></div>
   <div class="metrics"><div><span>총보수</span><b>연 0.18%</b></div><div><span>순자산</span><b>$476.1B</b></div><div><span>PER</span><b>25.14</b></div><div><span>예상 PER</span><b>19.25</b></div><div><span>배당수익률</span><b>0.51%</b></div><div><span>52주 고점</span><b>$762.86</b></div><div><span>고점 대비</span><b>-11.2%</b></div><div><span>최근 1개월</span><b>+4.03%</b></div><div><span>거래량(12/23)</span><b>3,068만주</b></div></div>
   <details class="more">
@@ -2069,7 +2088,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </details>
   <button type="button" class="detail-btn" data-detail="e_QQQ">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://stockanalysis.com/etf/qqq/" target="_blank" rel="noopener">시세·지표(stockanalysis)</a><a class="lnk" href="https://stockanalysis.com/etf/qqq/history/" target="_blank" rel="noopener">일별 종가</a></div>
-</article>
+</div></details></article>
 
 <article class="card etf" data-horizon="장기" data-region="US" data-etf="SCHD" data-detail-key="e_SCHD">
   <div class="card-top">
@@ -2090,8 +2109,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 0.50%</span>
     <span class="pdate">2026-12-23 현지 종가</span>
   </div>
-  <p class="now-line etf-nowline">기준가(관찰 1일차) $34.51 · 장중 $34.37~34.55 · 거래량 2,372만주 · 12/24 프리마켓 $34.58(+0.20%, 08:07 ET) · 배당수익률 3.06% · 환노출(USD)</p>
-  <div class="sigs"><span class="sig">총보수 연 0.06%</span><span class="sig">환노출(USD·헤지 없음)</span><span class="sig">배당수익률 3.06%</span><span class="sig">배당락 12/9 경과</span><span class="sig">베타 0.68</span></div>
+  <div class="sigs"><span class="sig">총보수 연 0.06%</span><span class="sig">환노출(USD·헤지 없음)</span><span class="sig">배당수익률 3.06%</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="sigs sigs-extra"><span class="sig">배당락 12/9 경과</span><span class="sig">베타 0.68</span></div><p class="now-line etf-nowline">기준가(관찰 1일차) $34.51 · 장중 $34.37~34.55 · 거래량 2,372만주 · 12/24 프리마켓 $34.58(+0.20%, 08:07 ET) · 배당수익률 3.06% · 환노출(USD)</p>
   <div class="trig"><h4>왜 장기 3~6개월+인가</h4><p>장기 3~6개월+ — 12/23 $34.51(+0.50%)입니다. 11/5 52주 고점($36.38)에서 12/15 $33.04까지 밀렸다가 반등했고, 12/9 배당락($0.2798)을 지나 배당수익률 3.06%·PER 17.68(예상 14.41)·베타 0.68의 방어력을 3월 분기 배당락과 Fed 금리 경로(기준금리 4.00~4.25%, 추가 인상 경계)를 넘기며 확인하는 3~6개월 시계입니다.</p></div>
   <div class="metrics"><div><span>총보수</span><b>연 0.06%</b></div><div><span>순자산</span><b>$122.8B</b></div><div><span>배당수익률</span><b>3.06%</b></div><div><span>PER</span><b>17.68</b></div><div><span>예상 PER</span><b>14.41</b></div><div><span>52주 고점</span><b>$36.38</b></div><div><span>고점 대비</span><b>-5.1%</b></div><div><span>최근 1개월</span><b>+0.35%</b></div><div><span>베타</span><b>0.68</b></div></div>
   <details class="more">
@@ -2101,7 +2119,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </details>
   <button type="button" class="detail-btn" data-detail="e_SCHD">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://stockanalysis.com/etf/schd/" target="_blank" rel="noopener">시세·지표(stockanalysis)</a><a class="lnk" href="https://stockanalysis.com/etf/schd/history/" target="_blank" rel="noopener">일별 종가</a></div>
-</article>
+</div></details></article>
 
 <article class="card etf" data-horizon="장기" data-region="KR" data-etf="471230" data-detail-key="e_471230">
   <div class="card-top">
@@ -2122,8 +2140,7 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
     <span class="chg up">▲ 0.15%</span>
     <span class="pdate">2026-12-24 종가</span>
   </div>
-  <p class="now-line etf-nowline">기준가(관찰 1일차) 107,175원 · NAV 107,158.45원(괴리율 +0.02%) · 거래대금 13.6억원 · 국고채 10년 3.642%(-1.8bp) · 52주 범위 98,981~107,445원의 97% 지점</p>
-  <div class="sigs"><span class="sig">총보수 연 0.015%</span><span class="sig">실부담 0.0372%</span><span class="sig">괴리율 +0.02%</span><span class="sig">환노출 해당 없음</span><span class="sig">분배 연 1회(12/15 경과)</span></div>
+  <div class="sigs"><span class="sig">총보수 연 0.015%</span><span class="sig">실부담 0.0372%</span><span class="sig">괴리율 +0.02%</span></div><details class="fold card-fold" data-fold-kind="card"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">상세·지표 펼치기</span></span></summary><div class="fold-body"><div class="sigs sigs-extra"><span class="sig">환노출 해당 없음</span><span class="sig">분배 연 1회(12/15 경과)</span></div><p class="now-line etf-nowline">기준가(관찰 1일차) 107,175원 · NAV 107,158.45원(괴리율 +0.02%) · 거래대금 13.6억원 · 국고채 10년 3.642%(-1.8bp) · 52주 범위 98,981~107,445원의 97% 지점</p>
   <div class="trig"><h4>왜 장기 3~6개월+인가</h4><p>장기 3~6개월+ — 12/24 107,175원(+0.15%), 52주 범위(98,981~107,445원)의 97% 지점입니다. 국고채 10년 금리는 3.642%(12/24, -1.8bp)로 11/13 4.001%에서 하락했지만 한국은행이 11/26 기준금리를 3.25%로 올리고 점도표에 3.50%(8명)·3.75%(7명)를 찍어 추가 인상을 열어둔 상태 — 단기 트레이딩보다 몇 달의 금리 경로와 분산·방어 목적으로 보는 장기 시계입니다.</p></div>
   <div class="metrics"><div><span>총보수</span><b>연 0.015%</b></div><div><span>실부담비율</span><b>0.0372%</b></div><div><span>괴리율</span><b>+0.02%</b></div><div><span>순자산</span><b>5,203.6억원</b></div><div><span>52주 고점</span><b>107,445원</b></div><div><span>고점 대비</span><b>-0.25%</b></div><div><span>1개월(NAV, 12/23)</span><b>+1.30%</b></div><div><span>3개월(NAV, 12/23)</span><b>+6.37%</b></div><div><span>거래대금(12/24)</span><b>13.6억원</b></div></div>
   <details class="more">
@@ -2133,9 +2150,9 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   </details>
   <button type="button" class="detail-btn" data-detail="e_471230">🔍 4자 AI 상세 근거 보기 (2depth)</button>
   <div class="card-foot"><a class="lnk" href="https://etfro.com/etf/471230" target="_blank" rel="noopener">시세·수익률(ETF로)</a><a class="lnk" href="https://wcomp.fnguide.com/Etp/EtfSnapshot?c_id=AA&amp;cmp_cd=471230&amp;menu_type=01" target="_blank" rel="noopener">기준가·보수(FnGuide)</a><a class="lnk" href="https://siseboda.com/interest/market" target="_blank" rel="noopener">시장금리(한국은행 ECOS)</a></div>
-</article>
+</div></details></article>
   </div>
-  <p class="tiny">ETF 5종목 기준가(관찰 1일차): 국내 2026-12-24 확정 종가 · 미국 2026-12-23 현지 종가. ETF 수익률·Alpha 추적은 다음 갱신(12/28 장전)부터 누적합니다. 총보수·괴리율·배당락·리밸런싱 일정은 운용사·거래소 공시와 공개 자료 기준이며, &#x27;미확인&#x27;은 확인하지 못한 값입니다. 4자 AI 블록은 1호 회의록 대상이 아니어서 모두 &#x27;개별 원문 없음 · 피차이 초안(2026-12-24 · 공개 지표)&#x27;으로 표시했습니다.</p>
+  <p class="tiny">ETF 5종목 기준가(관찰 1일차): 국내 2026-12-24 확정 종가 · 미국 2026-12-23 현지 종가. ETF 수익률·Alpha 추적은 다음 갱신(12/28 장전)부터 누적합니다. 총보수·괴리율·배당락·리밸런싱 일정은 운용사·거래소 공시와 공개 자료 기준이며, '미확인'은 확인하지 못한 값입니다. 4자 AI 블록은 1호 회의록 대상이 아니어서 모두 '개별 원문 없음 · 피차이 초안(2026-12-24 · 공개 지표)'으로 표시했습니다.</p>
 </section>
   </main>
 
@@ -2649,6 +2666,35 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
   }
 
   try { boot(); } catch(e){}
+})();
+</script>
+<script id="collapse-v3-js">
+(function(){
+  'use strict';
+  function all(sel, root){ try { return Array.prototype.slice.call((root||document).querySelectorAll(sel)); } catch(e){ return []; } }
+  function upTo(el, sel){
+    while (el && el !== document) {
+      if (el.matches) { try { if (el.matches(sel)) return el; } catch(e){} }
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function openAll(panel, open){
+    if (!panel) return;
+    all('details.fold, details.acc', panel).forEach(function(d){ d.open = !!open; });
+    if (!open) { try { panel.scrollIntoView({block:'nearest'}); } catch(e){} }
+  }
+  try {
+    document.addEventListener('click', function(ev){
+      var t = ev && ev.target;
+      if (!t) return;
+      var b = upTo(t, '[data-fold-all]');
+      if (!b) return;
+      var panel = upTo(b, '.tab-panel');
+      if (!panel) return;
+      openAll(panel, b.getAttribute('data-fold-all') === 'open');
+    });
+  } catch(e){}
 })();
 </script>
 <!-- ══════════ PWA: Service Worker 등록 · 홈 화면 설치 안내 (배포본 전용) ══════════ -->
