@@ -21,3 +21,7 @@ Disallow: /dogibon/
 # 2027 치앙마이 골프 여행 (비공개 PWA) — 검색엔진 수집 차단
 User-agent: *
 Disallow: /chiangmai-golf/
+
+# 대만 가족여행 (가족 전용 비공개 PWA) — 검색엔진 수집 차단
+User-agent: *
+Disallow: /taipei-trip/
