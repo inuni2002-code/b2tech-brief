@@ -129,6 +129,9 @@ button{touch-action:manipulation}
 .alert{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:12px;padding:12px 14px;border-radius:13px;border:1px solid #E7C3B4;border-left:5px solid var(--red);background:var(--redbg);color:#8E3823;font-size:14px;font-weight:800;text-align:left;cursor:pointer;line-height:1.4}
 .alert .arr{flex:0 0 auto;font-weight:900;color:var(--red)}
 .alert small{display:block;font-size:12px;font-weight:600;color:#8E5B4C;margin-top:1px}
+.alert.ok{border-color:#BFD3C6;border-left-color:var(--green);background:#EEF5F0;color:#1E4D3B}
+.alert.ok .arr{color:var(--green)}
+.alert.ok small{color:#587064}
 
 .links{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 .lk{flex:1 1 140px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:8px 14px;border-radius:14px;background:#fff;
@@ -176,6 +179,9 @@ button{touch-action:manipulation}
 .notice .nx{font-size:14px;line-height:1.62;color:#4A3A34;margin-top:4px}
 .notice .nx b{color:#8E3823}
 .notice .nx s{color:#9A8C85}
+.notice.ok{background:#EEF5F0;border-color:#BFD3C6;border-left-color:var(--green)}
+.notice.ok .nt{color:#1E4D3B}
+.notice.ok .nx b{color:#1E4D3B}
 
 .tips{margin-top:12px;display:flex;flex-direction:column;gap:9px}
 .tip{background:#fff;border:1px solid #E7E0CE;border-left:4px solid var(--green);border-radius:14px;padding:12px 14px}
@@ -245,6 +251,8 @@ button{touch-action:manipulation}
 .nrow .nt{display:block;font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.35}
 .nrow .ns{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
 .nrow .nchev{flex:0 0 auto;color:var(--gold);font-size:20px;font-weight:900}
+.nrow.ok{border-left-color:var(--green)}
+.nrow.ok .nd{color:#1E4D3B;background:#EEF5F0}
 .rrow{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;border-radius:15px;border:1px solid var(--line);background:#fff;text-align:left;cursor:pointer;box-shadow:0 3px 10px rgba(70,60,30,.05)}
 .rrow .rt{display:block;font-size:15.5px;font-weight:800;color:var(--green)}
 .rrow .rs{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
@@ -441,7 +449,7 @@ button{touch-action:manipulation}
         <div class="core-title">메조 치앙마이</div>
         <div class="core-time">08:40 티오프</div>
         <div class="core-line">차량 07:30 · 멜리아 1층 로비</div>
-        <button class="alert" type="button" data-sheet="sheet-d3" data-title="DAY 3 · 메조 치앙마이"><span>⚠ 바우처 확인 · JOIN<small>탭해서 확인</small></span><span class="arr">›</span></button>
+        <button class="alert ok" type="button" data-sheet="sheet-d3" data-title="DAY 3 · 메조 치앙마이"><span>✓ 4인 1팀 단독 라운딩<small>조인 아님 · 탭해서 확인</small></span><span class="arr">›</span></button>
         <div class="links">
           <a class="lk" href="https://maejogolfclub.com/" target="_blank" rel="noopener"><span class="lk-t">공식 홈페이지<small>maejogolfclub.com</small></span><span class="arr">↗</span></a>
           <a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=Mae%20Jo%20Golf%20Resort%20and%20Spa%2C%20Chiang%20Mai" target="_blank" rel="noopener"><span class="lk-t">Google Maps<small>메조 골프 리조트</small></span><span class="arr">↗</span></a>
@@ -729,7 +737,7 @@ button{touch-action:manipulation}
     <div class="nlist">
       <button class="nrow" type="button" data-sheet="sheet-n1" data-title="5일차 차량 바우처 오기재"><span class="ntx"><span class="nd">1/24 · DAY 5</span><span class="nt">5일차 차량 바우처 오기재</span><span class="ns">수정 요청 필수</span></span><span class="nchev" aria-hidden="true">›</span></button>
       <button class="nrow" type="button" data-sheet="sheet-n2" data-title="4일차 차량 하차지 누락"><span class="ntx"><span class="nd">1/23 · DAY 4</span><span class="nt">4일차 차량 하차지 누락</span><span class="ns">짐 · 귀중품 직접 소지</span></span><span class="nchev" aria-hidden="true">›</span></button>
-      <button class="nrow" type="button" data-sheet="sheet-n3" data-title="메조 바우처 JOIN 표기"><span class="ntx"><span class="nd">1/22 · DAY 3</span><span class="nt">메조 바우처 JOIN 표기</span><span class="ns">단독 라운딩 여부 확인</span></span><span class="nchev" aria-hidden="true">›</span></button>
+      <button class="nrow ok" type="button" data-sheet="sheet-n3" data-title="4인 1팀 단독 라운딩 · 조인 아님"><span class="ntx"><span class="nd">1/22 · DAY 3</span><span class="nt">메조 4인 1팀 단독 라운딩</span><span class="ns">조인 아님</span></span><span class="nchev" aria-hidden="true">›</span></button>
       <button class="nrow" type="button" data-sheet="sheet-n4" data-title="하이랜드 바우처 주소 오기재"><span class="ntx"><span class="nd">1/21 · DAY 2</span><span class="nt">하이랜드 바우처 주소 오기재</span><span class="ns">실제 주소 167 Moo 2 On Nuar</span></span><span class="nchev" aria-hidden="true">›</span></button>
       <button class="nrow" type="button" data-sheet="sheet-n5" data-title="객실 침대 타입 · 더블 2객실"><span class="ntx"><span class="nd">ROOM</span><span class="nt">객실 침대 타입 · 더블 2객실</span><span class="ns">트윈 변경 여부 확인</span></span><span class="nchev" aria-hidden="true">›</span></button>
     </div>
@@ -900,9 +908,9 @@ button{touch-action:manipulation}
           <div class="tl-row"><div class="tl-time">08:40</div><div class="tl-dot"></div><div class="tl-text">티오프<span class="sub">18H · 4인 · 그린·캐디·카트</span></div></div>
           <div class="tl-row"><div class="tl-time">~12:40</div><div class="tl-dot"></div><div class="tl-text">라운딩 종료 → 호텔 복귀</div></div>
         </div>
-        <div class="notice">
-          <div class="nt">바우처 확인 · JOIN</div>
-          <div class="nx">3일차 바우처에 <b>Voucher memo: JOIN</b> 표기 — 4명 예약이라 <b>단일 팀(단독 라운딩) 여부</b>를 몽키트래블에 확인해 주세요.</div>
+        <div class="notice ok">
+          <div class="nt">4인 1팀 단독 라운딩 · 조인 아님</div>
+          <div class="nx">3일차 메조는 <b>4인 1팀 단독 라운딩(조인 아님)</b>입니다. 4명이 한 팀으로 라운딩합니다.</div>
         </div>
         <div class="tips">
           <div class="tip"><div class="lbl">골프 · 18H · 4인</div><div class="tx">그린·캐디·카트 포함 (캐디팁 별도) · Tel <b>053-354-431</b> · 티오프 <b>08:40</b>.</div></div>
@@ -1054,7 +1062,7 @@ button{touch-action:manipulation}
         <div class="kv"><span>차량</span><b>07:30 멜리아 1층 로비 · 왕복</b></div>
         <div class="kv"><span>주소</span><b>112 Moo 7 Ban Sriboonruang, Paphai, Sansai, Chiang Mai 50210</b></div>
         <div class="kv"><span>전화</span><b>053-354-431</b></div>
-        <div class="notice"><div class="nt">바우처 확인 · JOIN</div><div class="nx">바우처에 <b>Voucher memo: JOIN</b> 표기 — 4명 예약이라 <b>단일 팀(단독 라운딩) 여부</b>를 몽키트래블에 확인해 주세요.</div></div>
+        <div class="notice ok"><div class="nt">4인 1팀 단독 라운딩 · 조인 아님</div><div class="nx">3일차 메조는 <b>4인 1팀 단독 라운딩(조인 아님)</b>입니다. 4명이 한 팀으로 라운딩합니다.</div></div>
         <div class="links">
           <a class="lk" href="https://maejogolfclub.com/" target="_blank" rel="noopener"><span class="lk-t">공식 홈페이지<small>maejogolfclub.com</small></span><span class="arr">↗</span></a>
           <a class="lk map" href="https://www.google.com/maps/search/?api=1&amp;query=Mae%20Jo%20Golf%20Resort%20and%20Spa%2C%20Chiang%20Mai" target="_blank" rel="noopener"><span class="lk-t">Google Maps<small>지도 열기</small></span><span class="arr">↗</span></a>
@@ -1107,7 +1115,7 @@ button{touch-action:manipulation}
         <div class="notice"><div class="nt">4일차 차량 하차지 누락</div><div class="nx">1/23(토) 차량 PDF에 하차지가 빠져 있습니다. <b>체크아웃 후 짐 싣고 라운딩 → Moose Hotel Nimman 드랍</b>. 기사님께 하차지를 다시 확인하고, <b>짐·귀중품은 직접 소지</b>하세요.</div></div>
       </div>
       <div class="sheet-panel" id="sheet-n3">
-        <div class="notice"><div class="nt">메조 바우처 JOIN 표기</div><div class="nx">1/22(금) 메조 골프 바우처에 <b>Voucher memo: JOIN</b> 표기. 4명 예약이라 <b>단일 팀(단독 라운딩) 여부</b>를 몽키트래블에 확인해 주세요.</div></div>
+        <div class="notice ok"><div class="nt">4인 1팀 단독 라운딩 · 조인 아님</div><div class="nx">1/22(금) 메조 골프는 <b>4인 1팀 단독 라운딩(조인 아님)</b>입니다. 4명이 한 팀으로 라운딩합니다.</div></div>
       </div>
       <div class="sheet-panel" id="sheet-n4">
         <div class="notice"><div class="nt">하이랜드 바우처 주소 오기재</div><div class="nx">1/21(목) 하이랜드 바우처 주소가 메조 골프장 주소(<s>112 Moo 7 Ban Sriboonruang…</s>)로 잘못 적혀 있습니다. 실제 주소는 <b>167 Moo 2 On Nuar, Mae On, Chiang Mai 50130</b> — 구장·숙소 탭의 Google Maps를 이용하세요.</div></div>
