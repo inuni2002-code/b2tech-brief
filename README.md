@@ -21,6 +21,10 @@
   - `soil-radar/index.html` — 공개 129건(기본 49건) 내부 상황판 · 거리 매칭 · 실거래 이력 2,265행 · Track B 등록 · 수익화·수집 · 영업 가이드 6탭, `📲 홈 화면 설치` 버튼과 안내 모달(안드로이드/아이폰/카카오톡)
   - PWA: `soil-radar/manifest.webmanifest`, `soil-radar/sw.js`(캐시 `b2tech-soil-v1`, 네트워크 우선), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`
   - 검색 차단: `<meta name="robots" content="noindex, nofollow, noarchive">` + `robots.txt` `Disallow: /soil-radar/`. 내부 전용 · 외부 공유 금지(실거래 상·하차지 이력 포함). 정적 배포본에서는 미니앱 `/api/` 호출을 hostname 체크로 차단
+- 서울시 도기본·SH공사 영업 현황판 (비공개 PWA): https://inuni2002-code.github.io/b2tech-brief/dogibon/
+  - `dogibon/index.html` — 도기본 39건 + SH공사 60건(준공·마감 15건 제외) · 기관 전환 · 공정단계·운반유형·물량·카테고리 필터 · 검색 · 2depth 상세 · CSV 다운로드, `📲 홈 화면 설치` 버튼과 안내 모달(안드로이드/아이폰/카카오톡)
+  - PWA: `dogibon/manifest.webmanifest`, `dogibon/sw.js`(캐시 `b2tech-dogibon-v1`, 네트워크 우선), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `dogibon/assets/b2tech-logo.png`
+  - 검색 차단: `<meta name="robots" content="noindex, nofollow, noarchive">` + `robots.txt` `Disallow: /dogibon/`. 내부 전용 · 외부 공유 금지(원본 그대로, 링크 아는 사람만 열람). 정적 배포본에서는 미니앱 `/api/` 호출을 hostname 체크로 차단하고, CSV 2종은 빌드 시점 응답을 인라인해 동일 동작. 상태·메모·담당자·물량 수정은 정적 배포본에서 화면에만 반영(저장은 피클 미니앱에서)
 - LeeArt company 홈페이지: https://inuni2002-code.github.io/b2tech-brief/riart/
   - 웹 전용: `riart/index.html`, `riart/assets/` (AI 생성 에디토리얼 비주얼 7종 WebP: hero, hero-m, office, eap, teambuilding, event, still-life + 공식 로고 자산: leart-logo-cream/rose/wine, leart-lockup-cream, leart-short-cream/rose, leart-mark-cream/rose/wine, leart-icon-192)
   - 앱 전용(PWA): `riart/app/index.html` — 모바일 하단 4탭(홈·프로그램·강사진/대표·문의), 인터랙티브 설치 안내 위저드(안드로이드/아이폰/카카오톡), `웹 버전 보기` 버튼, `manifest.webmanifest`, `sw.js`, 아이콘 3종

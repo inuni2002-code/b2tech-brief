@@ -13,3 +13,7 @@ Disallow: /stock-radar/
 # 비투텍 토취원·사토 레이더 (비공개 PWA) — 검색엔진 수집 차단
 User-agent: *
 Disallow: /soil-radar/
+
+# 비투텍 도기본·SH공사 영업 현황판 (비공개 PWA) — 검색엔진 수집 차단
+User-agent: *
+Disallow: /dogibon/

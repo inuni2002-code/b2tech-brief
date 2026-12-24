@@ -1,0 +1,20 @@
+{
+  "name": "비투텍 도기본·SH 영업 현황판",
+  "short_name": "도기본·SH",
+  "description": "서울시 도기본(39건)·SH공사(60건) 영업 현황판 — 공정단계·운반유형·물량·검색·CSV (내부 전용 · 비공개)",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/b2tech-brief/dogibon/",
+  "start_url": "./",
+  "scope": "/b2tech-brief/dogibon/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07111F",
+  "theme_color": "#07111F",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
