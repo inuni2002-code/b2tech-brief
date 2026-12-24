@@ -1643,6 +1643,78 @@ html[data-wide] footer{margin-top:34px}
   });
 })();
 </script>
+<script id="b2techFridayStats">
+/* 불금영화 조회수 집계(백그라운드·화면 비표시) — Abacus 카운터, 네임스페이스 b2tech-friday
+   · 페이지 열기 → pv-total +1, pv-YYYY-MM-DD +1 (KST 날짜)
+   · 일일 방문자 uv-YYYY-MM-DD — 이 브라우저에서 그날 처음 열었을 때만 1회
+   · 앱 설치(홈 화면 실행) install-total / install-YYYY-MM-DD — 기기당 최초 1회
+   · 영화 ↓ 다운로드 / ↗ 링크 2 클릭 → click-YYYY-MM-DD-movie-N (나머지 동작·링크 이동은 건드리지 않음)
+   · HTTPS 웹·PWA에서만 동작. 오프라인·웹뷰·로컬 파일(file:)에서는 조용히 건너뜁니다. */
+(function () {
+  try {
+    if (!window.location || !/^https?:$/.test(String(window.location.protocol || ""))) return;
+    try { if (window.navigator && window.navigator.onLine === false) return; } catch (_) {}
+    var COUNTER_BASE = "https://abacus.jasoncameron.dev";
+    var COUNTER_NS = "b2tech-friday";
+    function kstDate() {
+      try { return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10); } catch (_) { return ""; }
+    }
+    function counterUrl(action, key) {
+      return COUNTER_BASE + "/" + action + "/" + COUNTER_NS + "/" + encodeURIComponent(key);
+    }
+    function hitCounter(key) {
+      try {
+        if (typeof window.fetch !== "function") return;
+        var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 8000) : null;
+        var opts = { mode: "cors", cache: "no-store", keepalive: true };
+        if (ctrl) opts.signal = ctrl.signal;
+        window.fetch(counterUrl("hit", key), opts).then(function (res) {
+          if (timer) clearTimeout(timer);
+        })["catch"](function () { if (timer) clearTimeout(timer); });
+      } catch (_) {}
+    }
+    var today = kstDate();
+    if (!today) return;
+    /* 페이지 열기 — 누적 조회수 +1, 오늘 조회수 +1 */
+    hitCounter("pv-total");
+    hitCounter("pv-" + today);
+    /* 일일 방문자(UV) — 이 브라우저에서 오늘 처음 열었을 때만 */
+    try {
+      var uvKey = "b2tech-friday-uv-" + today;
+      if (!window.localStorage.getItem(uvKey)) {
+        window.localStorage.setItem(uvKey, "1");
+        hitCounter("uv-" + today);
+      }
+    } catch (_) {}
+    /* 앱 설치(홈 화면 실행) 수 집계 — 총(install-total) & 일일(install-YYYY-MM-DD), 기기당 최초 1회 */
+    try {
+      var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      if (isStandalone) {
+        var ik = "b2tech-friday-installed";
+        if (!window.localStorage.getItem(ik)) {
+          window.localStorage.setItem(ik, today);
+          hitCounter("install-total");
+          hitCounter("install-" + today);
+        }
+      }
+    } catch (_) {}
+    /* 영화별 클릭 수 — ↓ 다운로드(a.down) / ↗ 링크 2(a.down.down2) 클릭 시. fetch 실패해도 링크 이동은 그대로 진행 */
+    document.addEventListener("click", function (e) {
+      try {
+        var t = e.target;
+        var a = t && t.closest ? t.closest("a.down") : null;
+        if (!a) return;
+        var card = a.closest ? a.closest("article.movie") : null;
+        var cid = card && card.id ? String(card.id) : "";
+        if (!cid) return;
+        var mid = cid.indexOf("movie-") === 0 ? cid : ("movie-" + cid.replace(/[^0-9]/g, ""));
+        hitCounter("click-" + today + "-" + mid);
+      } catch (_) {}
+    }, true);
+  } catch (_) {}
+})();
+</script>
 <!-- ══════════ 앱 설치 안내 모달 (배포본 전용) ══════════ -->
 <div class="fc-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" aria-hidden="true">
   <div class="fc-sheet">
