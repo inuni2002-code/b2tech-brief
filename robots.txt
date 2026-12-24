@@ -5,3 +5,7 @@ Disallow: /redev/
 # 불금영화 (비공개 PWA) — 검색엔진 수집 차단
 User-agent: *
 Disallow: /friday-cinema/
+
+# 데일리 주식 레이더 (비공개 PWA) — 검색엔진 수집 차단
+User-agent: *
+Disallow: /stock-radar/

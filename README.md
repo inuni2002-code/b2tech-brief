@@ -13,6 +13,10 @@
   - 영업 현황: 카드별 `진행 중` / `✓ 완료` 토글(localStorage `b2tech_bid_status_<ID>`), 완료 카드는 회색 음영, 상태 필터(누적 현황/진행 중/완료). `누적 현황`은 첫 추출일(2026-12-19)부터의 모든 고유 현장(data-id 중복 제거: 오늘 호 + 과거 아카이브에만 있는 누적 풀 `<!-- BID_CUMULATIVE_START -->`~`<!-- BID_CUMULATIVE_END -->`) 기준으로 집계하며, 지난호 보기는 선택한 날짜의 호 기준으로 표시
   - 지난호 아카이브: `bid/archive/dates.json`, `bid/archive/YYYY-MM-DD.html` (표지 아래 `지난호 보기` → 미니앱은 페이지 안 인라인 전환, 웹은 별도 아카이브 페이지도 열림)
   - 아카이브 스크립트: `scripts/b2tech-archive-bid.py` (`snapshot` → `embed`, 지난호 인라인 + 누적 고유 현장 풀 임베드, 정적 `<a href>` 95개 안전 상한 초과 시 오래된 카드 링크를 일반 텍스트 URL로 자동 축약)
+- 데일리 주식 레이더 (비공개 PWA): https://inuni2002-code.github.io/b2tech-brief/stock-radar/
+  - `stock-radar/index.html` — 2호 보강판 · ETF 5종목 통합 7탭(매수 관찰 12 · ETF 5 · 매도·주의 점검 15 · 리포트 · 4자 회의 · 기준 · 사후관리), `📲 홈 화면 설치` 버튼과 안내 모달(안드로이드/아이폰/카카오톡)
+  - PWA: `stock-radar/manifest.webmanifest`, `stock-radar/sw.js`(캐시 `b2tech-stock-v1`, 네트워크 우선), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`
+  - 검색 차단: `<meta name="robots" content="noindex, nofollow, noarchive">` + `robots.txt` `Disallow: /stock-radar/`. 외부 공유 금지(참고용 관찰·점검 리스트, 투자 권유 아님)
 - LeeArt company 홈페이지: https://inuni2002-code.github.io/b2tech-brief/riart/
   - 웹 전용: `riart/index.html`, `riart/assets/` (AI 생성 에디토리얼 비주얼 7종 WebP: hero, hero-m, office, eap, teambuilding, event, still-life + 공식 로고 자산: leart-logo-cream/rose/wine, leart-lockup-cream, leart-short-cream/rose, leart-mark-cream/rose/wine, leart-icon-192)
   - 앱 전용(PWA): `riart/app/index.html` — 모바일 하단 4탭(홈·프로그램·강사진/대표·문의), 인터랙티브 설치 안내 위저드(안드로이드/아이폰/카카오톡), `웹 버전 보기` 버튼, `manifest.webmanifest`, `sw.js`, 아이콘 3종
