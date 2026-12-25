@@ -1,8 +1,8 @@
 /* 5대 AI 실전 업무 지시문 800선 — /b2tech-brief/ai-prompts/ 전용 Service Worker
-   · 캐시 이름 "ai-prompts-v1" — b2tech-brief/ 아래 다른 하위 경로 캐시와 섞이지 않습니다.
+   · 캐시 이름 "ai-prompts-v2" — b2tech-brief/ 아래 다른 하위 경로 캐시와 섞이지 않습니다.
    · 이 스코프(/b2tech-brief/ai-prompts/) 안의 GET 요청만 다룹니다.
    · 네트워크 우선: 온라인이면 항상 최신(index.html·manifest), 오프라인이면 마지막 캐시로 엽니다. */
-var CACHE = "ai-prompts-v1";
+var CACHE = "ai-prompts-v2";
 var CORE = [
   "./",
   "./index.html",
