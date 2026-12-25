@@ -363,6 +363,13 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
 .m-kind-badge.etf-mb{background:#DDEFE8;color:#0B4A3C;border-color:#A9D1C4}
 .etf-nowline{margin:2px 0 6px;font-size:12px;font-weight:700;color:#0B4A3C!important;background:#EAF4F0!important;border-radius:8px;padding:5px 8px;line-height:1.45}
 
+/* stock-date-badge */
+.hero-date{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:9px;min-width:0}
+.date-badge{display:inline-flex;align-items:center;gap:5px;min-height:23px;padding:3px 10px 3px 8px;border-radius:999px;border:1px solid rgba(198,164,90,.55);background:rgba(224,190,115,.14);color:var(--gold2);font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.date-badge .date-ico{font-size:11px;line-height:1}
+.date-badge b{font-weight:800;color:#fff}
+.date-badge.updated{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#C7D3E4}
+
 </style>
 <style id="collapse-v3-css">
 /* ===== v3: 1depth / 2depth 접기·펼치기 (2026-12-25) ===== */
@@ -509,6 +516,7 @@ details.acc>summary{min-height:48px}
       <span class="edition-pill">2호 보강판 · 2026-12-24 저녁 · ETF 5 통합</span>
     </div>
     <p class="sub">국내 코스피·코스닥 + 미국 대표주 · 매수 관찰 12종목 + ETF 관찰 5종목(국내 3 · 미국 2) + 매도·주의 점검 15종목(주식 10 · ETF 5) · 주식 12/23 확정(2호 장전), ETF 국내 12/24 · 미국 12/23 확정</p>
+    <div class="hero-date" id="stockDateRow"><span class="date-badge" id="dataDateBadge" data-date="2026-12-24"><span class="date-ico" aria-hidden="true">📅</span> 데이터 기준 <b id="dataDateText">2026.12.24 (목)</b></span><span class="date-badge updated" id="updatedDateBadge" data-date="2026-12-25"><span class="date-ico" aria-hidden="true">🔄</span> 화면 갱신 <b id="updatedDateText">2026.12.25 (금)</b></span></div>
     <div class="badges"><span class="bdg paper">첫 1달 모의(페이퍼) 검증</span><span class="bdg">4자 AI 단톡방 분석</span><span class="bdg">🧺 ETF 5종목</span><span class="bdg">⚠️ 매도·주의 점검</span><span class="bdg">📈 주간·월간 리포트</span><span class="bdg">비공개 · 참고용</span></div>
     <div class="disclaimer-top">공개 데이터 기반 참고용 관찰·점검 리스트일 뿐 투자 권유·매매 지시가 아닙니다 · 최종 투자 판단 및 손실 책임은 본인</div>
     <div class="pwa-bar">
