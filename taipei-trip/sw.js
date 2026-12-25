@@ -4,7 +4,7 @@
    · 화면(document)은 네트워크 우선(온라인이면 항상 최신), 오프라인이면 마지막 캐시로 엽니다.
    · 이미지·폰트·아이콘은 캐시 우선(빠름) + 뒤에서 조용히 새로 받아 둡니다.
    · v4: 맛집·핫플 카드 대표 사진 48장(assets/dining/*.webp)을 CORE에 추가.
-   · v5: 대표 메뉴·안주 사진 86장(assets/dining/*_m1/m2.webp) CORE 추가 + 대표 메뉴/안주 상세 설명. */
+   · v5: 대표 메뉴·안주 사진 85장(assets/dining/*_m1/m2.webp) CORE 추가 + 대표 메뉴/안주 상세 설명. */
 var CACHE = "taipei-trip-v5";
 var CORE = [
   "./",
@@ -200,8 +200,7 @@ var CORE = [
   "./assets/dining/n09_m2.webp",
   "./assets/dining/n10_m1.webp",
   "./assets/dining/n10_m2.webp",
-  "./assets/dining/n11_m1.webp",
-  "./assets/dining/n12_m1.webp"
+  "./assets/dining/n11_m1.webp"
 ];
 
 self.addEventListener("install", function (event) {
