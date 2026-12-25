@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#1E4D3B">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -336,82 +336,227 @@ button{touch-action:manipulation}
 .pwa-steps li .num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:rgba(194,155,72,.16);border:1px solid rgba(194,155,72,.6);color:#8F6F2E;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
 .pwa-quick{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--green);background:linear-gradient(135deg,var(--green2),var(--green));color:#FBF5E6;font-size:14px;font-weight:800;cursor:pointer}
 
-/* ───────── 맛집 · 핫플 (v4) ───────── */
+/* ═══════════════════════════════════════════════════════════════
+   v5 · 순백 화이트 테마 (PDF v2 정합)
+   — 어두운(짙은 녹색) 배경 배너·배지·버튼을 연민트(#F0F6F2)/연크림(#F8F5EC) +
+     진한 초록(#2A6049)/골드(#B89552) 테두리 + 진한 먹색 글씨(#111827/#1F2937)로 교체
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --cream:#FFFFFF; --paper:#FFFFFF; --green:#2A6049; --green2:#1F4D3C;
+  --gold:#B89552; --gold2:#6B4F16; --ink:#111827; --muted:#4B5563;
+  --line:#DCE3DC; --line2:#E3E8E2; --red:#AF4A33; --redbg:#FDF3EF;
+}
+body{background:#FFFFFF}
+body::before{display:none}
+.daychips{background:linear-gradient(to bottom,#FFFFFF 74%,rgba(255,255,255,0))}
+.pwa-install{background:#F0F6F2;border:1.5px solid #2A6049;color:#1F4D3C;box-shadow:0 4px 12px rgba(42,96,73,.12);-webkit-backdrop-filter:none;backdrop-filter:none}
+.pwa-install svg{color:#2A6049}
+.pwa-install:hover{background:#E6EFE9}
+.chip.is-active{background:#F0F6F2;border-color:#2A6049;color:#1F4D3C;box-shadow:0 4px 12px rgba(42,96,73,.12)}
+.chip.is-active b{color:#111827}
+.chip.is-active small{color:#6B4F16}
+.theme{background:#F0F6F2;border:1px solid #2A6049;color:#111827}
+.arrive{background:#F0F6F2;border:1.5px solid #2A6049;color:#111827;box-shadow:0 8px 20px rgba(42,96,73,.10)}
+.arrive .k{color:#6B4F16}
+.arrive .t{color:#111827}
+.arrive .d{color:#374151}
+.arrive .ln{background:linear-gradient(to right,rgba(201,169,97,0),#C9A961,rgba(201,169,97,0))}
+.arrive .r{color:#374151}
+.arrive .r b{color:#111827}
+.tabbar{background:rgba(255,255,255,.96);border-top:1px solid #DCE3DC;box-shadow:0 -6px 18px rgba(31,41,55,.07)}
+.sheet{background:#FFFFFF}
+.sheet-head{background:rgba(255,255,255,.96)}
+.sheet-modal{background:rgba(17,24,39,.46)}
+.pwa-sheet{background:#FFFFFF}
+.pwa-modal{background:rgba(17,24,39,.50)}
+.vtag{background:#F0F6F2;color:#1F4D3C;border:1px solid #2A6049;box-shadow:0 2px 8px rgba(0,0,0,.16)}
+.vtag.g{background:#F8F5EC;color:#6B4F16;border-color:#B89552}
+.emg{background:#F0F6F2;color:#111827;border:1.5px solid #2A6049;box-shadow:0 8px 20px rgba(42,96,73,.10)}
+.emg .lb{color:#6B4F16}
+.emg .nm{color:#111827}
+.emg .sm{color:#374151}
+.emg .sm a{color:#1F4D3C;text-decoration-color:rgba(42,96,73,.45)}
+.emg .div{background:rgba(42,96,73,.22)}
+.emg .eg b{color:#111827}
+.emg .eg span.n{color:#374151}
+.emg .btnrow{background:#FFFFFF;border:1px solid #BFD6C8;color:#1F4D3C}
+.tdac{background:#F8F5EC;border-color:#E4D5B8}
+.tdac .tlink{background:#F0F6F2;border:1.5px solid #2A6049;color:#1F4D3C}
+.tdac .tlink .arr{color:#2A6049}
+.pwa-tab[aria-selected="true"]{background:#F0F6F2;color:#1F4D3C;border-color:#2A6049}
+.pwa-quick{background:#F0F6F2;border:1.5px solid #2A6049;color:#1F4D3C}
+.ck-item[aria-checked="true"] .ck-box{background:#EAF3EE;border-color:#2A6049}
+.ck-item[aria-checked="true"] .ck-box svg{color:#2A6049}
+
+/* ═══════════ v5 · 맛집(01~03) · 핫플(04~07) — 순백 화이트 카드 ═══════════ */
 .dhead{padding:26px 18px 0}
-.dhead .kicker{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--gold2)}
+.dhead .kicker{font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--gold2)}
 .dhead h2{font-family:'CM Serif',serif;font-weight:700;font-size:24px;color:var(--ink);margin-top:4px;letter-spacing:-.01em}
-.dhead p{font-size:13.5px;color:#6E7A72;margin-top:5px;line-height:1.55}
-.fbar{position:sticky;top:0;z-index:35;margin-top:12px;padding:10px 16px 9px;background:rgba(250,248,242,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
-.fbar-in{margin-top:0}
+.dhead p{font-size:13.5px;color:#4B5563;margin-top:5px;line-height:1.55}
+.fbar{position:sticky;top:0;z-index:35;margin-top:12px;padding:10px 16px 9px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .frow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}
 .frow::-webkit-scrollbar{display:none}
-.fchip{flex:0 0 auto;min-height:36px;padding:6px 13px;border-radius:99px;border:1px solid #E3D6BC;background:#fff;color:var(--muted);font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
-.fchip.is-on{background:var(--green);border-color:var(--green);color:#FBF5E6}
-.fsearch{display:flex;align-items:center;gap:8px;margin-top:1px;padding:0 12px;min-height:44px;border-radius:12px;border:1px solid #E3D6BC;background:#fff}
-.fsearch svg{width:17px;height:17px;color:#8B9088;flex:0 0 auto}
+.fchip{flex:0 0 auto;min-height:36px;padding:6px 13px;border-radius:99px;border:1px solid #D5E0D8;background:#fff;color:#374151;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.fchip.is-on{background:#F0F6F2;border-color:#2A6049;color:#1F4D3C;box-shadow:0 2px 6px rgba(42,96,73,.10)}
+.fsearch{display:flex;align-items:center;gap:8px;margin-top:1px;padding:0 12px;min-height:44px;border-radius:12px;border:1px solid #D5E0D8;background:#fff}
+.fsearch svg{width:17px;height:17px;color:#6B7280;flex:0 0 auto}
 .fsearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14.5px;color:var(--ink);padding:10px 0}
-.fcount{font-size:11.5px;font-weight:700;color:#8B9088;margin-top:6px;padding-left:2px;line-height:1.4}
+.fcount{font-size:11.5px;font-weight:700;color:#4B5563;margin-top:6px;padding-left:2px;line-height:1.4}
 .clist{display:flex;flex-direction:column;gap:11px;padding:12px 16px 0}
-.clist-in{padding-top:12px}
-.pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 15px 14px;box-shadow:0 5px 16px rgba(70,60,30,.07)}
-.pc-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.pzone{font-size:10.5px;font-weight:800;letter-spacing:.03em;border-radius:99px;padding:3px 9px;background:#EEF5F0;color:var(--green)}
-.pzone.nimman{background:#FBF4E3;color:#7A5B20}
-.pcat,.ptype,.mkind{font-size:10.5px;font-weight:800;border-radius:99px;padding:3px 9px;background:#F4F0E6;color:#5C6B63}
-.mkind{background:#EEF5F0;color:var(--green)}
-.mkind.주말시장{background:#FBF3E2;color:#8F5F0F}
-.prating{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--gold2);white-space:nowrap}
-.prating small{font-weight:600;color:#8B9088;font-size:11px}
-.pname{font-family:'CM Serif',serif;font-size:19px;font-weight:700;color:var(--ink);line-height:1.3;letter-spacing:-.01em}
-.pen{display:block;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:11.5px;font-weight:600;color:#8B9088;letter-spacing:0;margin-top:1px}
-.pmeta{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:7px;font-size:12px;font-weight:700;color:var(--green);line-height:1.45}
-.pmenu{font-size:14.5px;line-height:1.62;color:#33423B;margin-top:7px}
-.pinfo{display:flex;gap:8px;font-size:12.5px;line-height:1.5;color:#5C6B63;margin-top:4px}
-.pinfo b{flex:0 0 34px;color:var(--gold2);font-weight:800}
-.pinfo.warn{color:var(--red);font-weight:700}
-.pinfo.warn b{color:var(--red)}
-.ptip{margin-top:8px;padding:9px 11px;border-radius:11px;background:#FBF7EC;border-left:3px solid var(--gold);font-size:13px;line-height:1.55;color:#4A4636}
-.ptip b{color:#7A5B20}
-.pmapl{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:11px;min-height:44px;padding:0 18px;border-radius:99px;background:linear-gradient(160deg,var(--green2),var(--green));color:#FBF5E6;font-size:13.5px;font-weight:800;text-decoration:none}
-.pmapl span{color:#E8CA8C}
-.mcard.wk{border-color:#DFC183;box-shadow:0 6px 18px rgba(194,155,72,.20)}
-.mfam{margin-top:8px;font-size:14px;line-height:1.62;color:#33423B}
-.mfam b{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--gold2);margin-bottom:1px}
-.empty{padding:22px 8px;text-align:center;font-size:14px;color:#8B9088}
-.dayplan{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 14px 6px;box-shadow:0 4px 14px rgba(70,60,30,.06)}
-.dp-row{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:10px 0;border-bottom:1px dashed #E7E0CE;font-size:13px;line-height:1.58;color:#33423B}
-.dp-row:last-child{border-bottom:none}
-.dp-row b{color:var(--green);font-size:12.5px;line-height:1.5}
-.dp-row em{font-style:normal;font-weight:700;color:var(--ink)}
+.hsec .clist,.sec .clist{padding:12px 0 0}
+.zhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:4px;padding:10px 13px;border-radius:12px;background:#F0F6F2;border:1px solid #2A6049}
+.clist>.zhead:first-child{margin-top:0}
+.zhead h3{margin:0;font-family:'CM Serif',serif;font-weight:700;font-size:16.5px;color:#111827;letter-spacing:-.01em}
+.zhead span{font-size:12px;color:#374151;font-weight:600;line-height:1.45}
+.pcard{position:relative;background:#fff;border:1px solid #DCE3DC;border-radius:16px;padding:13px 14px 13px 17px;box-shadow:0 4px 14px rgba(31,41,55,.06);overflow:hidden}
+.pcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#A9CDB9}
+.pcard.night::before{background:#DCC086}
+.pcard.market::before{background:#9AC6D2}
+.pcard.special{border-color:#D9B46A;box-shadow:0 4px 16px rgba(184,149,82,.16)}
+.ctop{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.cid{flex:none;font-family:'CM Serif',serif;font-weight:700;font-size:11.5px;letter-spacing:.03em;color:#1F4D3C;background:#EAF3EE;border:1px solid #2A6049;border-radius:6px;padding:1px 7px;line-height:1.5;position:relative;top:-1px}
+.pcard.night .cid{background:#F7EFDD;color:#6B4F16;border-color:#B89552}
+.pname{flex:1 1 170px;margin:0;font-family:'CM Serif',serif;font-weight:700;font-size:18.5px;line-height:1.3;color:#111827;letter-spacing:-.01em;min-width:0}
+.pen{display:block;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:11.5px;font-weight:600;color:#4B5563;letter-spacing:0;margin-top:1px}
+.prating{flex:none;margin-left:auto;font-size:13px;font-weight:800;color:#111827;white-space:nowrap}
+.prating .star{color:#B89552;margin-right:2px}
+.prating small{font-weight:500;color:#4B5563;font-size:11.5px;margin-left:3px}
+.pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin-top:7px;font-size:12.5px;line-height:1.45;color:#374151}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.01em;white-space:nowrap}
+.p-green{background:#E6EFE9;color:#1E4D3B}
+.p-gold{background:#F6EEDC;color:#6B4F16}
+.p-teal{background:#E4EEF1;color:#2A5B6B}
+.p-rust{background:#F8EAE2;color:#8A3D24}
+.mi{display:inline-flex;align-items:baseline;gap:4px}
+.mi i{font-style:normal;font-size:11.5px;color:#4B5563}
+.mi b{font-weight:700;color:#111827}
+.pwarn{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin-top:8px;padding:7px 10px;border-radius:10px;background:#FDF3EF;border:1px solid #E7C3B6;font-size:13px;font-weight:700;color:#8A3626;line-height:1.4}
+.pwarn .wb{flex:none;background:#FBE3DA;border:1px solid #AF4A33;color:#8A3626;font-size:11px;font-weight:800;letter-spacing:.04em;padding:1px 7px;border-radius:5px}
+.crow{display:grid;grid-template-columns:90px 1fr;gap:8px;margin-top:8px;font-size:14px;line-height:1.58;color:#1F2937}
+.crow .lab{font-size:12px;font-weight:800;color:#6B4F16;padding-top:2px;white-space:nowrap}
+.crow.tip{background:#F4F7F3;border:0;border-radius:10px;padding:8px 10px;margin-left:-4px;margin-right:-4px;grid-template-columns:72px 1fr}
+.crow.tip .lab{padding-top:1px}
+.cfoot{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:9px;border-top:1px dashed #D3DBD4}
+.addr{flex:1;min-width:0;font-size:12px;color:#4B5563;line-height:1.5}
+.addr i{font-style:normal;font-weight:800;color:#6B4F16;font-size:11px;margin-right:4px}
+.addr .tel{display:inline-block;margin-left:4px;color:#111827;font-weight:600;white-space:nowrap}
+.addr .tel b{color:#6B4F16;font-size:11px;font-weight:800;margin-right:3px}
+.mapl{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 13px;border-radius:99px;background:#F0F6F2;color:#1F4D3C;border:1.5px solid #2A6049;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(42,96,73,.10)}
+.mapl svg{width:14px;height:14px;fill:none;stroke:#2A6049;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mapl .arr{color:#2A6049;font-weight:800}
+.mapl:active{transform:translateY(1px)}
+.empty{padding:22px 8px;text-align:center;font-size:14px;color:#6B7280}
 .jump{display:flex;gap:7px;overflow-x:auto;padding:12px 16px 0;scrollbar-width:none}
 .jump::-webkit-scrollbar{display:none}
-.jump a{flex:0 0 auto;padding:8px 13px;border-radius:99px;border:1px solid var(--gold);color:#7A5B20;background:#FFFDF7;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.jump a{flex:0 0 auto;padding:8px 13px;border-radius:99px;border:1px solid #B89552;color:#6B4F16;background:#FFFDF7;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap}
 .hsec{padding:22px 16px 0}
 .hsec .sec-hd{padding:0 2px}
 .hsec .fbar{margin:8px -16px 0;border-top:1px solid var(--line2)}
-.slead{font-size:13px;color:#6E7A72;line-height:1.6;margin:0 2px 4px}
+.slead{font-size:13px;color:#4B5563;line-height:1.6;margin:0 2px 8px}
+.sec-hd .en{white-space:nowrap;flex:0 0 auto}
+.sec-hd h2{flex:0 1 auto;min-width:0}
+.sec-hd .ln{min-width:10px}
+.fine{font-size:12px;line-height:1.6;color:#4B5563;margin-top:10px;padding:0 2px}
+.fine b{color:#111827}
+#food-days,#food-caution{scroll-margin-top:154px}
+
+/* 01 · 일차별 저녁·밤 동선 */
+.daylist{display:flex;flex-direction:column;gap:10px}
+.daycard{display:grid;grid-template-columns:62px 1fr;background:#fff;border:1px solid #DCE3DC;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(31,41,55,.05)}
+.daycard .dnum{background:#EDF5F0;border-right:1px solid #CFE0D6;padding:11px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.daycard:nth-child(even) .dnum{background:#FBF6E9;border-right-color:#E7D7B4}
+.daycard .dd{font-size:10px;font-weight:700;letter-spacing:.1em;color:#4B5563}
+.daycard:nth-child(even) .dd{color:#6B4F16}
+.daycard .dnum b{font-family:'CM Serif',serif;font-weight:700;font-size:16.5px;color:#111827;line-height:1.25}
+.daycard .dnum em{font-style:normal;font-size:11.5px;font-weight:700;color:#1F4D3C}
+.daycard:nth-child(even) .dnum em{color:#6B4F16}
+.daycard .dbody{padding:10px 12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.dline{font-size:13.5px;line-height:1.55;color:#1F2937}
+.dline i{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:#6B4F16;letter-spacing:.01em;margin-bottom:1px}
+.dline .ar{color:#8A6A2A;font-weight:700;padding:0 2px}
+.dline b{font-weight:700;color:#111827}
+.dline.rec{font-weight:500}
+
+/* 02 · 체류 기간 휴무·예약 주의 */
+.ctable{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #DCE3DC;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(31,41,55,.05)}
+.ctable th{background:#EAF3EE;color:#1F4D3C;font-size:12.5px;font-weight:800;text-align:left;padding:9px 12px;border-bottom:1px solid #BFD6C8;letter-spacing:.02em}
+.ctable td{padding:9px 12px;font-size:13px;line-height:1.55;border-top:1px solid #E3E8E2;vertical-align:top;color:#1F2937}
+.ctable tr:nth-child(even) td{background:#FAFCFA}
+.ctable td.d{width:70px;white-space:nowrap;font-family:'CM Serif',serif;font-weight:700;font-size:14px;color:#111827}
+.ctable td.d small{display:block;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-weight:600;font-size:11px;color:#6B4F16;margin-top:1px}
+.ctable td .closed{color:#8A3626;font-weight:600}
+.ctable td .none{color:#4B5563}
+.ctable td .sep{color:#6B7280;padding:0 2px}
+.gbox{background:#fff;border:1px solid #DCE3DC;border-radius:14px;padding:12px 13px 13px;margin-top:10px}
+.gbox h4{margin:0 0 6px;font-family:'CM Serif',serif;font-weight:700;font-size:16px;color:#111827;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px}
+.gbox h4::before{content:"";width:4px;height:15px;border-radius:1px;background:#D9B46A;display:inline-block}
+.gbox h4 small{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:11.5px;font-weight:700;color:#4B5563;letter-spacing:.02em}
+.gbox ul{margin:0;padding:0;list-style:none}
+.gbox li{position:relative;padding-left:13px;font-size:13.5px;line-height:1.58;color:#1F2937;margin-top:5px}
+.gbox li::before{content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:50%;background:#C9A961}
+.gbox li b{color:#111827;font-weight:700}
+.gbox li .sub{color:#4B5563;font-size:12.5px}
+.gbox.red{border-left:4px solid #C25B43}
+.gbox.green{border-left:4px solid #4E8B72}
+.gbox.gold{border-left:4px solid #B89552}
+.rchips{display:flex;flex-wrap:wrap;gap:6px}
+.rchip{display:inline-block;background:#F2F6F2;border:1px solid #D5E0D8;color:#1F2937;font-size:12.5px;font-weight:600;border-radius:99px;padding:4px 11px;line-height:1.4}
+
+/* 05 · 주말시장 강조 박스 */
+.hbanner{background:#F0F6F2;border:1.5px solid #2A6049;border-radius:16px;padding:14px 14px 13px;box-shadow:0 6px 16px rgba(42,96,73,.10)}
+.hbanner .hk{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#6B4F16}
+.hbanner .ht{font-family:'CM Serif',serif;font-weight:700;font-size:19px;line-height:1.3;color:#111827;margin-top:3px;letter-spacing:-.01em}
+.hbanner .hg{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.hbanner .hi{background:#fff;border:1px solid #BFD6C8;border-radius:12px;padding:10px 11px}
+.hbanner .hi .n{font-family:'CM Serif',serif;font-weight:700;font-size:15.5px;color:#111827}
+.hbanner .hi .w{font-size:13px;font-weight:800;color:#1F4D3C;margin-top:1px}
+.hbanner .hi .d{font-size:12.5px;color:#374151;margin-top:1px;line-height:1.45}
+
+/* 06 · 짝퉁 구역 & 세관 */
+.lead{font-size:14px;line-height:1.62;color:#1F2937;background:#fff;border:1px solid #DCE3DC;border-left:4px solid #D9B46A;border-radius:14px;padding:12px 13px}
+.lead b{color:#111827;font-weight:700}
+.loclist{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.loc{background:#fff;border:1px solid #DCE3DC;border-radius:14px;padding:12px 13px;box-shadow:0 3px 12px rgba(31,41,55,.05)}
+.loc .ln{font-family:'CM Serif',serif;font-weight:700;font-size:13px;color:#8A6A2A}
+.loc h5{margin:2px 0 0;font-family:'CM Serif',serif;font-weight:700;font-size:17px;color:#111827;line-height:1.3}
+.loc p{margin:4px 0 9px;font-size:13.5px;line-height:1.55;color:#4B5563}
+.cust-hero{background:#F0F6F2;color:#111827;border:1.5px solid #2A6049;border-radius:16px;padding:15px 14px;box-shadow:0 6px 16px rgba(42,96,73,.10)}
+.cust-hero .ck{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#6B4F16}
+.cust-hero .ct{font-family:'CM Serif',serif;font-weight:700;font-size:20px;line-height:1.32;margin-top:4px;color:#111827;letter-spacing:-.01em}
+.cust-hero .cd{font-size:14px;line-height:1.62;color:#1F2937;margin-top:6px}
+.cust-hero .cd b{color:#111827}
+.exc{display:flex;gap:12px;align-items:center;background:#FBF4E2;border:1.5px solid #D9B46A;border-radius:14px;padding:12px 13px;margin-top:10px}
+.exc .num{flex:0 0 92px;text-align:center;border-right:1px dashed #D9B46A;padding-right:10px}
+.exc .num b{display:block;font-family:'CM Serif',serif;font-weight:700;font-size:20px;color:#111827;line-height:1.2}
+.exc .num small{display:block;font-size:10.5px;color:#6B4F16;font-weight:700;letter-spacing:.01em;line-height:1.35;margin-top:2px}
+.exc .xt{flex:1;min-width:0;font-size:13.5px;line-height:1.58;color:#1F2937}
+.exc .xt b{color:#111827}
+.exc .xt .xsub{display:block;margin-top:4px;font-size:12px;color:#4B5563}
+.rulebar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rulebar .rb{background:#fff;border:1px solid #DCE3DC;border-top:4px solid #C25B43;border-radius:12px;padding:10px 11px;box-shadow:0 2px 8px rgba(31,41,55,.05)}
+.rulebar .rb:nth-child(even){border-top-color:#4E8B72}
+.rulebar .rb b{display:block;font-family:'CM Serif',serif;font-weight:700;font-size:15px;color:#111827;line-height:1.25}
+.rulebar .rb span{display:block;font-size:12px;color:#4B5563;line-height:1.45;margin-top:3px}
+
+/* 07 · 기념품 */
 .sgrid{display:flex;flex-direction:column;gap:10px}
-.scard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px 12px;box-shadow:0 4px 14px rgba(70,60,30,.06)}
-.scard .st{display:flex;align-items:center;gap:8px;font-family:'CM Serif',serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px}
-.scard .st .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 auto}
-.sitem{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #E7E0CE;font-size:13px;line-height:1.5;color:#33423B}
-.sitem:last-child{border-bottom:none}
-.sitem b{font-weight:700;color:var(--ink);flex:0 0 auto}
-.sitem span.px{color:#8F6F2E;font-weight:800;white-space:nowrap;font-size:12px}
-.swhere{margin-top:6px;font-size:12px;line-height:1.5;color:#6E7A72}
-.swhere b{color:#7A5B20}
-.link-in{color:var(--green);font-weight:800;text-underline-offset:2px}
-.cust-box{background:#FFF9F5;border:1px solid #E7C3B4;border-left:5px solid var(--red);border-radius:16px;padding:14px 15px 12px}
-.cust-box .ct{font-family:'CM Serif',serif;font-size:17px;font-weight:700;color:var(--red);margin-bottom:6px}
-.cust-box ul{margin:0;padding:0;list-style:none}
-.cust-box li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.62;color:#4A3A34;margin-bottom:6px}
-.cust-box li:last-child{margin-bottom:0}
-.cust-box li:before{content:"";position:absolute;left:1px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--red)}
-.cust-box li b{color:#8E3823}
-.cust-box li a{color:#8E3823;font-weight:800}
-.sec-hd .en{white-space:nowrap}
-.tabbar-in .tab{font-size:11px;letter-spacing:0}
-@media (max-width:360px){.tabbar-in .tab{font-size:10px}}
+.ggroup{background:#fff;border:1px solid #DCE3DC;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(31,41,55,.05)}
+.ggroup .gh{background:#F2F6F2;padding:10px 13px;border-bottom:1px solid #DCE3DC}
+.ggroup .gh b{display:block;font-family:'CM Serif',serif;font-weight:700;font-size:16px;color:#111827}
+.ggroup .gh span{display:block;font-size:11.5px;color:#4B5563;letter-spacing:.03em;font-weight:600;margin-top:1px}
+.grow{padding:9px 13px;border-top:1px solid #E6EBE5}
+.ggroup .gh+.grow{border-top:none}
+.grow .gp{font-size:14px;font-weight:700;color:#1F2937;line-height:1.4}
+.grow .gv{font-size:13px;font-weight:700;color:#6B4F16;font-variant-numeric:tabular-nums;margin-top:1px}
+.grow .gs{font-size:12.5px;color:#4B5563;line-height:1.45;margin-top:1px}
+.subhd{display:flex;align-items:baseline;gap:8px;margin:16px 2px 8px}
+.subhd b{font-family:'CM Serif',serif;font-weight:700;font-size:17px;color:#111827}
+.subhd span{font-size:10px;letter-spacing:.14em;color:#7A5A1E;font-weight:700;white-space:nowrap}
+.subhd i{flex:1;height:1px;background:linear-gradient(to right,#C9A961,rgba(201,169,97,0))}
+.shopmap{display:flex;flex-direction:column;gap:8px}
+.shopmap .sm{background:#fff;border:1px solid #DCE3DC;border-left:4px solid #D9B46A;border-radius:12px;padding:10px 12px}
+.shopmap b{display:block;font-family:'CM Serif',serif;font-weight:700;font-size:15px;color:#111827;line-height:1.3}
+.shopmap span{display:block;font-size:12.5px;color:#4B5563;line-height:1.45;margin-top:2px}
 
 </style>
 </head>
@@ -896,10 +1041,15 @@ button{touch-action:manipulation}
 <!-- ══════════ TAB 4 · 맛집 ══════════ -->
 <section class="panel" id="panel-food" role="tabpanel" aria-label="맛집">
   <div class="dhead">
-    <div class="kicker">EAT · 30 PLACES · 2027.01</div>
-    <h2>치앙마이 맛집 30</h2>
-    <p>멜리아권(1~3일차) 15곳 · 님만권(4~5일차) 15곳 — 평점·리뷰·영업시간·휴무일은 Google Maps 조회(2026-12-25) 기준입니다.</p>
+    <div class="kicker">01–03 · FOOD GUIDE · 30</div>
+    <h2>치앙마이 맛집 30곳</h2>
+    <p>멜리아권 15곳 + 님만권 15곳 · 전통·로컬 15 · 해산물·핑강 7 · 한식 8 | 평점·리뷰·영업시간·좌표는 2026-12-25 Google Maps 조회 기준 · 거리는 숙소에서 직선거리</p>
   </div>
+  <nav class="jump" aria-label="맛집 섹션 바로가기">
+    <a href="#foodBar" data-jump="foodBar">맛집 30곳</a>
+    <a href="#food-days" data-jump="food-days">일차별 저녁·밤 동선</a>
+    <a href="#food-caution" data-jump="food-caution">휴무·예약 주의</a>
+  </nav>
   <div class="fbar" id="foodBar">
     <div class="frow" role="group" aria-label="권역 선택">
       <button class="fchip is-on" type="button" data-fzone="all">전체</button>
@@ -917,15 +1067,56 @@ button{touch-action:manipulation}
   </div>
   <div class="clist" id="foodList"></div>
 
-  <div class="sec">
-    <div class="sec-hd"><span class="bar"></span><h2>일차별 저녁·밤 동선</h2><span class="en">DAY PLAN</span><span class="ln"></span></div>
-    <div class="dayplan">
-      <div class="dp-row"><b>1/20 (수)<br>입국일</b><span>20:40 도착 → 21시 이후 체크인. <em>늦은 저녁</em> 소이서울 창클란(23시까지) 또는 마레 씨푸드(24시) → <em>MAI 더 스카이 바</em>·리버 뷰 바 → 나이트바자 가볍게 산책.</span></div>
-      <div class="dp-row"><b>1/21 (목)<br>하이랜드</b><span>라운딩 ~15:10. <em>이른 저녁</em> 흐언펜(17:00~) 또는 카오소이 Khao-Sō-i → <em>노스 게이트 재즈 쿠프</em>(19시 전 도착) → 글래드웰 칵테일.</span></div>
-      <div class="dp-row"><b>1/22 (금)<br>메조</b><span>라운딩 ~12:40 → <em>점심</em> 카우써이 쿤야이(14:00까지) → <em>저녁</em> 빡댕 핑강(4인 예약) → <em>더 굿 뷰</em>·리버사이드 라이브 밴드.</span></div>
-      <div class="dp-row"><b>1/23 (토)<br>알파인</b><span>라운딩 ~13:30 → 무스 호텔 이동 → 원님만·마야 산책 → <em>와라이 토요시장</em>(17:00~23:00) → <em>저녁</em> 흐언펜 님만점·흐언 무안자이 → ARISE 루프탑·색스 뮤직하우스.</span></div>
-      <div class="dp-row"><b>1/24 (일)<br>섬밋</b><span>라운딩 ~14:30 → <em>17:00 선데이 워킹 스트리트</em>(17:00~22:30) → <em>저녁</em> 떵뗌또·커이 치앙마이 → 컨티넨탈 바·썰 바. ※ 일요일 휴무 주의(매싸이·보이 블루스·IBU 등).</span></div>
-      <div class="dp-row"><b>1/25 (월)<br>가산·귀국</b><span>라운딩 ~13:00 → 시내 마사지·와로롯(18시 전)·나이트바자·센트럴 에어포트 → <em>17:30 이른 저녁</em> Khao-Sō-i·KOBQ → <em>19:30 공항</em>(21:40 LJ028).</span></div>
+  <div class="sec" id="food-days">
+    <div class="sec-hd"><span class="bar"></span><h2>일차별 저녁·밤 추천 동선</h2><span class="en">EVENING ROUTE</span><span class="ln"></span></div>
+    <p class="slead">1/20(수) ~ 1/25(월) · 골프 일정 뒤 저녁과 밤을 같은 권역으로 묶었습니다. 영업시간은 2026-12-25 Google Maps 기준.</p>
+    <div class="daylist">
+      <article class="daycard"><div class="dnum"><span class="dd">DAY 1</span><b>1/20</b><em>수요일</em></div><div class="dbody"><div class="dline"><i>일정</i>인천 16:45 <span class="ar">→</span> 치앙마이 20:40 · 멜리아 체크인 21시 이후</div><div class="dline rec"><i>저녁·밤 추천</i>늦은 저녁 <b>소이서울 창클란</b>(23:00까지) 또는 <b>마레 씨푸드</b>(24:00) → <b>MAI 더 스카이 바</b>(숙소 루프탑) · <b>리버 뷰 바</b> → 나이트바자 산책</div></div></article>
+      <article class="daycard"><div class="dnum"><span class="dd">DAY 2</span><b>1/21</b><em>목요일</em></div><div class="dbody"><div class="dline"><i>일정</i>하이랜드 11:10 티오프 (~15:10)</div><div class="dline rec"><i>저녁·밤 추천</i><b>흐언펜</b>(17:00 재오픈) 또는 <b>Khao-Sō-i</b> → <b>노스 게이트 재즈 쿠프</b>(19시 전 도착) → <b>글래드웰 칵테일</b></div></div></article>
+      <article class="daycard"><div class="dnum"><span class="dd">DAY 3</span><b>1/22</b><em>금요일</em></div><div class="dbody"><div class="dline"><i>일정</i>메조 08:40 티오프 (~12:40)</div><div class="dline rec"><i>저녁·밤 추천</i>점심 <b>카우써이 쿤야이</b>(14:00까지) → 저녁 <b>빡댕 핑강</b>(4인 예약) → <b>더 굿 뷰</b> / <b>리버사이드</b> 라이브 밴드</div></div></article>
+      <article class="daycard"><div class="dnum"><span class="dd">DAY 4</span><b>1/23</b><em>토요일</em></div><div class="dbody"><div class="dline"><i>일정</i>알파인 08:46 (~13:30) <span class="ar">→</span> 무스 호텔 이동</div><div class="dline rec"><i>저녁·밤 추천</i>원님만·마야 산책 → <b>와라이 토요시장</b>(17:00~23:00) → <b>흐언펜 님만점</b>·<b>흐언 무안자이</b> → <b>ARISE 루프탑</b>·<b>색스 뮤직하우스</b></div></div></article>
+      <article class="daycard"><div class="dnum"><span class="dd">DAY 5</span><b>1/24</b><em>일요일</em></div><div class="dbody"><div class="dline"><i>일정</i>섬밋 그린벨리 10:33 (~14:30)</div><div class="dline rec"><i>저녁·밤 추천</i><b>선데이 워킹 스트리트</b>(17:00~22:30 한정) → <b>떵뗌또</b>·<b>커이 치앙마이</b> → <b>컨티넨탈 바</b>·<b>썰 바</b> (일요일 영업 여부 확인)</div></div></article>
+      <article class="daycard"><div class="dnum"><span class="dd">DAY 6</span><b>1/25</b><em>월요일</em></div><div class="dbody"><div class="dline"><i>일정</i>가산 레거시 08:37 (~13:00) <span class="ar">→</span> 시내 <span class="ar">→</span> 21:40 귀국편 LJ028</div><div class="dline rec"><i>저녁·밤 추천</i>마사지·<b>와로롯</b>(18시까지)·<b>나이트바자</b>·<b>센트럴 에어포트</b> → 17:30 이른 저녁 <b>Khao-Sō-i</b>·<b>KOBQ</b> → 19:30 공항</div></div></article>
+    </div>
+    <div class="fine"><b>안내</b> · 같은 권역(멜리아권 1~3일차 / 님만권 4~5일차) 안에서 묶은 동선입니다. 영업시간은 현지 교통·기상에 따라 바뀔 수 있으니 방문 전 Google Maps에서 당일 영업 여부를 한 번 더 확인하세요. 각 장소 번호(F01~F30 · B01~B27 · MK01~MK15)로 위·아래 목록에서 찾을 수 있습니다.</div>
+  </div>
+
+  <div class="sec" id="food-caution">
+    <div class="sec-hd"><span class="bar"></span><h2>체류 기간 휴무 · 예약 주의</h2><span class="en">BEFORE YOU GO</span><span class="ln"></span></div>
+    <p class="slead">1/20(수)~1/25(월) 체류 중 마주치는 휴무와 놓치기 쉬운 영업시간을 날짜별로 정리했습니다.</p>
+    <table class="ctable"><thead><tr><th>일자</th><th>휴무로 이용 불가인 곳</th></tr></thead><tbody><tr><td class="d">1/20(수)<small>4곳 휴무</small></td><td><span class="closed">흐언 무안자이</span><span class="sep">·</span><span class="closed">블랙키치 아티잔 키친</span><span class="sep">·</span><span class="closed">셰프 덴 씨푸드</span><span class="sep">·</span><span class="closed">그럼피 올드맨(마이 비어 프렌드)</span></td></tr><tr><td class="d">1/21(목)<small>2곳 휴무</small></td><td><span class="closed">부부식당</span><span class="sep">·</span><span class="closed">셰프 덴 씨푸드</span></td></tr><tr><td class="d">1/22(금)<small>휴무 없음</small></td><td><span class="none">해당 없음</span></td></tr><tr><td class="d">1/23(토)<small>휴무 없음</small></td><td><span class="none">해당 없음</span></td></tr><tr><td class="d">1/24(일)<small>5곳 휴무</small></td><td><span class="closed">카우써이 쿤야이</span><span class="sep">·</span><span class="closed">가든 투 테이블</span><span class="sep">·</span><span class="closed">카우써이 매싸이</span><span class="sep">·</span><span class="closed">보이 블루스 바</span><span class="sep">·</span><span class="closed">IBU 로컬 크래프트 비어</span></td></tr><tr><td class="d">1/25(월)<small>휴무 없음</small></td><td><span class="none">해당 없음</span></td></tr></tbody></table>
+
+    <div class="gbox">
+      <h4>영업시간 한정 <small>헛걸음 주의</small></h4>
+      <ul>
+        <li><b>카우써이 쿤야이</b> 10:00–14:00 <span class="sub">· 점심 한정 · 일 휴무</span></li>
+        <li><b>카우써이 잇쌀람</b> 07:30–17:00 <span class="sub">· 저녁은 16시 이전</span></li>
+        <li><b>카우써이 매싸이</b> 08:00–16:00 <span class="sub">· 점심 한정 · 일 휴무</span></li>
+        <li><b>창푸악 돼지족발덮밥</b> 17:00–24:00 <span class="sub">· 저녁부터</span></li>
+        <li><b>창푸악 게이트 야시장</b> 17:00–24:00 <span class="sub">· 저녁부터</span></li>
+      </ul>
+    </div>
+    <div class="gbox">
+      <h4>특이 영업시간 <small>요일별</small></h4>
+      <ul>
+        <li><b>MAI 더 스카이 바</b> 목요일 19:00 오픈 <span class="sub">· 수·금–일 17:00–24:00</span></li>
+        <li><b>화이트 래빗</b> 목요일 12:00 오픈 <span class="sub">· 18:00–24:00</span></li>
+        <li><b>흐언펜 님만점</b> 매일 11:00–22:00</li>
+        <li><b>셰프 덴 씨푸드</b> 4인 예약 권장 <span class="sub">· 수·목 휴무</span></li>
+      </ul>
+    </div>
+    <div class="gbox green">
+      <h4>4인 예약 권장 <small>13곳</small></h4>
+      <div class="rchips"><span class="rchip">빡댕</span><span class="rchip">흐언펜 올드시티</span><span class="rchip">흐언펜 님만점</span><span class="rchip">흐언 무안자이</span><span class="rchip">한퉁</span><span class="rchip">블랙키치</span><span class="rchip">KOBQ</span><span class="rchip">소이서울</span><span class="rchip">더 굿 뷰</span><span class="rchip">리버사이드</span><span class="rchip">컨티넨탈 바</span><span class="rchip">썰 바</span><span class="rchip">위 씽 어롱(주말)</span></div>
+      <div class="fine" style="margin-top:8px;padding:0">4인 테이블이 적거나 저녁 웨이팅이 있는 곳입니다. 당일 오전 전화나 호텔 프런트를 통해 예약하세요.</div>
+    </div>
+    <div class="gbox green">
+      <h4>이용 안내 <small>HOW TO READ</small></h4>
+      <ul>
+        <li>모든 장소의 <b>Google Maps ↗</b> 버튼을 누르면 지도로 바로 열립니다.</li>
+        <li><b>숙소 직선거리</b>는 멜리아 치앙마이(1~3일차)·무스 호텔 님만(4~5일차) 좌표에서 잰 직선거리(haversine)입니다.</li>
+        <li>영업시간·평점·리뷰는 <b>2026-12-25 Google Maps 조회값</b>이며, 영구 폐업(CLOSED_PERMANENTLY)으로 확인된 곳은 수록에서 제외했습니다.</li>
+      </ul>
     </div>
   </div>
   <div class="foot">영업시간·평점은 2026-12-25 Google Maps 조회 기준 · 임시 휴무·조기 마감 가능하니 방문 전 지도에서 재확인하세요.</div>
@@ -935,19 +1126,20 @@ button{touch-action:manipulation}
 <!-- ══════════ TAB 5 · 핫플 (술집·야시장·쇼핑) ══════════ -->
 <section class="panel" id="panel-hot" role="tabpanel" aria-label="핫플">
   <div class="dhead">
-    <div class="kicker">NIGHTLIFE · MARKETS · SHOP</div>
+    <div class="kicker">04–07 · NIGHTLIFE · MARKETS · SHOP</div>
     <h2>핫플 · 야시장 · 쇼핑</h2>
-    <p>루프탑·칵테일·라이브·크래프트비어·가라오케 27곳, 전통 야시장 15곳, 짝퉁 구역·세관 주의, 기념품 가이드까지.</p>
+    <p>술집·바·라이브·루프탑 27곳 · 전통 야시장·쇼핑 15곳 · 짝퉁 구역 3곳 &amp; 세관 통관 · 기념품 17종.</p>
   </div>
   <nav class="jump" aria-label="핫플 섹션 바로가기">
     <a href="#hot-bars" data-jump="hot-bars">술집·바·가라오케</a>
-    <a href="#hot-markets" data-jump="hot-markets">전통 야시장</a>
+    <a href="#hot-markets" data-jump="hot-markets">전통 야시장·쇼핑</a>
     <a href="#hot-fake" data-jump="hot-fake">짝퉁 구역·세관</a>
     <a href="#hot-souvenir" data-jump="hot-souvenir">기념품</a>
   </nav>
 
   <div id="hot-bars" class="hsec">
-    <div class="sec-hd"><span class="bar"></span><h2>술집 · 바 · 라이브 · 가라오케</h2><span class="en">27 SPOTS</span><span class="ln"></span></div>
+    <div class="sec-hd"><span class="bar"></span><h2>술집 · 바 · 라이브</h2><span class="en">NIGHTLIFE &amp; BARS · 27</span><span class="ln"></span></div>
+    <p class="slead">루프탑 4 · 라이브·펍 7 · 거리·펍 5 · 칵테일·스피크이지 4 · 크래프트비어 4 · 클린 가라오케 3 | 멜리아권 16 + 님만권 11 · 평점·영업시간은 2026-12-25 Google Maps 기준.</p>
     <div class="fbar" id="hotBar">
       <div class="frow" role="group" aria-label="권역 선택">
         <button class="fchip is-on" type="button" data-hzone="all">전체</button>
@@ -967,98 +1159,150 @@ button{touch-action:manipulation}
       <div class="fcount" id="hotCount"></div>
     </div>
     <div class="clist clist-in" id="hotList"></div>
-    <div class="notice" style="margin:14px 16px 0">
-      <div class="nt">유흥 거리 · KTV 이용 주의</div>
-      <div class="nx"><b>로이크로 로드(Loi Kroh Rd)</b>는 나이트바자 옆 바 거리로 일반 펍·라이브바와 동석형 바가 섞여 있습니다. 문 앞 호객·'특별 서비스' 권유는 무시하고, 들어가기 전에 <b>룸비·주대·서비스차지·팁을 총액으로 확인</b>하세요. 'KTV·가라오케' 간판 중에는 여성이 방에 동석하는 <b>호스티스형 KTV</b>(현지 정보 사이트에서 골드스타·20·K-ONE 등으로 소개)도 있어 일반 노래방과 다릅니다 — 이 가이드는 <b>클린 프라이빗 룸</b>(위 씽 어롱·OB·더 뷰 빌리지)만 소개합니다. 불법 서비스 알선·성매매는 태국에서 불법이며 안내하지 않습니다. 귀중품은 몸에, 귀가 차량은 호텔 콜 또는 Grab을 이용하세요.</div>
+
+    <div class="sec-hd" style="margin-top:24px"><span class="bar"></span><h2>유흥 거리 · KTV 주의</h2><span class="en">CAUTION</span><span class="ln"></span></div>
+    <p class="slead">객관 안내 — 안전하고 편안한 저녁을 위한 참고 사항입니다.</p>
+    <div class="lead"><b>로이크로 로드(Loi Kroh Rd)</b>는 나이트바자 바로 옆의 바 거리입니다. 일반 펍·라이브바와 동석형 바가 섞여 있으니, 문 앞 호객과 ‘특별 서비스’ 권유는 무시하고 들어가기 전에 <b>룸비·주대·서비스차지·팁을 총액으로 확인</b>하세요.</div>
+    <div class="gbox red">
+      <h4>KTV · 가라오케 구분</h4>
+      <ul>
+        <li>이 가이드의 가라오케는 <b>클린 프라이빗 룸 3곳</b>입니다 — <b>위 씽 어롱(B16)</b> · <b>OB 아웃 오브 바운즈(B25)</b> · <b>더 뷰 빌리지(B26)</b>.</li>
+        <li>‘KTV·가라오케’ 간판 중 여성이 방에 동석하는 <b>호스티스형 KTV</b>(현지 정보 사이트에서 골드스타·20·K-ONE 등으로 소개)는 일반 노래방과 <b>요금 구조가 다르므로 이용하지 않는 것을 권장</b>합니다.</li>
+        <li>불법 서비스 알선·성매매는 태국에서 불법이며 안내하지 않습니다.</li>
+      </ul>
+    </div>
+    <div class="gbox">
+      <h4>공통 안전 수칙</h4>
+      <ul>
+        <li><b>귀중품은 몸에</b> 지니고, 가방은 몸 앞으로.</li>
+        <li><b>귀가 차량은 호텔 콜 또는 Grab</b> 이용.</li>
+        <li><b>음주 후 운전 금지.</b></li>
+        <li>팁은 잔돈 <b>20~100바트</b> 수준.</li>
+        <li>음료 가격·입장료는 자리에 앉기 전에 확인하고, 요금표에 없는 항목은 요구하지 않도록 확인하세요.</li>
+      </ul>
+    </div>
+    <div class="gbox green">
+      <h4>어떤 곳을 고를까 <small>QUICK PICK</small></h4>
+      <ul>
+        <li><b>숙소에서 바로, 루프탑 야경</b> — MAI 더 스카이 바(B01, 멜리아 루프탑) · 홍스 스카이 바(B02) · ARISE 루프탑(B17) · 썰 바(B18)</li>
+        <li><b>라이브 음악</b> — 노스 게이트 재즈 쿠프(B05) · 더 굿 뷰(B09) · 리버사이드(B10) · 색스 뮤직하우스(B22) · 따완댕 마하손(B21)</li>
+        <li><b>조용한 칵테일</b> — 글래드웰(B11) · 화이트 래빗(B12) · 유포리아(B13) · 컨티넨탈 바(B19)</li>
+        <li><b>크래프트비어</b> — IBU(B14) · 그럼피 올드맨(B15) · 서킹 스톤(B23) · 비어랩(B24)</li>
+        <li><b>클린 가라오케</b> — 위 씽 어롱(B16) · OB(B25) · 더 뷰 빌리지(B26)</li>
+      </ul>
     </div>
   </div>
 
   <div id="hot-markets" class="sec">
-    <div class="sec-hd"><span class="bar"></span><h2>전통 야시장별 유명한 것</h2><span class="en">MARKETS 15</span><span class="ln"></span></div>
-    <p class="slead">창클란 나이트바자 4구역(본거리·칼라레·플런루디·아누산)부터 와로롯 재래시장, 주말 한정 선데이·토요시장, 찡짜이 마켓, 치앙마이 대학 야시장(말린 플라자)까지 — 야시장마다 대표 먹거리·볼거리를 정리했습니다.</p>
-    <div class="clist clist-in" id="marketList"></div>
+    <div class="sec-hd"><span class="bar"></span><h2>전통 야시장·쇼핑 15곳</h2><span class="en">MARKETS · 15</span><span class="ln"></span></div>
+    <p class="slead">야시장 7 · 주말시장 3 · 재래시장 1 · 쇼핑몰 4 | 곳곳의 유명한 것 상세 · 평점·영업시간은 2026-12-25 Google Maps 기준.</p>
+    <div class="hbanner">
+      <div class="hk">THIS WEEK ONLY · 체류 중 한 번뿐인 주말 시장</div>
+      <div class="ht">1/24(일) 선데이 워킹 스트리트 — 이 날 단 하루입니다</div>
+      <div class="hg">
+        <div class="hi"><div class="n">선데이 워킹 스트리트</div><div class="w">1/24(일) 17:00 – 22:30</div><div class="d">라차담넌 로드 1km · 핸드메이드 공예·도자기·실버·길거리 음식</div></div>
+        <div class="hi"><div class="n">와라이 토요시장</div><div class="w">1/23(토) 17:00 – 23:00</div><div class="d">와라이 은세공 거리 · 은장신구·핸드메이드 소품</div></div>
+        <div class="hi"><div class="n">찡짜이 마켓</div><div class="w">토·일 오전 ~ 낮</div><div class="d">유기농 농산물·수공예·빈티지·커피·베이커리</div></div>
+      </div>
+    </div>
+    <div class="clist" id="marketList"></div>
+    <div class="fine"><b>주말·기간 한정 핵심</b> · <b>선데이 워킹 스트리트</b> 1/24(일) 17:00~22:30 (라차담넌 로드 1km, 탑페이 문 ~ 왓 프라싱) · <b>와라이 토요시장</b> 1/23(토) 17:00~23:00 (은세공 거리) · <b>찡짜이 마켓</b> 토·일 오전~낮. 그 밖의 야시장·쇼핑몰은 매일 영업합니다.</div>
   </div>
 
   <div id="hot-fake" class="sec">
-    <div class="sec-hd"><span class="bar"></span><h2>나이트바자 짝퉁 구역</h2><span class="en">REPLICA AREA</span><span class="ln"></span></div>
-    <div class="rbox">
-      <div class="rt"><span class="dot"></span>어디에 있나 — 지도 링크</div>
+    <div class="sec-hd"><span class="bar"></span><h2>나이트바자 짝퉁 구역</h2><span class="en">IMITATION ZONE</span><span class="ln"></span></div>
+    <p class="slead">위치 · 품목 · 흥정 팁 — 별도 ‘짝퉁 시장’이 있는 것이 아니라 아래 3개 구역의 노점 사이사이에 혼재해 있습니다.</p>
+    <div class="lead">별도로 표시된 ‘짝퉁 시장’은 없습니다. 나이트바자 일대 <b>3개 구역의 노점 사이사이에 섞여</b> 있으니, 위치를 알고 가면 헛걸음이 없습니다. 가격은 흥정 가능하지만 품질과 통관 기준은 꼭 확인하세요.</div>
+    <div class="loclist">
+      <div class="loc"><div class="ln">01</div><h5>창클란 로드 나이트바자 본거리</h5><p>탑페이 로드 ~ 스리돈차이 로드 약 1km 길가 노점.</p><a class="mapl" href="https://maps.google.com/?cid=805850765827944477&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Google Maps</span><span class="arr">↗</span></a></div>
+      <div class="loc"><div class="ln">02</div><h5>칼라레 나이트 바자</h5><p>나이트바자 중앙 실내 구역 — 2층 잡화·공예 갤러리 주변.</p><a class="mapl" href="https://maps.google.com/?cid=13876118437728147131&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Google Maps</span><span class="arr">↗</span></a></div>
+      <div class="loc"><div class="ln">03</div><h5>아누산 시장</h5><p>창클란 로드 남쪽 끝 — 카바레 무대 주변 노점.</p><a class="mapl" href="https://maps.google.com/?cid=561859415891005858&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Google Maps</span><span class="arr">↗</span></a></div>
+    </div>
+
+    <div class="gbox">
+      <h4>관광객이 흔히 보는 품목</h4>
+      <div class="rchips"><span class="rchip">스포츠웨어·유니폼 (축구/농구)</span><span class="rchip">반바지</span><span class="rchip">지갑·가방 (크로스백·토트백·반지갑·벨트)</span><span class="rchip">모자·선글라스</span><span class="rchip">시계·액세서리</span><span class="rchip">신발·양말</span></div>
+      <div class="fine" style="margin-top:8px;padding:0">대부분 저가 공장제라 몇 달 내 박리·염료 빠짐이 흔하고 환불은 거의 없습니다. 전자제품·충전기는 KC 인증 문제로 반입이 막힐 수 있습니다.</div>
+    </div>
+    <div class="gbox">
+      <h4>품질 확인 <small>사기 전에</small></h4>
       <ul>
-        <li><b>창클란 로드 나이트바자 본거리</b> — 탑페이 로드~스리돈차이 로드 사이 약 1km 길가 노점. <a class="link-in" href="https://maps.google.com/?cid=805850765827944477&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google Maps ↗</a></li>
-        <li><b>칼라레 나이트 바자</b> — 나이트바자 중앙 실내 구역(2층 잡화·공예 갤러리 주변). <a class="link-in" href="https://maps.google.com/?cid=13876118437728147131&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google Maps ↗</a></li>
-        <li><b>아누산 시장</b> — 창클란 로드 남쪽 끝(카바레 무대 주변 노점). <a class="link-in" href="https://maps.google.com/?cid=561859415891005858&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google Maps ↗</a></li>
-        <li>별도의 '짝퉁 시장'으로 분리된 곳은 없으며, 브랜드 이미테이션 노점은 위 3개 구역의 기념품·의류 노점 사이사이에 섞여 있습니다.</li>
+        <li>봉제선·지퍼·로고 프린트·<b>냄새</b>를 직접 확인하고, <b>사이즈를 입어 보세요.</b></li>
+        <li>같은 물건이 여러 노점에 있으니 <b>2~3곳을 비교</b>한 뒤 구매하세요.</li>
+        <li>세트·묶음 구성은 낱개 계산과 총액을 비교하세요.</li>
       </ul>
     </div>
-    <div class="rbox" style="margin-top:10px">
-      <div class="rt"><span class="dot"></span>관광객이 흔히 보는 품목</div>
+    <div class="gbox gold">
+      <h4>흥정 팁 <small>BARGAINING</small></h4>
       <ul>
-        <li><b>스포츠웨어·유니폼</b> — 나이키·아디다스 축구/농구 유니폼, 반바지·레깅스</li>
-        <li><b>지갑·가방</b> — 브랜드 로고 크로스백·토트백·반지갑·벨트</li>
-        <li><b>모자·선글라스</b> — 캡·버킷햇, 레이밴·구찌풍 선글라스</li>
-        <li><b>시계·액세서리</b> — 명품풍 손목시계, 체인·반지, 폰케이스</li>
-        <li><b>신발·양말</b> — 러닝화·슬라이드·스포츠 양말</li>
+        <li>호가의 <b>20~35% 낮게</b>, 웃으며 부드럽게 시작하세요. 여러 개를 <b>묶음 구매</b>하면 유리합니다.</li>
+        <li><b>음식·고정가 상점은 흥정 금지.</b> 소액 바트 현금을 준비하세요.</li>
+        <li>너무 싼 가격에 현혹되기보다, 오래 쓸 물건인지 먼저 판단하세요. 상표권 침해 물품은 세관에서 유치·폐기될 수 있습니다 — 아래 세관 안내 참고.</li>
       </ul>
     </div>
-    <div class="tips">
-      <div class="tip gold"><div class="lbl">품질 확인 · 흥정 팁</div><div class="tx"><b>봉제선·지퍼·로고 프린트·냄새</b>를 손으로 확인하고, 사이즈는 입어 보고 사세요. 같은 물건이 여러 노점에 있으니 <b>2~3곳 가격 비교</b> 후 <b>호가의 20~35% 낮게</b> 부드럽게 흥정, 여러 개 묶음 구매 시 할인 폭이 커집니다. 음식·고정가 표시 상점은 흥정하지 않습니다. 현금(소액 바트) 준비, 지갑·폰은 앞주머니에.</div></div>
-      <div class="tip warn"><div class="lbl">품질·환불 주의</div><div class="tx">대부분 저가 공장제라 <b>몇 달 내 박리·염료 빠짐</b>이 흔하고 교환·환불은 거의 안 됩니다. '정품'이라며 정품 가격을 부르는 곳은 피하세요. 전자제품·충전기는 인증(KC) 문제로 반입이 막힐 수 있습니다.</div></div>
+
+    <div class="sec-hd" id="hot-fake-customs" style="margin-top:26px"><span class="bar"></span><h2>인천공항 세관 통관 주의</h2><span class="en">CUSTOMS</span><span class="ln"></span></div>
+    <p class="slead">상표권 침해 물품(짝퉁) — 관세법 제235조 · 시행령 제243조 · 관세청 고시</p>
+    <div class="cust-hero">
+      <div class="ck">CUSTOMS CHECK · 반입 전에 꼭 확인</div>
+      <div class="ct">위조품은 용도·수량과 관계없이 유치 → 반송·폐기</div>
+      <div class="cd"><b>원칙</b> — 관세법 제235조. 상표권·저작권 등 지식재산권 침해 물품은 수출입이 금지됩니다. 통관 단계에서 위조품으로 확인되면 용도·수량과 관계없이 <b>유치 → 반송·폐기</b>됩니다.</div>
     </div>
-    <div class="cust-box" style="margin-top:12px">
-      <div class="ct">인천공항 세관 통관 주의 — 상표권 침해 물품</div>
+    <div class="exc">
+      <div class="num"><small>여행자 휴대품 좁은 예외</small><b>1개 · 2개</b><small>품목당 1개 · 전체 2개 이내</small></div>
+      <div class="xt">상업 목적 없이 개인용도로 <b>직접 들고 오는 소량</b>에 한해서만 적용이 배제됩니다. (관세법 시행령 제243조·관세청 고시)<span class="xsub">낱개 판매가 가능한 세트는 구성품 단위로 계산 · 같은 품목 2개 또는 전체 3개 이상은 초과분 유치·폐기</span></div>
+    </div>
+    <div class="gbox red">
+      <h4>판매 목적 · 반복 반입</h4>
       <ul>
-        <li><b>원칙은 반입 금지.</b> 관세법 제235조에 따라 상표권·저작권 등 지식재산권을 침해한 물품은 수출입이 금지되며, 통관 단계에서 위조품으로 확인되면 용도·수량과 관계없이 <b>유치 → 반송·폐기</b>됩니다.</li>
-        <li><b>여행자 휴대품의 좁은 예외</b> — 상업 목적 없이 개인용도로 <b>직접 들고 오는</b> 소량에 한해 <b>품목당 1개, 전체 2개 이내</b>만 금지 규정이 적용되지 않습니다(관세법 시행령 제243조·관세청 고시). 낱개로도 팔 수 있는 세트는 구성품 하나하나를 품목 수로 셉니다. 같은 품목 2개 또는 전체 3개 이상은 초과분이 유치·폐기 대상입니다.</li>
-        <li><b>지인 부탁으로 여러 개 사 오지 마세요.</b> 같은 물건을 여러 개 들여오거나 되팔 정황이 있으면 상표법 위반(7년 이하 징역 또는 1억 원 이하 벌금)으로 처벌받을 수 있습니다. 우편·특송(해외직구)은 이 예외조차 없습니다.</li>
-        <li><b>면세 한도($800)와 별개</b> 규정입니다. 금액이 작아도 상표권 침해 물품이면 해당됩니다. 관세청은 연중·성수기 지식재산권 침해 물품 단속을 강화하고 있으며 적발 시 전량 폐기합니다. 문의·신고: 관세청 밀수신고 125.</li>
-        <li>정품을 샀다면 <b>영수증·구매처</b>를 보관하고, 브랜드 공식 매장·공식 판매처 구매를 권합니다.</li>
+        <li>상표법 위반 — <b>7년 이하 징역 또는 1억 원 이하 벌금.</b></li>
+        <li><b>우편·특송(해외직구)은 예외가 없습니다.</b></li>
+        <li>면세 한도($800)와는 <b>별개 규정</b>입니다.</li>
       </ul>
     </div>
+    <div class="gbox">
+      <h4>단속 · 신고</h4>
+      <ul>
+        <li>관세청은 연중·성수기 <b>지식재산권 침해 물품 단속을 강화</b>하고 있으며, 적발 시 전량 폐기합니다.</li>
+        <li>문의·신고 — 관세청 <b>밀수신고 125</b>.</li>
+      </ul>
+    </div>
+    <div class="rulebar">
+      <div class="rb"><b>품목당 1개</b><span>전체 2개 이내 — 개인 사용 소량만 예외</span></div>
+      <div class="rb"><b>2개 / 3개 이상</b><span>같은 품목 2개 또는 전체 3개 이상 → 초과분 유치·폐기</span></div>
+      <div class="rb"><b>판매 목적</b><span>상표법 위반 — 7년 이하 징역 · 1억 원 이하 벌금</span></div>
+      <div class="rb"><b>우편·특송</b><span>예외 없음 · 면세 한도($800)와 별개 규정</span></div>
+    </div>
+    <div class="fine"><b>한 줄 요약</b> · 개인 사용이라도 같은 품목 2개나 전체 3개 이상이면 초과분은 유치·폐기됩니다. 선물·판매 목적의 다량 구매는 상표법 위반으로 형사처벌까지 갈 수 있으니 피하세요.</div>
   </div>
 
   <div id="hot-souvenir" class="sec">
-    <div class="sec-hd"><span class="bar"></span><h2>꼭 사야 할 치앙마이 기념품</h2><span class="en">SOUVENIRS</span><span class="ln"></span></div>
-    <p class="slead">가격은 현지 시장 대략 범위(흥정·시기에 따라 다름). 구매처를 함께 적었습니다.</p>
+    <div class="sec-hd"><span class="bar"></span><h2>꼭 사야 할 치앙마이 기념품</h2><span class="en">SOUVENIRS · 17</span><span class="ln"></span></div>
+    <p class="slead">커피·차 · 식품·간식 · 헬스·바디 · 패션·소품 · 수공예·세라믹 — 품목별 대략 현지 가격과 구매처를 매칭했습니다. 가격은 대략 현지 가격(바트)입니다.</p>
     <div class="sgrid">
-      <div class="scard">
-        <div class="st"><span class="dot"></span>커피 · 차</div>
-        <div class="sitem"><b>도이퉁·아카아마 원두/드립백</b><span class="px">250g 250–450밭</span></div>
-        <div class="sitem"><b>태국 찻잎·허브티</b><span class="px">100–250밭</span></div>
-        <div class="swhere"><b>구매처</b> 마야·센트럴 수퍼마켓, 원님만·찡짜이 마켓, 도이퉁 공식 매장</div>
-      </div>
-      <div class="scard">
-        <div class="st"><span class="dot"></span>식품 · 간식</div>
-        <div class="sitem"><b>건망고</b><span class="px">60–120밭</span></div>
-        <div class="sitem"><b>크리스피 망고·코코넛칩</b><span class="px">40–80밭</span></div>
-        <div class="sitem"><b>카오소이 페이스트·북부 소스</b><span class="px">80–150밭</span></div>
-        <div class="sitem"><b>사이우아(북부 소시지) 진공팩</b><span class="px">100–200밭</span></div>
-        <div class="swhere"><b>구매처</b> 와로롯 시장(가장 저렴), 마야·센트럴 수퍼마켓, 나이트바자</div>
-      </div>
-      <div class="scard">
-        <div class="st"><span class="dot"></span>헬스 · 바디</div>
-        <div class="sitem"><b>야돔(타이 허브 인헬러)</b><span class="px">20–60밭</span></div>
-        <div class="sitem"><b>타이거밤(진통 밤)</b><span class="px">30–80밭</span></div>
-        <div class="sitem"><b>스네이크 브랜드 파우더</b><span class="px">50–120밭</span></div>
-        <div class="sitem"><b>천연 허브 비누·디퓨저</b><span class="px">비누 30–80 / 디퓨저 200–500밭</span></div>
-        <div class="swhere"><b>구매처</b> 와로롯 시장, 약국(Boots·Watsons), 나이트바자</div>
-      </div>
-      <div class="scard">
-        <div class="st"><span class="dot"></span>패션 · 소품</div>
-        <div class="sitem"><b>코끼리바지</b><span class="px">120–250밭</span></div>
-        <div class="sitem"><b>라탄·마끄라메 가방</b><span class="px">250–600밭</span></div>
-        <div class="sitem"><b>면 스카프·티셔츠</b><span class="px">120–400밭</span></div>
-        <div class="sitem"><b>실버 액세서리(와라이)</b><span class="px">200–1,000밭~</span></div>
-        <div class="swhere"><b>구매처</b> 나이트바자, 선데이 워킹 스트리트(1/24), 와라이 토요시장(1/23), 찡짜이 마켓</div>
-      </div>
-      <div class="scard">
-        <div class="st"><span class="dot"></span>수공예 · 세라믹</div>
-        <div class="sitem"><b>치앙마이 도자기·세라믹 머그</b><span class="px">100–500밭</span></div>
-        <div class="sitem"><b>목공·라탄 소품</b><span class="px">80–400밭</span></div>
-        <div class="sitem"><b>수제 페인팅·캔버스 아트</b><span class="px">250–500밭~</span></div>
-        <div class="swhere"><b>구매처</b> 칼라레 갤러리·선데이 워킹 스트리트·찡짜이 마켓(공예품은 주말 오전이 최고)</div>
-      </div>
+      <div class="ggroup"><div class="gh"><b>1. 커피·차</b><span>COFFEE &amp; TEA · 치앙마이 북부 산지 원두</span></div><div class="grow"><div class="gp">도이퉁·아카아마 원두 / 드립백</div><div class="gv">250g · 250–450밭</div><div class="gs">마야·센트럴 수퍼마켓, 원님만·찡짜이 마켓, 도이퉁 공식 매장</div></div><div class="grow"><div class="gp">태국 찻잎·허브티</div><div class="gv">100–250밭</div><div class="gs">마야·센트럴, 원님만</div></div></div>
+      <div class="ggroup"><div class="gh"><b>2. 식품·간식</b><span>SNACKS &amp; PANTRY · 와로롯 시장이 가장 저렴</span></div><div class="grow"><div class="gp">건망고</div><div class="gv">60–120밭</div><div class="gs">와로롯 시장(저렴), 마야·센트럴 수퍼마켓, 나이트바자</div></div><div class="grow"><div class="gp">크리스피 망고·코코넛칩</div><div class="gv">40–80밭</div><div class="gs">와로롯, 수퍼마켓, 나이트바자</div></div><div class="grow"><div class="gp">카오소이 페이스트·북부 소스</div><div class="gv">80–150밭</div><div class="gs">와로롯, 마야 수퍼마켓</div></div><div class="grow"><div class="gp">사이우아(북부 소시지) 진공팩</div><div class="gv">100–200밭</div><div class="gs">와로롯 시장</div></div></div>
+      <div class="ggroup"><div class="gh"><b>3. 헬스·바디</b><span>HERBAL &amp; BODY · 약국·와로롯에서 저렴하게</span></div><div class="grow"><div class="gp">야돔</div><div class="gv">20–60밭</div><div class="gs">와로롯, 약국(Boots·Watsons), 나이트바자</div></div><div class="grow"><div class="gp">타이거밤</div><div class="gv">30–80밭</div><div class="gs">약국, 와로롯</div></div><div class="grow"><div class="gp">스네이크 브랜드 파우더</div><div class="gv">50–120밭</div><div class="gs">약국, 와로롯</div></div><div class="grow"><div class="gp">천연 허브 비누·디퓨저</div><div class="gv">비누 30–80 / 디퓨저 200–500밭</div><div class="gs">와로롯, 나이트바자</div></div></div>
+      <div class="ggroup"><div class="gh"><b>4. 패션·소품</b><span>FASHION &amp; ACCESSORIES · 나이트바자·주말시장</span></div><div class="grow"><div class="gp">코끼리바지</div><div class="gv">120–250밭</div><div class="gs">나이트바자, 선데이·토요시장</div></div><div class="grow"><div class="gp">라탄·마끄라메 가방</div><div class="gv">250–600밭</div><div class="gs">나이트바자, 찡짜이 마켓</div></div><div class="grow"><div class="gp">면 스카프·티셔츠</div><div class="gv">120–400밭</div><div class="gs">나이트바자, 주말시장</div></div><div class="grow"><div class="gp">실버 액세서리(와라이)</div><div class="gv">200–1,000밭~</div><div class="gs">와라이 토요시장(1/23), 나이트바자</div></div></div>
+      <div class="ggroup"><div class="gh"><b>5. 수공예·세라믹</b><span>CRAFT &amp; CERAMIC · 칼라레 갤러리·주말시장</span></div><div class="grow"><div class="gp">치앙마이 도자기·세라믹 머그</div><div class="gv">100–500밭</div><div class="gs">칼라레 갤러리, 선데이 시장, 찡짜이</div></div><div class="grow"><div class="gp">목공·라탄 소품</div><div class="gv">80–400밭</div><div class="gs">나이트바자, 선데이 시장</div></div><div class="grow"><div class="gp">수제 페인팅·캔버스 아트</div><div class="gv">250–500밭~</div><div class="gs">칼라레, 선데이 워킹 스트리트</div></div></div>
     </div>
-    <div class="tip warn" style="margin-top:10px"><div class="lbl">반입 주의</div><div class="tx">건망고 등 가공식품은 <b>밀봉·상업 포장</b> 제품을, 생과일·육가공품·유제품은 가급적 사지 마세요(한국 반입 제한). 액체류(소스·디퓨저)는 위탁 수하물, 100ml 초과는 기내 반입 불가.</div></div>
+    <div class="gbox red">
+      <h4>반입 주의 <small>한국으로 가져갈 때</small></h4>
+      <ul>
+        <li>건망고 등 가공식품은 <b>밀봉·상업 포장 제품</b>만. 생과일·육가공품·유제품은 가급적 구매하지 않습니다.</li>
+        <li>액체류(소스·디퓨저)는 <b>위탁 수하물</b>로 — 100ml 초과 시 기내 반입 불가.</li>
+        <li>식물·종자·육류 반입 규정은 공항 안내를 따르고, 상표권 침해 물품(짝퉁) 규정은 위의 세관 안내를 확인하세요.</li>
+      </ul>
+    </div>
+    <div class="subhd"><b>기념품 구매처 한눈에</b><span>WHERE TO BUY</span><i></i></div>
+    <div class="shopmap">
+      <div class="sm"><b>와로롯 시장</b><span>건망고·사이우아·카오소이 페이스트·야돔 — 식품·허브가 가장 저렴 (매일 06:00–18:00)</span></div>
+      <div class="sm"><b>나이트바자 · 칼라레</b><span>코끼리바지·가방·소품·실버·도자기 — 흥정 20~35%부터</span></div>
+      <div class="sm"><b>와라이 토요시장 (1/23 토)</b><span>와라이 은세공 거리 — 실버 액세서리·핸드메이드 소품</span></div>
+      <div class="sm"><b>선데이 워킹 스트리트 (1/24 일)</b><span>수공예·도자기·그림·면 소품 — 이 날 단 하루</span></div>
+      <div class="sm"><b>찡짜이 마켓 (토·일 오전)</b><span>수공예·빈티지·커피·베이커리 — 로컬 라이프스타일 마켓</span></div>
+      <div class="sm"><b>마야 · 센트럴 수퍼마켓</b><span>도이퉁 원두·드립백·건망고·허브티 대량 구매</span></div>
+    </div>
   </div>
   <div class="foot">영업시간·평점은 2026-12-25 Google Maps 조회 기준 · 방문 전 재확인 권장.</div>
 </section>
@@ -1691,45 +1935,72 @@ button{touch-action:manipulation}
   if (!el) return;
   var DATA;
   try { DATA = JSON.parse(el.textContent); } catch (e) { return; }
-  var ZN = { melia: "멜리아권", nimman: "님만권" };
+  var ZONE = { melia: "멜리아권 · 1~3일차", nimman: "님만권 · 4~5일차" };
+  var FZ = { melia: "15곳 — 전통 7 · 해산물 5 · 한식 3 | 멜리아 치앙마이 기준", nimman: "15곳 — 전통 8 · 해산물 2 · 한식 5 | 무스 호텔 님만 기준" };
+  var HZ = { melia: "16곳 — 루프탑·라이브·칵테일·크래프트비어·가라오케 | 멜리아 치앙마이 기준", nimman: "11곳 — 루프탑·라이브·칵테일·크래프트비어·가라오케 | 무스 호텔 님만 기준" };
+  var MZ = { melia: "9곳 — 야시장·재래시장·주말시장·쇼핑몰 | 멜리아 치앙마이 기준", nimman: "6곳 — 쇼핑몰·야시장·주말시장 | 무스 호텔 님만 기준" };
   var CN = { traditional: "전통·로컬", seafood: "해산물·핑강", korean: "한식" };
+  var CC = { traditional: "p-green", seafood: "p-teal", korean: "p-rust" };
   var TN = { rooftop: "루프탑", cocktail: "칵테일·스피크이지", live: "라이브·펍", craft: "크래프트비어", karaoke: "가라오케·KTV", pub: "거리·펍" };
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]; }); }
+  var TC = { rooftop: "p-gold", cocktail: "p-gold", live: "p-green", pub: "p-green", craft: "p-gold", karaoke: "p-rust" };
+  var MC = { "야시장": "p-green", "주말시장": "p-rust", "재래시장": "p-teal", "쇼핑몰": "p-gold" };
+  var PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>';
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
   function fmt(n) { return String(n || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
-  function ratingHtml(p) { return p.rating ? '<span class="prating">★ ' + p.rating + ' <small>리뷰 ' + fmt(p.reviews) + '</small></span>' : ""; }
-  function base(p, cls) {
-    return '<article class="pcard ' + (cls || "") + '">' +
-      '<div class="pc-top"><span class="pzone ' + p.zone + '">' + ZN[p.zone] + '</span>' + arguments[2] + ratingHtml(p) + '</div>';
+  function score(p) { return p.rating ? '<span class="prating"><span class="star">★</span>' + Number(p.rating).toFixed(1) + '<small>리뷰 ' + fmt(p.reviews) + '</small></span>' : ""; }
+  function warnHtml(p) { return p.warn ? '<div class="pwarn"><span class="wb">휴무 주의</span><span>체류 중 ' + esc(p.warn) + '</span></div>' : ""; }
+  function footHtml(p) {
+    var tel = p.phone ? '<span class="tel"><b>TEL</b>' + esc(p.phone) + '</span>' : "";
+    return '<div class="cfoot"><div class="addr"><i>주소</i>' + esc(p.addr) + tel + '</div>' +
+      '<a class="mapl" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + PIN + '<span>Google Maps</span><span class="arr">↗</span></a></div>';
   }
+  function zoneHead(zone, sub) { return '<div class="zhead"><h3>' + ZONE[zone] + '</h3><span>' + sub + '</span></div>'; }
   function foodCard(p) {
-    var h = base(p, "", '<span class="pcat">' + CN[p.cat] + '</span>');
-    h += '<h3 class="pname">' + esc(p.name) + '<span class="pen">' + esc(p.en) + '</span></h3>';
-    h += '<div class="pmeta"><span>📍 ' + ZN[p.zone] + ' 숙소에서 ' + p.dist.toFixed(2) + ' km</span><span>🕗 ' + esc(p.hrs || "영업시간 확인 필요") + '</span></div>';
-    if (p.warn) h += '<div class="pinfo warn"><b>주의</b><span>' + esc(p.warn) + '</span></div>';
-    h += '<p class="pmenu">' + esc(p.menu) + '</p>';
-    h += '<div class="ptip"><b>4인 팁</b> · ' + esc(p.tip) + '</div>';
-    h += '<a class="pmapl" href="' + esc(p.url) + '" target="_blank" rel="noopener">Google Maps 길찾기 <span>↗</span></a></article>';
+    var h = '<article class="pcard food" id="card-' + p.id + '">';
+    h += '<div class="ctop"><span class="cid">' + p.id.toUpperCase() + '</span>';
+    h += '<h3 class="pname">' + esc(p.name) + '<span class="pen">' + esc(p.en) + '</span></h3>' + score(p) + '</div>';
+    h += '<div class="pmeta"><span class="pill ' + (CC[p.cat] || "p-green") + '">' + (CN[p.cat] || esc(p.cat)) + '</span>';
+    h += '<span class="mi"><i>숙소 직선거리</i><b>' + p.dist.toFixed(2) + ' km</b></span>';
+    h += '<span class="mi"><i>영업</i><b>' + esc(p.hrs || "영업시간 확인 필요") + '</b></span></div>';
+    h += warnHtml(p);
+    h += '<div class="crow"><span class="lab">대표 메뉴·포인트</span><span class="tx">' + esc(p.menu) + '</span></div>';
+    h += '<div class="crow tip"><span class="lab">4인 팁</span><span class="tx">' + esc(p.tip) + '</span></div>';
+    h += footHtml(p) + '</article>';
     return h;
   }
   function hotCard(p) {
-    var h = base(p, "", '<span class="ptype">' + TN[p.type] + '</span>');
-    h += '<h3 class="pname">' + esc(p.name) + '<span class="pen">' + esc(p.en) + '</span></h3>';
-    h += '<div class="pmeta"><span>📍 ' + ZN[p.zone] + ' 숙소에서 ' + p.dist.toFixed(2) + ' km</span><span>🕗 ' + esc(p.hrs || "영업시간 확인 필요") + '</span></div>';
-    if (p.warn) h += '<div class="pinfo warn"><b>주의</b><span>' + esc(p.warn) + '</span></div>';
-    h += '<p class="pmenu">' + esc(p.note) + '</p>';
-    h += '<div class="ptip"><b>팁</b> · ' + esc(p.tip) + '</div>';
-    h += '<a class="pmapl" href="' + esc(p.url) + '" target="_blank" rel="noopener">Google Maps 길찾기 <span>↗</span></a></article>';
+    var h = '<article class="pcard night" id="card-' + p.id + '">';
+    h += '<div class="ctop"><span class="cid">B' + p.id.slice(1).toUpperCase() + '</span>';
+    h += '<h3 class="pname">' + esc(p.name) + '<span class="pen">' + esc(p.en) + '</span></h3>' + score(p) + '</div>';
+    h += '<div class="pmeta"><span class="pill ' + (TC[p.type] || "p-gold") + '">' + (TN[p.type] || esc(p.type)) + '</span>';
+    h += '<span class="mi"><i>숙소 직선거리</i><b>' + p.dist.toFixed(2) + ' km</b></span>';
+    h += '<span class="mi"><i>영업</i><b>' + esc(p.hrs || "영업시간 확인 필요") + '</b></span></div>';
+    h += warnHtml(p);
+    h += '<div class="crow"><span class="lab">분위기·포인트</span><span class="tx">' + esc(p.note) + '</span></div>';
+    h += '<div class="crow tip"><span class="lab">4인 팁</span><span class="tx">' + esc(p.tip) + '</span></div>';
+    h += footHtml(p) + '</article>';
     return h;
   }
   function marketCard(m) {
-    var cls = m.kind === "주말시장" ? "wk" : "";
-    var h = base(m, cls, '<span class="mkind ' + esc(m.kind) + '">' + esc(m.kind) + '</span>');
-    h += '<h3 class="pname">' + esc(m.name) + '<span class="pen">' + esc(m.en) + '</span></h3>';
-    h += '<div class="pmeta"><span>📍 ' + ZN[m.zone] + ' 숙소에서 ' + m.dist.toFixed(2) + ' km</span><span>🕗 ' + esc(m.hrs) + '</span></div>';
-    h += '<div class="mfam"><b>유명한 것</b>' + esc(m.famous) + '</div>';
-    h += '<div class="ptip"><b>팁</b> · ' + esc(m.tip) + '</div>';
-    h += '<a class="pmapl" href="' + esc(m.url) + '" target="_blank" rel="noopener">Google Maps 길찾기 <span>↗</span></a></article>';
+    var special = (m.name.indexOf("한정") >= 0) || (m.name.indexOf("토)") >= 0) || (m.name.indexOf("토 ") >= 0);
+    var h = '<article class="pcard market' + (special ? " special" : "") + '" id="card-' + m.id + '">';
+    h += '<div class="ctop"><span class="cid">MK' + m.id.slice(1).toUpperCase() + '</span>';
+    h += '<h3 class="pname">' + esc(m.name) + '<span class="pen">' + esc(m.en) + '</span></h3>' + score(m) + '</div>';
+    h += '<div class="pmeta"><span class="pill ' + (MC[m.kind] || "p-green") + '">' + esc(m.kind) + '</span>';
+    h += '<span class="mi"><i>숙소 직선거리</i><b>' + m.dist.toFixed(2) + ' km</b></span>';
+    h += '<span class="mi"><i>영업</i><b>' + esc(m.hrs || "영업시간 확인 필요") + '</b></span></div>';
+    h += '<div class="crow"><span class="lab">유명한 것</span><span class="tx">' + esc(m.famous) + '</span></div>';
+    h += '<div class="crow tip"><span class="lab">4인 팁</span><span class="tx">' + esc(m.tip) + '</span></div>';
+    h += footHtml(m) + '</article>';
     return h;
+  }
+  function grouped(list, submap, cardFn) {
+    var out = "", last = "";
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].zone !== last) { last = list[i].zone; out += zoneHead(list[i].zone, submap[last]); }
+      out += cardFn(list[i]);
+    }
+    return out;
   }
 
   var fs = { zone: "all", cat: "all", q: "" };
@@ -1738,11 +2009,11 @@ button{touch-action:manipulation}
     var list = DATA.food.filter(function (p) {
       if (fs.zone !== "all" && p.zone !== fs.zone) return false;
       if (fs.cat !== "all" && p.cat !== fs.cat) return false;
-      if (q) { var hay = (p.name + " " + p.en + " " + p.menu + " " + p.tip).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
+      if (q) { var hay = (p.name + " " + p.en + " " + p.menu + " " + p.tip + " " + p.id).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
       return true;
     });
     var box = document.getElementById("foodList");
-    if (box) box.innerHTML = list.length ? list.map(foodCard).join("") : '<div class="empty">조건에 맞는 맛집이 없습니다. 필터를 바꿔 보세요.</div>';
+    if (box) box.innerHTML = list.length ? grouped(list, FZ, foodCard) : '<div class="empty">조건에 맞는 맛집이 없습니다. 필터를 바꿔 보세요.</div>';
     var c = document.getElementById("foodCount");
     if (c) c.textContent = "표시 " + list.length + " / 전체 " + DATA.food.length + "곳 · 평점·영업시간 2026-12-25 Google Maps 기준";
   }
@@ -1752,17 +2023,17 @@ button{touch-action:manipulation}
     var list = DATA.night.filter(function (p) {
       if (hs.zone !== "all" && p.zone !== hs.zone) return false;
       if (hs.type !== "all" && p.type !== hs.type) return false;
-      if (q) { var hay = (p.name + " " + p.en + " " + p.note + " " + p.tip + " " + TN[p.type]).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
+      if (q) { var hay = (p.name + " " + p.en + " " + p.note + " " + p.tip + " " + TN[p.type] + " " + p.id).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
       return true;
     });
     var box = document.getElementById("hotList");
-    if (box) box.innerHTML = list.length ? list.map(hotCard).join("") : '<div class="empty">조건에 맞는 술집·바가 없습니다.</div>';
+    if (box) box.innerHTML = list.length ? grouped(list, HZ, hotCard) : '<div class="empty">조건에 맞는 술집·바가 없습니다.</div>';
     var c = document.getElementById("hotCount");
     if (c) c.textContent = "표시 " + list.length + " / 전체 " + DATA.night.length + "곳 · 평점·영업시간 2026-12-25 Google Maps 기준";
   }
   function renderMarkets() {
     var box = document.getElementById("marketList");
-    if (box) box.innerHTML = DATA.markets.map(marketCard).join("");
+    if (box) box.innerHTML = grouped(DATA.markets, MZ, marketCard);
   }
   renderFood(); renderHot(); renderMarkets();
 
