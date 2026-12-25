@@ -1,9 +1,10 @@
 /* 이봉운 · 이승운 형제 가족 대만 여행 — /b2tech-brief/taipei-trip/ 전용 Service Worker
-   · 캐시 이름 "taipei-trip-v2" — b2tech-brief/ 아래 다른 하위 경로 캐시와 섞이지 않습니다.
+   · 캐시 이름 "taipei-trip-v4" — b2tech-brief/ 아래 다른 하위 경로 캐시와 섞이지 않습니다.
    · 이 스코프(/b2tech-brief/taipei-trip/) 안의 GET 요청만 다룹니다.
    · 화면(document)은 네트워크 우선(온라인이면 항상 최신), 오프라인이면 마지막 캐시로 엽니다.
-   · 이미지·폰트·아이콘은 캐시 우선(빠름) + 뒤에서 조용히 새로 받아 둡니다. */
-var CACHE = "taipei-trip-v2";
+   · 이미지·폰트·아이콘은 캐시 우선(빠름) + 뒤에서 조용히 새로 받아 둡니다.
+   · v4: 맛집·핫플 카드 대표 사진 48장(assets/dining/*.webp)을 CORE에 추가. */
+var CACHE = "taipei-trip-v4";
 var CORE = [
   "./",
   "./index.html",
@@ -65,7 +66,55 @@ var CORE = [
   "./assets/night19.webp",
   "./assets/night20.webp",
   "./assets/night21.webp",
-  "./assets/night22.webp"
+  "./assets/night22.webp",
+  "./assets/dining/f01.webp",
+  "./assets/dining/f02.webp",
+  "./assets/dining/f03.webp",
+  "./assets/dining/f04.webp",
+  "./assets/dining/f05.webp",
+  "./assets/dining/f06.webp",
+  "./assets/dining/f07.webp",
+  "./assets/dining/f08.webp",
+  "./assets/dining/f09.webp",
+  "./assets/dining/f10.webp",
+  "./assets/dining/f11.webp",
+  "./assets/dining/f12.webp",
+  "./assets/dining/f13.webp",
+  "./assets/dining/f14.webp",
+  "./assets/dining/f15.webp",
+  "./assets/dining/f16.webp",
+  "./assets/dining/f17.webp",
+  "./assets/dining/f18.webp",
+  "./assets/dining/f19.webp",
+  "./assets/dining/f20.webp",
+  "./assets/dining/f21.webp",
+  "./assets/dining/f22.webp",
+  "./assets/dining/f23.webp",
+  "./assets/dining/f24.webp",
+  "./assets/dining/f25.webp",
+  "./assets/dining/f26.webp",
+  "./assets/dining/f27.webp",
+  "./assets/dining/f28.webp",
+  "./assets/dining/f29.webp",
+  "./assets/dining/f30.webp",
+  "./assets/dining/f31.webp",
+  "./assets/dining/f32.webp",
+  "./assets/dining/n01.webp",
+  "./assets/dining/n02.webp",
+  "./assets/dining/n03.webp",
+  "./assets/dining/n04.webp",
+  "./assets/dining/n05.webp",
+  "./assets/dining/n06.webp",
+  "./assets/dining/n07.webp",
+  "./assets/dining/n08.webp",
+  "./assets/dining/n09.webp",
+  "./assets/dining/n10.webp",
+  "./assets/dining/n11.webp",
+  "./assets/dining/n12.webp",
+  "./assets/dining/n13.webp",
+  "./assets/dining/n14.webp",
+  "./assets/dining/n15.webp",
+  "./assets/dining/n16.webp"
 ];
 
 self.addEventListener("install", function (event) {
