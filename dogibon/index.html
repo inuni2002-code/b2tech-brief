@@ -61,6 +61,17 @@ button{cursor:pointer; touch-action:manipulation}
 .badge-internal{flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#1A1406;background:linear-gradient(135deg,#F2D491,#D5AE5C);padding:4px 8px;border-radius:999px;white-space:nowrap}
 .hero h1{flex:1 1 auto;min-width:0;margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero h1 em{font-style:normal;color:var(--gold-strong)}
+/* 자료 기준일 배지 (헤더) — 도기본 PDF 기준일 · SH 수집일 · 화면 갱신일 */
+.hero-date{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:7px;min-width:0}
+.date-badge{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:2px 9px 2px 7px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.date-badge .date-ico{font-size:10.5px;line-height:1}
+.date-badge b{font-weight:800;color:var(--text)}
+.date-badge.active{border-color:var(--line-strong);background:rgba(224,190,115,.14);color:var(--gold-strong)}
+.date-badge.active b{color:#fff}
+.date-updated{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--faint);white-space:nowrap;line-height:1.3}
+.date-updated b{font-weight:800;color:var(--gold-strong);font-variant-numeric:tabular-nums}
+.date-today{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--faint);white-space:nowrap;line-height:1.3}
+.date-today b{font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
 .kpi-strip{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
 .kstat{background:rgba(255,255,255,.05);border-radius:11px;padding:5px 4px 4px;text-align:center;min-width:0}
 .kstat b{display:block;font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:21px;font-weight:700;line-height:1.05;color:#fff}
@@ -396,6 +407,12 @@ section.tabsec.active{display:flex}
       <div class="logo-pill"><img src="assets/b2tech-logo.png" alt="B2TECH"></div>
       <h1>서울시 도기본 · SH공사 <em>영업 현황판</em></h1>
       <span class="badge-internal">내부용</span>
+    </div>
+    <div class="hero-date" id="heroDate">
+      <span class="date-badge active" id="dgDateBadge" data-date="2026-11-05"><span class="date-ico" aria-hidden="true">📅</span> 도기본 <b id="dgDateText">2026.11.05 (목)</b> 기준</span>
+      <span class="date-badge" id="shDateBadge" data-date="2026-12-24"><span class="date-ico" aria-hidden="true">📅</span> SH <b id="shDateText">2026.12.24 (목)</b> 기준</span>
+      <span class="date-updated" id="pageUpdatedBadge" data-date="2026-12-25">화면 갱신 <b id="pageUpdatedText">2026.12.25 (금)</b></span>
+      <span class="date-today" id="todayHint" hidden>오늘: <b id="todayHintDate"></b></span>
     </div>
     <div class="kpi-strip">
       <div class="kstat gold"><b id="kTotal">39</b><span id="kTotalLbl">전체 현장</span></div>
@@ -9931,6 +9948,63 @@ window.__STATIC_CSV_SH__="﻿연번,분야,자치구,공정단계,원문 추진�
     setOrg(sv, true);
   })();
   if (!D) { refresh(); }
+})();
+</script>
+<script id="dogibon-date-badge">
+(function(){
+  "use strict";
+  /* 자료 기준일 배지 — 빌드 시점에 데이터 시드의 실제 기준일(도기본 PDF 기준일 · SH 수집일)과
+     화면 갱신일(빌드 날짜)을 정적으로 박는다. 기관 전환(도기본/SH)에 따라 활성 배지가 바뀐다. */
+  var WD = ["일","월","화","수","목","금","토"];
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function parts(s){
+    var m = String(s || "").match(/(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})/);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    return { y: y, m: mo, d: d };
+  }
+  function label(s){
+    var p = parts(s);
+    if (!p) return "";
+    return p.y + "." + pad(p.m) + "." + pad(p.d) + " (" + WD[new Date(p.y, p.m - 1, p.d).getDay()] + ")";
+  }
+  function keyOf(p){ return p.y + "-" + pad(p.m) + "-" + pad(p.d); }
+  var dg = document.getElementById("dgDateBadge"), sh = document.getElementById("shDateBadge");
+  var dgT = document.getElementById("dgDateText"), shT = document.getElementById("shDateText");
+  var updBadge = document.getElementById("pageUpdatedBadge"), upd = document.getElementById("pageUpdatedText");
+  function initBadge(badge, el){
+    if (!badge || !el) return;
+    var p = parts(badge.getAttribute("data-date"));
+    if (p) el.textContent = label(keyOf(p));
+  }
+  initBadge(dg, dgT); initBadge(sh, shT); initBadge(updBadge, upd);
+  function setActiveDate(org){
+    var isSh = org === "sh";
+    if (dg) { if (isSh) dg.classList.remove("active"); else dg.classList.add("active"); }
+    if (sh) { if (isSh) sh.classList.add("active"); else sh.classList.remove("active"); }
+  }
+  try {
+    document.addEventListener("click", function(ev){
+      var t = ev && ev.target;
+      while (t && t !== document && !(t.getAttribute && t.getAttribute("data-org"))) t = t.parentNode;
+      if (t && t.getAttribute && t.getAttribute("data-org")) setActiveDate(t.getAttribute("data-org"));
+    });
+    var sv = "dogibon";
+    try { sv = sessionStorage.getItem("sh_org") || "dogibon"; } catch(e){}
+    setActiveDate(sv);
+  } catch(e){}
+  // 화면 갱신일과 기기 오늘 날짜가 다르면 "오늘: YYYY.MM.DD" 힌트
+  try {
+    var hint = document.getElementById("todayHint"), hintDate = document.getElementById("todayHintDate");
+    var up = updBadge ? parts(updBadge.getAttribute("data-date")) : null;
+    var now = new Date();
+    var todayKey = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+    if (hint && hintDate && up && keyOf(up) !== todayKey) {
+      hintDate.textContent = now.getFullYear() + "." + pad(now.getMonth() + 1) + "." + pad(now.getDate());
+      hint.removeAttribute("hidden");
+    }
+  } catch(e){}
 })();
 </script>
 
