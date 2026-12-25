@@ -1,10 +1,10 @@
 /* 2027 치앙마이 골프 여행 — /b2tech-brief/chiangmai-golf/ 전용 Service Worker
-   · 캐시 이름 "chiangmai-golf-v6" — b2tech-brief/ 아래 다른 하위 경로 캐시와 섞이지 않습니다.
+   · 캐시 이름 "chiangmai-golf-v7" — b2tech-brief/ 아래 다른 하위 경로 캐시와 섞이지 않습니다.
    · 이 스코프(/b2tech-brief/chiangmai-golf/) 안의 GET 요청만 다룹니다.
    · 페이지(navigate)는 네트워크 우선 → 온라인이면 항상 최신, 오프라인이면 마지막 캐시.
    · 사진·폰트·아이콘도 네트워크 우선(온라인이면 새 사본으로 캐시 갱신), 오프라인이면 설치 때 미리 캐시해 둔 사본으로 보여 줍니다.
    · 새 버전을 배포하려면 CACHE 이름의 v 번호를 올리세요. */
-var CACHE = "chiangmai-golf-v6";
+var CACHE = "chiangmai-golf-v7";
 var CORE = [
   "./",
   "./index.html",
