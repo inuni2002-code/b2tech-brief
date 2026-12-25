@@ -335,6 +335,84 @@ button{touch-action:manipulation}
 .pwa-steps li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6;color:var(--ink)}
 .pwa-steps li .num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:rgba(194,155,72,.16);border:1px solid rgba(194,155,72,.6);color:#8F6F2E;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
 .pwa-quick{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--green);background:linear-gradient(135deg,var(--green2),var(--green));color:#FBF5E6;font-size:14px;font-weight:800;cursor:pointer}
+
+/* ───────── 맛집 · 핫플 (v4) ───────── */
+.dhead{padding:26px 18px 0}
+.dhead .kicker{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--gold2)}
+.dhead h2{font-family:'CM Serif',serif;font-weight:700;font-size:24px;color:var(--ink);margin-top:4px;letter-spacing:-.01em}
+.dhead p{font-size:13.5px;color:#6E7A72;margin-top:5px;line-height:1.55}
+.fbar{position:sticky;top:0;z-index:35;margin-top:12px;padding:10px 16px 9px;background:rgba(250,248,242,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.fbar-in{margin-top:0}
+.frow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}
+.frow::-webkit-scrollbar{display:none}
+.fchip{flex:0 0 auto;min-height:36px;padding:6px 13px;border-radius:99px;border:1px solid #E3D6BC;background:#fff;color:var(--muted);font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.fchip.is-on{background:var(--green);border-color:var(--green);color:#FBF5E6}
+.fsearch{display:flex;align-items:center;gap:8px;margin-top:1px;padding:0 12px;min-height:44px;border-radius:12px;border:1px solid #E3D6BC;background:#fff}
+.fsearch svg{width:17px;height:17px;color:#8B9088;flex:0 0 auto}
+.fsearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14.5px;color:var(--ink);padding:10px 0}
+.fcount{font-size:11.5px;font-weight:700;color:#8B9088;margin-top:6px;padding-left:2px;line-height:1.4}
+.clist{display:flex;flex-direction:column;gap:11px;padding:12px 16px 0}
+.clist-in{padding-top:12px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 15px 14px;box-shadow:0 5px 16px rgba(70,60,30,.07)}
+.pc-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pzone{font-size:10.5px;font-weight:800;letter-spacing:.03em;border-radius:99px;padding:3px 9px;background:#EEF5F0;color:var(--green)}
+.pzone.nimman{background:#FBF4E3;color:#7A5B20}
+.pcat,.ptype,.mkind{font-size:10.5px;font-weight:800;border-radius:99px;padding:3px 9px;background:#F4F0E6;color:#5C6B63}
+.mkind{background:#EEF5F0;color:var(--green)}
+.mkind.주말시장{background:#FBF3E2;color:#8F5F0F}
+.prating{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--gold2);white-space:nowrap}
+.prating small{font-weight:600;color:#8B9088;font-size:11px}
+.pname{font-family:'CM Serif',serif;font-size:19px;font-weight:700;color:var(--ink);line-height:1.3;letter-spacing:-.01em}
+.pen{display:block;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:11.5px;font-weight:600;color:#8B9088;letter-spacing:0;margin-top:1px}
+.pmeta{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:7px;font-size:12px;font-weight:700;color:var(--green);line-height:1.45}
+.pmenu{font-size:14.5px;line-height:1.62;color:#33423B;margin-top:7px}
+.pinfo{display:flex;gap:8px;font-size:12.5px;line-height:1.5;color:#5C6B63;margin-top:4px}
+.pinfo b{flex:0 0 34px;color:var(--gold2);font-weight:800}
+.pinfo.warn{color:var(--red);font-weight:700}
+.pinfo.warn b{color:var(--red)}
+.ptip{margin-top:8px;padding:9px 11px;border-radius:11px;background:#FBF7EC;border-left:3px solid var(--gold);font-size:13px;line-height:1.55;color:#4A4636}
+.ptip b{color:#7A5B20}
+.pmapl{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:11px;min-height:44px;padding:0 18px;border-radius:99px;background:linear-gradient(160deg,var(--green2),var(--green));color:#FBF5E6;font-size:13.5px;font-weight:800;text-decoration:none}
+.pmapl span{color:#E8CA8C}
+.mcard.wk{border-color:#DFC183;box-shadow:0 6px 18px rgba(194,155,72,.20)}
+.mfam{margin-top:8px;font-size:14px;line-height:1.62;color:#33423B}
+.mfam b{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--gold2);margin-bottom:1px}
+.empty{padding:22px 8px;text-align:center;font-size:14px;color:#8B9088}
+.dayplan{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 14px 6px;box-shadow:0 4px 14px rgba(70,60,30,.06)}
+.dp-row{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:10px 0;border-bottom:1px dashed #E7E0CE;font-size:13px;line-height:1.58;color:#33423B}
+.dp-row:last-child{border-bottom:none}
+.dp-row b{color:var(--green);font-size:12.5px;line-height:1.5}
+.dp-row em{font-style:normal;font-weight:700;color:var(--ink)}
+.jump{display:flex;gap:7px;overflow-x:auto;padding:12px 16px 0;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;padding:8px 13px;border-radius:99px;border:1px solid var(--gold);color:#7A5B20;background:#FFFDF7;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.hsec{padding:22px 16px 0}
+.hsec .sec-hd{padding:0 2px}
+.hsec .fbar{margin:8px -16px 0;border-top:1px solid var(--line2)}
+.slead{font-size:13px;color:#6E7A72;line-height:1.6;margin:0 2px 4px}
+.sgrid{display:flex;flex-direction:column;gap:10px}
+.scard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px 12px;box-shadow:0 4px 14px rgba(70,60,30,.06)}
+.scard .st{display:flex;align-items:center;gap:8px;font-family:'CM Serif',serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.scard .st .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+.sitem{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #E7E0CE;font-size:13px;line-height:1.5;color:#33423B}
+.sitem:last-child{border-bottom:none}
+.sitem b{font-weight:700;color:var(--ink);flex:0 0 auto}
+.sitem span.px{color:#8F6F2E;font-weight:800;white-space:nowrap;font-size:12px}
+.swhere{margin-top:6px;font-size:12px;line-height:1.5;color:#6E7A72}
+.swhere b{color:#7A5B20}
+.link-in{color:var(--green);font-weight:800;text-underline-offset:2px}
+.cust-box{background:#FFF9F5;border:1px solid #E7C3B4;border-left:5px solid var(--red);border-radius:16px;padding:14px 15px 12px}
+.cust-box .ct{font-family:'CM Serif',serif;font-size:17px;font-weight:700;color:var(--red);margin-bottom:6px}
+.cust-box ul{margin:0;padding:0;list-style:none}
+.cust-box li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.62;color:#4A3A34;margin-bottom:6px}
+.cust-box li:last-child{margin-bottom:0}
+.cust-box li:before{content:"";position:absolute;left:1px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.cust-box li b{color:#8E3823}
+.cust-box li a{color:#8E3823;font-weight:800}
+.sec-hd .en{white-space:nowrap}
+.tabbar-in .tab{font-size:11px;letter-spacing:0}
+@media (max-width:360px){.tabbar-in .tab{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -814,6 +892,177 @@ button{touch-action:manipulation}
     사진: 각 호텔·골프장 공식 홈페이지 · 검색엔진 노출 차단 비공개 주소
   </div>
 </section>
+
+<!-- ══════════ TAB 4 · 맛집 ══════════ -->
+<section class="panel" id="panel-food" role="tabpanel" aria-label="맛집">
+  <div class="dhead">
+    <div class="kicker">EAT · 30 PLACES · 2027.01</div>
+    <h2>치앙마이 맛집 30</h2>
+    <p>멜리아권(1~3일차) 15곳 · 님만권(4~5일차) 15곳 — 평점·리뷰·영업시간·휴무일은 Google Maps 조회(2026-12-25) 기준입니다.</p>
+  </div>
+  <div class="fbar" id="foodBar">
+    <div class="frow" role="group" aria-label="권역 선택">
+      <button class="fchip is-on" type="button" data-fzone="all">전체</button>
+      <button class="fchip" type="button" data-fzone="melia">멜리아권</button>
+      <button class="fchip" type="button" data-fzone="nimman">님만권</button>
+    </div>
+    <div class="frow" role="group" aria-label="음식 종류 선택">
+      <button class="fchip is-on" type="button" data-fcat="all">전체</button>
+      <button class="fchip" type="button" data-fcat="traditional">전통·로컬</button>
+      <button class="fchip" type="button" data-fcat="seafood">해산물·핑강</button>
+      <button class="fchip" type="button" data-fcat="korean">한식</button>
+    </div>
+    <label class="fsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><input id="foodSearch" type="search" placeholder="이름·메뉴 검색 (카우소이, 한식…)" autocomplete="off" aria-label="맛집 검색"></label>
+    <div class="fcount" id="foodCount"></div>
+  </div>
+  <div class="clist" id="foodList"></div>
+
+  <div class="sec">
+    <div class="sec-hd"><span class="bar"></span><h2>일차별 저녁·밤 동선</h2><span class="en">DAY PLAN</span><span class="ln"></span></div>
+    <div class="dayplan">
+      <div class="dp-row"><b>1/20 (수)<br>입국일</b><span>20:40 도착 → 21시 이후 체크인. <em>늦은 저녁</em> 소이서울 창클란(23시까지) 또는 마레 씨푸드(24시) → <em>MAI 더 스카이 바</em>·리버 뷰 바 → 나이트바자 가볍게 산책.</span></div>
+      <div class="dp-row"><b>1/21 (목)<br>하이랜드</b><span>라운딩 ~15:10. <em>이른 저녁</em> 흐언펜(17:00~) 또는 카오소이 Khao-Sō-i → <em>노스 게이트 재즈 쿠프</em>(19시 전 도착) → 글래드웰 칵테일.</span></div>
+      <div class="dp-row"><b>1/22 (금)<br>메조</b><span>라운딩 ~12:40 → <em>점심</em> 카우써이 쿤야이(14:00까지) → <em>저녁</em> 빡댕 핑강(4인 예약) → <em>더 굿 뷰</em>·리버사이드 라이브 밴드.</span></div>
+      <div class="dp-row"><b>1/23 (토)<br>알파인</b><span>라운딩 ~13:30 → 무스 호텔 이동 → 원님만·마야 산책 → <em>와라이 토요시장</em>(17:00~23:00) → <em>저녁</em> 흐언펜 님만점·흐언 무안자이 → ARISE 루프탑·색스 뮤직하우스.</span></div>
+      <div class="dp-row"><b>1/24 (일)<br>섬밋</b><span>라운딩 ~14:30 → <em>17:00 선데이 워킹 스트리트</em>(17:00~22:30) → <em>저녁</em> 떵뗌또·커이 치앙마이 → 컨티넨탈 바·썰 바. ※ 일요일 휴무 주의(매싸이·보이 블루스·IBU 등).</span></div>
+      <div class="dp-row"><b>1/25 (월)<br>가산·귀국</b><span>라운딩 ~13:00 → 시내 마사지·와로롯(18시 전)·나이트바자·센트럴 에어포트 → <em>17:30 이른 저녁</em> Khao-Sō-i·KOBQ → <em>19:30 공항</em>(21:40 LJ028).</span></div>
+    </div>
+  </div>
+  <div class="foot">영업시간·평점은 2026-12-25 Google Maps 조회 기준 · 임시 휴무·조기 마감 가능하니 방문 전 지도에서 재확인하세요.</div>
+</section>
+
+
+<!-- ══════════ TAB 5 · 핫플 (술집·야시장·쇼핑) ══════════ -->
+<section class="panel" id="panel-hot" role="tabpanel" aria-label="핫플">
+  <div class="dhead">
+    <div class="kicker">NIGHTLIFE · MARKETS · SHOP</div>
+    <h2>핫플 · 야시장 · 쇼핑</h2>
+    <p>루프탑·칵테일·라이브·크래프트비어·가라오케 27곳, 전통 야시장 15곳, 짝퉁 구역·세관 주의, 기념품 가이드까지.</p>
+  </div>
+  <nav class="jump" aria-label="핫플 섹션 바로가기">
+    <a href="#hot-bars" data-jump="hot-bars">술집·바·가라오케</a>
+    <a href="#hot-markets" data-jump="hot-markets">전통 야시장</a>
+    <a href="#hot-fake" data-jump="hot-fake">짝퉁 구역·세관</a>
+    <a href="#hot-souvenir" data-jump="hot-souvenir">기념품</a>
+  </nav>
+
+  <div id="hot-bars" class="hsec">
+    <div class="sec-hd"><span class="bar"></span><h2>술집 · 바 · 라이브 · 가라오케</h2><span class="en">27 SPOTS</span><span class="ln"></span></div>
+    <div class="fbar" id="hotBar">
+      <div class="frow" role="group" aria-label="권역 선택">
+        <button class="fchip is-on" type="button" data-hzone="all">전체</button>
+        <button class="fchip" type="button" data-hzone="melia">멜리아권</button>
+        <button class="fchip" type="button" data-hzone="nimman">님만권</button>
+      </div>
+      <div class="frow" role="group" aria-label="유형 선택">
+        <button class="fchip is-on" type="button" data-htype="all">전체</button>
+        <button class="fchip" type="button" data-htype="rooftop">루프탑</button>
+        <button class="fchip" type="button" data-htype="cocktail">칵테일·스피크이지</button>
+        <button class="fchip" type="button" data-htype="live">라이브·펍</button>
+        <button class="fchip" type="button" data-htype="craft">크래프트비어</button>
+        <button class="fchip" type="button" data-htype="karaoke">가라오케·KTV</button>
+        <button class="fchip" type="button" data-htype="pub">거리·펍</button>
+      </div>
+      <label class="fsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><input id="hotSearch" type="search" placeholder="이름·유형 검색 (루프탑, 재즈…)" autocomplete="off" aria-label="핫플 검색"></label>
+      <div class="fcount" id="hotCount"></div>
+    </div>
+    <div class="clist clist-in" id="hotList"></div>
+    <div class="notice" style="margin:14px 16px 0">
+      <div class="nt">유흥 거리 · KTV 이용 주의</div>
+      <div class="nx"><b>로이크로 로드(Loi Kroh Rd)</b>는 나이트바자 옆 바 거리로 일반 펍·라이브바와 동석형 바가 섞여 있습니다. 문 앞 호객·'특별 서비스' 권유는 무시하고, 들어가기 전에 <b>룸비·주대·서비스차지·팁을 총액으로 확인</b>하세요. 'KTV·가라오케' 간판 중에는 여성이 방에 동석하는 <b>호스티스형 KTV</b>(현지 정보 사이트에서 골드스타·20·K-ONE 등으로 소개)도 있어 일반 노래방과 다릅니다 — 이 가이드는 <b>클린 프라이빗 룸</b>(위 씽 어롱·OB·더 뷰 빌리지)만 소개합니다. 불법 서비스 알선·성매매는 태국에서 불법이며 안내하지 않습니다. 귀중품은 몸에, 귀가 차량은 호텔 콜 또는 Grab을 이용하세요.</div>
+    </div>
+  </div>
+
+  <div id="hot-markets" class="sec">
+    <div class="sec-hd"><span class="bar"></span><h2>전통 야시장별 유명한 것</h2><span class="en">MARKETS 15</span><span class="ln"></span></div>
+    <p class="slead">창클란 나이트바자 4구역(본거리·칼라레·플런루디·아누산)부터 와로롯 재래시장, 주말 한정 선데이·토요시장, 찡짜이 마켓, 치앙마이 대학 야시장(말린 플라자)까지 — 야시장마다 대표 먹거리·볼거리를 정리했습니다.</p>
+    <div class="clist clist-in" id="marketList"></div>
+  </div>
+
+  <div id="hot-fake" class="sec">
+    <div class="sec-hd"><span class="bar"></span><h2>나이트바자 짝퉁 구역</h2><span class="en">REPLICA AREA</span><span class="ln"></span></div>
+    <div class="rbox">
+      <div class="rt"><span class="dot"></span>어디에 있나 — 지도 링크</div>
+      <ul>
+        <li><b>창클란 로드 나이트바자 본거리</b> — 탑페이 로드~스리돈차이 로드 사이 약 1km 길가 노점. <a class="link-in" href="https://maps.google.com/?cid=805850765827944477&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google Maps ↗</a></li>
+        <li><b>칼라레 나이트 바자</b> — 나이트바자 중앙 실내 구역(2층 잡화·공예 갤러리 주변). <a class="link-in" href="https://maps.google.com/?cid=13876118437728147131&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google Maps ↗</a></li>
+        <li><b>아누산 시장</b> — 창클란 로드 남쪽 끝(카바레 무대 주변 노점). <a class="link-in" href="https://maps.google.com/?cid=561859415891005858&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google Maps ↗</a></li>
+        <li>별도의 '짝퉁 시장'으로 분리된 곳은 없으며, 브랜드 이미테이션 노점은 위 3개 구역의 기념품·의류 노점 사이사이에 섞여 있습니다.</li>
+      </ul>
+    </div>
+    <div class="rbox" style="margin-top:10px">
+      <div class="rt"><span class="dot"></span>관광객이 흔히 보는 품목</div>
+      <ul>
+        <li><b>스포츠웨어·유니폼</b> — 나이키·아디다스 축구/농구 유니폼, 반바지·레깅스</li>
+        <li><b>지갑·가방</b> — 브랜드 로고 크로스백·토트백·반지갑·벨트</li>
+        <li><b>모자·선글라스</b> — 캡·버킷햇, 레이밴·구찌풍 선글라스</li>
+        <li><b>시계·액세서리</b> — 명품풍 손목시계, 체인·반지, 폰케이스</li>
+        <li><b>신발·양말</b> — 러닝화·슬라이드·스포츠 양말</li>
+      </ul>
+    </div>
+    <div class="tips">
+      <div class="tip gold"><div class="lbl">품질 확인 · 흥정 팁</div><div class="tx"><b>봉제선·지퍼·로고 프린트·냄새</b>를 손으로 확인하고, 사이즈는 입어 보고 사세요. 같은 물건이 여러 노점에 있으니 <b>2~3곳 가격 비교</b> 후 <b>호가의 20~35% 낮게</b> 부드럽게 흥정, 여러 개 묶음 구매 시 할인 폭이 커집니다. 음식·고정가 표시 상점은 흥정하지 않습니다. 현금(소액 바트) 준비, 지갑·폰은 앞주머니에.</div></div>
+      <div class="tip warn"><div class="lbl">품질·환불 주의</div><div class="tx">대부분 저가 공장제라 <b>몇 달 내 박리·염료 빠짐</b>이 흔하고 교환·환불은 거의 안 됩니다. '정품'이라며 정품 가격을 부르는 곳은 피하세요. 전자제품·충전기는 인증(KC) 문제로 반입이 막힐 수 있습니다.</div></div>
+    </div>
+    <div class="cust-box" style="margin-top:12px">
+      <div class="ct">인천공항 세관 통관 주의 — 상표권 침해 물품</div>
+      <ul>
+        <li><b>원칙은 반입 금지.</b> 관세법 제235조에 따라 상표권·저작권 등 지식재산권을 침해한 물품은 수출입이 금지되며, 통관 단계에서 위조품으로 확인되면 용도·수량과 관계없이 <b>유치 → 반송·폐기</b>됩니다.</li>
+        <li><b>여행자 휴대품의 좁은 예외</b> — 상업 목적 없이 개인용도로 <b>직접 들고 오는</b> 소량에 한해 <b>품목당 1개, 전체 2개 이내</b>만 금지 규정이 적용되지 않습니다(관세법 시행령 제243조·관세청 고시). 낱개로도 팔 수 있는 세트는 구성품 하나하나를 품목 수로 셉니다. 같은 품목 2개 또는 전체 3개 이상은 초과분이 유치·폐기 대상입니다.</li>
+        <li><b>지인 부탁으로 여러 개 사 오지 마세요.</b> 같은 물건을 여러 개 들여오거나 되팔 정황이 있으면 상표법 위반(7년 이하 징역 또는 1억 원 이하 벌금)으로 처벌받을 수 있습니다. 우편·특송(해외직구)은 이 예외조차 없습니다.</li>
+        <li><b>면세 한도($800)와 별개</b> 규정입니다. 금액이 작아도 상표권 침해 물품이면 해당됩니다. 관세청은 연중·성수기 지식재산권 침해 물품 단속을 강화하고 있으며 적발 시 전량 폐기합니다. 문의·신고: 관세청 밀수신고 125.</li>
+        <li>정품을 샀다면 <b>영수증·구매처</b>를 보관하고, 브랜드 공식 매장·공식 판매처 구매를 권합니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="hot-souvenir" class="sec">
+    <div class="sec-hd"><span class="bar"></span><h2>꼭 사야 할 치앙마이 기념품</h2><span class="en">SOUVENIRS</span><span class="ln"></span></div>
+    <p class="slead">가격은 현지 시장 대략 범위(흥정·시기에 따라 다름). 구매처를 함께 적었습니다.</p>
+    <div class="sgrid">
+      <div class="scard">
+        <div class="st"><span class="dot"></span>커피 · 차</div>
+        <div class="sitem"><b>도이퉁·아카아마 원두/드립백</b><span class="px">250g 250–450밭</span></div>
+        <div class="sitem"><b>태국 찻잎·허브티</b><span class="px">100–250밭</span></div>
+        <div class="swhere"><b>구매처</b> 마야·센트럴 수퍼마켓, 원님만·찡짜이 마켓, 도이퉁 공식 매장</div>
+      </div>
+      <div class="scard">
+        <div class="st"><span class="dot"></span>식품 · 간식</div>
+        <div class="sitem"><b>건망고</b><span class="px">60–120밭</span></div>
+        <div class="sitem"><b>크리스피 망고·코코넛칩</b><span class="px">40–80밭</span></div>
+        <div class="sitem"><b>카오소이 페이스트·북부 소스</b><span class="px">80–150밭</span></div>
+        <div class="sitem"><b>사이우아(북부 소시지) 진공팩</b><span class="px">100–200밭</span></div>
+        <div class="swhere"><b>구매처</b> 와로롯 시장(가장 저렴), 마야·센트럴 수퍼마켓, 나이트바자</div>
+      </div>
+      <div class="scard">
+        <div class="st"><span class="dot"></span>헬스 · 바디</div>
+        <div class="sitem"><b>야돔(타이 허브 인헬러)</b><span class="px">20–60밭</span></div>
+        <div class="sitem"><b>타이거밤(진통 밤)</b><span class="px">30–80밭</span></div>
+        <div class="sitem"><b>스네이크 브랜드 파우더</b><span class="px">50–120밭</span></div>
+        <div class="sitem"><b>천연 허브 비누·디퓨저</b><span class="px">비누 30–80 / 디퓨저 200–500밭</span></div>
+        <div class="swhere"><b>구매처</b> 와로롯 시장, 약국(Boots·Watsons), 나이트바자</div>
+      </div>
+      <div class="scard">
+        <div class="st"><span class="dot"></span>패션 · 소품</div>
+        <div class="sitem"><b>코끼리바지</b><span class="px">120–250밭</span></div>
+        <div class="sitem"><b>라탄·마끄라메 가방</b><span class="px">250–600밭</span></div>
+        <div class="sitem"><b>면 스카프·티셔츠</b><span class="px">120–400밭</span></div>
+        <div class="sitem"><b>실버 액세서리(와라이)</b><span class="px">200–1,000밭~</span></div>
+        <div class="swhere"><b>구매처</b> 나이트바자, 선데이 워킹 스트리트(1/24), 와라이 토요시장(1/23), 찡짜이 마켓</div>
+      </div>
+      <div class="scard">
+        <div class="st"><span class="dot"></span>수공예 · 세라믹</div>
+        <div class="sitem"><b>치앙마이 도자기·세라믹 머그</b><span class="px">100–500밭</span></div>
+        <div class="sitem"><b>목공·라탄 소품</b><span class="px">80–400밭</span></div>
+        <div class="sitem"><b>수제 페인팅·캔버스 아트</b><span class="px">250–500밭~</span></div>
+        <div class="swhere"><b>구매처</b> 칼라레 갤러리·선데이 워킹 스트리트·찡짜이 마켓(공예품은 주말 오전이 최고)</div>
+      </div>
+    </div>
+    <div class="tip warn" style="margin-top:10px"><div class="lbl">반입 주의</div><div class="tx">건망고 등 가공식품은 <b>밀봉·상업 포장</b> 제품을, 생과일·육가공품·유제품은 가급적 사지 마세요(한국 반입 제한). 액체류(소스·디퓨저)는 위탁 수하물, 100ml 초과는 기내 반입 불가.</div></div>
+  </div>
+  <div class="foot">영업시간·평점은 2026-12-25 Google Maps 조회 기준 · 방문 전 재확인 권장.</div>
+</section>
+
 </main>
 
 <!-- ══════════ 하단 탭바 ══════════ -->
@@ -826,6 +1075,14 @@ button{touch-action:manipulation}
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="venues">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4"></path><path d="M12 4.5c3.2-1.6 5.6.9 8.5-.2v7c-2.9 1.1-5.3-1.4-8.5.2"></path><ellipse cx="8.2" cy="19.2" rx="4.4" ry="1.9"></ellipse></svg>
       <span>구장·숙소</span>
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="food">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5v6.2a2.3 2.3 0 0 0 4.6 0V4.5M6.3 4.5v15M20 4.5c-1.7 1.5-2.6 3.6-2.6 6.2 0 1.6.9 2.6 2.6 2.6M20 4.5v15"></path></svg>
+      <span>맛집</span>
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="hot">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14l-7 8.2z"></path><path d="M12 12.7v6.3M8.5 19.5h7"></path><path d="M16.6 6.6l1.2 1.2M18.6 4.6l1.4 1.4" opacity=".9"></path></svg>
+      <span>핫플</span>
     </button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="guide">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1z"></path><path d="M8 9l1.7 1.8L13 7.4M8 15l1.7 1.8L13 13.4M15.5 10h2.5M15.5 16h2.5"></path></svg>
@@ -1425,5 +1682,122 @@ button{touch-action:manipulation}
   });
 })();
 </script>
+
+<script id="diningData" type="application/json">{"food":[{"id":"f01","zone":"melia","cat":"traditional","name":"카우써이 잇쌀람","en":"Khao Soi Islam","rating":4.4,"reviews":1924,"hrs":"매일 07:30–17:00","warn":"","dist":0.16,"menu":"소고기·치킨 카우소이. 멜리아에서 도보 2분 거리의 할랄 카우소이 노포.","tip":"07:30–17:00 영업 — 저녁은 16시 이전 이른 식사로. 4인은 주문 후 자리 잡기. 1/20(수) 첫날 늦은 도착엔 부적합.","addr":"24 Charoen Prathet Rd, Tambon Chang Khlan, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 89 874 2498","url":"https://maps.google.com/?cid=7645269624961201266&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f02","zone":"melia","cat":"traditional","name":"카우써이 쿤야이","en":"Khao Soi Khun Yai","rating":4.6,"reviews":3056,"hrs":"월–토 10:00–14:00 · 일 휴무","warn":"1/24(일) 휴무 — 이 날은 이용 불가","dist":2.35,"menu":"치킨 카우소이·버섯 카우소이. 구도심 북쪽 골목의 소문난 노점.","tip":"10:00–14:00 점심 한정 · 1/24(일) 휴무. 1/21(목)·1/22(금) 오전 라운딩 후 점심에 딱. 4인은 회전 빨라 15분 내.","addr":"QXWM+47J, Soi Sri Poom 8 Old City Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 90 651 7088","url":"https://maps.google.com/?cid=9881694157078611059&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f03","zone":"melia","cat":"traditional","name":"흐언펜 (올드시티)","en":"Huen Phen","rating":4,"reviews":4015,"hrs":"매일 08:30–16:30, 17:00–22:00","warn":"","dist":1.86,"menu":"북부 전통 캉항·사이우아·남프릭. 구도심 대표 노포(1970년대부터).","tip":"08:30–16:30, 저녁 17:00–22:00. 저녁엔 2층 에어컨석 — 4인 예약 권장. 1/22(금) 저녁 추천.","addr":"112 Old City Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 86 911 2882","url":"https://maps.google.com/?cid=5931652883148881047&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f04","zone":"melia","cat":"traditional","name":"창푸악 돼지족발덮밥 (카우 카 무)","en":"Chang Phueak Pork Leg Rice","rating":4.2,"reviews":1955,"hrs":"매일 17:00–24:00","warn":"","dist":2.16,"menu":"돼지 족발덮밥·완탕국. 창푸악 문 앞 '카우보이 모자 아주머니' 노점으로 유명.","tip":"17:00–24:00 매일. 1/20(수) 21시 이후 체크인 후 첫날 야식으로 좋음. 현금·소액 바트 준비.","addr":"ประตูเมือง Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":null,"url":"https://maps.google.com/?cid=15225640847527951629&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f05","zone":"melia","cat":"traditional","name":"으앙깜싸이 (북부 전통)","en":"Euang Kam Sai Northern Thai Cuisine","rating":4.6,"reviews":449,"hrs":"매일 11:00–21:00","warn":"","dist":2.83,"menu":"북부 전통 코스(남프릭·사이우아·캉). 미슐랭 빕구르망 2025 등재. 와라이의 오래된 목조 저택.","tip":"11:00–21:00 매일. 4인은 세트 메뉴 주문. 1/23(토) 와라이 토요시장과 묶으면 동선 좋음.","addr":"185/3 Wua Lai Rd, Tambon Hai Ya, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 95 145 0296","url":"https://maps.google.com/?cid=15721930800939297869&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f06","zone":"melia","cat":"traditional","name":"가든 투 테이블","en":"Garden to Table Chiangmai","rating":4.9,"reviews":2363,"hrs":"월–목 14:00–20:30 / 금 14:00–21:00 / 토 14:00–20:00 · 일 휴무","warn":"1/24(일) 휴무 — 이 날은 이용 불가","dist":1.31,"menu":"팜투테이블 태국·북부 요리. 정원 채소 듬뿍. 평점 4.9·리뷰 2,363.","tip":"일요일(1/24) 휴무 · 14:00 오픈. 1/20~22 이른 저녁(17:30~) 추천. 4인 예약 권장.","addr":"136 4 Ratchapakhinai Rd Old City Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 82 583 6999","url":"https://maps.google.com/?cid=6135402410055603336&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f07","zone":"melia","cat":"traditional","name":"카오소이 (Khao-Sō-i)","en":"Khao-Sō-i","rating":4.8,"reviews":10640,"hrs":"매일 09:00–21:00","warn":"","dist":2.66,"menu":"현대식 카우소이·수제 국수. 리뷰 1만+ 인기 매장. 핑강변(왓켓).","tip":"09:00–21:00 매일. 4인 대기 가능 — 18시 이전. 1/22(금) 저녁 또는 1/25(월) 출국 전 이른 저녁.","addr":"ถนน เจริญราษฎร์ Tambon Wat Ket, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50000","phone":"+66 61 515 4529","url":"https://maps.google.com/?cid=2907300777717738694&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f08","zone":"melia","cat":"seafood","name":"리버프런트 (핑강)","en":"Riverfront Restaurant Chiang Mai","rating":4.7,"reviews":921,"hrs":"매일 17:00–23:00","warn":"","dist":1.73,"menu":"핑강 뷰 태국 해산물·태국 요리. 평점 4.7.","tip":"17:00–23:00 매일. 4인은 테라스 자리 예약 권장 — 일몰 18시 전후가 좋음.","addr":"367 ถนน เจริญราษฎร์ Tambon Wat Ket, เมือง Chang Wat Chiang Mai 50000","phone":"+66 92 641 6983","url":"https://maps.google.com/?cid=14201430523378683&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f09","zone":"melia","cat":"seafood","name":"빡댕 (핑강)","en":"Paak Dang","rating":4.6,"reviews":1363,"hrs":"매일 17:00–24:00","warn":"","dist":3.41,"menu":"핑강 리버사이드 해산물·태국 요리 + 저녁 전통 공연. 평점 4.6.","tip":"17:00–24:00 매일. 리버프런트 좌석은 4인 예약 필수급. 차량 약 10분(3.4km). 1/22(금) 저녁 추천.","addr":"168, Tambon Pa Daet, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 94 994 9353","url":"https://maps.google.com/?cid=17109909199126253392&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f10","zone":"melia","cat":"seafood","name":"마레 씨푸드","en":"Maré Seafood","rating":4.7,"reviews":458,"hrs":"매일 11:00–24:00","warn":"","dist":0.37,"menu":"핑강변 해산물(랍·그릴·찜). 멜리아에서 도보 5분. 평점 4.7.","tip":"11:00–24:00 매일. 1/20(수) 늦은 도착 첫날 저녁으로 좋음(23시 이전 도착).","addr":"129 Thanon Chiang Mai-Lam Phun, Watked, Muang, Chang Wat Chiang Mai 50000","phone":"+66 63 798 5555","url":"https://maps.google.com/?cid=3672121835509221623&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f11","zone":"melia","cat":"seafood","name":"매펜 씨푸드 (림핑)","en":"Maepen Seafood, Rimping 1 Branch","rating":4.1,"reviews":1127,"hrs":"매일 12:00–23:00","warn":"","dist":1.93,"menu":"핑강변 해산물·태국식 새우 요리. 현지인 비중 높음. 리뷰 1,127.","tip":"12:00–23:00 매일. 단체석 많아 4인 편함. 강변 자리 요청.","addr":"38 Wang Sing Kam Rd, Tambon Pa Tan, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50000","phone":"+66 91 076 1632","url":"https://maps.google.com/?cid=12830196751313926435&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f12","zone":"melia","cat":"seafood","name":"램차런 씨푸드 (센트럴 페스티벌)","en":"Laemcharoen Seafood Central Chiangmai","rating":4.5,"reviews":704,"hrs":"매일 10:30–21:30","warn":"","dist":2.87,"menu":"태국 인기 체인 해산물(게 커리·찜·튀김). 평점 4.5.","tip":"10:30–21:30 매일. 쇼핑몰 4층 — 센트럴 페스티벌 쇼핑과 묶기. 차량 약 10분(2.9km).","addr":"99/3 Lampang - Chiang Mai Superhighway, Tambon Fa Ham, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50000","phone":"+66 81 234 2052","url":"https://maps.google.com/?cid=15266871671614496327&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f13","zone":"melia","cat":"korean","name":"소이서울 창클란","en":"SOISEOUL ChangKlan","rating":4.9,"reviews":664,"hrs":"매일 16:00–23:00","warn":"","dist":0.61,"menu":"한식(찌개·구이·김밥). 평점 4.9·리뷰 664. 멜리아에서 도보 8분.","tip":"16:00–23:00 매일. 1/20(수) 첫날 저녁·1/22(금) 저녁에 좋음. 4인 예약 권장.","addr":"86/1 Changklan Rd, Tambon Chang Khlan, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 93 956 5266","url":"https://maps.google.com/?cid=16396488832442278108&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f14","zone":"melia","cat":"korean","name":"부부식당 (한식당)","en":"booboosikdang","rating":4.7,"reviews":559,"hrs":"월–수,금–일 16:00–23:00 · 목 휴무","warn":"1/21(목) 휴무 — 이 날은 이용 불가","dist":2.55,"menu":"한식 구이·찌개. 평점 4.7·리뷰 559. 아이콘파크호텔 1층.","tip":"목요일(1/21) 휴무 · 16:00–23:00. 1/22(금)·1/23(토) 저녁 가능.","addr":"1F Icon Park Hotel 310 Manee Nopparat Rd, Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 82 160 7050","url":"https://maps.google.com/?cid=18234150249922636168&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f15","zone":"melia","cat":"korean","name":"소원 (한식당)","en":"Sowon","rating":4.7,"reviews":769,"hrs":"매일 11:00–23:00","warn":"","dist":2.84,"menu":"한식·분식. 평점 4.7·리뷰 769.","tip":"11:00–23:00 매일. 구도심 북쪽 · 4인 단체석. 1/24(일) 선데이 마켓 전 이른 저녁으로도.","addr":"34/16 Tambon Si Phum, เมือง Chang Wat Chiang Mai 50200","phone":"+66 63 616 8121","url":"https://maps.google.com/?cid=8261423769745693250&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f16","zone":"nimman","cat":"traditional","name":"카우써이 매싸이","en":"Khao Soi Mae Sai","rating":4.5,"reviews":6438,"hrs":"월–토 08:00–16:00 · 일 휴무","warn":"1/24(일) 휴무 — 이 날은 이용 불가","dist":0.89,"menu":"치킨 카우소이·칸놈찐 남응어우. 미슐랭 빕구르망 2025 등재.","tip":"08:00–16:00 점심 한정 · 1/24(일) 휴무. 1/23(토) 점심 추천. 무스에서 0.9km.","addr":"29, 1 Soi Ratchaphuek, Tambon Chang Phueak, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50300","phone":"+66 53 213 284","url":"https://maps.google.com/?cid=5039605543517047272&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f17","zone":"nimman","cat":"traditional","name":"떵뗌또","en":"Tong Tem Toh","rating":4.2,"reviews":6867,"hrs":"매일 08:00–23:00","warn":"","dist":0.33,"menu":"북부 란나 가정식(사이우아·남프릭·라브). 평점 4.2·리뷰 6,867.","tip":"08:00–23:00 매일. 님만 소이 13 · 저녁 웨이팅 있음 — 4인은 18:30 이전 도착.","addr":"11 Nimmana Haeminda Rd Lane 13 Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":null,"url":"https://maps.google.com/?cid=17702298077137349945&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f18","zone":"nimman","cat":"traditional","name":"흐언 무안자이","en":"Huen Muan Jai","rating":4.4,"reviews":5073,"hrs":"월–화,목–일 11:00–15:00, 17:00–21:00 · 수 휴무","warn":"1/20(수) 휴무 — 이 날은 이용 불가","dist":0.93,"menu":"북부 란나 전통(사이우아·개미알 오믈렛·영 꺼오). 미슐랭 빕구르망 2025.","tip":"수요일(1/20) 휴무 · 11:00–15:00, 17:00–21:00. 1/23(토)·1/24(일) 저녁 추천. 4인 예약 권장.","addr":"24 Soi Ratchaphuek, Tambon Chang Phueak, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50300","phone":"+66 98 261 8029","url":"https://maps.google.com/?cid=7758940791308277553&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f19","zone":"nimman","cat":"traditional","name":"흐언펜 님만점","en":"Huen Phen Restaurant, Nimmanhemin","rating":4.7,"reviews":2456,"hrs":"매일 11:00–22:00","warn":"","dist":0.12,"menu":"북부 전통(캉항·남프릭·사이우아). 평점 4.7·리뷰 2,456. 무스 호텔 도보 2분.","tip":"11:00–22:00 매일. 4인 예약 권장. 1/23(토) 체크인 후 첫 저녁에 좋음.","addr":"เลขที่ 2 Nimmana Haeminda Rd Lane 5 Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 82 206 9244","url":"https://maps.google.com/?cid=5945706134085242489&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f20","zone":"nimman","cat":"traditional","name":"커이 치앙마이 (북부음식)","en":"Khoei Chiang Mai - Northern Food","rating":4.8,"reviews":7443,"hrs":"매일 08:00–24:00","warn":"","dist":1.22,"menu":"북부 음식 전문점(칸놈찐·남프릭·사이우아). 평점 4.8·리뷰 7,443.","tip":"08:00–24:00 매일. 산띠탐(무스에서 1.2km). 늦은 저녁까지 가능 — 1/24(일) 저녁 대안.","addr":"14 Thanon Santitham, Tambon Chang Phueak, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50300","phone":"+66 93 138 5553","url":"https://maps.google.com/?cid=6867279730715784075&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f21","zone":"nimman","cat":"traditional","name":"한퉁 치앙마이","en":"Han Thueng","rating":4.8,"reviews":10842,"hrs":"매일 10:00–16:00, 17:00–21:30","warn":"","dist":1.72,"menu":"북부 란나 요리·정원 카페형. 평점 4.8·리뷰 10,842.","tip":"10:00–16:00, 17:00–21:30 매일. 4인 저녁 예약 권장. 무스에서 1.7km.","addr":"63, 9, Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 93 970 6885","url":"https://maps.google.com/?cid=4537952833204113893&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f22","zone":"nimman","cat":"traditional","name":"블랙키치 아티잔 키친","en":"Blackitch Artisan Kitchen","rating":4.6,"reviews":425,"hrs":"월–화,목–일 11:30–14:00, 17:00–22:00 · 수 휴무","warn":"1/20(수) 휴무 — 이 날은 이용 불가","dist":0.33,"menu":"현대 북부 파인다이닝·테이스팅 메뉴. 평점 4.6.","tip":"수요일(1/20) 휴무 · 저녁 17:00–22:00 · 4인 예약 필수. 무스 도보 3분.","addr":"27, 1 Nimmanhemin Nimmanhaemin Tambon Su Thep, Mueang Chiang Mai District, Chiang Mai 50200","phone":"+66 83 641 9246","url":"https://maps.google.com/?cid=13208103510549756454&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f23","zone":"nimman","cat":"traditional","name":"진저 팜 키친 (원님만)","en":"GINGER FARM kitchen at ONENIMMAN Chiangmai","rating":4.3,"reviews":3863,"hrs":"매일 11:00–23:00","warn":"","dist":0.09,"menu":"농장 직송 재료 태국·북부 요리. 평점 4.3·리뷰 3,863. 원님만 안.","tip":"11:00–23:00 매일. 쇼핑 동선과 묶기 좋음. 4인 예약 권장.","addr":"50200 Chang Wat Chiang Mai, Amphoe Mueang Chiang Mai, Thesaban Nakhon Chiang Mai, Nimmanhaemin Nimmanahaeminda Road, 원님만","phone":"+66 52 080 927","url":"https://maps.google.com/?cid=2051551831623895628&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f24","zone":"nimman","cat":"seafood","name":"오 탈레이 (마야 4층)","en":"Oh Talay","rating":4.6,"reviews":301,"hrs":"월–금 11:00–22:00 / 토–일 10:00–22:00","warn":"","dist":0.3,"menu":"해산물·조개구이·태국식 해산물. 평점 4.6. 마야몰 4층 푸드코트.","tip":"월–금 11:00–22:00 / 토·일 10:00–22:00. 마야 쇼핑과 묶기 좋음. 4인 단체석.","addr":"ชั้น 4 ห้างเมญ่าไลฟ์สไตล์ช้อปปิ้งเซ็นเตอร์ ช้างเผือก Tambon Chang Phueak, เมือง Chang Wat Chiang Mai 50300","phone":"+66 63 798 4574","url":"https://maps.google.com/?cid=12314330304993360959&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f25","zone":"nimman","cat":"seafood","name":"셰프 덴 씨푸드","en":"Chef Den Seafood","rating":4.4,"reviews":997,"hrs":"월–화,금–일 11:00–22:00 · 수,목 휴무","warn":"1/20(수) / 1/21(목) 휴무 — 이 날은 이용 불가","dist":2.55,"menu":"해산물·게·새우 요리. 평점 4.4·리뷰 997. 현지인 인기.","tip":"수(1/20)·목(1/21) 휴무 · 11:00–22:00. 1/23·1/24·1/25에 이용 가능.","addr":"4, Muan Dam So Kot Road Soi 3, Tambon Chang Phueak, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50300","phone":"+66 64 982 6826","url":"https://maps.google.com/?cid=76518483581694517&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f26","zone":"nimman","cat":"korean","name":"서울식당 (Seoul Restaurant)","en":"Seoul Restaurant","rating":4.8,"reviews":1643,"hrs":"매일 11:00–21:00","warn":"","dist":1.5,"menu":"한식(찌개·비빔밥·구이). 평점 4.8·리뷰 1,643. 수텝·랑모어.","tip":"11:00–21:00 매일. 4인 테이블 있음. 무스에서 1.5km.","addr":"93, 1 Soi Suthep 5, Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 82 681 2182","url":"https://maps.google.com/?cid=6249677523922560296&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f27","zone":"nimman","cat":"korean","name":"혼밥 (한식당)","en":"Honbab","rating":4.7,"reviews":1002,"hrs":"매일 11:00–21:30","warn":"","dist":0.82,"menu":"한식(찌개·덮밥). 평점 4.7·리뷰 1,002. 창푸악.","tip":"11:00–21:30 매일. 무스에서 0.8km — 4인 저녁 가성비.","addr":"93/3 Thanon Kradunkga, Tambon Chang Phueak, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50300","phone":"+66 87 192 9319","url":"https://maps.google.com/?cid=6579899720469518087&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f28","zone":"nimman","cat":"korean","name":"KOBQ 님만 (한식 BBQ)","en":"KOBQ - Nimmanhaemin","rating":4.5,"reviews":1018,"hrs":"월–금 16:00–23:00 / 토–일 11:00–23:00","warn":"","dist":0.24,"menu":"한국식 숯불구이·삼겹살. 평점 4.5·리뷰 1,018.","tip":"월–금 16:00–23:00, 토·일 11:00–23:00. 4인 예약 권장. 무스 도보 3분.","addr":"202 เอ็น พาร์ค Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 82 389 6699","url":"https://maps.google.com/?cid=16907681480999618206&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f29","zone":"nimman","cat":"korean","name":"서울 by 님만","en":"서울 by nimman","rating":4.7,"reviews":751,"hrs":"매일 11:00–22:00","warn":"","dist":0.46,"menu":"한식·분식. 평점 4.7·리뷰 751.","tip":"11:00–22:00 매일. 님만 소이 5 · 무스 도보 6분.","addr":"48 Nimmana Haeminda Rd Lane 5 Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 95 686 0150","url":"https://maps.google.com/?cid=5933937857565615832&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"f30","zone":"nimman","cat":"korean","name":"솥집 (Sotjib)","en":"Sotjib (솥집) - Korean Pot Rice","rating":4.9,"reviews":335,"hrs":"매일 11:00–21:00","warn":"","dist":0.35,"menu":"한국식 솥밥·반찬. 평점 4.9·리뷰 335.","tip":"11:00–21:00 매일. 웨이팅 있음 — 4인은 이른 시간(17:30 전) 도착. 무스 도보 4분.","addr":"20 Nimmana Haeminda Rd Lane 9 Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 95 134 7426","url":"https://maps.google.com/?cid=5111175358563316540&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"}],"night":[{"id":"n01","zone":"melia","type":"rooftop","name":"MAI 더 스카이 바 (멜리아 루프탑)","en":"MAI The Sky Bar","rating":4.9,"reviews":2099,"hrs":"월–수,금–일 17:00–24:00 / 목 19:00–24:00","warn":"","dist":0.02,"note":"멜리아 치앙마이 루프탑. 360° 시내·핑강 야경과 칵테일. 평점 4.9·리뷰 2,099.","tip":"1/20~22 숙소에서 바로. 일몰 30분 전 자리 잡기. 스마트 캐주얼. 목요일은 19:00 오픈.","addr":"Charoen Prathet Rd, Tambon Chang Khlan, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 52 090 600","url":"https://maps.google.com/?cid=14856186022013600029&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n02","zone":"melia","type":"rooftop","name":"홍스 스카이 바 (인터컨티넨탈)","en":"HONG's Sky Bar","rating":4.8,"reviews":611,"hrs":"매일 16:00–24:00","warn":"","dist":0.57,"note":"인터컨티넨탈 치앙마이 루프탑. 칵테일·시티뷰. 평점 4.8.","tip":"멜리아 도보 8분. 4인 소파석 예약 권장. 16:00–24:00.","addr":"153 Sridonchai Rd, Tambon Chang Khlan, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 52 090 998","url":"https://maps.google.com/?cid=4640969057998820578&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n03","zone":"melia","type":"pub","name":"리버 뷰 바 (핑강)","en":"River View Bar Chiang Mai","rating":4.7,"reviews":1706,"hrs":"매일 17:00–23:00","warn":"","dist":0.14,"note":"멜리아 도보 2분 핑강 뷰 바. 일몰·칵테일·생맥주. 평점 4.7·리뷰 1,706.","tip":"1일차 체크인 후 가볍게 한 잔. 17:00–23:00.","addr":"25 Charoen Prathet Rd, Tambon Chang Moi, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 91 747 6853","url":"https://maps.google.com/?cid=17888733129809225567&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n04","zone":"melia","type":"live","name":"보이 블루스 바","en":"Boy Blues Bar","rating":4.7,"reviews":1010,"hrs":"월–토 19:00–24:00 · 일 휴무","warn":"1/24(일) 휴무 — 이 날은 이용 불가","dist":0.27,"note":"나이트바자 안 라이브 블루스·록 바. 평점 4.7·리뷰 1,010.","tip":"19:00–24:00 · 1/24(일) 휴무. 현금 팁 준비.","addr":"โครงการไนท์บาซ่าร์เชียงใหม่, Tambon Chang Moi, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 94 634 4555","url":"https://maps.google.com/?cid=12272080711720281979&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n05","zone":"melia","type":"live","name":"노스 게이트 재즈 쿠프","en":"The North Gate Jazz Co-Op","rating":4.7,"reviews":5895,"hrs":"매일 19:00–24:00","warn":"","dist":1.99,"note":"구도심 북문 재즈 라이브 명소. 평점 4.7·리뷰 5,895.","tip":"19:00–24:00 매일. 인기 많아 입구 대기 — 4인은 19시 이전 도착.","addr":"91/1-2 ถนน Old City Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 81 765 5246","url":"https://maps.google.com/?cid=9348133670994822705&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n06","zone":"melia","type":"pub","name":"조이 인 옐로","en":"Zoe in Yellow","rating":4.2,"reviews":5178,"hrs":"매일 17:00–24:30","warn":"","dist":1.44,"note":"구도심 랏위티 로드 배낭여행자 바·클럽 클러스터. 평점 4.2·리뷰 5,178.","tip":"어수선한 파티 분위기. 소지품 주의, 호객·과도한 팁 주의. 17:00–24:30.","addr":"48, QXRR+F4X, 1 Ratvithi Rd Old City Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 95 695 6050","url":"https://maps.google.com/?cid=11403028329274330517&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n07","zone":"melia","type":"pub","name":"루 바 (로이크로)","en":"Roo Bar Chiang Mai","rating":4.8,"reviews":116,"hrs":"매일 12:00–24:00","warn":"","dist":0.59,"note":"로이크로 골목 로컬 바. 평점 4.8.","tip":"12:00–24:00. 조용한 동네 바 분위기.","addr":"67/1 Soi Kamphaeng Din 2, Tambon Chang Moi, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 82 627 5987","url":"https://maps.google.com/?cid=10128310730767732094&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n08","zone":"melia","type":"pub","name":"레드 라이온 잉글리시 펍","en":"Red Lion English Pub Chiang Mai","rating":4.1,"reviews":1081,"hrs":"매일 11:30–23:00","warn":"","dist":0.25,"note":"로이크로 로드 영국식 펍·스포츠 중계·생맥주. 평점 4.1·리뷰 1,081.","tip":"11:30–23:00. 관광객 많은 거리 — 호객 할인 유인 주의.","addr":"123 Loi Kroh Rd, T. Changklan, Night Bazaar, ตำบล ช้างม่อย Chiang Mai, เชียงใหม่ 50100","phone":"+66 53 818 847","url":"https://maps.google.com/?cid=8006092165233212147&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n09","zone":"melia","type":"live","name":"더 굿 뷰 (핑강)","en":"The Good View Bar & Restaurant","rating":4.3,"reviews":4870,"hrs":"매일 17:00–01:00","warn":"","dist":0.58,"note":"핑강변 대형 라이브 밴드 바·레스토랑. 평점 4.3·리뷰 4,870.","tip":"17:00–01:00. 4인 테이블 예약·19시 공연. 1/22(금) 밤 추천.","addr":"13 ถนน เจริญราษฎร์ Tambon Chang Moi, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50000","phone":"+66 99 271 0666","url":"https://maps.google.com/?cid=695826155511633878&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n10","zone":"melia","type":"live","name":"리버사이드 바 & 레스토랑","en":"Riverside Bar & Restaurant","rating":4.3,"reviews":2577,"hrs":"매일 11:00–01:00","warn":"","dist":0.52,"note":"핑강변 1984년 오픈 라이브 밴드 명소. 평점 4.3·리뷰 2,577.","tip":"11:00–01:00. 무대 가까운 자리 예약. 4인 저녁 겸.","addr":"9 11 ถนน เจริญราษฎร์ Tambon Chang Moi, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50000","phone":"+66 53 243 239","url":"https://maps.google.com/?cid=8621506123366533969&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n11","zone":"melia","type":"cocktail","name":"글래드웰 칵테일 바","en":"Gladwell Cocktail Bar","rating":4.9,"reviews":318,"hrs":"매일 18:00–24:30","warn":"","dist":1.39,"note":"구도심 무안무앙로 스피크이지풍 칵테일 바. 평점 4.9.","tip":"18:00–24:30. 소규모 바 — 4인 예약 권장.","addr":"247 Mun Mueang Rd Old City Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 96 694 4718","url":"https://maps.google.com/?cid=2793302907543733511&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n12","zone":"melia","type":"cocktail","name":"화이트 래빗","en":"The White Rabbit","rating":4.8,"reviews":429,"hrs":"월–수,금–일 18:00–24:00 / 목 12:00–24:00","warn":"","dist":1.94,"note":"구도심 2층 히든 스피크이지. 평점 4.8.","tip":"18:00–24:00(목 12:00–). 입구 찾기 어려움 — 파프라뽁클라오 로드.","addr":"179/1 Floor 2 Phrapokklao Rd Old City Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 64 260 2669","url":"https://maps.google.com/?cid=17878041142031024013&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n13","zone":"melia","type":"cocktail","name":"유포리아 칵테일 라운지","en":"Euphoria Cocktail Lounge","rating":4.9,"reviews":508,"hrs":"매일 19:30–03:30","warn":"","dist":2.62,"note":"구도심 북쪽 칵테일 라운지. 평점 4.9.","tip":"19:30–03:30. 늦게까지 — 4인 라운지석 예약.","addr":"205 Sri Poom Rd Old City Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 97 247 6340","url":"https://maps.google.com/?cid=9120273445967310106&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n14","zone":"melia","type":"craft","name":"IBU 로컬 크래프트 비어 탭룸","en":"IBU Local Craft Beer CNX TapRoom","rating":5,"reviews":42,"hrs":"월–토 16:00–24:00 · 일 휴무","warn":"1/24(일) 휴무 — 이 날은 이용 불가","dist":0.37,"note":"태국 로컬 크래프트 맥주 탭룸(타패 로드). 평점 5.0.","tip":"16:00–24:00 · 1/24(일) 휴무. 소규모 가게.","addr":"64 66 Tha Phae Road, Tambon Chang Moi, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50300","phone":"+66 93 458 8964","url":"https://maps.google.com/?cid=3671263078680056516&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n15","zone":"melia","type":"craft","name":"그럼피 올드맨 · 마이 비어 프렌드","en":"The Grumpy Old Men : My Beer Friend Taproom","rating":4.7,"reviews":206,"hrs":"월–화,목–일 17:30–24:00 · 수 휴무","warn":"1/20(수) 휴무 — 이 날은 이용 불가","dist":0.89,"note":"나이트바자 남쪽 크래프트 맥주 탭룸. 평점 4.7.","tip":"17:30–24:00 · 1/20(수) 휴무 주의.","addr":"Chang Khlan Sub-district, Mueang Chiang Mai District, Chiang Mai 50100","phone":"+66 81 288 7038","url":"https://maps.google.com/?cid=16363508664266441070&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n16","zone":"melia","type":"karaoke","name":"위 씽 어롱 가라오케","en":"We Sing Along Karaoke","rating":4.5,"reviews":62,"hrs":"매일 17:00–01:00","warn":"","dist":0.66,"note":"창클란 T-Square 3층 프라이빗 룸 노래방. 룸 499밭~, 999밭 패키지(음료+안주). 평점 4.5.","tip":"17:00–01:00. 4인 룸 가능 — 주말 예약 권장. 사용 전 룸·서비스 요금 확인.","addr":"86/1 Changklan Rd, Tambon Chang Khlan, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 95 134 3777","url":"https://maps.google.com/?cid=6527910854756760967&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n17","zone":"nimman","type":"rooftop","name":"어라이즈 루프탑 바 (님만)","en":"ARISE Rooftop Bar - Nimman","rating":4.6,"reviews":520,"hrs":"매일 15:00–01:00","warn":"","dist":0.37,"note":"님만 루프탑·시티뷰·칵테일. 평점 4.6.","tip":"15:00–01:00. 무스 도보 5분.","addr":"22, 2 Nimmanahaeminda Road Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 53 216 219","url":"https://maps.google.com/?cid=17299118918792789892&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n18","zone":"nimman","type":"rooftop","name":"썰 바 (아트마이 갤러리 8층)","en":"Surr Bar","rating":4.9,"reviews":1012,"hrs":"매일 14:00–01:00","warn":"","dist":0.21,"note":"아트마이 갤러리 호텔 8층 루프탑 칵테일·뷰. 평점 4.9·리뷰 1,012.","tip":"14:00–01:00. 일몰 시간대 인기 — 4인 예약 권장.","addr":"8th floor, Art Mai Gallery Hotel, Soi3, Nimmanahaeminda Road Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 81 714 9833","url":"https://maps.google.com/?cid=8387413220555379800&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n19","zone":"nimman","type":"cocktail","name":"컨티넨탈 바","en":"The Continental Bar","rating":4.9,"reviews":203,"hrs":"매일 18:30–24:00","warn":"","dist":0.44,"note":"님만 소이 5 스피크이지 칵테일 바. 평점 4.9.","tip":"18:30–24:00. 예약 권장.","addr":"53 Nimmana Haeminda Rd Lane 5 Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":null,"url":"https://maps.google.com/?cid=3140525192536910808&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n20","zone":"nimman","type":"live","name":"웜 업 카페","en":"Warm Up Cafe","rating":4.3,"reviews":3082,"hrs":"매일 19:00–03:00","warn":"","dist":0.49,"note":"님만 대형 라이브·클럽. 평점 4.3·리뷰 3,082.","tip":"19:00–03:00. 자정 이후 클럽 분위기 — 입장료·음료 가격 확인.","addr":"40 Nimmanahaeminda Road, Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 53 400 677","url":"https://maps.google.com/?cid=173990444907231254&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n21","zone":"nimman","type":"live","name":"따완댕 마하손 (독일 맥주·라이브)","en":"Tawandang Mahason Chiang Mai","rating":4.5,"reviews":1101,"hrs":"매일 19:00–24:00","warn":"","dist":0.39,"note":"수제 맥주 + 대형 라이브 무대. 평점 4.5·리뷰 1,101.","tip":"19:00–24:00. 4인 저녁 겸 — 공연 시작 시간 확인.","addr":"73 ถนนคลองชลประทาน Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 83 204 7881","url":"https://maps.google.com/?cid=7589411746934452939&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n22","zone":"nimman","type":"live","name":"색스 뮤직하우스 (원님만)","en":"The Sax Music House One Nimman","rating":4.8,"reviews":1697,"hrs":"월–목,일 11:00–24:00 / 금–토 11:00–01:00","warn":"","dist":0.16,"note":"원님만 재즈·팝 라이브 바. 평점 4.8·리뷰 1,697.","tip":"11:00–24:00(금·토 01:00). 무스 도보 3분.","addr":"1/1 ห้องเลขที่ B101 102 Nimmanahaeminda Road Nimmanhaemin Tambon Su Thep, เมือง Chang Wat Chiang Mai 50200","phone":"+66 98 925 2526","url":"https://maps.google.com/?cid=13457837546089518570&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n23","zone":"nimman","type":"craft","name":"서킹 스톤 브루잉","en":"Sucking Stones Brewing Co.","rating":4.7,"reviews":219,"hrs":"매일 16:00–24:00","warn":"","dist":0.47,"note":"님만 브루펍·크래프트 맥주. 평점 4.7.","tip":"16:00–24:00. 4인 테이블 있음.","addr":"8 Siri Mangkalajarn Rd Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 86 519 7129","url":"https://maps.google.com/?cid=16246387914841457938&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n24","zone":"nimman","type":"craft","name":"비어랩","en":"Beer Lab","rating":4.1,"reviews":1702,"hrs":"매일 17:00–24:00","warn":"","dist":0.44,"note":"님만 수제 맥주 전문점. 평점 4.1·리뷰 1,702.","tip":"17:00–24:00. 현지인 인기 — 붐빔.","addr":"Nimmanhaemin Suthep, Mueang Chiang Mai District, Chiang Mai 50200","phone":"+66 97 997 4566","url":"https://maps.google.com/?cid=4855273246231790873&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n25","zone":"nimman","type":"karaoke","name":"OB 아웃 오브 바운즈 (사설 노래방)","en":"OB - Out of Bounds","rating":4.9,"reviews":644,"hrs":"매일 17:00–24:00","warn":"","dist":1.56,"note":"산띠탐 바+프라이빗 노래방(4–6 / 6–8 / 10–15인). YouTube 선곡. 시간당 299/399/499밭(현장 확인). 평점 4.9.","tip":"17:00–24:00. 4인 소형룸 가능 — 전화 예약. 무스에서 1.6km.","addr":"20, Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 81 182 2240","url":"https://maps.google.com/?cid=12530399211512766221&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n26","zone":"nimman","type":"karaoke","name":"더 뷰 빌리지 (호숫가 카라오케)","en":"The View Village","rating":4.5,"reviews":4498,"hrs":"매일 11:00–24:00","warn":"","dist":6.04,"note":"매하 호숫가 레스토랑+카라오케 룸·라이브 무대. 평점 4.5·리뷰 4,498.","tip":"11:00–24:00. 차량 약 15분(6km). 룸 이용료는 현장 확인.","addr":"404 Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 53 904 406","url":"https://maps.google.com/?cid=6222156517974993035&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"},{"id":"n27","zone":"nimman","type":"pub","name":"스페이스타임 바 (님만)","en":"Spacetime Bar","rating":4.9,"reviews":2296,"hrs":"매일 11:00–02:30","warn":"","dist":0.19,"note":"님만 소이 9 인기 바·캐주얼 라운지. 평점 4.9·리뷰 2,296.","tip":"11:00–02:30. 밤늦게까지 붐빔.","addr":"45, 4 Nimmana Haeminda Rd Lane 9 Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 84 641 9598","url":"https://maps.google.com/?cid=2238463340895809583&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","status":"OPERATIONAL"}],"markets":[{"id":"m01","zone":"melia","kind":"야시장","name":"치앙마이 나이트 바자 (창클란 본거리)","en":"Chiang Mai Night Bazaar","rating":4.3,"reviews":28278,"hrs":"매일 17:00–24:00","dist":0.26,"famous":"창클란 로드 최대 야시장. 코끼리바지·티셔츠·라탄가방·칠기·실버·그림, 노점 먹거리, 브랜드 이미테이션 노점. 17:30 노점 세팅, 18:30~22:30 피크.","tip":"멜리아 도보 4분. 저녁 식사 후 산책 코스. 흥정은 20~35%부터.","addr":"Changklan Rd, Tambon Chang Moi, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":null,"url":"https://maps.google.com/?cid=805850765827944477&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m02","zone":"melia","kind":"야시장","name":"칼라레 나이트 바자","en":"Kalare Night Bazaar","rating":4.3,"reviews":1000,"hrs":"매일 16:00–23:30","dist":0.24,"famous":"실내 푸드코트와 란나 전통 무용 공연 무대. 핸드메이드 잡화·유화·초상화 스튜디오·공예 갤러리.","tip":"나이트바자 한가운데. 16:00–23:30. 저녁 공연 시간 확인.","addr":"89, โครงการกาแลไนท์บาซาร์, 2 Changklan Rd, Tambon Chang Khlan, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 62 592 3447","url":"https://maps.google.com/?cid=13876118437728147131&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m03","zone":"melia","kind":"야시장","name":"플런루디 야시장","en":"Ploen Ruedee Night Market","rating":4.5,"reviews":2424,"hrs":"매일 18:00–24:00","dist":0.28,"famous":"야외 푸드트럭·국제 길거리 음식(해산물 그릴·타코·버거), 칵테일, 라이브 음악.","tip":"18:00–24:00. 4인은 일찍 가서 테이블 잡기. 멜리아 도보 4분.","addr":"28/3-4 Changklan Rd, Tambon Chang Moi, เมือง Chang Wat Chiang Mai 50100","phone":"+66 86 448 5882","url":"https://maps.google.com/?cid=7196595335537976964&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m04","zone":"melia","kind":"야시장","name":"아누산 시장","en":"Anusarn Market","rating":4.2,"reviews":4651,"hrs":"매일 17:00–23:00","dist":0.39,"famous":"숯불 해산물 구이·태국 길거리 음식, 매일 밤 카바레 쇼, 마사지샵, 기념품 노점.","tip":"17:00–23:00. 해산물 무게·가격 확인 후 주문.","addr":"149 Changklan Rd, Tambon Chang Khlan, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":"+66 86 429 4792","url":"https://maps.google.com/?cid=561859415891005858&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m05","zone":"melia","kind":"재래시장","name":"와로롯 시장 (까드루앙)","en":"Warorot Market","rating":4.4,"reviews":8128,"hrs":"매일 06:00–18:00","dist":0.54,"famous":"현지인 재래시장: 치앙마이 사이우아(북부 소시지), 남프릭, 건조식품, 과자·간식, 직물·주방용품. 기념품 가격 기준점.","tip":"06:00–18:00 — 오전·낮에. 멜리아 도보 7분. 1/25(월) 이른 쇼핑 코스.","addr":"Wichayanon Rd, Tambon Chang Moi, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50300","phone":"+66 92 428 9097","url":"https://maps.google.com/?cid=2648256326189542464&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m06","zone":"melia","kind":"주말시장","name":"선데이 워킹 스트리트 (1/24 일 한정)","en":"Tha Phae Walking Street (Sunday Walking Street)","rating":4.5,"reviews":6972,"hrs":"일 17:00–22:30 · 월,화,수,목,금,토 휴무","dist":1.07,"famous":"라차담넌 로드 1km: 핸드메이드 공예·도자기·실버·그림·의류, 길거리 음식. 주말 최대 야시장.","tip":"1/24(일) 17:00–22:30 단 하루! 1/24 저녁 식사 전후로 도보 15분. 탑페이 문에서 시작.","addr":"Rachadamnoen Rd Old City Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":null,"url":"https://maps.google.com/?cid=15918740970844592459&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m07","zone":"melia","kind":"주말시장","name":"토요일 와라이 워킹 스트리트 (1/23 토)","en":"Wua Lai Walking Street Saturday Market","rating":4.5,"reviews":8475,"hrs":"토 17:00–23:00 · 월,화,수,목,금,일 휴무","dist":1.66,"famous":"와라이 은세공 거리: 은장신구·핸드메이드 소품, 길거리 음식.","tip":"1/23(토) 17:00–23:00. 무스로 이동한 날 저녁에 차량 10분.","addr":"69 Wua Lai Rd, Tambon Hai Ya, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50100","phone":null,"url":"https://maps.google.com/?cid=9528490394611933464&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m08","zone":"melia","kind":"야시장","name":"창푸악 게이트 야시장","en":"Chang Phuak Gate Night Market","rating":4.3,"reviews":1496,"hrs":"매일 17:00–24:00","dist":2.13,"famous":"돼지족발덮밥(카우 카 무) 노점, 북부 국수·꼬치구이·과일 스무디.","tip":"17:00–24:00. 구도심 북문 — 맛집 '창푸악 돼지족발'과 같은 곳.","addr":"248/70 Manee Nopparat Rd, Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":null,"url":"https://maps.google.com/?cid=8054357250613599001&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m09","zone":"melia","kind":"쇼핑몰","name":"센트럴 치앙마이 에어포트","en":"Central Chiangmai Airport","rating":4.5,"reviews":16065,"hrs":"월–금 11:00–21:00 / 토–일 10:00–21:00","dist":3.4,"famous":"공항 가는 길 대형 쇼핑몰: 브랜드숍·수퍼마켓(기념품 대량 구매)·푸드코트.","tip":"월–금 11:00–21:00 / 주말 10:00–21:00. 1/25(월) 공항 이동 전 쇼핑.","addr":"9, 9, 1 หมู่ที่ 3, Tambon Pa Daet, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 53 999 199","url":"https://maps.google.com/?cid=10314348491721489760&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m10","zone":"nimman","kind":"쇼핑몰","name":"마야 라이프스타일 쇼핑센터","en":"Maya Lifestyle Shopping Center","rating":4.4,"reviews":18165,"hrs":"매일 10:00–22:00","dist":0.28,"famous":"4층 푸드코트(오 탈레이), 시네마, 수퍼마켓, 루프탑 전망. 님만 쇼핑 중심.","tip":"10:00–22:00. 무스 도보 4분. 1/24(일) 저녁 전 쇼핑.","addr":"55/5 Huay Kaew Rd, Tambon Chang Phueak, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50300","phone":"+66 52 081 555","url":"https://maps.google.com/?cid=2634136185446806142&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m11","zone":"nimman","kind":"쇼핑몰","name":"원님만","en":"One Nimman","rating":4.5,"reviews":14349,"hrs":"매일 11:00–22:00","dist":0.12,"famous":"란나 스타일 라이프스타일 몰: 감성 브랜드숍·카페·레스토랑·주말 플리마켓.","tip":"11:00–22:00. 무스 도보 2분. 진저 팜 키친·색스 뮤직하우스 있음.","addr":"1/1-1/5, Nimmanahaeminda Road Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 52 080 900","url":"https://maps.google.com/?cid=4179123163732524983&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m12","zone":"nimman","kind":"야시장","name":"띵크 파크","en":"Think Park","rating":4.3,"reviews":333,"hrs":"매일 09:00–24:00","dist":0.21,"famous":"마야 옆 야외 복합공간: 힙한 카페·길거리 음식·팝업·라이브 공연.","tip":"09:00–24:00. 마야와 함께 보기.","addr":"165 Huay Kaew Rd Nimmanhaemin Tambon Su Thep, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":"+66 63 179 4001","url":"https://maps.google.com/?cid=17936776703629558769&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m13","zone":"nimman","kind":"주말시장","name":"찡짜이 마켓 (주말 오전)","en":"Jing Jai Market","rating":4.5,"reviews":12944,"hrs":"월–금 09:00–22:00 / 토–일 06:30–22:00","dist":3.1,"famous":"주말 유기농 농산물·수공예·빈티지·커피·베이커리. 로컬 라이프스타일 마켓.","tip":"토·일 오전~낮 (06:30~, 평일 09:00–22:00). 1/23(토)·1/24(일) 오전 코스로 좋음. 차량 10분.","addr":"46 Thanon Atsadathon, Tambon Pa Tan, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50300","phone":"+66 53 231 520","url":"https://maps.google.com/?cid=11511114691515616006&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m14","zone":"nimman","kind":"쇼핑몰","name":"센트럴 페스티벌 치앙마이","en":"Central Festival Chiang Mai","rating":4.5,"reviews":20877,"hrs":"매일 10:00–22:00","dist":5.39,"famous":"북부 최대 쇼핑몰: 브랜드·푸드코트·수퍼마켓·영화관. 램차런 씨푸드 입점.","tip":"10:00–22:00. 1/25(월) 공항 가기 전 쇼핑 대안.","addr":"99,99/1, 99/2 หมู่ ที่ 4 Lampang - Chiang Mai Superhighway, Tambon Nong Pa Khrang, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50000","phone":"+66 53 998 999","url":"https://maps.google.com/?cid=322529596830662200&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},{"id":"m15","zone":"nimman","kind":"야시장","name":"말린 플라자 (치앙마이 대학 야시장)","en":"Malin Plaza","rating":4.2,"reviews":1506,"hrs":"매일 10:00–23:00","dist":1.46,"famous":"치앙마이 대학 정문 앞: 저렴한 학생 먹거리·꼬치·디저트·의류.","tip":"10:00–23:00. 무스에서 1.5km. 현지 가격대로.","addr":"หน้ามหาวิทยาลัยเชียงใหม่ 99 58 Huay Kaew Rd, Tambon Chang Phueak, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200","phone":null,"url":"https://maps.google.com/?cid=13647248764105105816&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}]}</script>
+<script>
+(function () {
+  "use strict";
+  var el = document.getElementById("diningData");
+  if (!el) return;
+  var DATA;
+  try { DATA = JSON.parse(el.textContent); } catch (e) { return; }
+  var ZN = { melia: "멜리아권", nimman: "님만권" };
+  var CN = { traditional: "전통·로컬", seafood: "해산물·핑강", korean: "한식" };
+  var TN = { rooftop: "루프탑", cocktail: "칵테일·스피크이지", live: "라이브·펍", craft: "크래프트비어", karaoke: "가라오케·KTV", pub: "거리·펍" };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]; }); }
+  function fmt(n) { return String(n || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function ratingHtml(p) { return p.rating ? '<span class="prating">★ ' + p.rating + ' <small>리뷰 ' + fmt(p.reviews) + '</small></span>' : ""; }
+  function base(p, cls) {
+    return '<article class="pcard ' + (cls || "") + '">' +
+      '<div class="pc-top"><span class="pzone ' + p.zone + '">' + ZN[p.zone] + '</span>' + arguments[2] + ratingHtml(p) + '</div>';
+  }
+  function foodCard(p) {
+    var h = base(p, "", '<span class="pcat">' + CN[p.cat] + '</span>');
+    h += '<h3 class="pname">' + esc(p.name) + '<span class="pen">' + esc(p.en) + '</span></h3>';
+    h += '<div class="pmeta"><span>📍 ' + ZN[p.zone] + ' 숙소에서 ' + p.dist.toFixed(2) + ' km</span><span>🕗 ' + esc(p.hrs || "영업시간 확인 필요") + '</span></div>';
+    if (p.warn) h += '<div class="pinfo warn"><b>주의</b><span>' + esc(p.warn) + '</span></div>';
+    h += '<p class="pmenu">' + esc(p.menu) + '</p>';
+    h += '<div class="ptip"><b>4인 팁</b> · ' + esc(p.tip) + '</div>';
+    h += '<a class="pmapl" href="' + esc(p.url) + '" target="_blank" rel="noopener">Google Maps 길찾기 <span>↗</span></a></article>';
+    return h;
+  }
+  function hotCard(p) {
+    var h = base(p, "", '<span class="ptype">' + TN[p.type] + '</span>');
+    h += '<h3 class="pname">' + esc(p.name) + '<span class="pen">' + esc(p.en) + '</span></h3>';
+    h += '<div class="pmeta"><span>📍 ' + ZN[p.zone] + ' 숙소에서 ' + p.dist.toFixed(2) + ' km</span><span>🕗 ' + esc(p.hrs || "영업시간 확인 필요") + '</span></div>';
+    if (p.warn) h += '<div class="pinfo warn"><b>주의</b><span>' + esc(p.warn) + '</span></div>';
+    h += '<p class="pmenu">' + esc(p.note) + '</p>';
+    h += '<div class="ptip"><b>팁</b> · ' + esc(p.tip) + '</div>';
+    h += '<a class="pmapl" href="' + esc(p.url) + '" target="_blank" rel="noopener">Google Maps 길찾기 <span>↗</span></a></article>';
+    return h;
+  }
+  function marketCard(m) {
+    var cls = m.kind === "주말시장" ? "wk" : "";
+    var h = base(m, cls, '<span class="mkind ' + esc(m.kind) + '">' + esc(m.kind) + '</span>');
+    h += '<h3 class="pname">' + esc(m.name) + '<span class="pen">' + esc(m.en) + '</span></h3>';
+    h += '<div class="pmeta"><span>📍 ' + ZN[m.zone] + ' 숙소에서 ' + m.dist.toFixed(2) + ' km</span><span>🕗 ' + esc(m.hrs) + '</span></div>';
+    h += '<div class="mfam"><b>유명한 것</b>' + esc(m.famous) + '</div>';
+    h += '<div class="ptip"><b>팁</b> · ' + esc(m.tip) + '</div>';
+    h += '<a class="pmapl" href="' + esc(m.url) + '" target="_blank" rel="noopener">Google Maps 길찾기 <span>↗</span></a></article>';
+    return h;
+  }
+
+  var fs = { zone: "all", cat: "all", q: "" };
+  function renderFood() {
+    var q = fs.q.trim().toLowerCase();
+    var list = DATA.food.filter(function (p) {
+      if (fs.zone !== "all" && p.zone !== fs.zone) return false;
+      if (fs.cat !== "all" && p.cat !== fs.cat) return false;
+      if (q) { var hay = (p.name + " " + p.en + " " + p.menu + " " + p.tip).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
+      return true;
+    });
+    var box = document.getElementById("foodList");
+    if (box) box.innerHTML = list.length ? list.map(foodCard).join("") : '<div class="empty">조건에 맞는 맛집이 없습니다. 필터를 바꿔 보세요.</div>';
+    var c = document.getElementById("foodCount");
+    if (c) c.textContent = "표시 " + list.length + " / 전체 " + DATA.food.length + "곳 · 평점·영업시간 2026-12-25 Google Maps 기준";
+  }
+  var hs = { zone: "all", type: "all", q: "" };
+  function renderHot() {
+    var q = hs.q.trim().toLowerCase();
+    var list = DATA.night.filter(function (p) {
+      if (hs.zone !== "all" && p.zone !== hs.zone) return false;
+      if (hs.type !== "all" && p.type !== hs.type) return false;
+      if (q) { var hay = (p.name + " " + p.en + " " + p.note + " " + p.tip + " " + TN[p.type]).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
+      return true;
+    });
+    var box = document.getElementById("hotList");
+    if (box) box.innerHTML = list.length ? list.map(hotCard).join("") : '<div class="empty">조건에 맞는 술집·바가 없습니다.</div>';
+    var c = document.getElementById("hotCount");
+    if (c) c.textContent = "표시 " + list.length + " / 전체 " + DATA.night.length + "곳 · 평점·영업시간 2026-12-25 Google Maps 기준";
+  }
+  function renderMarkets() {
+    var box = document.getElementById("marketList");
+    if (box) box.innerHTML = DATA.markets.map(marketCard).join("");
+  }
+  renderFood(); renderHot(); renderMarkets();
+
+  function bindChips(barId, attr, setter, rerender) {
+    var bar = document.getElementById(barId);
+    if (!bar) return;
+    Array.prototype.forEach.call(bar.querySelectorAll("[" + attr + "]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var parentRow = btn.parentNode;
+        Array.prototype.forEach.call(parentRow.querySelectorAll(".fchip"), function (b) { b.classList.remove("is-on"); });
+        btn.classList.add("is-on");
+        setter(btn.getAttribute(attr));
+        rerender();
+      });
+    });
+  }
+  bindChips("foodBar", "data-fzone", function (v) { fs.zone = v; }, renderFood);
+  bindChips("foodBar", "data-fcat", function (v) { fs.cat = v; }, renderFood);
+  bindChips("hotBar", "data-hzone", function (v) { hs.zone = v; }, renderHot);
+  bindChips("hotBar", "data-htype", function (v) { hs.type = v; }, renderHot);
+  var fq = document.getElementById("foodSearch");
+  if (fq) fq.addEventListener("input", function () { fs.q = fq.value || ""; renderFood(); });
+  var hq = document.getElementById("hotSearch");
+  if (hq) hq.addEventListener("input", function () { hs.q = hq.value || ""; renderHot(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-jump]"), function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var t = document.getElementById(a.getAttribute("data-jump"));
+      if (!t) return;
+      try { t.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (er) { t.scrollIntoView(); }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
