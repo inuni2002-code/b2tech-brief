@@ -74,6 +74,7 @@ button{cursor:pointer}
 .date-updated{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;line-height:1.3}
 .date-updated b{font-weight:800;color:var(--gold-strong);font-variant-numeric:tabular-nums}
 .date-today{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--faint);white-space:nowrap;line-height:1.3}
+.date-today[hidden]{display:none}
 .date-today b{font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* ── KPI ── */
@@ -1572,8 +1573,7 @@ window.__INTERNAL_HAUL__={"meta":{"title":"비투텍 실거래 상·하차지 �
   /* ─────────── TAB 1 : 내부 상황판 ─────────── */
   function renderHero(){
     var k = D.kpi;
-    var h = '<span>기준일 ' + esc(D.data_as_of || k.latest_date || D.today) + '</span>' +
-      '<span>전국 누적 ' + won(k.total) + '건</span>' +
+    var h = '<span>전국 누적 ' + won(k.total) + '건</span>' +
       '<span>운반 개시 전(기본 노출) ' + won(typeof k.haul_default_visible === "number" ? k.haul_default_visible : 0) + '건</span>' +
       '<span>공급 ' + won(k.supply) + ' · 수요 ' + won(k.demand) + '</span>' +
       '<span>외부 공개·발송 0건</span>';
