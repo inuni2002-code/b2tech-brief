@@ -410,7 +410,7 @@ section.tabsec.active{display:flex}
     </div>
     <div class="hero-date" id="heroDate">
       <span class="date-badge active" id="dgDateBadge" data-date="2026-11-05"><span class="date-ico" aria-hidden="true">📅</span> 도기본 <b id="dgDateText">2026.11.05 (목)</b> 기준</span>
-      <span class="date-badge" id="shDateBadge" data-date="2026-12-24"><span class="date-ico" aria-hidden="true">📅</span> SH <b id="shDateText">2026.12.24 (목)</b> 기준</span>
+      <span class="date-badge" id="shDateBadge" data-date="2026-12-24" hidden><span class="date-ico" aria-hidden="true">📅</span> SH <b id="shDateText">2026.12.24 (목)</b> 기준</span>
       <span class="date-updated" id="pageUpdatedBadge" data-date="2026-12-25">화면 갱신 <b id="pageUpdatedText">2026.12.25 (금)</b></span>
       <span class="date-today" id="todayHint" hidden>오늘: <b id="todayHintDate"></b></span>
     </div>
@@ -9954,7 +9954,8 @@ window.__STATIC_CSV_SH__="﻿연번,분야,자치구,공정단계,원문 추진�
 (function(){
   "use strict";
   /* 자료 기준일 배지 — 빌드 시점에 데이터 시드의 실제 기준일(도기본 PDF 기준일 · SH 수집일)과
-     화면 갱신일(빌드 날짜)을 정적으로 박는다. 기관 전환(도기본/SH)에 따라 활성 배지가 바뀐다. */
+     화면 갱신일(빌드 날짜)을 정적으로 박는다. 기관 전환(도기본/SH)에 따라 활성 기관의 기준일 배지 1개만
+     보이고 다른 기관 배지는 숨긴다(1탭 1기준일: 기준일 배지 + 화면 갱신 2개만 노출). */
   var WD = ["일","월","화","수","목","금","토"];
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   function parts(s){
@@ -9981,8 +9982,8 @@ window.__STATIC_CSV_SH__="﻿연번,분야,자치구,공정단계,원문 추진�
   initBadge(dg, dgT); initBadge(sh, shT); initBadge(updBadge, upd);
   function setActiveDate(org){
     var isSh = org === "sh";
-    if (dg) { if (isSh) dg.classList.remove("active"); else dg.classList.add("active"); }
-    if (sh) { if (isSh) sh.classList.add("active"); else sh.classList.remove("active"); }
+    if (dg) { if (isSh) dg.classList.remove("active"); else dg.classList.add("active"); dg.hidden = isSh; }
+    if (sh) { if (isSh) sh.classList.add("active"); else sh.classList.remove("active"); sh.hidden = !isSh; }
   }
   try {
     document.addEventListener("click", function(ev){
