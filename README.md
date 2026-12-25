@@ -15,7 +15,7 @@
   - 아카이브 스크립트: `scripts/b2tech-archive-bid.py` (`snapshot` → `embed`, 지난호 인라인 + 누적 고유 현장 풀 임베드, 정적 `<a href>` 95개 안전 상한 초과 시 오래된 카드 링크를 일반 텍스트 URL로 자동 축약)
 - 5대 AI 실전 업무 지시문 800선 — 1탭 복사 (전 직원 공유 공개 PWA): https://inuni2002-code.github.io/b2tech-brief/ai-prompts/
   - `ai-prompts/index.html` — Gemini·ChatGPT·Claude·Pickle·Muse 각 160선(총 800선, 10개 업무 분야) 인라인 내장, 실시간 검색, AI 탭 6개, 분야 칩 11개, `⭐ 즐겨찾기만`(localStorage `ai-prompts-favs-v1`), 카드 1·2depth 펼침(이럴 때·기대 결과), `📋 복사` 1탭(navigator.clipboard + textarea fallback, ✅ 피드백·토스트), `↓ 앱 설치 (PC·모바일)` 3탭 모달(갤럭시·아이폰·PC), `📤 동료에게 공유`(Web Share + 링크 복사), `📄 PDF 다운로드`(191쪽 통합판 사본 `prompts_800_final_2026-12-25.pdf`)
-  - PWA: `ai-prompts/manifest.webmanifest`, `ai-prompts/sw.js`(캐시 `ai-prompts-v1`, 네트워크 우선 · 오프라인 리로드), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`
+  - PWA: `ai-prompts/manifest.webmanifest`, `ai-prompts/sw.js`(캐시 `ai-prompts-v2`, 네트워크 우선 · 오프라인 리로드), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`
   - 공개 배포(전 직원 공유 목적 · 개인정보 0건 · 검색 차단 없음). 오프라인 단독 HTML 백업: `downloads/5대AI_실전업무_지시문_800선_1탭복사_2026-12-25.html`. 빌더 `ai-prompts/build_ai_prompts_pwa.py`, 검증 `ai-prompts/verify_ai_prompts.py`
 - 데일리 주식 레이더 (비공개 PWA): https://inuni2002-code.github.io/b2tech-brief/stock-radar/
   - `stock-radar/index.html` — 2호 보강판 · ETF 5종목 통합 7탭(매수 관찰 12 · ETF 5 · 매도·주의 점검 15 · 리포트 · 4자 회의 · 기준 · 사후관리), `📲 홈 화면 설치` 버튼과 안내 모달(안드로이드/아이폰/카카오톡)
