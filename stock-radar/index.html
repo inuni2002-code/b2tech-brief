@@ -621,6 +621,30 @@ details.acc>summary{min-height:48px}
 body.news-on .mstrip{display:none!important}
 body.news-on main{padding-top:0}
 body.news-on #tab-8{margin-top:0;padding-top:16px}
+</style>
+<style id="stock-v9-css">
+/* ===== v9 (2026-12-26): 메인 표지 '5자 AI통합 · 데일리 주식분석 레이더' · 지수 스트립 · 필터·카드 바로 노출 ===== */
+.v9-cover{position:relative;overflow:hidden;background:#081729;color:#fff;border-bottom:1px solid rgba(198,164,90,.62)}
+.v9-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:84% 42%;display:block;pointer-events:none;user-select:none}
+.v9-cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,20,37,.97) 0%,rgba(7,20,37,.92) 38%,rgba(7,20,37,.55) 66%,rgba(7,20,37,.06) 100%)}
+.v9-cover-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:clamp(136px,36vw,164px);padding:13px 18px 13px}
+.v9-kicker{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 9px;border-radius:999px;border:1px solid rgba(232,214,169,.75);background:rgba(198,164,90,.18);color:#F3E4BC;font-size:11.5px;font-weight:800;letter-spacing:.01em;line-height:1.3;white-space:nowrap}
+.v9-kicker .v9-dots{display:inline-flex;align-items:center;gap:2px}
+.v9-kicker .v9-dots i{display:block;width:3.5px;height:3.5px;border-radius:50%;background:#E8D6A9}
+.v9-title{margin:0;font-family:Hahmlet,"Pretendard",serif;font-weight:800;font-size:clamp(26px,7.4vw,31px);line-height:1.16;letter-spacing:-.035em;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.45);word-break:keep-all}
+.v9-updated{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 8px;border-radius:999px;border:1px solid rgba(232,214,169,.46);background:rgba(8,23,41,.62);color:#DCE6F2;font-size:11.5px;font-weight:700;letter-spacing:.01em;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v9-updated b{color:#fff;font-weight:800}
+.v9-updated .v9-ico{font-size:10.5px;line-height:1}
+/* 지수 스트립 — 한 줄 기준일 안내(실시간 시세 아님을 명확히) */
+.mstrip .mstrip-basis{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 8px 5px;border-top:1px dashed var(--line);background:#FBFAF4;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+/* 아래로 내린 시장 참고 정보 묶음 — v8 뒤표지·푸터 바로 위 */
+.v9-bottom-info{margin:16px 0 4px;padding-top:13px;border-top:1px solid var(--line)}
+.v9-bottom-h{display:flex;align-items:center;gap:5px;margin:0 0 9px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+/* 필터·카드가 상단에 바로 오도록 첫 줄 정리 */
+#tab-1 > .fold-tools{margin-top:0}
+/* 📰 뉴스 탭: v9 표지까지 숨겨 6:5 히어로가 화면 맨 위에서 시작 */
+body.news-on .v9-cover{display:none!important}
+@media (max-width:400px){.v9-cover-in{padding:12px 16px 12px}}
 /* ---------- PWA 홈 화면 설치 안내 (배포본 전용) ---------- */
 .pwa-bar{display:flex;justify-content:center;margin-top:11px}
 .pwa-install{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 18px;border-radius:999px;border:1px solid rgba(198,164,90,.7);background:rgba(198,164,90,.16);color:#F3E4BC;font:inherit;font-size:13px;font-weight:800;letter-spacing:.01em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .18s ease,transform .12s ease}
@@ -761,32 +785,19 @@ body.news-on #tab-8{margin-top:0;padding-top:16px}
 .tabbar button .ti{font-size:13px!important}
 </style>
 <div id="app">
-  <div class="mstrip"><div class="mkt-item"><span class="mkt-name">KOSPI · 12/24</span><b class="mkt-val">5,246.43</b><span class="chg up">▲ 0.44%</span></div><div class="mkt-item"><span class="mkt-name">KOSDAQ · 12/24</span><b class="mkt-val">737.23</b><span class="chg down">▼ 0.45%</span></div><div class="mkt-item"><span class="mkt-name">원/달러 · 12/24</span><b class="mkt-val">1,335.4</b><span class="chg down">▼ 3.5원</span></div></div>
+  <header class="v9-cover" id="v9Cover" role="region" aria-label="5자 AI통합 데일리 주식분석 레이더 표지">
+    <img class="v9-cover-img" src="img/radar-cover-v9.webp" alt="" width="1200" height="400" decoding="async">
+    <div class="v9-cover-in">
+      <span class="v9-kicker"><span class="v9-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>5자 AI통합</span>
+      <h1 class="v9-title">데일리 주식분석 레이더</h1>
+      <span class="v9-updated" id="v9Updated" data-date="2026-12-26"><span class="v9-ico" aria-hidden="true">🔄</span>업데이트 <b id="v9UpdatedText">2026.12.26 (토)</b></span>
+    </div>
+  </header>
+  <div class="mstrip"><div class="mkt-item"><span class="mkt-name">KOSPI · 12/24 종가</span><b class="mkt-val">5,246.43</b><span class="chg up">▲ 0.44%</span></div><div class="mkt-item"><span class="mkt-name">KOSDAQ · 12/24 종가</span><b class="mkt-val">737.23</b><span class="chg down">▼ 0.45%</span></div><div class="mkt-item"><span class="mkt-name">원/달러 · 12/24 종가</span><b class="mkt-val">1,335.4</b><span class="chg down">▼ 3.5원</span></div><div class="mstrip-basis">기준 12/24 마감 확정 종가 · 실시간 시세 아님</div></div>
 
   <main>
     <section id="tab-1" class="tab-panel">
       <div class="fold-tools"><button type="button" class="fold-tool-btn" data-fold-all="open">전체 펼치기</button><button type="button" class="fold-tool-btn" data-fold-all="close">전체 접기</button></div>
-<div class="uska-chip" data-uska="chip"><span class="uska-chip-e">🇺🇸</span><span class="uska-chip-tx"><b>전일 미국장 → 한국장 12-28(월)</b>5팩터 <strong>+1점 · 중립·혼조</strong> · S&amp;P 500 +0.71% / SOX -0.90% <span style="color:#5B6A7E">(2026-12-24 · 조기 폐장)</span></span><button type="button" class="uska-chip-btn" data-uska-jump="1">리포트에서 보기 ▾</button></div>
-<details class="fold box-fold mbox-fold mbox" data-fold-kind="mbox-fold"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">오늘의 시장 온도 · 2026-12-23 마감</span><span class="fold-line">코스피는 미래대응기금 여유자금 운용 개시에 따른 기관 순매수(+9,596억)와 외국인 순매수 전환(+59억, 14거래일 만)에 힘…</span></span></summary><div class="fold-body"><p class="fold-full">오늘의 시장 온도 · 2026-12-23 마감 (2호 장전 기준)</p><p>코스피는 미래대응기금 여유자금 운용 개시에 따른 기관 순매수(+9,596억)와 외국인 순매수 전환(+59억, 14거래일 만)에 힘입어 0.97% 오른 5,223.44에 마감했습니다. 장 초반 5,312.77까지 올랐다가 오름폭을 일부 반납했습니다.</p>
-        <p>코스닥은 외국인·기관 순매도에 0.50% 내린 740.53. 코스피 업종 23개가 전부 오른 가운데 건설(+4.87%)·기계·장비(+4.06%)·금속(+4.03%)이 강세, 전기·전자(+0.27%)가 가장 약했습니다. 원/달러는 0.4원 내린 1,338.9원.</p>
-        <p class="flow"><b>수급</b> — 코스피 외국인 <b>+59억</b> · 개인 <b>-9,839억</b> · 기관 <b>+9,596억</b> (외국인 +59억 14거래일 만 순매수 전환(연합·KRX 정규장 기준, 매체·집계 시점별 -27억~+69억), 기관 +9,596억(미래대응기금 여유자금 운용 개시), 개인 -9,839억) / 코스닥 외국인 -878억 · 기관 -534억 · 개인 +1,293억</p>
-        <p class="flow"><b>미국 12/23</b> — 다우 50,106.46 (+0.65%) · S&amp;P500 7,378.44 (+0.82%, 하루 만에 반등, 6거래일 중 5일 상승) · 나스닥 25,028.96 (+1.14%, 반도체 반등) · 필라델피아 반도체 9,831.26 (+1.75%) — 알파벳 -0.17%, 브로드컴 +2.75%, 마이크로소프트 +0.28%, JPMorgan +0.48%, 엔비디아 +4.36%, 메타 -0.25%, 마이크론 -0.37%</p>
-        <details>
-          <summary>핵심 뉴스 8건 펼치기</summary>
-          <ul class="news-list"><li><span class="tag">미중 휴전 연장</span> 베선트 미 재무장관·그리어 USTR 대표가 미중 무역휴전을 6개월 연장(2027-01-10 → 2027-07-10)한다고 발표. 중국은 반도체 접근 차단 입법 보복으로 광범위한 수출 제한을 검토 중이라는 로이터 보도도 나왔습니다.</li><li><span class="tag">미 물가·금리</span> 미 11월 PCE 3.8%(예상 3.7%), 근원 PCE 3.4%로 2023-11 이후 최고. 3분기 GDP 최종치 4.3%. 연준은 9월·12월 인상으로 기준금리 4.00~4.25%, 1월 추가 인상 경계감.</li><li><span class="tag">뉴욕 반등</span> 다우 50,106.46(+0.65%) 2주 만에 5만선 회복, S&amp;P500 7,378.44(+0.82%), 나스닥 25,028.96(+1.14%), 필라델피아 반도체 9,831.26(+1.75%). 엔비디아 +4.36%(SpaceX 2,500억달러 칩 구매 보도), 브로드컴 +2.75%.</li><li><span class="tag">수출통제 법안</span> 하원 331-0 통과된 반도체 수출통제 패키지에 트럼프 대통령이 WSJ 인터뷰에서 반대 기류("대규모 무역전쟁"). 서명/거부 여부 주목. 삼성전자·SK하이닉스 중국 공장 연간 장비 반입 승인은 12/31 만료.</li><li><span class="tag">국내 수급</span> 미래대응기금 여유자금 운용 개시(12/23)로 기관 +9,596억 순매수. 외국인 +59억 순매수 전환(14거래일 만). 삼성전자 외국인 +1,757억·기관 +2,431억으로 동반 순매수 1위, SK하이닉스 외국인 +896억·기관 +1,766억.</li><li><span class="tag">반도체</span> 삼성전자 +1.06% 180,800원(장중 2%대 상승 뒤 일부 반납), SK하이닉스 -0.42% 1,177,000원(장중 1,215,000원). 외국인·기관 순매수에도 SK하이닉스는 차익 실현에 밀렸습니다.</li><li><span class="tag">금융·주주환원</span> KB금융, 771만4,012주(장내 직접 358만1,623 + 신탁 413만2,389, 약 1조3,000억원) 자사주 소각 완료. 정부 2027 경제정책방향은 고배당기업 분리과세에 '신규 매입 후 소각' 실적을 반영하는 주주환원형을 추가.</li><li><span class="tag">방산·보안</span> 방산 4종목(한화에어로 +2.20%, 한국항공우주 +2.72%, 현대로템 +1.96%, LIG디펜스 +1.63%) 3거래일 연속 상승 — 방위비 GDP 3.5% 목표·12월 수주. 안랩 +3.65% 355,000원 종가 기준 신고가, 보안주 강세.</li></ul>
-          <p class="tiny">출처: 연합뉴스 12/22 마감 기사 · 한국경제TV 투자자별 매매동향 · 종목별 보도(각 카드 링크)</p>
-        </details>
-      </div></details>
-
-
-      <details class="fold box-fold nowbox-fold mbox nowbox" data-fold-kind="nowbox-fold"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">12/24 장전 확인 · 2026-12-23 확정 종가</span><span class="fold-line">코스피 5,223.44 (+0.97%) · 코스닥 740.53 (-0.50%)</span></span></summary><div class="fold-body"><p class="fold-full">12/24 장전 확인 · 2026-12-23 확정 종가 · 2026-12-24 08:00 KST 장전 (국내 12-23 확정 · 미국 12-23 현지 확정)</p><p><b>코스피 5,223.44 (+0.97%) · 코스닥 740.53 (-0.50%)</b> — 전일(12/22) 급락 뒤 반등 — 미래대응기금 여유자금 운용 개시로 기관이 9,596억 순매수, 외국인은 14거래일 만에 순매수로 돌아섰습니다.</p>
-        <p class="flow"><b>수급</b> — 코스피 12/23 확정: 외국인 +59억(14거래일 만 순매수 전환) · 기관 +9,596억 · 개인 -9,839억 / 코스닥: 외국인 -878억 · 기관 -534억 · 개인 +1,293억</p>
-        <p class="flow"><b>미국</b> — 12/23(현지): 다우 50,106.46 (+0.65%) · S&amp;P500 7,378.44 (+0.82%) · 나스닥 25,028.96 (+1.14%) · 필라델피아 반도체 9,831.26 (+1.75%)</p>
-        <ul><li>미중 무역휴전 6개월 연장(2027-07-10까지) — 베선트 재무장관·그리어 USTR 대표 발표</li><li>미 11월 PCE 3.8%(예상 3.7%)·근원 PCE 3.4%(3년래 최고), 3분기 GDP 4.3% — 1월 금리 인상 경계</li><li>엔비디아 +4.36%(SpaceX 2,500억달러 칩 구매 보도), 브로드컴 +2.75% — 필라델피아 반도체 +1.75%</li><li>국내: 기관 +9,596억·외국인 +59억 순매수 전환, 삼성전자 외국인 +1,757억·기관 +2,431억 동반 1위</li><li>KB금융 771만4,012주(약 1조3,000억원) 자사주 소각 완료 · 안랩 +3.65% 종가 신고가</li></ul>
-        <p class="tiny">국내 12/23 확정 종가 · 미국 12/23 현지 종가 기준입니다. 미국은 12/24 현지 조기 폐장(1pm ET)·12/25 휴장.</p>
-      </div></details>
-      <details class="fold tip-fold" data-fold-kind="tip"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">ℹ️ 보는 법</span><span class="fold-line">🖱️ 종목 카드를 누르면 5자 AI 상세 근거(2depth)가 열립니다</span></span></summary><div class="fold-body"><p class="sec-sub" style="margin:6px 0 8px"><b>🖱️ 종목 카드를 누르면 5자 AI 상세 근거(2depth)가 열립니다 — Gemini · Claude · GPT-4o · 피차이 별도 블록에 Muse Spark(실행·반대 관점) 회의 전체 보강이 더해집니다. 1depth의 AI 한줄 코멘트는 1호 회의록·감사 원문이고, 12/23 확정 종가 반영분은 피차이 초안(12/24)으로 표시했습니다.</b></p>
-      </div></details>
       <div class="chips" role="group" aria-label="시장 필터">
         <button type="button" class="chip" data-region="all" aria-pressed="true">전체</button>
         <button type="button" class="chip" data-region="KR" aria-pressed="false"><span class="fb f-kr">KR</span> 국내</button>
@@ -1483,6 +1494,32 @@ body.news-on #tab-8{margin-top:0;padding-top:16px}
       </div>
 
       <p class="tiny">조건에 맞는 종목이 없으면 억지로 채우지 않고 '없음 — 현금 관망'으로 표시합니다. 모든 수치는 기준일 종가·공개 자료 기준이며, '미확인'은 공개 자료에서 확인하지 못한 값입니다.</p>
+
+      <div class="v9-bottom-info" id="v9BottomInfo" aria-label="시장 참고 정보">
+        <div class="v9-bottom-h">📌 시장 참고 정보</div>
+<div class="uska-chip" data-uska="chip"><span class="uska-chip-e">🇺🇸</span><span class="uska-chip-tx"><b>전일 미국장 → 한국장 12-28(월)</b>5팩터 <strong>+1점 · 중립·혼조</strong> · S&amp;P 500 +0.71% / SOX -0.90% <span style="color:#5B6A7E">(2026-12-24 · 조기 폐장)</span></span><button type="button" class="uska-chip-btn" data-uska-jump="1">리포트에서 보기 ▾</button></div>
+<details class="fold box-fold mbox-fold mbox" data-fold-kind="mbox-fold"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">오늘의 시장 온도 · 2026-12-23 마감</span><span class="fold-line">코스피는 미래대응기금 여유자금 운용 개시에 따른 기관 순매수(+9,596억)와 외국인 순매수 전환(+59억, 14거래일 만)에 힘…</span></span></summary><div class="fold-body"><p class="fold-full">오늘의 시장 온도 · 2026-12-23 마감 (2호 장전 기준)</p><p>코스피는 미래대응기금 여유자금 운용 개시에 따른 기관 순매수(+9,596억)와 외국인 순매수 전환(+59억, 14거래일 만)에 힘입어 0.97% 오른 5,223.44에 마감했습니다. 장 초반 5,312.77까지 올랐다가 오름폭을 일부 반납했습니다.</p>
+        <p>코스닥은 외국인·기관 순매도에 0.50% 내린 740.53. 코스피 업종 23개가 전부 오른 가운데 건설(+4.87%)·기계·장비(+4.06%)·금속(+4.03%)이 강세, 전기·전자(+0.27%)가 가장 약했습니다. 원/달러는 0.4원 내린 1,338.9원.</p>
+        <p class="flow"><b>수급</b> — 코스피 외국인 <b>+59억</b> · 개인 <b>-9,839억</b> · 기관 <b>+9,596억</b> (외국인 +59억 14거래일 만 순매수 전환(연합·KRX 정규장 기준, 매체·집계 시점별 -27억~+69억), 기관 +9,596억(미래대응기금 여유자금 운용 개시), 개인 -9,839억) / 코스닥 외국인 -878억 · 기관 -534억 · 개인 +1,293억</p>
+        <p class="flow"><b>미국 12/23</b> — 다우 50,106.46 (+0.65%) · S&amp;P500 7,378.44 (+0.82%, 하루 만에 반등, 6거래일 중 5일 상승) · 나스닥 25,028.96 (+1.14%, 반도체 반등) · 필라델피아 반도체 9,831.26 (+1.75%) — 알파벳 -0.17%, 브로드컴 +2.75%, 마이크로소프트 +0.28%, JPMorgan +0.48%, 엔비디아 +4.36%, 메타 -0.25%, 마이크론 -0.37%</p>
+        <details>
+          <summary>핵심 뉴스 8건 펼치기</summary>
+          <ul class="news-list"><li><span class="tag">미중 휴전 연장</span> 베선트 미 재무장관·그리어 USTR 대표가 미중 무역휴전을 6개월 연장(2027-01-10 → 2027-07-10)한다고 발표. 중국은 반도체 접근 차단 입법 보복으로 광범위한 수출 제한을 검토 중이라는 로이터 보도도 나왔습니다.</li><li><span class="tag">미 물가·금리</span> 미 11월 PCE 3.8%(예상 3.7%), 근원 PCE 3.4%로 2023-11 이후 최고. 3분기 GDP 최종치 4.3%. 연준은 9월·12월 인상으로 기준금리 4.00~4.25%, 1월 추가 인상 경계감.</li><li><span class="tag">뉴욕 반등</span> 다우 50,106.46(+0.65%) 2주 만에 5만선 회복, S&amp;P500 7,378.44(+0.82%), 나스닥 25,028.96(+1.14%), 필라델피아 반도체 9,831.26(+1.75%). 엔비디아 +4.36%(SpaceX 2,500억달러 칩 구매 보도), 브로드컴 +2.75%.</li><li><span class="tag">수출통제 법안</span> 하원 331-0 통과된 반도체 수출통제 패키지에 트럼프 대통령이 WSJ 인터뷰에서 반대 기류("대규모 무역전쟁"). 서명/거부 여부 주목. 삼성전자·SK하이닉스 중국 공장 연간 장비 반입 승인은 12/31 만료.</li><li><span class="tag">국내 수급</span> 미래대응기금 여유자금 운용 개시(12/23)로 기관 +9,596억 순매수. 외국인 +59억 순매수 전환(14거래일 만). 삼성전자 외국인 +1,757억·기관 +2,431억으로 동반 순매수 1위, SK하이닉스 외국인 +896억·기관 +1,766억.</li><li><span class="tag">반도체</span> 삼성전자 +1.06% 180,800원(장중 2%대 상승 뒤 일부 반납), SK하이닉스 -0.42% 1,177,000원(장중 1,215,000원). 외국인·기관 순매수에도 SK하이닉스는 차익 실현에 밀렸습니다.</li><li><span class="tag">금융·주주환원</span> KB금융, 771만4,012주(장내 직접 358만1,623 + 신탁 413만2,389, 약 1조3,000억원) 자사주 소각 완료. 정부 2027 경제정책방향은 고배당기업 분리과세에 '신규 매입 후 소각' 실적을 반영하는 주주환원형을 추가.</li><li><span class="tag">방산·보안</span> 방산 4종목(한화에어로 +2.20%, 한국항공우주 +2.72%, 현대로템 +1.96%, LIG디펜스 +1.63%) 3거래일 연속 상승 — 방위비 GDP 3.5% 목표·12월 수주. 안랩 +3.65% 355,000원 종가 기준 신고가, 보안주 강세.</li></ul>
+          <p class="tiny">출처: 연합뉴스 12/22 마감 기사 · 한국경제TV 투자자별 매매동향 · 종목별 보도(각 카드 링크)</p>
+        </details>
+      </div></details>
+
+
+      <details class="fold box-fold nowbox-fold mbox nowbox" data-fold-kind="nowbox-fold"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">12/24 장전 확인 · 2026-12-23 확정 종가</span><span class="fold-line">코스피 5,223.44 (+0.97%) · 코스닥 740.53 (-0.50%)</span></span></summary><div class="fold-body"><p class="fold-full">12/24 장전 확인 · 2026-12-23 확정 종가 · 2026-12-24 08:00 KST 장전 (국내 12-23 확정 · 미국 12-23 현지 확정)</p><p><b>코스피 5,223.44 (+0.97%) · 코스닥 740.53 (-0.50%)</b> — 전일(12/22) 급락 뒤 반등 — 미래대응기금 여유자금 운용 개시로 기관이 9,596억 순매수, 외국인은 14거래일 만에 순매수로 돌아섰습니다.</p>
+        <p class="flow"><b>수급</b> — 코스피 12/23 확정: 외국인 +59억(14거래일 만 순매수 전환) · 기관 +9,596억 · 개인 -9,839억 / 코스닥: 외국인 -878억 · 기관 -534억 · 개인 +1,293억</p>
+        <p class="flow"><b>미국</b> — 12/23(현지): 다우 50,106.46 (+0.65%) · S&amp;P500 7,378.44 (+0.82%) · 나스닥 25,028.96 (+1.14%) · 필라델피아 반도체 9,831.26 (+1.75%)</p>
+        <ul><li>미중 무역휴전 6개월 연장(2027-07-10까지) — 베선트 재무장관·그리어 USTR 대표 발표</li><li>미 11월 PCE 3.8%(예상 3.7%)·근원 PCE 3.4%(3년래 최고), 3분기 GDP 4.3% — 1월 금리 인상 경계</li><li>엔비디아 +4.36%(SpaceX 2,500억달러 칩 구매 보도), 브로드컴 +2.75% — 필라델피아 반도체 +1.75%</li><li>국내: 기관 +9,596억·외국인 +59억 순매수 전환, 삼성전자 외국인 +1,757억·기관 +2,431억 동반 1위</li><li>KB금융 771만4,012주(약 1조3,000억원) 자사주 소각 완료 · 안랩 +3.65% 종가 신고가</li></ul>
+        <p class="tiny">국내 12/23 확정 종가 · 미국 12/23 현지 종가 기준입니다. 미국은 12/24 현지 조기 폐장(1pm ET)·12/25 휴장.</p>
+      </div></details>
+      <details class="fold tip-fold" data-fold-kind="tip"><summary class="fold-sum"><span class="fold-main"><span class="fold-ttl">ℹ️ 보는 법</span><span class="fold-line">🖱️ 종목 카드를 누르면 5자 AI 상세 근거(2depth)가 열립니다</span></span></summary><div class="fold-body"><p class="sec-sub" style="margin:6px 0 8px"><b>🖱️ 종목 카드를 누르면 5자 AI 상세 근거(2depth)가 열립니다 — Gemini · Claude · GPT-4o · 피차이 별도 블록에 Muse Spark(실행·반대 관점) 회의 전체 보강이 더해집니다. 1depth의 AI 한줄 코멘트는 1호 회의록·감사 원문이고, 12/23 확정 종가 반영분은 피차이 초안(12/24)으로 표시했습니다.</b></p>
+      </div></details>
+      
+      </div>
     </section>
 
 
@@ -3652,7 +3689,7 @@ body.news-on #tab-8{margin-top:0;padding-top:16px}
       <span class="edition-pill">2호 보강판 · 2026-12-24 저녁 · ETF 5 통합</span>
     </div>
     <p class="sub">국내 코스피·코스닥 + 미국 대표주 · 매수 관찰 12종목 + ETF 관찰 5종목(국내 3 · 미국 2) + 매도·주의 점검 15종목(주식 10 · ETF 5) · 주식 12/23 확정(2호 장전), ETF 국내 12/24 · 미국 12/23 확정</p>
-    <div class="hero-date" id="stockDateRow"><span class="date-badge" id="dataDateBadge" data-date="2026-12-24"><span class="date-ico" aria-hidden="true">📅</span> 데이터 기준 <b id="dataDateText">2026.12.24 (목)</b></span><span class="date-badge updated" id="updatedDateBadge" data-date="2026-12-25"><span class="date-ico" aria-hidden="true">🔄</span> 화면 갱신 <b id="updatedDateText">2026.12.25 (금)</b></span></div>
+    <div class="hero-date" id="stockDateRow"><span class="date-badge" id="dataDateBadge" data-date="2026-12-24"><span class="date-ico" aria-hidden="true">📅</span> 데이터 기준 <b id="dataDateText">2026.12.24 (목)</b></span><span class="date-badge updated" id="updatedDateBadge" data-date="2026-12-26"><span class="date-ico" aria-hidden="true">🔄</span> 화면 갱신 <b id="updatedDateText">2026.12.26 (토)</b></span></div>
     <div class="badges"><span class="bdg paper">첫 1달 모의(페이퍼) 검증</span><span class="bdg">5자 AI 단톡방 분석</span><span class="bdg">🧺 ETF 5종목</span><span class="bdg">⚠️ 매도·주의 점검</span><span class="bdg">📈 주간·월간 리포트</span><span class="bdg">비공개 · 참고용</span></div>
     <div class="disclaimer-top">공개 데이터 기반 참고용 관찰·점검 리스트일 뿐 투자 권유·매매 지시가 아닙니다 · 최종 투자 판단 및 손실 책임은 본인</div>
     <div class="pwa-bar">
