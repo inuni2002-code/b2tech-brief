@@ -639,6 +639,115 @@ details.acc>summary{min-height:48px}
 </style>
 </head>
 <body>
+<style id="stock-news-css">
+/* ===== 📰 증권 뉴스 탭 — 비투텍 건축·토목 뉴스 브리핑(b2tech-brief)과 같은 포맷·디자인 (2026-12-26) ===== */
+#tab-8{margin:-14px -14px 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));background:#F6F7F9;color:#111214;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+#tab-8 *{box-sizing:border-box}
+#tab-8 button{font-family:inherit}
+.sn-wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+
+/* ── 표지 (에디토리얼 커버 · 6:5) ── */
+.sn-hero{position:relative;border-radius:20px;overflow:hidden;background:#0E1A29;color:#fff;display:flex;flex-direction:column}
+.sn-hero-cover{position:relative;aspect-ratio:6/5;min-height:290px;max-height:440px;background:#0E1A29 url("img/sn-hero-2026-12-26.webp") 50% 42% / cover no-repeat;padding:16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sn-hero-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgb(8 16 28 / .58) 0%,rgb(8 16 28 / .22) 12%,rgb(8 16 28 / 0) 26%,rgb(8 16 28 / 0) 66%,rgb(14 26 41 / .34) 80%,rgb(14 26 41 / .80) 92%,#0E1A29 100%);pointer-events:none}
+.sn-logo-pill{position:relative;z-index:1;background:#fff;border-radius:10px;padding:5px 10px;display:inline-flex;align-items:center;height:34px;text-decoration:none}
+.sn-logo-pill img{height:21px;width:auto;display:block}
+.sn-hero-actions{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;min-width:0}
+.sn-share-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:10px;background:rgb(14 26 41 / .72);border:1px solid rgb(255 255 255 / .28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:600;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:transform 120ms ease-out,background-color 120ms ease-out}
+.sn-share-btn:active{transform:scale(.97);background:rgb(14 26 41 / .88)}
+.sn-hero-body{position:relative;padding:0 20px 22px;display:flex;flex-direction:column;gap:14px}
+.sn-hero-date-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sn-hero-date{font-size:13px;font-weight:500;letter-spacing:.015em;color:rgb(255 255 255 / .64)}
+.sn-hero-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;margin-top:-6px}
+.sn-hero-title{margin:0;font-size:clamp(23px,6.2vw,33px);font-weight:700;line-height:1.2;letter-spacing:-.025em;text-wrap:balance;color:#fff}
+.sn-hero-total{display:inline-flex;align-items:baseline;margin-left:auto;font-size:clamp(24px,6.6vw,32px);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.sn-hero-total span{font-size:14px;font-weight:500;color:rgb(255 255 255 / .62);margin-left:3px}
+.sn-stats-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 16px;align-items:center;margin-top:4px;padding-left:10px}
+.sn-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px;min-width:0}
+.sn-stat{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;gap:3px;min-width:0;background:transparent;border:0;padding:4px 6px;margin:-4px -6px;border-radius:10px;text-align:left;color:inherit;cursor:pointer;transition:background-color 140ms ease,transform 120ms ease}
+.sn-stat:hover{background:rgb(255 255 255 / .08)}
+.sn-stat:active{transform:scale(.96);background:rgb(255 255 255 / .14)}
+.sn-stat-val{font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.015em;color:#fff;white-space:nowrap}
+.sn-stat-val .unit{font-size:12.5px;font-weight:500;letter-spacing:0;color:rgb(255 255 255 / .62);margin-left:2px}
+.sn-stat-label{font-size:12.5px;font-weight:500;color:rgb(255 255 255 / .62);line-height:1.3;white-space:nowrap}
+.sn-hero-links{display:grid;grid-template-columns:max-content;gap:8px;min-width:0;justify-self:end;margin-right:-8px}
+.sn-hero-link{position:relative;width:100%;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 9px 0 11px;border-radius:10px;text-align:center;background:rgb(255 255 255 / .09);border:1px solid rgb(255 255 255 / .18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:transform 120ms ease-out,background-color 120ms ease-out}
+.sn-hero-link:active{transform:scale(.97);background:rgb(255 255 255 / .17)}
+.sn-glyph{font-size:12px;opacity:.72}
+@media (max-width:520px){.sn-stats-wrap{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding-left:8px}.sn-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.sn-hero-links{gap:6px}.sn-hero-link{min-height:36px;padding:0 5px 0 7px;gap:3px;border-radius:9px;font-size:clamp(9.5px,2.7vw,11.5px)}}
+@media (max-width:420px){.sn-hero-cover{padding:12px;gap:6px}.sn-hero-actions{gap:4px;flex-wrap:nowrap}.sn-hero-actions .sn-share-btn{padding:0 8px;font-size:12px;gap:3px}.sn-logo-pill{padding:3px 8px;height:30px}.sn-logo-pill img{height:19px}.sn-hero-body{padding:0 18px 20px}}
+@media (max-width:360px){.sn-stat-label{font-size:11.5px}.sn-stat-val{font-size:20px}}
+
+/* ── 요약 스트립 ── */
+.sn-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:#fff;border-radius:16px;padding:11px 14px;font-size:13px;font-weight:600;color:#5C616A;line-height:1.45}
+.sn-strip b{color:#111214;font-weight:700}
+.sn-dotsep{color:#C3C8D0}
+.sn-disc{margin-left:auto;font-size:12px;font-weight:600;color:#8D939C;white-space:nowrap}
+
+/* ── 검색·필터 (b2tech-brief .controls와 동일) ── */
+.sn-controls{background:#fff;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.sn-search-row{position:relative;display:flex;align-items:center}
+.sn-search-icon{position:absolute;left:14px;color:#5C616A;pointer-events:none;display:flex}
+.sn-search-input{appearance:none;width:100%;min-height:46px;border:0;border-radius:12px;background:#F3F4F6;color:#111214;font-family:inherit;font-size:15px;padding:10px 44px 10px 42px;outline:none}
+.sn-search-input::placeholder{color:#8D939C}
+.sn-search-input:focus{box-shadow:0 0 0 2px #111214}
+.sn-clear-btn{appearance:none;position:absolute;right:4px;width:40px;height:40px;border:0;background:transparent;color:#5C616A;border-radius:10px;display:none;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
+.sn-clear-btn.show{display:flex}
+.sn-clear-btn:active{transform:scale(.97)}
+.sn-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0;padding-bottom:2px}
+.sn-chips::-webkit-scrollbar{display:none}
+.sn-chip{appearance:none;border:0;border-radius:999px;background:#F3F4F6;color:#111214;font-size:14px;font-weight:600;min-height:44px;padding:0 15px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform 120ms ease-out,opacity 120ms ease-out}
+.sn-chip:active{transform:scale(.97)}
+.sn-chip.active{background:#111214;color:#fff}
+.sn-chip-count{font-size:12px;font-weight:600;opacity:.72}
+.sn-toolrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sn-result{font-size:13px;font-weight:600;color:#5C616A}
+.sn-tools{display:inline-flex;gap:6px}
+.sn-fold-btn{appearance:none;border:0;border-radius:10px;background:#F3F4F6;color:#111214;font-size:13px;font-weight:600;min-height:40px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.sn-fold-btn:active{transform:scale(.97)}
+
+/* ── 기사 카드 (b2tech-brief .article-card와 동일) ── */
+.sn-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.sn-card{background:#fff;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sn-card[hidden]{display:none}
+.sn-sum{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sn-sum::-webkit-details-marker{display:none}
+.sn-media{height:110px;width:100%;border-radius:12px;overflow:hidden;background:#F3F4F6}
+.sn-media img{width:100%;height:100%;object-fit:cover;display:block}
+.sn-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sn-top{display:flex;align-items:center;gap:8px;margin-top:-2px}
+.sn-dot{width:8px;height:8px;border-radius:999px;flex-shrink:0}
+.sn-dot.kr{background:#1D4ED8}
+.sn-dot.us{background:#B91C1C}
+.sn-cat{font-size:13px;font-weight:600;color:#5C616A}
+.sn-idx{font-size:13px;font-weight:500;color:#8D939C}
+.sn-chev{margin-left:auto;font-size:12px;color:#8D939C;transition:transform 150ms ease}
+.sn-card[open] .sn-chev{transform:rotate(180deg)}
+.sn-title{margin:0;font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.015em;text-wrap:balance;color:#111214}
+.sn-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sn-press{font-size:13px;color:#5C616A;font-weight:500}
+.sn-tag{font-size:12px;font-weight:700;color:#1D4ED8;background:#EEF2FF;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.sn-tag.us{color:#B91C1C;background:#FEF2F2}
+.sn-detail{display:flex;flex-direction:column;gap:10px;border-top:1px solid #EEF0F3;padding-top:10px}
+.sn-summary{margin:0;font-size:15px;line-height:1.62;color:#5C616A}
+.sn-bottom{margin-top:auto;padding-top:2px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sn-ticker{font-size:13px;color:#5C616A;font-weight:500;min-width:0}
+.sn-link-btn{appearance:none;text-decoration:none;background:#F3F4F6;color:#111214;font-size:14px;font-weight:600;min-height:44px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:transform 120ms ease-out}
+.sn-link-btn:active{transform:scale(.97)}
+.sn-arrow{font-size:13px}
+.sn-empty{display:none;text-align:center;padding:28px 12px;color:#8D939C;font-size:15px;font-weight:600;background:#fff;border-radius:20px}
+.sn-empty.show{display:block}
+.sn-foot{margin:0;font-size:12px;line-height:1.5;color:#8D939C;text-align:center;padding:2px 8px}
+
+/* ── 공유 토스트 ── */
+.sn-toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:rgb(17 18 20 / .92);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:500;line-height:1.4;max-width:min(90vw,360px);text-align:center;opacity:0;pointer-events:none;transition:opacity 180ms ease,transform 180ms ease;z-index:2100}
+.sn-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── 하단 탭바 8칸 — 390px에서도 한 줄 유지 ── */
+.tabbar{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+.tabbar button{white-space:nowrap!important;font-size:9px!important;letter-spacing:-.5px!important;padding-left:0!important;padding-right:0!important}
+.tabbar button .ti{font-size:13px!important}
+</style>
 <div id="app">
   <header class="masthead">
     <div class="brand-row">
@@ -2326,6 +2435,1217 @@ details.acc>summary{min-height:48px}
   </div>
   <p class="tiny">ETF 5종목 기준가(관찰 1일차): 국내 2026-12-24 확정 종가 · 미국 2026-12-23 현지 종가. ETF 수익률·Alpha 추적은 다음 갱신(12/28 장전)부터 누적합니다. 총보수·괴리율·배당락·리밸런싱 일정은 운용사·거래소 공시와 공개 자료 기준이며, '미확인'은 확인하지 못한 값입니다. 5자 AI 블록 중 종목별 4개 블록은 1호 회의록 대상이 아니어서 모두 '개별 원문 없음 · 피차이 초안(2026-12-24 · 공개 지표)'으로 표시했고, Muse Spark 블록은 2026-12-26 회의 전체 보강 원문입니다.</p>
 </section>
+  <section id="tab-8" class="tab-panel" hidden aria-label="증권 뉴스">
+  <div class="sn-wrap">
+    <div class="sn-hero" role="region" aria-label="증권 뉴스 브리핑 표지">
+      <div class="sn-hero-cover">
+        <a class="sn-logo-pill" href="https://inuni2002-code.github.io/b2tech-brief/home/" target="_blank" rel="noopener noreferrer" aria-label="주식회사 비투텍 홈페이지 열기">
+          <img src="img/b2tech-logo-pill.webp" alt="주식회사 비투텍">
+        </a>
+        <div class="sn-hero-actions">
+          <button id="snShareBtn" class="sn-share-btn" type="button" aria-label="증권 뉴스 링크 복사">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            뉴스 공유
+          </button>
+        </div>
+      </div>
+      <div class="sn-hero-body">
+        <div class="sn-hero-date-row"><div class="sn-hero-date">2026.12.26 토요일</div></div>
+        <div class="sn-hero-title-row">
+          <h1 class="sn-hero-title">데일리 증권 뉴스 브리핑</h1>
+          <div class="sn-hero-total">60<span>건</span></div>
+        </div>
+        <div class="sn-stats-wrap">
+          <div class="sn-stats">
+            <button type="button" class="sn-stat" data-sn-jump="kr" aria-label="한국 증시 뉴스만 보기">
+              <span class="sn-stat-val">30<span class="unit">건</span></span><span class="sn-stat-label">🇰🇷 한국 증시</span>
+            </button>
+            <button type="button" class="sn-stat" data-sn-jump="us" aria-label="미국 증시 뉴스만 보기">
+              <span class="sn-stat-val">30<span class="unit">건</span></span><span class="sn-stat-label">🇺🇸 미국 증시</span>
+            </button>
+            <button type="button" class="sn-stat" data-sn-jump="chip" aria-label="반도체·AI 뉴스만 보기">
+              <span class="sn-stat-val">14<span class="unit">건</span></span><span class="sn-stat-label">반도체·AI</span>
+            </button>
+            <button type="button" class="sn-stat" data-sn-jump="macro" aria-label="금리·환율 뉴스만 보기">
+              <span class="sn-stat-val">12<span class="unit">건</span></span><span class="sn-stat-label">금리·환율</span>
+            </button>
+          </div>
+          <div class="sn-hero-links">
+            <a class="sn-hero-link" href="https://inuni2002-code.github.io/b2tech-brief/home/" target="_blank" rel="noopener">비투텍 홈페이지 <span class="sn-glyph" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sn-strip" aria-label="증권 뉴스 요약">
+      <span>🇰🇷 한국 증시 <b>30건</b></span><span class="sn-dotsep">·</span><span>🇺🇸 미국 증시 <b>30건</b></span><span class="sn-dotsep">·</span><span>기준일 <b>2026-12-26</b></span>
+      <span class="sn-disc">투자 권유 아님 · 원문 보도 요약</span>
+    </div>
+    <div class="sn-controls" id="snControls" role="search" aria-label="검색과 필터">
+      <div class="sn-search-row">
+        <span class="sn-search-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+        <input id="snSearch" class="sn-search-input" type="text" inputmode="search" autocomplete="off" placeholder="제목 · 요약 · 종목 · 태그 검색" aria-label="증권 뉴스 검색">
+        <button id="snClear" class="sn-clear-btn" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div class="sn-chips" role="group" aria-label="시장 필터">
+        <button type="button" class="sn-chip active" data-region="all" aria-pressed="true">전체 <span class="sn-chip-count">60</span></button>
+        <button type="button" class="sn-chip" data-region="kr" aria-pressed="false">🇰🇷 한국 증시 <span class="sn-chip-count">30</span></button>
+        <button type="button" class="sn-chip" data-region="us" aria-pressed="false">🇺🇸 미국 증시 <span class="sn-chip-count">30</span></button>
+      </div>
+      <div class="sn-toolrow">
+        <span class="sn-result" id="snResult">전체 — 60건</span>
+        <span class="sn-tools">
+          <button type="button" class="sn-fold-btn" data-sn-all="open">전체 펼치기</button>
+          <button type="button" class="sn-fold-btn" data-sn-all="close">전체 접기</button>
+        </span>
+      </div>
+    </div>
+    <div class="sn-empty" id="snEmpty">조건에 맞는 기사가 없습니다.</div>
+    <div class="sn-grid" id="snGrid" role="list" aria-label="오늘의 증권 뉴스">
+      <details class="sn-card" data-id="kr01" data-region="kr" data-groups="chip" data-search="[특징주] 삼전·닉스, 트럼프 반도체 수출통제 제동에 상승 마감(종합) 트럼프 미 대통령이 대중 반도체 수출통제 강화법안 서명을 유보한 가운데 삼성전자 1.60%(18만3,700원)·sk하이닉스 0.08%(117만8,000원) 상승 마감. 간밤 뉴욕 반도체 반등과 미·중 휴전 6개월 연장이 투심을 살렸다. #반도체 삼성전자 · sk하이닉스 연합뉴스 한국 증시 chip">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr01.webp" alt="[특징주] 삼전·닉스, 트럼프 반도체 수출통제 제동에 상승 마감(종합)" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">01 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">[특징주] 삼전·닉스, 트럼프 반도체 수출통제 제동에 상승 마감(종합)</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-24 16:16</span><span class="sn-tag kr">#반도체</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">트럼프 미 대통령이 대중 반도체 수출통제 강화법안 서명을 유보한 가운데 삼성전자 1.60%(18만3,700원)·SK하이닉스 0.08%(117만8,000원) 상승 마감. 간밤 뉴욕 반도체 반등과 미·중 휴전 6개월 연장이 투심을 살렸다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">삼성전자 · SK하이닉스</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261224035951008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr02" data-region="kr" data-groups="" data-search="산타랠리 불씨? 코스피 이틀 연속 올랐지만 0.4% &#x27;찔끔&#x27; 상승(종합) 미·중 무역휴전 연장에 코스피는 0.44% 오른 5,246.43에 마감. 기관이 1조5,442억원을 순매수했지만 외국인·개인은 각각 3,930억원·1조1,824억원 순매도하며 상승폭을 제한했다. #코스피 kospi 연합뉴스 한국 증시 index">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr02.webp" alt="산타랠리 불씨? 코스피 이틀 연속 올랐지만 0.4% &#x27;찔끔&#x27; 상승(종합)" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">02 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">산타랠리 불씨? 코스피 이틀 연속 올랐지만 0.4% &#x27;찔끔&#x27; 상승(종합)</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-24 16:14</span><span class="sn-tag kr">#코스피</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">미·중 무역휴전 연장에 코스피는 0.44% 오른 5,246.43에 마감. 기관이 1조5,442억원을 순매수했지만 외국인·개인은 각각 3,930억원·1조1,824억원 순매도하며 상승폭을 제한했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">KOSPI</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261224123251008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr03" data-region="kr" data-groups="" data-search="기관 2.5조 매수에도 5300 앞에서 멈춘 코스피…28일 배당 막차 기관이 이틀간 2조5,000억원어치를 사들이며 코스피를 5,246.43에 지지했지만 5,300선 돌파는 실패. 연휴 뒤 28일이 12월 결산배당 마지막 매수일로, 배당 수요와 미국의 대중 반도체 규제 향방이 관건이다. #배당 kospi 머니투데이 한국 증시 dividend">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr03.webp" alt="기관 2.5조 매수에도 5300 앞에서 멈춘 코스피…28일 배당 막차" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">03 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">기관 2.5조 매수에도 5300 앞에서 멈춘 코스피…28일 배당 막차</h3>
+            <div class="sn-meta"><span class="sn-press">머니투데이 · 2026-12-24 16:28</span><span class="sn-tag kr">#배당</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">기관이 이틀간 2조5,000억원어치를 사들이며 코스피를 5,246.43에 지지했지만 5,300선 돌파는 실패. 연휴 뒤 28일이 12월 결산배당 마지막 매수일로, 배당 수요와 미국의 대중 반도체 규제 향방이 관건이다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">KOSPI</span>
+            <a class="sn-link-btn" href="https://www.mt.co.kr/stock/2026/12/24/2026122416154987730" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr04" data-region="kr" data-groups="" data-search="미래기금 투자 개시, 외인·기관 &#x27;사자&#x27;…코스피 0.97%↑(종합) 정부가 미래대응기금 여유자금 운용을 개시한 23일 코스피는 0.97% 오른 5,223.44에 마감. 기관 9,596억원 순매수, 외국인도 59억원 순매수하며 14거래일 만에 &#x27;사자&#x27;로 돌아섰다. #미래대응기금 kospi 연합뉴스 한국 증시 flow">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr04.webp" alt="미래기금 투자 개시, 외인·기관 &#x27;사자&#x27;…코스피 0.97%↑(종합)" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">04 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">미래기금 투자 개시, 외인·기관 &#x27;사자&#x27;…코스피 0.97%↑(종합)</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-23 16:16</span><span class="sn-tag kr">#미래대응기금</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">정부가 미래대응기금 여유자금 운용을 개시한 23일 코스피는 0.97% 오른 5,223.44에 마감. 기관 9,596억원 순매수, 외국인도 59억원 순매수하며 14거래일 만에 &#x27;사자&#x27;로 돌아섰다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">KOSPI</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261223132551008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr05" data-region="kr" data-groups="chip" data-search="트럼프 &quot;칩통제법 서명&quot; 中 &quot;단호대응&quot;…휴전연장 하루만에 갈등(종합) 트럼프 대통령이 미 nbc 인터뷰에서 대중 반도체 수출통제법에 거부권을 쓰지 않고 서명하겠다고 밝혀 하루 만에 미·중 갈등이 재점화. 중국 대사관은 &#x27;단호한 조치&#x27;로 맞서겠다고 경고했고, 희토류 보복 가능성도 거론됐다. #수출통제 엔비디아 · 삼성전자 연합뉴스 한국 증시 chip">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr05.webp" alt="트럼프 &quot;칩통제법 서명&quot; 中 &quot;단호대응&quot;…휴전연장 하루만에 갈등(종합)" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">05 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">트럼프 &quot;칩통제법 서명&quot; 中 &quot;단호대응&quot;…휴전연장 하루만에 갈등(종합)</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-25 07:02</span><span class="sn-tag kr">#수출통제</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">트럼프 대통령이 미 NBC 인터뷰에서 대중 반도체 수출통제법에 거부권을 쓰지 않고 서명하겠다고 밝혀 하루 만에 미·중 갈등이 재점화. 중국 대사관은 &#x27;단호한 조치&#x27;로 맞서겠다고 경고했고, 희토류 보복 가능성도 거론됐다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">엔비디아 · 삼성전자</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261225003651071" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr06" data-region="kr" data-groups="" data-search="개미 현대차그룹주 팔고 안랩 담았다…큰손은? 지난주 코스피에서 기관은 4조3,028억원 순매수해 지수(+1.86%)를 끌어올렸고, 매수의 절반 이상이 삼성전자(1조5,015억원)와 sk하이닉스(1조121억원)에 집중. 개인·외국인은 각각 2조7,386억원·1조7,460억원 순매도했다. #수급 삼성전자 · sk하이닉스 한국경제 한국 증시 flow">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr06.webp" alt="개미 현대차그룹주 팔고 안랩 담았다…큰손은?" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">06 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">개미 현대차그룹주 팔고 안랩 담았다…큰손은?</h3>
+            <div class="sn-meta"><span class="sn-press">한국경제 · 2026-12-26 17:00</span><span class="sn-tag kr">#수급</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">지난주 코스피에서 기관은 4조3,028억원 순매수해 지수(+1.86%)를 끌어올렸고, 매수의 절반 이상이 삼성전자(1조5,015억원)와 SK하이닉스(1조121억원)에 집중. 개인·외국인은 각각 2조7,386억원·1조7,460억원 순매도했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">삼성전자 · SK하이닉스</span>
+            <a class="sn-link-btn" href="https://www.hankyung.com/article/2026122411216" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr07" data-region="kr" data-groups="" data-search="코스피 외국인 비중 8개월만에 최저…새해 다시 돌아올까 코스피 시총 대비 외국인 보유 비중이 23일 기준 37.27%로 4월 9일 이후 8개월 만에 최저. 이달 11조5,000억원 순매도 중 9조9,000억원이 전기·전자에 집중됐고, 삼성전자 외국인 비중은 45.53%로 17년 만에 가장 낮다. #외국인 삼성전자 · sk하이닉스 연합뉴스 한국 증시 flow">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr07.webp" alt="코스피 외국인 비중 8개월만에 최저…새해 다시 돌아올까" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">07 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">코스피 외국인 비중 8개월만에 최저…새해 다시 돌아올까</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-26 07:05</span><span class="sn-tag kr">#외국인</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">코스피 시총 대비 외국인 보유 비중이 23일 기준 37.27%로 4월 9일 이후 8개월 만에 최저. 이달 11조5,000억원 순매도 중 9조9,000억원이 전기·전자에 집중됐고, 삼성전자 외국인 비중은 45.53%로 17년 만에 가장 낮다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">삼성전자 · SK하이닉스</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261225019100008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr08" data-region="kr" data-groups="" data-search="로봇산업 기대감에…현대차 주가 20% &#x27;껑충&#x27; [이주의 bull기둥] ces 2027을 앞두고 보스턴다이내믹스 아틀라스 영상 공개·정의선 회장 참석 소식에 현대차가 4거래일간 19.82% 올라 32만6,500원에 마감. 웨이모 로보택시 5만대 공급 전망 등 피지컬 ai 기대가 주가를 이끌었다. #로봇 현대차 매일경제 한국 증시 robot">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr08.webp" alt="로봇산업 기대감에…현대차 주가 20% &#x27;껑충&#x27; [이주의 Bull기둥]" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">08 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">로봇산업 기대감에…현대차 주가 20% &#x27;껑충&#x27; [이주의 Bull기둥]</h3>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 2026-12-25 13:26</span><span class="sn-tag kr">#로봇</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">CES 2027을 앞두고 보스턴다이내믹스 아틀라스 영상 공개·정의선 회장 참석 소식에 현대차가 4거래일간 19.82% 올라 32만6,500원에 마감. 웨이모 로보택시 5만대 공급 전망 등 피지컬 AI 기대가 주가를 이끌었다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">현대차</span>
+            <a class="sn-link-btn" href="https://www.mk.co.kr/news/stock/12242782" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr09" data-region="kr" data-groups="" data-search="[특징주] 방산주, 장중 강세보이다 상승분 반납 마감(종합) 국방비 증액과 한화에어로스페이스 8,612억원 양산계약 호재로 장중 3~6% 급등했던 방산주가 차익 매물에 상승분을 반납. 현대로템 +0.14%, 한화에어로스페이스 -0.67%, 한국항공우주 -1.01%로 마감했다. #방산 한화에어로스페이스 · 현대로템 연합뉴스 한국 증시 industry">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr09.webp" alt="[특징주] 방산주, 장중 강세보이다 상승분 반납 마감(종합)" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">09 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">[특징주] 방산주, 장중 강세보이다 상승분 반납 마감(종합)</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-24 15:51</span><span class="sn-tag kr">#방산</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">국방비 증액과 한화에어로스페이스 8,612억원 양산계약 호재로 장중 3~6% 급등했던 방산주가 차익 매물에 상승분을 반납. 현대로템 +0.14%, 한화에어로스페이스 -0.67%, 한국항공우주 -1.01%로 마감했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">한화에어로스페이스 · 현대로템</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261224041651008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr10" data-region="kr" data-groups="" data-search="[특징주] 美 반도체 수출통제법에 중국 보복 우려…희토류 관련주 강세(종합) 미 의회의 대중 반도체 수출통제법 통과로 중국의 희토류 보복 가능성이 부각되며 희토류 테마가 급등. 유니온머티리얼·ls에코에너지·유니온이 상한가, 고려아연은 9.18% 올라 107만원에 마감했다. #희토류 고려아연 · 유니온머티리얼 연합뉴스 한국 증시 industry">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr10.webp" alt="[특징주] 美 반도체 수출통제법에 중국 보복 우려…희토류 관련주 강세(종합)" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">10 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">[특징주] 美 반도체 수출통제법에 중국 보복 우려…희토류 관련주 강세(종합)</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-23 15:52</span><span class="sn-tag kr">#희토류</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">미 의회의 대중 반도체 수출통제법 통과로 중국의 희토류 보복 가능성이 부각되며 희토류 테마가 급등. 유니온머티리얼·LS에코에너지·유니온이 상한가, 고려아연은 9.18% 올라 107만원에 마감했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">고려아연 · 유니온머티리얼</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261223048951008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr11" data-region="kr" data-groups="" data-search="체코 원전 &#x27;자금줄&#x27; 열린다…한수원, 기자재 발주·시공사 선정 속도 eu가 체코 두코바니 신규 원전 5·6호기 건설비(230억~300억유로) 전액 저리 대출을 승인. 40년 차액계약(cfd)으로 수익 안정성도 확보되며 한수원이 기자재 입찰과 새 시공사 선정에 속도를 낸다. #원전 두산에너빌리티 · 한전기술 이투데이 한국 증시 industry">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr11.webp" alt="체코 원전 &#x27;자금줄&#x27; 열린다…한수원, 기자재 발주·시공사 선정 속도" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">11 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">체코 원전 &#x27;자금줄&#x27; 열린다…한수원, 기자재 발주·시공사 선정 속도</h3>
+            <div class="sn-meta"><span class="sn-press">이투데이 · 2026-12-24 10:56</span><span class="sn-tag kr">#원전</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">EU가 체코 두코바니 신규 원전 5·6호기 건설비(230억~300억유로) 전액 저리 대출을 승인. 40년 차액계약(CfD)으로 수익 안정성도 확보되며 한수원이 기자재 입찰과 새 시공사 선정에 속도를 낸다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">두산에너빌리티 · 한전기술</span>
+            <a class="sn-link-btn" href="https://www.etoday.co.kr/news/view/2665042" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr12" data-region="kr" data-groups="" data-search="국민연금, 내년 국내주식 비중 상한 24.8%…환헤지 1년 연장(종합) 기금운용위원회가 내년 1월부터 국내주식 전략적 자산배분(saa) 허용범위를 ±4.0%p로 조정해 국내주식 비중 상한을 24.8%로 설정. 한시적 전략적 환헤지는 2027년 말까지 연장하고 한은과 외환스와프 계약도 이어간다. #국민연금 kospi 연합뉴스 한국 증시 flow">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr12.webp" alt="국민연금, 내년 국내주식 비중 상한 24.8%…환헤지 1년 연장(종합)" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">12 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">국민연금, 내년 국내주식 비중 상한 24.8%…환헤지 1년 연장(종합)</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-24 21:10</span><span class="sn-tag kr">#국민연금</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">기금운용위원회가 내년 1월부터 국내주식 전략적 자산배분(SAA) 허용범위를 ±4.0%p로 조정해 국내주식 비중 상한을 24.8%로 설정. 한시적 전략적 환헤지는 2027년 말까지 연장하고 한은과 외환스와프 계약도 이어간다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">KOSPI</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261224170851530" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr13" data-region="kr" data-groups="" data-search="[특징주] ai솔루션 기업 제논, 코스닥 입성 첫날 185% 상승(종합) 기업용 생성형 ai 솔루션 기업 제논이 코스닥 상장 첫날 공모가(8,000원) 대비 185.63% 오른 2만2,850원에 마감. 장중 260%까지 올랐고 일반 청약 경쟁률은 123.8대 1, 올해 공모주 시장은 이날 마무리됐다. #ipo 제논 연합뉴스 한국 증시 ipo">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr13.webp" alt="[특징주] AI솔루션 기업 제논, 코스닥 입성 첫날 185% 상승(종합)" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">13 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">[특징주] AI솔루션 기업 제논, 코스닥 입성 첫날 185% 상승(종합)</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-24 15:38</span><span class="sn-tag kr">#IPO</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">기업용 생성형 AI 솔루션 기업 제논이 코스닥 상장 첫날 공모가(8,000원) 대비 185.63% 오른 2만2,850원에 마감. 장중 260%까지 올랐고 일반 청약 경쟁률은 123.8대 1, 올해 공모주 시장은 이날 마무리됐다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">제논</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261224038651008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr14" data-region="kr" data-groups="" data-search="티맵모빌리티, 골드만삭스 품으로…6천억원에 인수 골드만삭스가 sk스퀘어가 보유한 티맵모빌리티 지분 81.5%를 약 6,000억원에 인수해 최대주주로 올라선다. 지분 100% 기준 기업가치는 약 7,300억원, sk스퀘어는 10% 지분을 남기고 2대주주로 협력한다. #m&amp;a sk스퀘어 연합뉴스 한국 증시 ipo">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr14.webp" alt="티맵모빌리티, 골드만삭스 품으로…6천억원에 인수" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">14 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">티맵모빌리티, 골드만삭스 품으로…6천억원에 인수</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-24 16:30</span><span class="sn-tag kr">#M&amp;A</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">골드만삭스가 SK스퀘어가 보유한 티맵모빌리티 지분 81.5%를 약 6,000억원에 인수해 최대주주로 올라선다. 지분 100% 기준 기업가치는 약 7,300억원, SK스퀘어는 10% 지분을 남기고 2대주주로 협력한다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">SK스퀘어</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261224137400017" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr15" data-region="kr" data-groups="" data-search="우리은행, 베트남 현지법인서 10억원대 금융사고 우리은행이 베트남 현지법인에서 펌뱅킹 관련 비정상 자금이체 10억3,680만원의 금융사고가 발생했다고 공시. 17일 발생한 사고로 일부 금액을 지급정지하고 현지 금융당국과 원인을 조사 중이며 손실예상액은 미정이다. #은행 우리금융지주 연합뉴스 한국 증시 finance">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr15.webp" alt="우리은행, 베트남 현지법인서 10억원대 금융사고" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">15 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">우리은행, 베트남 현지법인서 10억원대 금융사고</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-24 16:06</span><span class="sn-tag kr">#은행</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">우리은행이 베트남 현지법인에서 펌뱅킹 관련 비정상 자금이체 10억3,680만원의 금융사고가 발생했다고 공시. 17일 발생한 사고로 일부 금액을 지급정지하고 현지 금융당국과 원인을 조사 중이며 손실예상액은 미정이다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">우리금융지주</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261224131100002" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr16" data-region="kr" data-groups="macro" data-search="국고채 금리 대체로 하락…&quot;미래기금 수급 기대&quot;(종합) 미래대응기금발 수급 기대에 국고채 금리가 대체로 하락. 3년물은 0.7bp 내린 3.456%로 8개월 만의 최저치를 유지했고, 10년물은 1.8bp 내린 3.642%에 마감했다. #채권 국고채 3년 · 10년 연합뉴스 한국 증시 macro">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr16.webp" alt="국고채 금리 대체로 하락…&quot;미래기금 수급 기대&quot;(종합)" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">16 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">국고채 금리 대체로 하락…&quot;미래기금 수급 기대&quot;(종합)</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-24 17:00</span><span class="sn-tag kr">#채권</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">미래대응기금발 수급 기대에 국고채 금리가 대체로 하락. 3년물은 0.7bp 내린 3.456%로 8개월 만의 최저치를 유지했고, 10년물은 1.8bp 내린 3.642%에 마감했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">국고채 3년 · 10년</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261224142451008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr17" data-region="kr" data-groups="macro" data-search="원/달러 환율, 연휴 앞두고 1,330원대 중반 하락 미·중 무역휴전 연장과 뉴욕 증시 강세에 위험선호가 회복되며 원/달러 환율이 3.5원 내린 1,335.4원(15:30 기준)에 마감. 달러 인덱스는 106.262로 소폭 하락했다. #환율 원/달러 연합뉴스 한국 증시 macro">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr17.webp" alt="원/달러 환율, 연휴 앞두고 1,330원대 중반 하락" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">17 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">원/달러 환율, 연휴 앞두고 1,330원대 중반 하락</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-24 15:51</span><span class="sn-tag kr">#환율</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">미·중 무역휴전 연장과 뉴욕 증시 강세에 위험선호가 회복되며 원/달러 환율이 3.5원 내린 1,335.4원(15:30 기준)에 마감. 달러 인덱스는 106.262로 소폭 하락했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">원/달러</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261224128000002" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr18" data-region="kr" data-groups="" data-search="순환매 장세속 다시 &#x27;빚투&#x27;?…신용융자잔고 15거래일 연속 증가 23일 기준 신용거래융자 잔고가 26조372억원으로 15거래일 연속 늘어 12월 초 대비 1조5,000억원 이상 증가. ai 투심 위축으로 반도체를 떠난 자금이 로봇·보안·건설 등 비반도체로 순환매되며 빚투가 늘었다. #신용융자 kospi · kosdaq 연합뉴스 한국 증시 flow">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr18.webp" alt="순환매 장세속 다시 &#x27;빚투&#x27;?…신용융자잔고 15거래일 연속 증가" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">18 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">순환매 장세속 다시 &#x27;빚투&#x27;?…신용융자잔고 15거래일 연속 증가</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-26 07:00</span><span class="sn-tag kr">#신용융자</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">23일 기준 신용거래융자 잔고가 26조372억원으로 15거래일 연속 늘어 12월 초 대비 1조5,000억원 이상 증가. AI 투심 위축으로 반도체를 떠난 자금이 로봇·보안·건설 등 비반도체로 순환매되며 빚투가 늘었다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">KOSPI · KOSDAQ</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261225017700008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr19" data-region="kr" data-groups="" data-search="내년 증시 전망은…증권사들, 코스피 상단 &#x27;7,500∼9,000&#x27; 제시 국내 대형 증권사 8곳의 2027년 코스피 예상 밴드는 4,300~9,000. kb증권이 5,100~9,000으로 가장 높고 대신증권이 4,300~7,500으로 가장 보수적이며, 상반기 물가·금리 안정과 외국인 복귀가 관건이다. #증시전망 kospi 연합뉴스 한국 증시 index">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr19.webp" alt="내년 증시 전망은…증권사들, 코스피 상단 &#x27;7,500∼9,000&#x27; 제시" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">19 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">내년 증시 전망은…증권사들, 코스피 상단 &#x27;7,500∼9,000&#x27; 제시</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-23 06:00</span><span class="sn-tag kr">#증시전망</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">국내 대형 증권사 8곳의 2027년 코스피 예상 밴드는 4,300~9,000. KB증권이 5,100~9,000으로 가장 높고 대신증권이 4,300~7,500으로 가장 보수적이며, 상반기 물가·금리 안정과 외국인 복귀가 관건이다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">KOSPI</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261222137600008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr20" data-region="kr" data-groups="" data-search="12월 중순 수출 789억달러 역대 최대…절반이 반도체(종합) 12월 1~20일 수출이 전년 동기 대비 83.5% 늘어난 789억달러로 1~20일 기준 역대 최대. 반도체 수출이 237.3% 급증한 393억달러로 전체의 49.8%를 차지하며 무역수지 288억달러 흑자를 이끌었다. #수출 반도체 연합뉴스 한국 증시 index">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr20.webp" alt="12월 중순 수출 789억달러 역대 최대…절반이 반도체(종합)" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">20 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">12월 중순 수출 789억달러 역대 최대…절반이 반도체(종합)</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-21 09:19</span><span class="sn-tag kr">#수출</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">12월 1~20일 수출이 전년 동기 대비 83.5% 늘어난 789억달러로 1~20일 기준 역대 최대. 반도체 수출이 237.3% 급증한 393억달러로 전체의 49.8%를 차지하며 무역수지 288억달러 흑자를 이끌었다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">반도체</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261221025951002" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr21" data-region="kr" data-groups="" data-search="ai 신약 기대…바이오 장비주 시총 360조원 증가 ai 신약개발 기대에 글로벌 주요 생명과학 장비 기업 시가총액이 약 2,700억달러(약 360조원) 늘었다는 ft 보도. 국내 바이오·제약주는 24일 약가개편 우려와 투자 양극화로 대체로 약세를 보였다. #바이오 삼성바이오로직스 · 셀트리온 연합뉴스 한국 증시 bio">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr21.webp" alt="AI 신약 기대…바이오 장비주 시총 360조원 증가" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">21 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">AI 신약 기대…바이오 장비주 시총 360조원 증가</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-24 14:56</span><span class="sn-tag kr">#바이오</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">AI 신약개발 기대에 글로벌 주요 생명과학 장비 기업 시가총액이 약 2,700억달러(약 360조원) 늘었다는 FT 보도. 국내 바이오·제약주는 24일 약가개편 우려와 투자 양극화로 대체로 약세를 보였다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">삼성바이오로직스 · 셀트리온</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261224109800009" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr22" data-region="kr" data-groups="" data-search="석 달 전 100만원 넣었다면 480만원…무섭게 뛰는 이 주식 잇따른 해킹 사고와 보안 규제 강화에 보안주가 급등. 안랩은 최근 3개월간 383.76% 올라 코스닥 상승률 1위, 지니언스 +252%, 파수ai +210%를 기록했고 내년 정보보호 공시 의무 확대가 수요를 뒷받침한다. #보안 안랩 한국경제 한국 증시 security">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr22.webp" alt="석 달 전 100만원 넣었다면 480만원…무섭게 뛰는 이 주식" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">22 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">석 달 전 100만원 넣었다면 480만원…무섭게 뛰는 이 주식</h3>
+            <div class="sn-meta"><span class="sn-press">한국경제 · 2026-12-23 10:42</span><span class="sn-tag kr">#보안</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">잇따른 해킹 사고와 보안 규제 강화에 보안주가 급등. 안랩은 최근 3개월간 383.76% 올라 코스닥 상승률 1위, 지니언스 +252%, 파수AI +210%를 기록했고 내년 정보보호 공시 의무 확대가 수요를 뒷받침한다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">안랩</span>
+            <a class="sn-link-btn" href="https://www.hankyung.com/article/2026122366386" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr23" data-region="kr" data-groups="" data-search="리튬값 바닥론 솔솔…내년 中배터리 생산회복에 리튬주 반등 기대 올 하반기 내림세였던 리튬 관련주에 내년 중국 배터리 생산 회복과 리튬 가격 저점 통과 기대가 나온다. 다만 24일 2차전지주는 lg에너지솔루션 -3.15%, 삼성sdi -0.93% 등 약세를 이어갔다. #2차전지 lg에너지솔루션 · 삼성sdi 연합뉴스 한국 증시 battery">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr23.webp" alt="리튬값 바닥론 솔솔…내년 中배터리 생산회복에 리튬주 반등 기대" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">23 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">리튬값 바닥론 솔솔…내년 中배터리 생산회복에 리튬주 반등 기대</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-25 07:05</span><span class="sn-tag kr">#2차전지</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">올 하반기 내림세였던 리튬 관련주에 내년 중국 배터리 생산 회복과 리튬 가격 저점 통과 기대가 나온다. 다만 24일 2차전지주는 LG에너지솔루션 -3.15%, 삼성SDI -0.93% 등 약세를 이어갔다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">LG에너지솔루션 · 삼성SDI</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261224158800008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr24" data-region="kr" data-groups="" data-search="코스피 3100조원 증발... 피눈물 개미들에게 산타는 올까? 코스피 시총이 6월 22일 고점(7,449조원)에서 12월 24일 4,304조원으로 3,145조원 줄었고, 감소분의 71.2%가 삼성전자·sk하이닉스에서 나왔다. 외국인은 코스피에서 232조4,390억원 순매도로 연간 최대를 기록했다. #연말결산 kospi 조선비즈 한국 증시 index">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr24.webp" alt="코스피 3100조원 증발... 피눈물 개미들에게 산타는 올까?" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">24 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">코스피 3100조원 증발... 피눈물 개미들에게 산타는 올까?</h3>
+            <div class="sn-meta"><span class="sn-press">조선비즈 · 2026-12-25 10:55</span><span class="sn-tag kr">#연말결산</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">코스피 시총이 6월 22일 고점(7,449조원)에서 12월 24일 4,304조원으로 3,145조원 줄었고, 감소분의 71.2%가 삼성전자·SK하이닉스에서 나왔다. 외국인은 코스피에서 232조4,390억원 순매도로 연간 최대를 기록했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">KOSPI</span>
+            <a class="sn-link-btn" href="https://biz.chosun.com/stock/stock_general/2026/12/25/MU4GGZJYGY3DCOLGMFSTOZBXGY/" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr25" data-region="kr" data-groups="" data-search="[뉴시스 선정 국내 10대 뉴스]꿈의 &#x27;9천피&#x27; 잠시 맛봤지만…레버리지etf에 무너졌다 코스피는 6월 19일 장중 9,385.59를 찍었지만 하루 5% 이상 급등락한 날이 올해 46일에 달할 만큼 변동성이 컸다. 단일종목 레버리지 etf는 개인 투자자의 손실을 증폭시켰다는 평가다. #레버리지etf kospi · kosdaq 뉴시스 한국 증시 index">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr25.webp" alt="[뉴시스 선정 국내 10대 뉴스]꿈의 &#x27;9천피&#x27; 잠시 맛봤지만…레버리지ETF에 무너졌다" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">25 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">[뉴시스 선정 국내 10대 뉴스]꿈의 &#x27;9천피&#x27; 잠시 맛봤지만…레버리지ETF에 무너졌다</h3>
+            <div class="sn-meta"><span class="sn-press">뉴시스 · 2026-12-26 06:00</span><span class="sn-tag kr">#레버리지ETF</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">코스피는 6월 19일 장중 9,385.59를 찍었지만 하루 5% 이상 급등락한 날이 올해 46일에 달할 만큼 변동성이 컸다. 단일종목 레버리지 ETF는 개인 투자자의 손실을 증폭시켰다는 평가다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">KOSPI · KOSDAQ</span>
+            <a class="sn-link-btn" href="https://www.newsis.com/view/NISX20261224_0003922336" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr26" data-region="kr" data-groups="" data-search="4대 금융지주 내년 조직개편 화두는…포용금융·ai 보안 강화 kb·신한·하나·우리 4대 금융지주가 연말 조직개편에서 포용금융 확대와 ai 시대 대비 보안·정보보호 조직 강화를 공통 과제로 삼았다. #금융지주 kb금융 · 신한지주 연합뉴스 한국 증시 finance">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr26.webp" alt="4대 금융지주 내년 조직개편 화두는…포용금융·AI 보안 강화" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">26 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">4대 금융지주 내년 조직개편 화두는…포용금융·AI 보안 강화</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-25 08:00</span><span class="sn-tag kr">#금융지주</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">KB·신한·하나·우리 4대 금융지주가 연말 조직개편에서 포용금융 확대와 AI 시대 대비 보안·정보보호 조직 강화를 공통 과제로 삼았다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">KB금융 · 신한지주</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261224174600002" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr27" data-region="kr" data-groups="" data-search="연말 배당금 받으려면 언제까지 사야 할까?…12월 배당주 정리 [그래픽 스토리] 12월 31일이 배당기준일인 종목은 28일(월)까지 매수해야 결산배당을 받고 29일(화)이 배당락일. 30일이 올해 마지막 거래일이며 31일은 연말 휴장, 새해 첫 거래일은 1월 4일이다. #배당 삼성전자 · 키움증권 이투데이 한국 증시 dividend">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr27.webp" alt="연말 배당금 받으려면 언제까지 사야 할까?…12월 배당주 정리 [그래픽 스토리]" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">27 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">연말 배당금 받으려면 언제까지 사야 할까?…12월 배당주 정리 [그래픽 스토리]</h3>
+            <div class="sn-meta"><span class="sn-press">이투데이 · 2026-12-23 15:29</span><span class="sn-tag kr">#배당</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">12월 31일이 배당기준일인 종목은 28일(월)까지 매수해야 결산배당을 받고 29일(화)이 배당락일. 30일이 올해 마지막 거래일이며 31일은 연말 휴장, 새해 첫 거래일은 1월 4일이다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">삼성전자 · 키움증권</span>
+            <a class="sn-link-btn" href="https://www.etoday.co.kr/news/view/2664649" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr28" data-region="kr" data-groups="" data-search="美·中 각축장 뛰어든 k로봇…ces서 승부수 레인보우로보틱스 등 국내 로봇·ai 기업 12곳이 ces 2027에 &#x27;코리아-맥스(m.ax) 얼라이언스&#x27; 공동관을 꾸린다. 로보티즈·위로보틱스·원익로보틱스는 독립 부스로 휴머노이드·로봇손을 선보인다. #로봇 레인보우로보틱스 · 로보티즈 이데일리 한국 증시 robot">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr28.webp" alt="美·中 각축장 뛰어든 K로봇…CES서 승부수" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">28 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">美·中 각축장 뛰어든 K로봇…CES서 승부수</h3>
+            <div class="sn-meta"><span class="sn-press">이데일리 · 2026-12-23 16:24</span><span class="sn-tag kr">#로봇</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">레인보우로보틱스 등 국내 로봇·AI 기업 12곳이 CES 2027에 &#x27;코리아-맥스(M.AX) 얼라이언스&#x27; 공동관을 꾸린다. 로보티즈·위로보틱스·원익로보틱스는 독립 부스로 휴머노이드·로봇손을 선보인다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">레인보우로보틱스 · 로보티즈</span>
+            <a class="sn-link-btn" href="https://www.edaily.co.kr/News/Read?newsId=04634646645681472" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr29" data-region="kr" data-groups="chip" data-search="samsung poised to reclaim hbm revenue leadership in 2027 as suppliers expand capacity and accelerate product transitions, says trendforce 트렌드포스는 2027년 hbm 매출 점유율을 삼성전자 34%→40%, sk하이닉스 45%→32%, 마이크론 21%→23%로 전망. hbm4 가격 협상력과 엔비디아 루빈 울트라·amd mi500·구글 asic 수요가 관건이다. #hbm 삼성전자 · sk하이닉스 trendforce 한국 증시 chip">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr29.webp" alt="Samsung Poised to Reclaim HBM Revenue Leadership in 2027 as Suppliers Expand Capacity and Accelerate Product Transitions, Says TrendForce" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">29 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Samsung Poised to Reclaim HBM Revenue Leadership in 2027 as Suppliers Expand Capacity and Accelerate Product Transitions, Says TrendForce</h3>
+            <div class="sn-meta"><span class="sn-press">TrendForce · 2026-12-24 15:00</span><span class="sn-tag kr">#HBM</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">트렌드포스는 2027년 HBM 매출 점유율을 삼성전자 34%→40%, SK하이닉스 45%→32%, 마이크론 21%→23%로 전망. HBM4 가격 협상력과 엔비디아 루빈 울트라·AMD MI500·구글 ASIC 수요가 관건이다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">삼성전자 · SK하이닉스</span>
+            <a class="sn-link-btn" href="https://www.trendforce.com/presscenter/news/20261224-13372.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="kr30" data-region="kr" data-groups="" data-search="관세청 여행자 세관신고 웹 해킹…86만명 개인정보 유출 추정 관세청 여행자 세관신고 웹이 해킹돼 약 86만명의 이름·생년월일·여권번호 일부가 유출된 것으로 추정된다. 연말 공공기관 해킹이 잇따르며 정보보호 투자 확대 기대가 커졌다. #보안 안랩 · 지니언스 연합뉴스 한국 증시 security">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-kr30.webp" alt="관세청 여행자 세관신고 웹 해킹…86만명 개인정보 유출 추정" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">30 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">관세청 여행자 세관신고 웹 해킹…86만명 개인정보 유출 추정</h3>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2026-12-25 14:54</span><span class="sn-tag kr">#보안</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">관세청 여행자 세관신고 웹이 해킹돼 약 86만명의 이름·생년월일·여권번호 일부가 유출된 것으로 추정된다. 연말 공공기관 해킹이 잇따르며 정보보호 투자 확대 기대가 커졌다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">안랩 · 지니언스</span>
+            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261225038051002" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us01" data-region="us" data-groups="" data-search="stocks close higher in shortened session, fueling hopes for santa claus rally into year-end 성탄이브 단축장에서 다우 0.86%(50,539.15), s&amp;p 500 0.71%(7,430.93), 나스닥 0.63%(25,187.15) 상승 마감. 미·중 무역휴전 연장과 ai·기술주 강세가 산타랠리 기대를 키웠고 주간으로도 2주 연속 올랐다. #뉴욕증시 s&amp;p 500 · 나스닥 · 다우 cnbc 미국 증시 index">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us01.webp" alt="Stocks close higher in shortened session, fueling hopes for Santa Claus rally into year-end" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">01 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Stocks close higher in shortened session, fueling hopes for Santa Claus rally into year-end</h3>
+            <div class="sn-meta"><span class="sn-press">CNBC · 2026-12-24 03:39</span><span class="sn-tag us">#뉴욕증시</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">성탄이브 단축장에서 다우 0.86%(50,539.15), S&amp;P 500 0.71%(7,430.93), 나스닥 0.63%(25,187.15) 상승 마감. 미·중 무역휴전 연장과 AI·기술주 강세가 산타랠리 기대를 키웠고 주간으로도 2주 연속 올랐다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">S&amp;P 500 · 나스닥 · 다우</span>
+            <a class="sn-link-btn" href="https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us02" data-region="us" data-groups="chip" data-search="ai enters its voice era as openai, anthropic and meta vie to win users 오픈ai·앤트로픽·메타가 음성 ai 도구를 잇달아 확대하며 사용자 선점 경쟁에 돌입. 음성 인터페이스가 생성형 ai의 다음 격전지로 떠오르며 빅테크의 ai 서비스 경쟁이 한층 치열해졌다. #ai openai · 앤트로픽 · 메타 cnbc 미국 증시 ai">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us02.webp" alt="AI enters its voice era as OpenAI, Anthropic and Meta vie to win users" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">02 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">AI enters its voice era as OpenAI, Anthropic and Meta vie to win users</h3>
+            <div class="sn-meta"><span class="sn-press">CNBC · 2026-12-23 12:00</span><span class="sn-tag us">#AI</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">오픈AI·앤트로픽·메타가 음성 AI 도구를 잇달아 확대하며 사용자 선점 경쟁에 돌입. 음성 인터페이스가 생성형 AI의 다음 격전지로 떠오르며 빅테크의 AI 서비스 경쟁이 한층 치열해졌다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">OpenAI · 앤트로픽 · 메타</span>
+            <a class="sn-link-btn" href="https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us03" data-region="us" data-groups="" data-search="u.s. stocks climb as santa rally window opens s&amp;p 500은 성탄 전 6거래일간 6.6% 올라 기록상 최고 상승률을 나타냈다. 미·중 무역휴전 6개월 연장이 재료였고, 다우는 50,539.15로 5만선 위에 안착했다. #산타랠리 s&amp;p 500 marketwatch 미국 증시 index">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us03.webp" alt="U.S. Stocks Climb as Santa Rally Window Opens" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">03 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">U.S. Stocks Climb as Santa Rally Window Opens</h3>
+            <div class="sn-meta"><span class="sn-press">MarketWatch · 2026-12-24 13:33</span><span class="sn-tag us">#산타랠리</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">S&amp;P 500은 성탄 전 6거래일간 6.6% 올라 기록상 최고 상승률을 나타냈다. 미·중 무역휴전 6개월 연장이 재료였고, 다우는 50,539.15로 5만선 위에 안착했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">S&amp;P 500</span>
+            <a class="sn-link-btn" href="https://www.marketwatch.com/story/u-s-stocks-climb-as-santa-rally-window-opens-03c0ecef" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us04" data-region="us" data-groups="chip" data-search="wall street ends higher on christmas eve on trade optimism, megacap gains 커뮤니케이션 서비스 업종이 1.2% 올라 11개 업종 중 선두. 엔비디아는 0.7% 올랐고 마벨은 2.4% 내렸으며, 필라델피아 반도체지수는 한 주간 4.4% 하락했다. #반도체 sox · 엔비디아 reuters (streetinsider) 미국 증시 chip">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us04.webp" alt="Wall Street ends higher on Christmas Eve on trade optimism, megacap gains" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">04 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Wall Street ends higher on Christmas Eve on trade optimism, megacap gains</h3>
+            <div class="sn-meta"><span class="sn-press">Reuters (StreetInsider) · 2026-12-24 05:42</span><span class="sn-tag us">#반도체</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">커뮤니케이션 서비스 업종이 1.2% 올라 11개 업종 중 선두. 엔비디아는 0.7% 올랐고 마벨은 2.4% 내렸으며, 필라델피아 반도체지수는 한 주간 4.4% 하락했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">SOX · 엔비디아</span>
+            <a class="sn-link-btn" href="https://www.streetinsider.com/Reuters/Wall+Street+ends+higher+on+Christmas+Eve+on+trade+optimism%2C+megacap+gains/27514280.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us05" data-region="us" data-groups="macro" data-search="core inflation accelerated to a three-year high, fed&#x27;s preferred measure shows 11월 근원 pce 물가가 전년 대비 3.4% 상승하며 3년 만의 최고치를 기록. 헤드라인 pce는 3.8%로 예상(3.7%)을 웃돌아 연준의 추가 긴축 부담을 키웠다. #pce 연준 cnbc 미국 증시 macro">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us05.webp" alt="Core inflation accelerated to a three-year high, Fed&#x27;s preferred measure shows" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">05 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Core inflation accelerated to a three-year high, Fed&#x27;s preferred measure shows</h3>
+            <div class="sn-meta"><span class="sn-press">CNBC · 2026-12-23 15:16</span><span class="sn-tag us">#PCE</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">11월 근원 PCE 물가가 전년 대비 3.4% 상승하며 3년 만의 최고치를 기록. 헤드라인 PCE는 3.8%로 예상(3.7%)을 웃돌아 연준의 추가 긴축 부담을 키웠다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">연준</span>
+            <a class="sn-link-btn" href="https://www.cnbc.com/2026/12/23/pce-inflation-november.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us06" data-region="us" data-groups="macro" data-search="sticky us inflation keeps fed on track for 2027 rate hikes 미 근원 pce가 3년 최고치로 오르면서 금리선물은 1월 27일 fomc에서 0.25%p 인상 확률을 85%로 반영. 연준은 이달 기준금리를 4.00~4.25%로 올렸고 내년 최소 두 차례 추가 인상을 시사했다. #연준 금리선물 reuters (investing.com) 미국 증시 macro">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us06.webp" alt="Sticky US inflation keeps Fed on track for 2027 rate hikes" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">06 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Sticky US inflation keeps Fed on track for 2027 rate hikes</h3>
+            <div class="sn-meta"><span class="sn-press">Reuters (Investing.com) · 2026-12-23 13:43</span><span class="sn-tag us">#연준</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">미 근원 PCE가 3년 최고치로 오르면서 금리선물은 1월 27일 FOMC에서 0.25%p 인상 확률을 85%로 반영. 연준은 이달 기준금리를 4.00~4.25%로 올렸고 내년 최소 두 차례 추가 인상을 시사했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">금리선물</span>
+            <a class="sn-link-btn" href="https://www.investing.com/news/economy-news/traders-bet-on-further-fed-rate-hikes-in-2027-5102429" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us07" data-region="us" data-groups="macro" data-search="treasury yields are little changed as investors weigh the level of inflation and the state of the economy 10년물 국채금리가 5.03%로 보합, 연초 이후 약 89bp 올라 2022년 이후 최대 연간 상승을 눈앞에 뒀다. 30년물은 5.436%, 2년물은 4.86%로 마감했다. #국채 미 10년물 cnbc 미국 증시 macro">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us07.webp" alt="Treasury yields are little changed as investors weigh the level of inflation and the state of the economy" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">07 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Treasury yields are little changed as investors weigh the level of inflation and the state of the economy</h3>
+            <div class="sn-meta"><span class="sn-press">CNBC · 2026-12-24 08:28</span><span class="sn-tag us">#국채</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">10년물 국채금리가 5.03%로 보합, 연초 이후 약 89bp 올라 2022년 이후 최대 연간 상승을 눈앞에 뒀다. 30년물은 5.436%, 2년물은 4.86%로 마감했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">미 10년물</span>
+            <a class="sn-link-btn" href="https://www.cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us08" data-region="us" data-groups="chip" data-search="u.s., china extend trade truce by six months as trump weighs ai chip export bill 미·중이 내년 1월 10일 만료 예정이던 무역휴전을 7월 10일까지 6개월 연장. 베선트 재무장관과 그리어 ustr 대표는 핵심 산업의 미국 내 복귀를 위한 시간을 벌었다고 밝혔다. #미중 관세 cnbc 미국 증시 chip">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us08.webp" alt="U.S., China extend trade truce by six months as Trump weighs AI chip export bill" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">08 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">U.S., China extend trade truce by six months as Trump weighs AI chip export bill</h3>
+            <div class="sn-meta"><span class="sn-press">CNBC · 2026-12-23 22:12</span><span class="sn-tag us">#미중</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">미·중이 내년 1월 10일 만료 예정이던 무역휴전을 7월 10일까지 6개월 연장. 베선트 재무장관과 그리어 USTR 대표는 핵심 산업의 미국 내 복귀를 위한 시간을 벌었다고 밝혔다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">관세</span>
+            <a class="sn-link-btn" href="https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us09" data-region="us" data-groups="chip" data-search="asml plans lobbying push against u.s. ai chip bill that targeted nvidia 미 의회가 통과한 대중 ai 칩 수출통제법(매치법 포함)에 반발해 asml이 동맹국 장비사 규제를 겨냥한 로비에 나선다. 동맹국이 미국과 같은 수준의 규제를 하지 않으면 미국이 해당국 장비에 직접 통제를 가할 수 있다. #수출통제 asml · 엔비디아 cnbc 미국 증시 chip">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us09.webp" alt="ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">09 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia</h3>
+            <div class="sn-meta"><span class="sn-press">CNBC · 2026-12-23 17:10</span><span class="sn-tag us">#수출통제</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">미 의회가 통과한 대중 AI 칩 수출통제법(매치법 포함)에 반발해 ASML이 동맹국 장비사 규제를 겨냥한 로비에 나선다. 동맹국이 미국과 같은 수준의 규제를 하지 않으면 미국이 해당국 장비에 직접 통제를 가할 수 있다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">ASML · 엔비디아</span>
+            <a class="sn-link-btn" href="https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us10" data-region="us" data-groups="chip" data-search="trump to sign bill restricting china&#x27;s access to ai chips; beijing threatens retaliation 트럼프가 대중 ai 칩 수출통제법에 서명하겠다고 밝히자 중국이 보복을 경고. 로이터는 중국이 희토류 전면 수출 금지나 희토류를 쓴 외국산 장비 규제까지 검토 중이라고 보도했다. #수출통제 엔비디아 investing.com 미국 증시 chip">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us10.webp" alt="Trump to sign bill restricting China&#x27;s access to AI chips; Beijing threatens retaliation" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">10 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Trump to sign bill restricting China&#x27;s access to AI chips; Beijing threatens retaliation</h3>
+            <div class="sn-meta"><span class="sn-press">Investing.com · 2026-12-25 21:00</span><span class="sn-tag us">#수출통제</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">트럼프가 대중 AI 칩 수출통제법에 서명하겠다고 밝히자 중국이 보복을 경고. 로이터는 중국이 희토류 전면 수출 금지나 희토류를 쓴 외국산 장비 규제까지 검토 중이라고 보도했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">엔비디아</span>
+            <a class="sn-link-btn" href="https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us11" data-region="us" data-groups="chip" data-search="stock market today, dec. 24: nvidia stock climbs as spacex reportedly plans $250 billion ai chip spending spree 뉴욕타임스가 스페이스x가 2027년 엔비디아 ai 칩을 약 2,500억달러 규모로 구매할 수 있다고 보도하며 엔비디아가 0.72% 오른 141.83달러에 마감. 브로드컴(-0.32%)·amd(-1.34%)는 약세였다. #엔비디아 nvda the motley fool 미국 증시 chip">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us11.webp" alt="Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">11 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree</h3>
+            <div class="sn-meta"><span class="sn-press">The Motley Fool · 2026-12-24 22:04</span><span class="sn-tag us">#엔비디아</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">뉴욕타임스가 스페이스X가 2027년 엔비디아 AI 칩을 약 2,500억달러 규모로 구매할 수 있다고 보도하며 엔비디아가 0.72% 오른 141.83달러에 마감. 브로드컴(-0.32%)·AMD(-1.34%)는 약세였다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">NVDA</span>
+            <a class="sn-link-btn" href="https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us12" data-region="us" data-groups="chip" data-search="nvidia&#x27;s $70 billion investment spree in 2026 deepens ai exposure &#x27;ai의 중앙은행&#x27;이라 불리는 엔비디아가 2026년 최소 700억달러를 ai 기업에 투자하고 148개 펀딩 라운드에 참여했다. 다만 s&amp;p는 엔비디아 신용등급을 aa에서 aa-로 한 단계 강등하며 투자 부담을 경고했다. #엔비디아 nvda cnbc 미국 증시 chip">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us12.webp" alt="Nvidia&#x27;s $70 billion investment spree in 2026 deepens AI exposure" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">12 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Nvidia&#x27;s $70 billion investment spree in 2026 deepens AI exposure</h3>
+            <div class="sn-meta"><span class="sn-press">CNBC · 2026-12-23 06:00</span><span class="sn-tag us">#엔비디아</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">&#x27;AI의 중앙은행&#x27;이라 불리는 엔비디아가 2026년 최소 700억달러를 AI 기업에 투자하고 148개 펀딩 라운드에 참여했다. 다만 S&amp;P는 엔비디아 신용등급을 AA에서 AA-로 한 단계 강등하며 투자 부담을 경고했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">NVDA</span>
+            <a class="sn-link-btn" href="https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us13" data-region="us" data-groups="chip" data-search="anthropic extends rebound, hits record high, but pares gains 앤트로픽이 장중 사상 최고 161.87달러까지 오른 뒤 2.7% 오른 157.08달러에 마감. 나스닥100 편입 이후 급락을 만회하며 시총이 2조달러를 넘어섰고, 내년 1월 락업 해제 물량이 다음 변수다. #앤트로픽 ant investor&#x27;s business daily 미국 증시 ai">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us13.webp" alt="Anthropic Extends Rebound, Hits Record High, But Pares Gains" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">13 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Anthropic Extends Rebound, Hits Record High, But Pares Gains</h3>
+            <div class="sn-meta"><span class="sn-press">Investor&#x27;s Business Daily · 2026-12-24 12:07</span><span class="sn-tag us">#앤트로픽</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">앤트로픽이 장중 사상 최고 161.87달러까지 오른 뒤 2.7% 오른 157.08달러에 마감. 나스닥100 편입 이후 급락을 만회하며 시총이 2조달러를 넘어섰고, 내년 1월 락업 해제 물량이 다음 변수다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">ANT</span>
+            <a class="sn-link-btn" href="https://www.investors.com/news/technology/anthropic-stock-ant-record-high-ipo-lockup/" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us14" data-region="us" data-groups="" data-search="tesla delivers first cybercab to private customer amid us scrutiny 테슬라가 스티어링휠·페달 없는 로보택시 &#x27;사이버캡&#x27;을 외부 개인 고객에게 처음 인도했다고 머스크가 밝혔다. 차량은 2만9,990달러에 판매되지만 nhtsa의 안전기준 조사는 계속되고 있다. #테슬라 tsla reuters (investing.com) 미국 증시 industry">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us14.webp" alt="Tesla delivers first Cybercab to private customer amid US scrutiny" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">14 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Tesla delivers first Cybercab to private customer amid US scrutiny</h3>
+            <div class="sn-meta"><span class="sn-press">Reuters (Investing.com) · 2026-12-23 18:10</span><span class="sn-tag us">#테슬라</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">테슬라가 스티어링휠·페달 없는 로보택시 &#x27;사이버캡&#x27;을 외부 개인 고객에게 처음 인도했다고 머스크가 밝혔다. 차량은 2만9,990달러에 판매되지만 NHTSA의 안전기준 조사는 계속되고 있다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">TSLA</span>
+            <a class="sn-link-btn" href="https://www.investing.com/news/stock-market-news/tesla-delivers-first-cybercab-to-private-customer-amid-us-scrutiny-5102723" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us15" data-region="us" data-groups="chip" data-search="us markets today: nvidia to meta - how did magnificent seven stocks performed amid santa rally? 23일 산타랠리에서 엔비디아 +4%대, 브로드컴 +2.75%, amd +2.52%가 반등을 이끌었지만 알파벳(-0.18%)·메타(-0.25%)는 소폭 하락. 연초 이후 수익률은 애플·아마존이 앞서고 알파벳·마이크로소프트는 뒤처졌다. #빅테크 매그니피센트7 livemint 미국 증시 ai">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us15.webp" alt="US markets today: Nvidia to Meta - How did Magnificent Seven stocks performed amid Santa rally?" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">15 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">US markets today: Nvidia to Meta - How did Magnificent Seven stocks performed amid Santa rally?</h3>
+            <div class="sn-meta"><span class="sn-press">Livemint · 2026-12-24 02:59</span><span class="sn-tag us">#빅테크</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">23일 산타랠리에서 엔비디아 +4%대, 브로드컴 +2.75%, AMD +2.52%가 반등을 이끌었지만 알파벳(-0.18%)·메타(-0.25%)는 소폭 하락. 연초 이후 수익률은 애플·아마존이 앞서고 알파벳·마이크로소프트는 뒤처졌다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">매그니피센트7</span>
+            <a class="sn-link-btn" href="https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-to-meta-how-magnificent-seven-stocks-performed-amid-santa-rally-11798079276784.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us16" data-region="us" data-groups="chip" data-search="meta stock is having its best december since 2013 메타 주가가 11월 말 이후 15.3% 올라 2013년 이후 가장 좋은 12월을 보내고 있다. 개인용 ai 에이전트 &#x27;뮤즈&#x27; 기대와 함께 내년 비용이 월가 예상(약 2,100억달러)을 웃도는 약 2,290억달러로 추정된다는 점은 부담이다. #메타 meta 24/7 wall st. 미국 증시 ai">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us16.webp" alt="Meta Stock Is Having Its Best December Since 2013" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">16 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Meta Stock Is Having Its Best December Since 2013</h3>
+            <div class="sn-meta"><span class="sn-press">24/7 Wall St. · 2026-12-24 13:03</span><span class="sn-tag us">#메타</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">메타 주가가 11월 말 이후 15.3% 올라 2013년 이후 가장 좋은 12월을 보내고 있다. 개인용 AI 에이전트 &#x27;뮤즈&#x27; 기대와 함께 내년 비용이 월가 예상(약 2,100억달러)을 웃도는 약 2,290억달러로 추정된다는 점은 부담이다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">META</span>
+            <a class="sn-link-btn" href="https://247wallst.com/investing/2026/12/24/meta-stock-is-having-its-best-december-since-2013/" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us17" data-region="us" data-groups="chip" data-search="apple&#x27;s stock rises 27% this year despite reduced ai investment, outpacing big tech rivals 애플 주가는 연초 이후 약 27% 올라 아마존·메타·마이크로소프트·알파벳을 앞섰다. 3분기 설비투자가 20억달러에 그친 절제된 ai 투자와 2012년 이후 1.1조달러의 주주환원이 배경이며, 내년 예상 per은 35배다. #애플 aapl aju press 미국 증시 ai">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us17.webp" alt="Apple&#x27;s Stock Rises 27% This Year Despite Reduced AI Investment, Outpacing Big Tech Rivals" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">17 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Apple&#x27;s Stock Rises 27% This Year Despite Reduced AI Investment, Outpacing Big Tech Rivals</h3>
+            <div class="sn-meta"><span class="sn-press">Aju Press · 2026-12-26 11:24</span><span class="sn-tag us">#애플</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">애플 주가는 연초 이후 약 27% 올라 아마존·메타·마이크로소프트·알파벳을 앞섰다. 3분기 설비투자가 20억달러에 그친 절제된 AI 투자와 2012년 이후 1.1조달러의 주주환원이 배경이며, 내년 예상 PER은 35배다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">AAPL</span>
+            <a class="sn-link-btn" href="https://www.ajupress.com/view/20261226112470857" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us18" data-region="us" data-groups="macro" data-search="u.s. new home sales drop to more than four-year low in november 11월 신규 단독주택 판매가 11.1% 줄어 연율 56만2,000가구로 2022년 9월 이후 최저. 고금리와 모기지 부담으로 2027년까지 침체가 이어질 전망이며 주택건설업 심리도 15년 만에 최저 수준이다. #주택 신규주택 cnbc (reuters) 미국 증시 macro">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us18.webp" alt="U.S. new home sales drop to more than four-year low in November" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">18 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">U.S. new home sales drop to more than four-year low in November</h3>
+            <div class="sn-meta"><span class="sn-press">CNBC (Reuters) · 2026-12-23 16:15</span><span class="sn-tag us">#주택</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">11월 신규 단독주택 판매가 11.1% 줄어 연율 56만2,000가구로 2022년 9월 이후 최저. 고금리와 모기지 부담으로 2027년까지 침체가 이어질 전망이며 주택건설업 심리도 15년 만에 최저 수준이다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">신규주택</span>
+            <a class="sn-link-btn" href="https://www.cnbc.com/2026/12/23/us-new-home-sales-drop-to-more-than-four-year-low-in-november.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us19" data-region="us" data-groups="macro" data-search="us consumer confidence slumps after post-election bump with anxiety over jobs, inflation persistent 12월 컨퍼런스보드 소비자신뢰지수가 10.2포인트 급락한 92.2로 예상(101.5)을 크게 밑돌았다. 주식시장 하락, 연준의 금리 인상 신호, 끈질긴 물가와 고용 둔화 우려가 반영되며 1년 기대 인플레이션은 5.4%를 유지했다. #소비심리 컨퍼런스보드 ap 미국 증시 macro">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us19.webp" alt="US consumer confidence slumps after post-election bump with anxiety over jobs, inflation persistent" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">19 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">US consumer confidence slumps after post-election bump with anxiety over jobs, inflation persistent</h3>
+            <div class="sn-meta"><span class="sn-press">AP · 2026-12-22 15:06</span><span class="sn-tag us">#소비심리</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">12월 컨퍼런스보드 소비자신뢰지수가 10.2포인트 급락한 92.2로 예상(101.5)을 크게 밑돌았다. 주식시장 하락, 연준의 금리 인상 신호, 끈질긴 물가와 고용 둔화 우려가 반영되며 1년 기대 인플레이션은 5.4%를 유지했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">컨퍼런스보드</span>
+            <a class="sn-link-btn" href="https://apnews.com/article/consumer-confidence-inflation-jobs-layoffs-e581fc0c4543d232c2475d5ab2a6a493" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us20" data-region="us" data-groups="macro" data-search="us third-quarter gdp growth unrevised at 4.3% 미 3분기 gdp 성장률 확정치가 연율 4.3%로 3년 만의 최고 속도를 유지. 소비지출 증가율은 3.9%로 하향 조정됐고, 4분기 성장률 전망은 1.5~2.4%로 둔화가 예상된다. #gdp 미 경제 reuters (investing.com) 미국 증시 macro">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us20.webp" alt="US third-quarter GDP growth unrevised at 4.3%" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">20 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">US third-quarter GDP growth unrevised at 4.3%</h3>
+            <div class="sn-meta"><span class="sn-press">Reuters (Investing.com) · 2026-12-23 14:23</span><span class="sn-tag us">#GDP</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">미 3분기 GDP 성장률 확정치가 연율 4.3%로 3년 만의 최고 속도를 유지. 소비지출 증가율은 3.9%로 하향 조정됐고, 4분기 성장률 전망은 1.5~2.4%로 둔화가 예상된다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">미 경제</span>
+            <a class="sn-link-btn" href="https://www.investing.com/news/economic-indicators/us-thirdquarter-gdp-growth-unrevised-at-43-5102496" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us21" data-region="us" data-groups="macro" data-search="copper faces a $332 billion mining investment gap even as prices slide ai 데이터센터와 전력망 수요에도 구리 광산 투자가 3,320억달러 부족해 공급 부족이 이어질 수 있다는 분석. cnbc 보도에 따르면 구리 가격은 최근 조정을 받고 있다. #구리 구리 cnbc 미국 증시 commodity">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us21.webp" alt="Copper faces a $332 billion mining investment gap even as prices slide" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">21 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Copper faces a $332 billion mining investment gap even as prices slide</h3>
+            <div class="sn-meta"><span class="sn-press">CNBC · 2026-12-25 02:26</span><span class="sn-tag us">#구리</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">AI 데이터센터와 전력망 수요에도 구리 광산 투자가 3,320억달러 부족해 공급 부족이 이어질 수 있다는 분석. CNBC 보도에 따르면 구리 가격은 최근 조정을 받고 있다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">구리</span>
+            <a class="sn-link-btn" href="https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us22" data-region="us" data-groups="macro" data-search="oil steady as iran fears ease; crude set for 40% annual gain 트럼프가 이란에 대한 즉각 군사행동 가능성을 배제하며 중동 공급 우려가 완화돼 유가가 보합. 브렌트는 배럴당 90.80달러로 0.17% 올랐고 wti는 80.93달러로 0.44% 내렸으며, 연간으로는 각각 48%·40% 상승세다. #유가 브렌트 · wti reuters (investing.com) 미국 증시 commodity">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us22.webp" alt="Oil steady as Iran fears ease; crude set for 40% annual gain" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">22 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Oil steady as Iran fears ease; crude set for 40% annual gain</h3>
+            <div class="sn-meta"><span class="sn-press">Reuters (Investing.com) · 2026-12-24 01:52</span><span class="sn-tag us">#유가</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">트럼프가 이란에 대한 즉각 군사행동 가능성을 배제하며 중동 공급 우려가 완화돼 유가가 보합. 브렌트는 배럴당 90.80달러로 0.17% 올랐고 WTI는 80.93달러로 0.44% 내렸으며, 연간으로는 각각 48%·40% 상승세다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">브렌트 · WTI</span>
+            <a class="sn-link-btn" href="https://www.investing.com/news/commodities-news/oil-prices-drop-as-supply-fears-recede-after-trump-rules-out-immediate-iran-action-5103601" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us23" data-region="us" data-groups="macro" data-search="gold price on december 24, 2026 — $3,637.04 per ounce 금 현물이 12월 24일 온스당 3,637.04달러로 0.31% 올라 사흘째 상승. 은은 1.2% 오른 42.50달러, 백금은 2.61% 오른 1,378달러로 귀금속 전반이 강세였고 달러 인덱스는 105.70으로 하락했다. #금 금 · 은 · 백금 goldprice.com 미국 증시 commodity">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us23.webp" alt="Gold price on December 24, 2026 — $3,637.04 per Ounce" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">23 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Gold price on December 24, 2026 — $3,637.04 per Ounce</h3>
+            <div class="sn-meta"><span class="sn-press">GoldPrice.com · 2026-12-24 22:00</span><span class="sn-tag us">#금</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">금 현물이 12월 24일 온스당 3,637.04달러로 0.31% 올라 사흘째 상승. 은은 1.2% 오른 42.50달러, 백금은 2.61% 오른 1,378달러로 귀금속 전반이 강세였고 달러 인덱스는 105.70으로 하락했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">금 · 은 · 백금</span>
+            <a class="sn-link-btn" href="https://www.goldprice.com/gold-price-today/2026-12-24" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us24" data-region="us" data-groups="macro" data-search="live updates: bitcoin fails to reach $50,000 after earlier push 비트코인이 크리스마스 이브에 4.6% 넘게 올라 장중 4만9,900달러대까지 접근했지만 5만달러를 넘지 못하고 4만9,100달러대에 마감. 미·중 긴장 완화와 미국 비트코인 현물 etf로의 소액 순유입이 배경이며 연간으로는 40% 넘게 하락 중이다. #비트코인 btc coindesk 미국 증시 crypto">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us24.webp" alt="Live updates: Bitcoin fails to reach $50,000 after earlier push" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">24 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Live updates: Bitcoin fails to reach $50,000 after earlier push</h3>
+            <div class="sn-meta"><span class="sn-press">CoinDesk · 2026-12-24 13:17</span><span class="sn-tag us">#비트코인</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">비트코인이 크리스마스 이브에 4.6% 넘게 올라 장중 4만9,900달러대까지 접근했지만 5만달러를 넘지 못하고 4만9,100달러대에 마감. 미·중 긴장 완화와 미국 비트코인 현물 ETF로의 소액 순유입이 배경이며 연간으로는 40% 넘게 하락 중이다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">BTC</span>
+            <a class="sn-link-btn" href="https://www.coindesk.com/tech/2026/12/24/live-updates-bitcoin-makes-christmas-push-for-usd50-000" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us25" data-region="us" data-groups="" data-search="cibr, hack, bug hit record highs as cybersecurity rally gains steam — ftnt, panw scale new peaks ai발 사이버 공격 우려에 미국 사이버보안 etf 3종(cibr·hack·bug)이 나란히 장중 사상 최고치를 기록했다. bug는 올해 106% 올랐고 포티넷·시스코·팔로알토 네트웍스도 52주 신고가를 냈다. #사이버보안 cibr · hack · bug stocktwits 미국 증시 security">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us25.webp" alt="CIBR, HACK, BUG Hit Record Highs As Cybersecurity Rally Gains Steam — FTNT, PANW Scale New Peaks" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">25 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">CIBR, HACK, BUG Hit Record Highs As Cybersecurity Rally Gains Steam — FTNT, PANW Scale New Peaks</h3>
+            <div class="sn-meta"><span class="sn-press">Stocktwits · 2026-12-24 17:33</span><span class="sn-tag us">#사이버보안</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">AI발 사이버 공격 우려에 미국 사이버보안 ETF 3종(CIBR·HACK·BUG)이 나란히 장중 사상 최고치를 기록했다. BUG는 올해 106% 올랐고 포티넷·시스코·팔로알토 네트웍스도 52주 신고가를 냈다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">CIBR · HACK · BUG</span>
+            <a class="sn-link-btn" href="https://stocktwits.com/news-articles/markets/equity/cibr-hack-bug-hit-record-highs-as-cybersecurity-rally-gains-steam-ftnt-panw-scale-new-peaks/cNdlGNvRaJN" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us26" data-region="us" data-groups="" data-search="ai is accelerating cyberattacks. the playbook looks familiar ai가 피싱·자격증명 탈취 등 사이버 공격을 빠르게 고도화하고 있어 기업들의 보안 지출 확대가 이어질 전망. 공격 수법이 과거 랜섬웨어 때와 비슷한 경로를 밟고 있다는 cnbc 분석이다. #사이버보안 ai 보안 cnbc 미국 증시 security">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us26.webp" alt="AI is accelerating cyberattacks. The playbook looks familiar" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">26 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">AI is accelerating cyberattacks. The playbook looks familiar</h3>
+            <div class="sn-meta"><span class="sn-press">CNBC · 2026-12-25 12:00</span><span class="sn-tag us">#사이버보안</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">AI가 피싱·자격증명 탈취 등 사이버 공격을 빠르게 고도화하고 있어 기업들의 보안 지출 확대가 이어질 전망. 공격 수법이 과거 랜섬웨어 때와 비슷한 경로를 밟고 있다는 CNBC 분석이다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">AI 보안</span>
+            <a class="sn-link-btn" href="https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us27" data-region="us" data-groups="" data-search="stoxx europe 600 index ends the week 2.31% higher at 658.61 — data talk 유럽 stoxx 600 지수가 2.31% 오른 658.61로 한 주를 마쳐 11월 27일 이후 최대 주간 상승. 2주 연속 상승이며 24일 하루로는 0.23% 올랐다. #유럽증시 stoxx 600 morningstar (dow jones) 미국 증시 global">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us27.webp" alt="STOXX Europe 600 Index Ends the Week 2.31% Higher at 658.61 — Data Talk" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">27 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">STOXX Europe 600 Index Ends the Week 2.31% Higher at 658.61 — Data Talk</h3>
+            <div class="sn-meta"><span class="sn-press">Morningstar (Dow Jones) · 2026-12-24 17:55</span><span class="sn-tag us">#유럽증시</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">유럽 STOXX 600 지수가 2.31% 오른 658.61로 한 주를 마쳐 11월 27일 이후 최대 주간 상승. 2주 연속 상승이며 24일 하루로는 0.23% 올랐다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">STOXX 600</span>
+            <a class="sn-link-btn" href="https://www.morningstar.com/news/dow-jones/202612242827/stoxx-europe-600-index-ends-the-week-231-higher-at-65861-data-talk" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us28" data-region="us" data-groups="" data-search="cheer for hk, mainland markets after truce extension 미·중 무역휴전 연장에 아시아 증시가 일제히 올라 닛케이가 0.7% 오른 60,615, 항셍이 0.46% 오른 22,697, 상하이종합이 0.14% 오른 3,583에 마감. 대만 자취안 지수는 2.06% 급등했다. #아시아증시 닛케이 · 항셍 rthk 미국 증시 global">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us28.webp" alt="Cheer for HK, mainland markets after truce extension" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">28 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Cheer for HK, mainland markets after truce extension</h3>
+            <div class="sn-meta"><span class="sn-press">RTHK · 2026-12-24 16:57</span><span class="sn-tag us">#아시아증시</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">미·중 무역휴전 연장에 아시아 증시가 일제히 올라 닛케이가 0.7% 오른 60,615, 항셍이 0.46% 오른 22,697, 상하이종합이 0.14% 오른 3,583에 마감. 대만 자취안 지수는 2.06% 급등했다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">닛케이 · 항셍</span>
+            <a class="sn-link-btn" href="https://news.rthk.hk/rthk/en/component/k2/1882731-20261224.htm" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us29" data-region="us" data-groups="" data-search="deutsche bank, goldman sachs, and stifel split on 2027 s&amp;p 500 path as fed signals hikes 월가의 2027년 s&amp;p 500 목표는 7,000~9,000으로 갈려 cnbc 설문 평균은 8,423. 도이체방크가 9,000으로 가장 낙관적이고 스티펠은 7,000으로 유일하게 현 수준보다 낮게 봤다. #2027전망 s&amp;p 500 tipranks 미국 증시 global">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us29.webp" alt="Deutsche Bank, Goldman Sachs, and Stifel Split on 2027 S&amp;P 500 Path as Fed Signals Hikes" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">29 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Deutsche Bank, Goldman Sachs, and Stifel Split on 2027 S&amp;P 500 Path as Fed Signals Hikes</h3>
+            <div class="sn-meta"><span class="sn-press">TipRanks · 2026-12-23 16:56</span><span class="sn-tag us">#2027전망</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">월가의 2027년 S&amp;P 500 목표는 7,000~9,000으로 갈려 CNBC 설문 평균은 8,423. 도이체방크가 9,000으로 가장 낙관적이고 스티펠은 7,000으로 유일하게 현 수준보다 낮게 봤다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">S&amp;P 500</span>
+            <a class="sn-link-btn" href="https://www.tipranks.com/news/deutsche-bank-goldman-sachs-and-stifel-split-on-2027-sp-500-path-as-fed-signals-hikes" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="sn-card" data-id="us30" data-region="us" data-groups="" data-search="financials up on hopes for global market rebound -- financials roundup 금융주 etf(xlf)가 5거래일간 5% 올라 2년여 만에 최장인 7거래일 연속 상승. 뱅크오브아메리카 +1.19%, jp모건 +0.81%로 7일 연속 상승했고, 연말 금리·시장 변동성 진정 기대가 배경이다. #금융주 jpm · bac marketwatch 미국 증시 finance">
+        <summary class="sn-sum">
+          <div class="sn-media"><img src="img/sn-us30.webp" alt="Financials Up on Hopes for Global Market Rebound -- Financials Roundup" loading="lazy" width="480" height="320"></div>
+          <div class="sn-body">
+            <div class="sn-top">
+              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">30 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
+            </div>
+            <h3 class="sn-title">Financials Up on Hopes for Global Market Rebound -- Financials Roundup</h3>
+            <div class="sn-meta"><span class="sn-press">MarketWatch · 2026-12-24 18:54</span><span class="sn-tag us">#금융주</span></div>
+          </div>
+        </summary>
+        <div class="sn-detail">
+          <p class="sn-summary">금융주 ETF(XLF)가 5거래일간 5% 올라 2년여 만에 최장인 7거래일 연속 상승. 뱅크오브아메리카 +1.19%, JP모건 +0.81%로 7일 연속 상승했고, 연말 금리·시장 변동성 진정 기대가 배경이다.</p>
+          <div class="sn-bottom">
+            <span class="sn-ticker">JPM · BAC</span>
+            <a class="sn-link-btn" href="https://www.marketwatch.com/story/financials-up-on-hopes-for-global-market-rebound-financials-roundup-0b94b2b6" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </details>
+    </div>
+    <p class="sn-foot">각 항목은 web_search·RSS·공개 기사 페이지에서 실제 확인한 기사 원문 링크로 연결됩니다. 지어낸 URL·제목 없음. · 2026-12-24 장 마감(12-25 성탄절 한·미 휴장) · 최근 거래주 12/21~12/24 · 각 기사 원문은 해당 언론사 페이지로 연결됩니다.</p>
+  </div>
+  <div id="snToast" class="sn-toast" role="status" aria-live="polite"></div>
+</section>
   </main>
 
   <footer class="foot">
@@ -2338,6 +3658,7 @@ details.acc>summary{min-height:48px}
     <button type="button" data-tab="7" aria-selected="false"><span class="ti">🧺</span>ETF 5</button>
     <button type="button" data-tab="5" aria-selected="false"><span class="ti">⚠️</span>매도·주의</button>
     <button type="button" data-tab="6" aria-selected="false"><span class="ti">📈</span>리포트</button>
+    <button type="button" data-tab="8" aria-selected="false"><span class="ti">📰</span>뉴스</button>
     <button type="button" data-tab="2" aria-selected="false"><span class="ti">🗣️</span>5자 회의</button>
     <button type="button" data-tab="3" aria-selected="false"><span class="ti">📋</span>기준</button>
     <button type="button" data-tab="4" aria-selected="false"><span class="ti">🔁</span>사후관리</button>
@@ -2886,6 +4207,107 @@ details.acc>summary{min-height:48px}
       }, 40);
     });
   } catch(e){}
+})();
+</script>
+<script id="stock-news-js">
+(function(){
+  'use strict';
+  var root = document.getElementById('tab-8');
+  function qall(sel, el){ try { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); } catch(e){ return []; } }
+  var NEWS_FLAG = 'radar_news_active';
+  function sGet(k){ try { return window.sessionStorage.getItem(k); } catch(e){ return null; } }
+  function sSet(k, v){ try { if (v === null) window.sessionStorage.removeItem(k); else window.sessionStorage.setItem(k, v); } catch(e){} }
+  function showNews(){
+    qall('.tab-panel').forEach(function(p){ p.hidden = (p.id !== 'tab-8'); });
+    qall('.tabbar button').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-tab') === '8' ? 'true' : 'false'); });
+    sSet('radar_tab', '8');
+    sSet(NEWS_FLAG, '1');
+    try { window.scrollTo(0, 0); } catch(e){}
+  }
+  /* 탭바 클릭 — '📰 뉴스'는 메인 스크립트(showTab 1~7)보다 먼저 가로채고, 다른 탭을 누르면 뉴스 유지 플래그를 해제 */
+  try {
+    document.addEventListener('click', function(ev){
+      var t = ev && ev.target;
+      if (!t || !t.closest) return;
+      var tb = t.closest('.tabbar button');
+      if (!tb) return;
+      if (tb.getAttribute('data-tab') === '8') { ev.preventDefault(); ev.stopPropagation(); showNews(); }
+      else { sSet(NEWS_FLAG, null); }
+    }, true);
+  } catch(e){}
+  /* 새로고침 뒤에도 뉴스 탭 유지 (메인 boot이 radar_tab을 '1'로 덮어쓰므로 별도 플래그 사용) */
+  try { if (sGet(NEWS_FLAG) === '1') { showNews(); } } catch(e){}
+  if (!root) return;
+
+  var cards = qall('details.sn-card', root);
+  var STATE = { region: 'all', group: 'all', q: '' };
+  var resultEl = document.getElementById('snResult');
+  var emptyEl = document.getElementById('snEmpty');
+  var input = document.getElementById('snSearch');
+  var clearBtn = document.getElementById('snClear');
+
+  function apply(){
+    var shown = 0;
+    cards.forEach(function(c){
+      var okR = (STATE.region === 'all' || c.getAttribute('data-region') === STATE.region);
+      var okG = (STATE.group === 'all' || (' ' + (c.getAttribute('data-groups') || '') + ' ').indexOf(' ' + STATE.group + ' ') >= 0);
+      var okQ = !STATE.q || (c.getAttribute('data-search') || '').indexOf(STATE.q) >= 0;
+      var show = okR && okG && okQ;
+      if (show) { c.removeAttribute('hidden'); shown++; } else { c.setAttribute('hidden', ''); }
+    });
+    qall('.sn-chip', root).forEach(function(b){
+      var on = (STATE.group === 'all' && b.getAttribute('data-region') === STATE.region);
+      if (on) { b.classList.add('active'); b.setAttribute('aria-pressed', 'true'); }
+      else { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); }
+    });
+    if (emptyEl) emptyEl.classList.toggle('show', shown === 0);
+    if (resultEl) {
+      var lbl = STATE.region === 'all' ? '전체' : (STATE.region === 'kr' ? '🇰🇷 한국 증시' : '🇺🇸 미국 증시');
+      if (STATE.group !== 'all') lbl = (STATE.group === 'chip' ? '반도체·AI' : '금리·환율');
+      resultEl.textContent = lbl + (STATE.q ? (' · "' + STATE.q + '" 검색') : '') + ' — ' + shown + '건';
+    }
+    if (clearBtn) clearBtn.classList.toggle('show', !!STATE.q);
+  }
+
+  qall('.sn-chip', root).forEach(function(b){
+    b.addEventListener('click', function(){ STATE.region = b.getAttribute('data-region'); STATE.group = 'all'; apply(); });
+  });
+  qall('[data-sn-jump]', root).forEach(function(b){
+    b.addEventListener('click', function(){
+      var j = b.getAttribute('data-sn-jump');
+      if (j === 'kr' || j === 'us') { STATE.region = j; STATE.group = 'all'; }
+      else { STATE.region = 'all'; STATE.group = j; }
+      apply();
+      try { var c = document.getElementById('snControls'); if (c && c.scrollIntoView) c.scrollIntoView({block: 'start'}); } catch(e){}
+    });
+  });
+  if (input) input.addEventListener('input', function(){ STATE.q = String(input.value || '').trim().toLowerCase(); apply(); });
+  if (clearBtn) clearBtn.addEventListener('click', function(){ if (input) input.value = ''; STATE.q = ''; apply(); try { if (input) input.focus(); } catch(e){} });
+  qall('[data-sn-all]', root).forEach(function(b){
+    b.addEventListener('click', function(){
+      var open = b.getAttribute('data-sn-all') === 'open';
+      cards.forEach(function(c){ if (open) c.setAttribute('open', ''); else c.removeAttribute('open'); });
+    });
+  });
+
+  var toast = document.getElementById('snToast');
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg; toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 1700);
+  }
+  var shareBtn = document.getElementById('snShareBtn');
+  if (shareBtn) shareBtn.addEventListener('click', function(){
+    var url = '';
+    try { url = window.location.href; } catch(e){}
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){ showToast('증권 뉴스 링크를 복사했어요'); }, function(){ showToast('주소창의 링크를 복사해 주세요'); });
+      } else { showToast('주소창의 링크를 복사해 주세요'); }
+    } catch(e){ showToast('주소창의 링크를 복사해 주세요'); }
+  });
+
+  apply();
 })();
 </script>
 <!-- ══════════ PWA: Service Worker 등록 · 홈 화면 설치 안내 (배포본 전용) ══════════ -->
