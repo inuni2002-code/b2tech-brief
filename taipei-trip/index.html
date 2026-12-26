@@ -1406,27 +1406,44 @@ table.wx td.wxc{font-weight:700}
     });
   });
 
-  /* Day chips */
-  $$(".day-chip").forEach(function (c) {
-    c.addEventListener("click", function () {
-      var d = c.getAttribute("data-day");
-      $$(".day-chip").forEach(function (x) { var on = x === c; x.classList.toggle("active", on); x.setAttribute("aria-selected", on ? "true" : "false"); });
-      $$(".day-panel").forEach(function (p) { p.classList.toggle("active", p.getAttribute("data-day-panel") === d); });
-    });
-  });
-
-  /* v7: 일자별 관광지 가이드 · 식사 추천 탭 */
-  function bindV7Tabs(btnSel, attr, panelSel, pattr) {
-    $$(btnSel).forEach(function (c) {
-      c.addEventListener("click", function () {
-        var d = c.getAttribute(attr);
-        $$(btnSel).forEach(function (x) { var on = x === c; x.classList.toggle("active", on); x.setAttribute("aria-selected", on ? "true" : "false"); });
-        $$(panelSel).forEach(function (p) { p.classList.toggle("active", p.getAttribute(pattr) === d); });
+  /* v8: 일자 탭 통합 — 상단 일정(.day-chip) · 관광지 상세(.gd-chip) · 식사 추천(.ml-chip) 중 어디를 눌러도
+     세 영역(.day-panel · .gd-panel · .ml-panel)이 같은 일차로 함께 전환된다. */
+  function setSelectedDay(d, fromUser) {
+    d = String(d == null || d === "" ? "1" : d);
+    var ok = false;
+    [["[data-day]", "data-day"], ["[data-gd]", "data-gd"], ["[data-ml]", "data-ml"]].forEach(function (pair) {
+      $$(pair[0]).forEach(function (x) {
+        var on = x.getAttribute(pair[1]) === d;
+        if (on) ok = true;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
       });
     });
+    if (!ok) return false;
+    [["[data-day-panel]", "data-day-panel"], ["[data-gd-panel]", "data-gd-panel"], ["[data-ml-panel]", "data-ml-panel"]].forEach(function (pair) {
+      $$(pair[0]).forEach(function (p) {
+        p.classList.toggle("active", p.getAttribute(pair[1]) === d);
+      });
+    });
+    if (fromUser) {
+      try {
+        var u = new URL(location.href);
+        if (d === "1") u.searchParams.delete("day"); else u.searchParams.set("day", d);
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      } catch (e) {}
+    }
+    return true;
   }
-  bindV7Tabs(".gd-chip[data-gd]", "data-gd", ".gd-panel", "data-gd-panel");
-  bindV7Tabs(".ml-chip[data-ml]", "data-ml", ".ml-panel", "data-ml-panel");
+  window.setSelectedDay = setSelectedDay;
+  $$(".day-chip[data-day], .gd-chip[data-gd], .ml-chip[data-ml]").forEach(function (c) {
+    c.addEventListener("click", function () {
+      setSelectedDay(c.getAttribute("data-day") || c.getAttribute("data-gd") || c.getAttribute("data-ml"), true);
+    });
+  });
+  var _initDay = "1";
+  try { _initDay = new URLSearchParams(location.search).get("day") || "1"; } catch (e) {}
+  _initDay = String(_initDay).replace(/[^0-9]/g, "") || "1";
+  if (!setSelectedDay(_initDay)) setSelectedDay("1");
 
   /* Copy Chinese address */
   $$("[data-copy]").forEach(function (b) {

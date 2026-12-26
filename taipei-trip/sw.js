@@ -1,9 +1,9 @@
 /* 대만 가족여행 — /b2tech-brief/taipei-trip/ 전용 Service Worker
-   · 캐시 이름 "taipei-trip-v7" — 최종 일정(2026-12-26) 반영 · 폴더화 기본정보 · 일자별 관광지 상세 가이드 · 식사 추천 · daily-guide.html 포함.
+   · 캐시 이름 "taipei-trip-v8" — 최종 일정(2026-12-26) 반영 · 폴더화 기본정보 · 일자별 관광지 상세 가이드 · 식사 추천 · daily-guide.html 포함 · 일자 탭 통합(v8).
    · 이 스코프(/b2tech-brief/taipei-trip/) 안의 GET 요청만 다룹니다.
    · 화면(document)은 네트워크 우선(온라인이면 항상 최신), 오프라인이면 마지막 캐시로 엽니다(경로별).
    · 이미지·폰트·아이콘은 캐시 우선(빠름) + 뒤에서 조용히 새로 받아 둡니다. */
-var CACHE = "taipei-trip-v7";
+var CACHE = "taipei-trip-v8";
 var CORE = [
   "./",
   "./index.html",

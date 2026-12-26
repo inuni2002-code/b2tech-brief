@@ -1148,17 +1148,46 @@ table.wx td.wxc{font-weight:700}
 (function () {
   "use strict";
   function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
-  function bind(btnSel, attr, panelSel, pattr) {
-    $$(btnSel).forEach(function (c) {
-      c.addEventListener("click", function () {
-        var d = c.getAttribute(attr);
-        $$(btnSel).forEach(function (x) { var on = x === c; x.classList.toggle("active", on); x.setAttribute("aria-selected", on ? "true" : "false"); });
-        $$(panelSel).forEach(function (p) { p.classList.toggle("active", p.getAttribute(pattr) === d); });
-      });
+  function setSelectedDay(d, fromUser) {
+    d = String(d == null || d === "" ? "1" : d);
+    var ok = false;
+    $$(".gd-chip[data-gd]").forEach(function (x) {
+      var on = x.getAttribute("data-gd") === d;
+      if (on) ok = true;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
     });
+    if (!ok) return false;
+    $$(".gd-panel[data-gd-panel]").forEach(function (p) {
+      p.classList.toggle("active", p.getAttribute("data-gd-panel") === d);
+    });
+    $$(".ml-chip[data-ml]").forEach(function (x) {
+      var on = x.getAttribute("data-ml") === d;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $$(".ml-panel[data-ml-panel]").forEach(function (p) {
+      p.classList.toggle("active", p.getAttribute("data-ml-panel") === d);
+    });
+    if (fromUser) {
+      try {
+        var u = new URL(location.href);
+        if (d === "1") u.searchParams.delete("day"); else u.searchParams.set("day", d);
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      } catch (e) {}
+    }
+    return true;
   }
-  bind(".gd-chip[data-gd]", "data-gd", ".gd-panel", "data-gd-panel");
-  bind(".ml-chip[data-ml]", "data-ml", ".ml-panel", "data-ml-panel");
+  window.setSelectedDay = setSelectedDay;
+  $$(".gd-chip[data-gd], .ml-chip[data-ml]").forEach(function (c) {
+    c.addEventListener("click", function () {
+      setSelectedDay(c.getAttribute("data-gd") || c.getAttribute("data-ml"), true);
+    });
+  });
+  var initDay = "1";
+  try { initDay = new URLSearchParams(location.search).get("day") || "1"; } catch (e) {}
+  initDay = String(initDay).replace(/[^0-9]/g, "") || "1";
+  if (!setSelectedDay(initDay)) setSelectedDay("1");
   try { if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); } } catch (e) {}
 })();
 </script>
