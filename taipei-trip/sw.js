@@ -1,13 +1,14 @@
 /* 대만 가족여행 — /b2tech-brief/taipei-trip/ 전용 Service Worker
-   · 캐시 이름 "taipei-trip-v6" — 최종 일정(2026-12-26) 반영 · 순백 디자인 · spots.html(추천 관광지) 포함.
+   · 캐시 이름 "taipei-trip-v7" — 최종 일정(2026-12-26) 반영 · 폴더화 기본정보 · 일자별 관광지 상세 가이드 · 식사 추천 · daily-guide.html 포함.
    · 이 스코프(/b2tech-brief/taipei-trip/) 안의 GET 요청만 다룹니다.
    · 화면(document)은 네트워크 우선(온라인이면 항상 최신), 오프라인이면 마지막 캐시로 엽니다(경로별).
    · 이미지·폰트·아이콘은 캐시 우선(빠름) + 뒤에서 조용히 새로 받아 둡니다. */
-var CACHE = "taipei-trip-v6";
+var CACHE = "taipei-trip-v7";
 var CORE = [
   "./",
   "./index.html",
   "./spots.html",
+  "./daily-guide.html",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
@@ -234,6 +235,27 @@ var CORE = [
   "./assets/dining/f56.webp",
   "./assets/dining/f56_m1.webp",
   "./assets/dining/f56_m2.webp",
+  "./assets/dining/f57.webp",
+  "./assets/dining/f57_m1.webp",
+  "./assets/dining/f57_m2.webp",
+  "./assets/dining/f58.webp",
+  "./assets/dining/f58_m1.webp",
+  "./assets/dining/f58_m2.webp",
+  "./assets/dining/f59.webp",
+  "./assets/dining/f59_m1.webp",
+  "./assets/dining/f59_m2.webp",
+  "./assets/dining/f60.webp",
+  "./assets/dining/f60_m1.webp",
+  "./assets/dining/f60_m2.webp",
+  "./assets/dining/f61.webp",
+  "./assets/dining/f61_m1.webp",
+  "./assets/dining/f61_m2.webp",
+  "./assets/dining/f62.webp",
+  "./assets/dining/f62_m1.webp",
+  "./assets/dining/f62_m2.webp",
+  "./assets/dining/f63.webp",
+  "./assets/dining/f63_m1.webp",
+  "./assets/dining/f63_m2.webp",
   "./assets/dining/m17.webp",
   "./assets/dining/m17_m1.webp",
   "./assets/dining/m17_m2.webp",
@@ -368,7 +390,33 @@ var CORE = [
   "./assets/spots/sh22_2.webp",
   "./assets/spots/sh23.webp",
   "./assets/spots/sh23_2.webp",
-  "./assets/spots/sh23_3.webp"
+  "./assets/spots/sh23_3.webp",
+  "./assets/guide/g01.webp",
+  "./assets/guide/g01_2.webp",
+  "./assets/guide/g02.webp",
+  "./assets/guide/g02_2.webp",
+  "./assets/guide/g03.webp",
+  "./assets/guide/g03_2.webp",
+  "./assets/guide/g04.webp",
+  "./assets/guide/g04_2.webp",
+  "./assets/guide/g05.webp",
+  "./assets/guide/g05_2.webp",
+  "./assets/guide/g06.webp",
+  "./assets/guide/g06_2.webp",
+  "./assets/guide/g07.webp",
+  "./assets/guide/g07_2.webp",
+  "./assets/guide/g08.webp",
+  "./assets/guide/g08_2.webp",
+  "./assets/guide/g09.webp",
+  "./assets/guide/g09_2.webp",
+  "./assets/guide/g10.webp",
+  "./assets/guide/g10_2.webp",
+  "./assets/guide/g11.webp",
+  "./assets/guide/g11_2.webp",
+  "./assets/guide/g12.webp",
+  "./assets/guide/g12_2.webp",
+  "./assets/guide/g13.webp",
+  "./assets/guide/g13_2.webp"
 ];
 
 self.addEventListener("install", function (event) {
