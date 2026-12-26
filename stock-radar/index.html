@@ -609,6 +609,18 @@ details.acc>summary{min-height:48px}
 .uska-schema{margin:4px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted);word-break:break-all}
 .uska-src{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
 .uska-src a{font-size:10.5px;font-weight:700;color:#123E6B;background:#EEF4FB;border:1px solid #A9C7E6;border-radius:999px;padding:4px 8px;text-decoration:none}
+</style>
+<style id="stock-v8-css">
+/* ===== v8 (2026-12-26): 앞장 표지 → 맨 아래 '뒤표지'로 이동 · 뉴스 탭은 히어로가 화면 맨 위 ===== */
+.masthead.v8-back{margin-top:20px;border-top:3px solid var(--gold);border-bottom:0;padding:18px 18px 16px}
+.masthead.v8-back .sub{display:block;-webkit-line-clamp:unset;overflow:visible}
+.masthead.v8-back .badges{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+.masthead.v8-back + .foot{margin-top:0;border-top:0;padding-top:14px}
+@media (max-width:520px){.masthead.v8-back{padding:16px 16px 14px}}
+/* 📰 뉴스 탭: 상단 지수 스트립·여백을 모두 걷어내고 6:5 히어로 커버를 맨 위에서 시작 */
+body.news-on .mstrip{display:none!important}
+body.news-on main{padding-top:0}
+body.news-on #tab-8{margin-top:0;padding-top:16px}
 /* ---------- PWA 홈 화면 설치 안내 (배포본 전용) ---------- */
 .pwa-bar{display:flex;justify-content:center;margin-top:11px}
 .pwa-install{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 18px;border-radius:999px;border:1px solid rgba(198,164,90,.7);background:rgba(198,164,90,.16);color:#F3E4BC;font:inherit;font-size:13px;font-weight:800;letter-spacing:.01em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .18s ease,transform .12s ease}
@@ -749,20 +761,6 @@ details.acc>summary{min-height:48px}
 .tabbar button .ti{font-size:13px!important}
 </style>
 <div id="app">
-  <header class="masthead">
-    <div class="brand-row">
-      <h1>📈 데일리 주식 레이더</h1>
-      <span class="edition-pill">2호 보강판 · 2026-12-24 저녁 · ETF 5 통합</span>
-    </div>
-    <p class="sub">국내 코스피·코스닥 + 미국 대표주 · 매수 관찰 12종목 + ETF 관찰 5종목(국내 3 · 미국 2) + 매도·주의 점검 15종목(주식 10 · ETF 5) · 주식 12/23 확정(2호 장전), ETF 국내 12/24 · 미국 12/23 확정</p>
-    <div class="hero-date" id="stockDateRow"><span class="date-badge" id="dataDateBadge" data-date="2026-12-24"><span class="date-ico" aria-hidden="true">📅</span> 데이터 기준 <b id="dataDateText">2026.12.24 (목)</b></span><span class="date-badge updated" id="updatedDateBadge" data-date="2026-12-25"><span class="date-ico" aria-hidden="true">🔄</span> 화면 갱신 <b id="updatedDateText">2026.12.25 (금)</b></span></div>
-    <div class="badges"><span class="bdg paper">첫 1달 모의(페이퍼) 검증</span><span class="bdg">5자 AI 단톡방 분석</span><span class="bdg">🧺 ETF 5종목</span><span class="bdg">⚠️ 매도·주의 점검</span><span class="bdg">📈 주간·월간 리포트</span><span class="bdg">비공개 · 참고용</span></div>
-    <div class="disclaimer-top">공개 데이터 기반 참고용 관찰·점검 리스트일 뿐 투자 권유·매매 지시가 아닙니다 · 최종 투자 판단 및 손실 책임은 본인</div>
-    <div class="pwa-bar">
-      <button class="pwa-install" id="installBtn" type="button" aria-label="홈 화면에 앱 설치 안내">📲 홈 화면 설치</button>
-    </div>
-  </header>
-
   <div class="mstrip"><div class="mkt-item"><span class="mkt-name">KOSPI · 12/24</span><b class="mkt-val">5,246.43</b><span class="chg up">▲ 0.44%</span></div><div class="mkt-item"><span class="mkt-name">KOSDAQ · 12/24</span><b class="mkt-val">737.23</b><span class="chg down">▼ 0.45%</span></div><div class="mkt-item"><span class="mkt-name">원/달러 · 12/24</span><b class="mkt-val">1,335.4</b><span class="chg down">▼ 3.5원</span></div></div>
 
   <main>
@@ -3648,6 +3646,20 @@ details.acc>summary{min-height:48px}
 </section>
   </main>
 
+  <header class="masthead v8-back">
+    <div class="brand-row">
+      <h1>📈 데일리 주식 레이더</h1>
+      <span class="edition-pill">2호 보강판 · 2026-12-24 저녁 · ETF 5 통합</span>
+    </div>
+    <p class="sub">국내 코스피·코스닥 + 미국 대표주 · 매수 관찰 12종목 + ETF 관찰 5종목(국내 3 · 미국 2) + 매도·주의 점검 15종목(주식 10 · ETF 5) · 주식 12/23 확정(2호 장전), ETF 국내 12/24 · 미국 12/23 확정</p>
+    <div class="hero-date" id="stockDateRow"><span class="date-badge" id="dataDateBadge" data-date="2026-12-24"><span class="date-ico" aria-hidden="true">📅</span> 데이터 기준 <b id="dataDateText">2026.12.24 (목)</b></span><span class="date-badge updated" id="updatedDateBadge" data-date="2026-12-25"><span class="date-ico" aria-hidden="true">🔄</span> 화면 갱신 <b id="updatedDateText">2026.12.25 (금)</b></span></div>
+    <div class="badges"><span class="bdg paper">첫 1달 모의(페이퍼) 검증</span><span class="bdg">5자 AI 단톡방 분석</span><span class="bdg">🧺 ETF 5종목</span><span class="bdg">⚠️ 매도·주의 점검</span><span class="bdg">📈 주간·월간 리포트</span><span class="bdg">비공개 · 참고용</span></div>
+    <div class="disclaimer-top">공개 데이터 기반 참고용 관찰·점검 리스트일 뿐 투자 권유·매매 지시가 아닙니다 · 최종 투자 판단 및 손실 책임은 본인</div>
+    <div class="pwa-bar">
+      <button class="pwa-install" id="installBtn" type="button" aria-label="홈 화면에 앱 설치 안내">📲 홈 화면 설치</button>
+    </div>
+  </header>
+
   <footer class="foot">
     <p class="foot-disclaimer">공개 데이터 기반 참고용 관찰·점검 리스트일 뿐 투자 권유·매매 지시가 아닙니다 · 최종 투자 판단 및 손실 책임은 본인</p>
     <p class="foot-note">기준일: 2026-12-23 (수) 장 마감 종가 기준 (미국 2026-12-23 현지 종가). 시세·재무 출처: jusikmae(국내) · stockanalysis.com(미국) · 각 카드의 출처 링크. 일부 지표는 증권사 컨센서스·추정치입니다.</p>
@@ -4207,6 +4219,35 @@ details.acc>summary{min-height:48px}
       }, 40);
     });
   } catch(e){}
+})();
+</script>
+<script id="stock-v8-js">
+(function(){
+  'use strict';
+  function sync(){
+    try {
+      var t8 = document.getElementById('tab-8');
+      var on = !!(t8 && !t8.hidden);
+      var b = document.body;
+      if (!b) return;
+      if (b.classList) { if (on) b.classList.add('news-on'); else b.classList.remove('news-on'); }
+      else {
+        var c = String(b.className || '').replace(/(^|\s)news-on(?=\s|$)/g, ' ').replace(/^\s+|\s+$/g, '');
+        b.className = on ? (c ? c + ' news-on' : 'news-on') : c;
+      }
+    } catch(e){}
+  }
+  sync();
+  try {
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(function(){ sync(); });
+      var ps = document.querySelectorAll('.tab-panel');
+      for (var i = 0; i < ps.length; i++) mo.observe(ps[i], {attributes: true, attributeFilter: ['hidden']});
+    }
+  } catch(e){}
+  try { document.addEventListener('click', function(){ setTimeout(sync, 0); }, true); } catch(e){}
+  try { document.addEventListener('DOMContentLoaded', sync); } catch(e){}
+  try { window.addEventListener('pageshow', sync); } catch(e){}
 })();
 </script>
 <script id="stock-news-js">
