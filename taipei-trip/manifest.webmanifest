@@ -1,7 +1,7 @@
 {
   "name": "이봉운 · 이승운 형제 가족 대만 여행",
   "short_name": "대만 가족여행",
-  "description": "2026.12.31 – 2027.01.03 · 3박 4일 · 총 7명 대만 가족여행 일정·먹거리·기념품·준비 정보 (가족 전용 · 비공개)",
+  "description": "2026.12.31 – 2027.01.03 · 3박 4일 · 총 7명 대만 가족여행 최종 일정(v6) — 일정·먹거리·맛집·핫플·기념품·준비 정보 (가족 전용 · 비공개)",
   "lang": "ko",
   "dir": "ltr",
   "id": "/b2tech-brief/taipei-trip/",
@@ -9,8 +9,8 @@
   "scope": "/b2tech-brief/taipei-trip/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFFEFC",
-  "theme_color": "#FFFEFC",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "icon-192.png",
