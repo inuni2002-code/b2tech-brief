@@ -1,9 +1,9 @@
 /* 비투텍 도기본·SH 영업 현황판 — /b2tech-brief/dogibon/ 전용 Service Worker
-   · 캐시 이름 "b2tech-dogibon-v6" (2026-12-25 상단 기준일 배지 정리 — 활성 기관 기준일 1개 + 화면 갱신만 표시) — b2tech-brief/ 아래 다른 하위 경로(bid·home·redev·stock-radar·soil-radar·friday-cinema 등) 캐시와 섞이지 않습니다.
+   · 캐시 이름 "b2tech-dogibon-v7" (2026-12-26 뮤즈(5자) 일일 체크 배너 반영) — b2tech-brief/ 아래 다른 하위 경로(bid·home·redev·stock-radar·soil-radar·friday-cinema 등) 캐시와 섞이지 않습니다.
    · 이 스코프(/b2tech-brief/dogibon/) 안의 GET 요청만 다룹니다.
    · 네트워크 우선: 온라인이면 항상 최신(index.html·manifest), 오프라인이면 마지막 캐시로 엽니다.
    · 새 버전을 배포하면 index.html 은 항상 네트워크에서 새로 받아 자동으로 최신이 됩니다. */
-var CACHE = "b2tech-dogibon-v6";
+var CACHE = "b2tech-dogibon-v7";
 var CORE = [
   "./",
   "./index.html",
