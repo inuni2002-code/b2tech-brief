@@ -8132,6 +8132,9 @@ if (copyLinkBtn) {
       "12-31": "special-1231.jpg",
       "01-01": "special-0101.jpg"
     };
+    var DATE_OVERRIDE = {
+      "2026-12-28": "weekday-0.jpg"
+    };
     var WEEKDAY_ALIAS = {
       sun: 0, sunday: 0, "일": 0, "0": 0,
       mon: 1, monday: 1, "월": 1, "1": 1,
@@ -8155,8 +8158,11 @@ if (copyLinkBtn) {
     }
     function kstTodayInfo() {
       var d = new Date(Date.now() + KST_OFFSET_MS);
+      var y = d.getUTCFullYear();
+      var md = pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
       return {
-        md: pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate()),
+        ymd: y + "-" + md,
+        md: md,
         dow: d.getUTCDay()
       };
     }
@@ -8165,13 +8171,16 @@ if (copyLinkBtn) {
       var m = /(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})/.exec(el ? el.textContent : "");
       if (!m) return null;
       var y = Number(m[1]), mo = Number(m[2]), da = Number(m[3]);
+      var md = pad2(mo) + "-" + pad2(da);
       return {
-        md: pad2(mo) + "-" + pad2(da),
+        ymd: y + "-" + md,
+        md: md,
         dow: new Date(Date.UTC(y, mo - 1, da)).getUTCDay()
       };
     }
     function fileForInfo(info) {
       if (!info) return null;
+      if (info.ymd && Object.prototype.hasOwnProperty.call(DATE_OVERRIDE, info.ymd)) return DATE_OVERRIDE[info.ymd];
       if (Object.prototype.hasOwnProperty.call(SPECIAL, info.md)) return SPECIAL[info.md];
       return "weekday-" + info.dow + ".jpg";
     }
