@@ -1367,6 +1367,10 @@ a { color: inherit; text-decoration: none; }
           <span class="biz-metric"><b>특허 4건</b><small>보유 기술</small></span>
         </div>
         <button class="biz-cta" type="button" data-go-tab="smart">스마트송장 자세히 보기 →</button>
+        <div class="rq-cta-row" role="group" aria-label="스마트송장 견적 요청 · 현장 개설">
+          <button class="rq-cta rq-cta-request" type="button" data-rq-open="request">견적 요청</button>
+          <button class="rq-cta rq-cta-place" type="button" data-rq-open="place">현장 개설</button>
+        </div>
       </div>
     </article>
 
@@ -2090,6 +2094,11 @@ a { color: inherit; text-decoration: none; }
       <p id="sf-empty" style="display:none;text-align:center;color:#64748B;font-size:13px;">검색 결과가 없습니다.</p>
     </div>
   </section>
+
+    <div class="rq-cta-row rq-cta-section" role="group" aria-label="스마트송장 견적 요청 · 현장 개설">
+      <button class="rq-cta rq-cta-request" type="button" data-rq-open="request">견적 요청</button>
+      <button class="rq-cta rq-cta-place" type="button" data-rq-open="place">현장 개설</button>
+    </div>
 
     <a class="blog-cta blog-cta-bottom" href="https://blog.naver.com/b2tech1119" target="_blank" rel="noopener" aria-label="스마트송장 공식 블로그 바로가기 (새 창)">
       <span class="blog-cta-ic" aria-hidden="true">N</span>
@@ -3699,6 +3708,723 @@ body { font-size: 16.5px; line-height: 1.65; }
 /* ── v13 살리고 탭: 인증 카드 삭제 후 남은 3장 여백 정리 (2026-12-22) ── */
 #saligo .sh-certs > .sh-cert:last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
 </style>
+
+<style id="b2tech-v14-request-css">
+/* ══════════ v14: 스마트송장 견적 요청 · 현장 개설 (2026-12-27, b2tech.co.kr/request · /create-place 동일 구현) ══════════ */
+.rq-cta-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.rq-cta-row.rq-cta-section { margin: 22px 0 20px; }
+.rq-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 54px; padding: 12px 8px; border-radius: 16px;
+  font-family: inherit; font-size: 16.5px; font-weight: 900; letter-spacing: -.02em; line-height: 1.2;
+  cursor: pointer; white-space: nowrap; text-align: center;
+  transition: transform .12s ease, box-shadow .15s ease;
+}
+.rq-cta:active { transform: translateY(1px); }
+.rq-cta-request { border: 0; color: #fff; background: linear-gradient(135deg, #2563EB 0%, #0891B2 100%); box-shadow: 0 14px 26px -16px rgba(37,99,235,.8); }
+.rq-cta-place { border: 2px solid #2563EB; color: #0B3B8C; background: #fff; }
+@media (max-width: 400px) {
+  .rq-cta { min-height: 50px; font-size: 15.5px; padding: 10px 4px; gap: 4px; }
+}
+
+.rq-lock { overflow: hidden !important; }
+.rq-overlay { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(8, 15, 30, .64); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.rq-overlay[hidden] { display: none !important; }
+.rq-modal { width: 100%; max-width: 620px; max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); display: flex; flex-direction: column; background: #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0,0,0,.55); color: #0F172A; text-align: left; }
+.rq-top { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px 12px; border-bottom: 1px solid #E2E8F0; background: linear-gradient(180deg, #EEF5FF 0%, #FFFFFF 100%); }
+.rq-kicker { display: block; font-size: 11.5px; font-weight: 900; letter-spacing: .07em; color: #2563EB; }
+.rq-title { margin: 3px 0 0; font-size: 22px; font-weight: 900; letter-spacing: -.03em; color: #0B1324; line-height: 1.25; }
+.rq-close { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px; border: 1px solid #CBD5E1; background: #fff; color: #334155; font-size: 17px; font-weight: 900; line-height: 1; cursor: pointer; }
+.rq-steps { flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 10px 14px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; }
+.rq-step { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 2px; border: 0; border-radius: 999px; background: #E9EEF5; color: #64748B; font-family: inherit; font-size: 13px; font-weight: 800; white-space: nowrap; line-height: 1.2; }
+.rq-step-n { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 999px; background: #B6C2D2; color: #fff; font-size: 12px; font-weight: 900; flex: 0 0 auto; }
+.rq-step.is-done { background: #DBEAFE; color: #1D4ED8; }
+.rq-step.is-done .rq-step-n { background: #2563EB; }
+.rq-step.is-active { background: #2563EB; color: #fff; }
+.rq-step.is-active .rq-step-n { background: rgba(255,255,255,.3); }
+button.rq-step { cursor: pointer; }
+.rq-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 18px 18px 12px; }
+.rq-step-title { margin: 0 0 16px; text-align: center; font-size: 22px; font-weight: 900; letter-spacing: -.02em; color: #3F4A5A; line-height: 1.3; }
+.rq-field { margin-top: 16px; }
+.rq-step-title + .rq-field { margin-top: 0; }
+.rq-label { display: block; margin: 0 0 6px; font-size: 16px; font-weight: 900; color: #0F172A; line-height: 1.35; }
+.rq-input { display: block; width: 100%; min-height: 54px; padding: 13px 15px; border: 1.5px solid #C3CFDD; border-radius: 14px; background: #fff; color: #0F172A; font-family: inherit; font-size: 16.5px; line-height: 1.4; margin: 0; }
+.rq-input::placeholder { color: #94A3B8; }
+.rq-input:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,.16); }
+.rq-input:disabled, .rq-input[readonly] { background: #F1F5F9; color: #64748B; }
+.rq-textarea { min-height: 100px; resize: vertical; }
+.rq-select { padding-right: 36px; }
+.rq-help { margin: 6px 2px 0; font-size: 14px; color: #64748B; line-height: 1.45; word-break: keep-all; }
+.rq-err { margin: 6px 2px 0; font-size: 14px; font-weight: 800; color: #DC2626; line-height: 1.4; }
+.rq-err:empty { display: none; }
+.rq-field.is-error .rq-input { border-color: #DC2626; background: #FEF2F2; }
+.rq-group { margin-top: 24px; }
+.rq-group-title { margin: 0 0 9px; font-size: 18px; font-weight: 900; color: #0F172A; line-height: 1.3; }
+.rq-empty { padding: 20px 12px; border: 1.5px dashed #C3CFDD; border-radius: 18px; background: #F8FAFC; text-align: center; font-size: 15px; font-weight: 700; color: #64748B; word-break: keep-all; }
+.rq-item { margin-top: 12px; padding: 8px 12px 14px; border: 1.5px solid #C9DCF8; border-radius: 18px; background: #F6FAFF; }
+.rq-item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.rq-item-head span { font-size: 13.5px; font-weight: 900; color: #64748B; }
+.rq-item-del { flex: 0 0 auto; width: 40px; height: 40px; border: 0; border-radius: 999px; background: #FEE2E2; color: #DC2626; font-size: 15px; font-weight: 900; line-height: 1; cursor: pointer; }
+.rq-item .rq-field { margin-top: 10px; }
+.rq-item-grid { display: grid; gap: 10px; }
+.rq-item-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rq-item-grid.three { grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr) minmax(0, .8fr); }
+.rq-item-grid .rq-field { margin-top: 0; }
+.rq-item-grid .rq-label { font-size: 15px; }
+@media (max-width: 480px) {
+  .rq-item-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rq-item-grid.three > .rq-field:first-child { grid-column: 1 / -1; }
+  .rq-item-grid.two { grid-template-columns: 1fr; }
+}
+.rq-add { margin-top: 12px; width: 100%; min-height: 54px; border: 1.5px solid #2563EB; border-radius: 16px; background: #EFF6FF; color: #1D4ED8; font-family: inherit; font-size: 16px; font-weight: 900; cursor: pointer; }
+.rq-add:active { background: #DBEAFE; }
+.rq-privacy { margin-top: 18px; padding: 14px 15px; border: 1px solid #BFDBFE; border-radius: 16px; background: #F2F8FF; font-size: 14px; line-height: 1.55; color: #475569; word-break: keep-all; }
+.rq-privacy > b { display: block; margin-bottom: 5px; font-size: 14.5px; color: #0B3B8C; }
+.rq-privacy ul { margin: 0 0 6px; padding-left: 18px; }
+.rq-privacy li { margin: 2px 0; }
+.rq-privacy li b { color: #334155; }
+.rq-privacy p { margin: 0; }
+.rq-privacy a { color: #1D4ED8; text-decoration: underline; font-weight: 700; }
+.rq-consent { margin-top: 4px; padding: 13px 14px; border: 1px solid #BFDBFE; border-radius: 16px; background: #F2F8FF; font-size: 14px; line-height: 1.5; color: #475569; }
+.rq-consent label { display: flex; align-items: flex-start; gap: 9px; font-size: 14.5px; font-weight: 800; color: #1E293B; cursor: pointer; line-height: 1.4; }
+.rq-consent input[type="checkbox"] { flex: 0 0 auto; width: 21px; height: 21px; margin: 1px 0 0; accent-color: #2563EB; }
+.rq-consent ul { margin: 8px 0 0; padding-left: 20px; }
+.rq-consent li { margin: 2px 0; }
+.rq-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.rq-row2 .rq-field { margin-top: 0; }
+@media (max-width: 480px) { .rq-row2 { grid-template-columns: 1fr; gap: 0; } .rq-row2 .rq-field + .rq-field { margin-top: 14px; } }
+.rq-foot { flex: 0 0 auto; display: flex; gap: 10px; align-items: stretch; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid #E2E8F0; background: #fff; }
+.rq-foot.stack { flex-direction: column; gap: 8px; }
+.rq-foot-row { display: flex; gap: 8px; }
+.rq-foot-row .rq-btn { min-height: 48px; font-size: 15.5px; }
+.rq-btn { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 54px; padding: 12px 14px; border: 1.5px solid #C3CFDD; border-radius: 16px; background: #fff; color: #1E293B; font-family: inherit; font-size: 16.5px; font-weight: 900; letter-spacing: -.01em; line-height: 1.25; text-align: center; text-decoration: none; cursor: pointer; }
+.rq-foot.stack .rq-btn { flex: 0 0 auto; }
+.rq-btn.primary { border: 0; background: linear-gradient(135deg, #2563EB 0%, #0891B2 100%); color: #fff; box-shadow: 0 14px 26px -16px rgba(37,99,235,.8); }
+.rq-btn.dark { border: 0; background: #0F172A; color: #fff; }
+.rq-btn[disabled] { opacity: .4; cursor: default; }
+.rq-btn[hidden] { display: none !important; }
+.rq-sum-note { margin: 0 0 12px; padding: 12px 14px; border: 1px solid #FCD34D; border-radius: 14px; background: #FFFBEB; font-size: 14.5px; font-weight: 700; color: #78350F; line-height: 1.5; word-break: keep-all; }
+.rq-sum-note b { color: #92400E; }
+.rq-sum-card { margin-top: 10px; padding: 12px 15px 10px; border: 1.5px solid #E2E8F0; border-radius: 16px; background: #fff; }
+.rq-sum-card h5 { margin: 0 0 4px; font-size: 15px; font-weight: 900; color: #1D4ED8; }
+.rq-sum-row { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; padding: 6px 0; border-top: 1px dashed #E2E8F0; font-size: 15.5px; line-height: 1.45; }
+.rq-sum-row:first-of-type { border-top: 0; }
+.rq-sum-row span { flex: 0 0 auto; max-width: 48%; color: #64748B; font-weight: 700; }
+.rq-sum-row b { color: #0F172A; font-weight: 800; text-align: right; word-break: break-word; overflow-wrap: anywhere; }
+.rq-sum-contact { margin: 12px 2px 0; font-size: 14px; color: #64748B; text-align: center; word-break: keep-all; }
+.rq-mini-prompt { display: block; margin-top: 0; text-align: center; font-size: 14.5px; font-weight: 800; color: #1D4ED8; text-decoration: underline; padding: 6px 0; line-height: 1.4; }
+.rq-toast { position: fixed; left: 50%; bottom: 26px; z-index: 3100; max-width: 88vw; padding: 12px 18px; border-radius: 999px; background: #0F172A; color: #fff; font-size: 15px; font-weight: 800; text-align: center; line-height: 1.4; opacity: 0; pointer-events: none; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease; box-shadow: 0 16px 34px -14px rgba(0,0,0,.6); }
+.rq-toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 620px) {
+  .rq-overlay { padding: 0; align-items: stretch; }
+  .rq-modal { max-width: none; max-height: none; height: 100%; border-radius: 0; }
+  .rq-step { font-size: 12.5px; padding: 7px 1px; }
+  .rq-step-n { width: 18px; height: 18px; font-size: 11.5px; }
+  .rq-body { padding: 16px 16px 10px; }
+  .rq-foot { padding-left: 14px; padding-right: 14px; }
+  .rq-btn { font-size: 16px; padding: 10px 10px; }
+}
+</style>
+
+<div class="rq-overlay" id="rqOverlay" hidden>
+  <div class="rq-modal" role="dialog" aria-modal="true" aria-labelledby="rqTitle">
+    <div class="rq-top">
+      <div>
+        <span class="rq-kicker" id="rqKicker">SMART INVOICE</span>
+        <h3 class="rq-title" id="rqTitle">간편 견적 요청</h3>
+      </div>
+      <button class="rq-close" type="button" id="rqClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="rq-steps" id="rqSteps" aria-label="진행 단계"></div>
+    <div class="rq-body" id="rqBody"></div>
+    <div class="rq-foot" id="rqFoot"></div>
+  </div>
+</div>
+<div class="rq-toast" id="rqToast" role="status" aria-live="polite"></div>
+
+<script id="b2tech-v14-request-js">
+/* ───── v14: 스마트송장 간편 견적 요청 · 현장 개설 요청 (b2tech.co.kr/request · /create-place 동일 구현) ───── */
+(function () {
+  'use strict';
+  var RQ_IS_MINI = false; /* true: 피클 미니앱(b2tech-homepage-app) */
+  var MAIL_TO = 'ygkang099@gmail.com';
+  var PRIVACY_URL = 'https://b2tech.co.kr/privacy';
+  var overlay = document.getElementById('rqOverlay');
+  if (!overlay) return;
+  var elTitle = document.getElementById('rqTitle');
+  var elKicker = document.getElementById('rqKicker');
+  var elSteps = document.getElementById('rqSteps');
+  var elBody = document.getElementById('rqBody');
+  var elFoot = document.getElementById('rqFoot');
+  var elClose = document.getElementById('rqClose');
+  var elToast = document.getElementById('rqToast');
+
+  var DEFS = {
+    request: {
+      kicker: 'SMART INVOICE · QUOTE', title: '간편 견적 요청',
+      shorts: ['신청자', '현장', '화물', '기타'],
+      official: 'https://b2tech.co.kr/request', submit: '견적 요청'
+    },
+    place: {
+      kicker: 'SMART INVOICE · SITE', title: '현장 개설 요청',
+      shorts: ['발주처', '신청자', '현장', '업체'],
+      official: 'https://b2tech.co.kr/create-place', submit: '현장 개설 요청'
+    }
+  };
+  var PROMPT_TEXT = {
+    request: 'prompt:비투텍 홈페이지에서 스마트송장 간편 견적 요청서를 작성했어. 내가 복사한 접수 내용을 스마트송장 담당 메일(ygkang099@gmail.com)로 보내는 메일 초안으로 정리해 줘.',
+    place: 'prompt:비투텍 홈페이지에서 스마트송장 현장 개설 요청서를 작성했어. 내가 복사한 접수 내용을 스마트송장 담당 메일(ygkang099@gmail.com)로 보내는 메일 초안으로 정리해 줘.'
+  };
+  var cur = null;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function trim(v) { return String(v == null ? '' : v).replace(/^\s+|\s+$/g, ''); }
+  function cssEsc(v) { return String(v).replace(/"/g, '\\"'); }
+  function fmtPhone(v) {
+    var t = String(v == null ? '' : v).replace(/[^\d]/g, '');
+    if (t.slice(0, 2) === '02') {
+      if (t.length <= 2) return t;
+      if (t.length <= 5) return t.slice(0, 2) + '-' + t.slice(2);
+      if (t.length <= 9) return t.slice(0, 2) + '-' + t.slice(2, 5) + '-' + t.slice(5);
+      return t.slice(0, 2) + '-' + t.slice(2, 6) + '-' + t.slice(6, 10);
+    }
+    if (t.length <= 3) return t;
+    if (t.length <= 6) return t.slice(0, 3) + '-' + t.slice(3);
+    if (t.length <= 10) return t.slice(0, 3) + '-' + t.slice(3, 6) + '-' + t.slice(6);
+    return t.slice(0, 3) + '-' + t.slice(3, 7) + '-' + t.slice(7, 11);
+  }
+  function fmtAmount(v) { var d = String(v == null ? '' : v).replace(/[^\d]/g, ''); return d ? Number(d).toLocaleString('en-US') : ''; }
+  function fmtDate(v) { if (!v) return '-'; var p = String(v).split('-'); return p.length === 3 ? p[0] + '.' + p[1] + '.' + p[2] : String(v); }
+
+  function defaultState(kind) {
+    if (kind === 'request') {
+      return { requestName: '', companyName: '', phoneNumber: '', email: '', constructionName: '', startDate: '', duration: '', orderCompany: '', mainContractor: '', cargos: [], description: '', memo: '' };
+    }
+    return {
+      orderCompany: '', requestName: '', requestCompanyName: '', phoneNumber: '', email: '',
+      chargeDivision: '', supConsent: false, chargeSupervisorName: '', chargeSupervisorEmail: '',
+      customOrderCompany: '', constructionName: '',
+      uploadPositions: [], cargos: [], downloadPositions: [],
+      intermediateDepotName: '', intermediateDepotAddress: '',
+      startDate: '', endDate: '', workStartDate: '',
+      companyName: '', companyAddress: '', representativeName: '', managerName: '', managerPhoneNumber: '',
+      billingManagerName: '', billingManagerPhoneNumber: '', amount: ''
+    };
+  }
+  function setPath(obj, path, val) {
+    var ps = path.split('.'), o = obj;
+    for (var i = 0; i < ps.length - 1; i++) {
+      var k = ps[i];
+      if (o[k] == null) o[k] = /^\d+$/.test(ps[i + 1]) ? [] : {};
+      o = o[k];
+    }
+    o[ps[ps.length - 1]] = val;
+  }
+
+  function field(f, o) {
+    o = o || {};
+    var id = 'rqf-' + f.replace(/\./g, '-');
+    var h = '<div class="rq-field" data-fw="' + esc(f) + '">';
+    if (o.label) h += '<label class="rq-label" for="' + id + '">' + o.label + (o.req ? ' *' : '') + '</label>';
+    if (o.tag === 'textarea') {
+      h += '<textarea class="rq-input rq-textarea" id="' + id + '" data-f="' + esc(f) + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '>' + esc(o.value) + '</textarea>';
+    } else if (o.tag === 'select') {
+      h += '<select class="rq-input rq-select" id="' + id + '" data-f="' + esc(f) + '"' + (o.autofocus ? ' autofocus' : '') + '>' + (o.options || '') + '</select>';
+    } else {
+      h += '<input class="rq-input" id="' + id + '" type="' + (o.type || 'text') + '" data-f="' + esc(f) + '" value="' + esc(o.value) + '"' +
+        (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + (o.inputmode ? ' inputmode="' + o.inputmode + '"' : '') +
+        (o.readonly ? ' readonly' : '') + (o.disabled ? ' disabled' : '') + (o.autofocus ? ' autofocus' : '') + '>';
+    }
+    if (o.help) h += '<p class="rq-help">' + o.help + '</p>';
+    h += '<p class="rq-err" data-err="' + esc(f) + '"></p></div>';
+    return h;
+  }
+
+  function unitOptions(sel) {
+    return '<option value="톤"' + (sel === '톤' ? ' selected' : '') + '>톤</option><option value="루베"' + (sel === '루베' ? ' selected' : '') + '>루베</option>';
+  }
+
+  function listEditor(o) {
+    var h = '<div class="rq-group" data-grp="' + o.key + '"><h5 class="rq-group-title">' + o.title + '</h5>';
+    h += '<p class="rq-err" data-err="' + o.key + '"></p>';
+    if (!o.items.length) h += '<div class="rq-empty">' + o.empty + '</div>';
+    for (var i = 0; i < o.items.length; i++) {
+      var it = o.items[i], base = o.key + '.' + i + '.';
+      h += '<div class="rq-item"><div class="rq-item-head"><span>' + o.title + ' ' + (i + 1) + '</span><button type="button" class="rq-item-del" data-del="' + o.key + '" data-i="' + i + '" aria-label="' + o.title + ' ' + (i + 1) + ' 삭제">✕</button></div>';
+      h += '<div class="rq-item-grid ' + (o.cols === 3 ? 'three' : 'two') + '">';
+      for (var j = 0; j < o.fields.length; j++) {
+        var fd = o.fields[j];
+        var val = fd.k === 'amount' ? fmtAmount(it[fd.k]) : (it[fd.k] || '');
+        h += field(base + fd.k, {
+          label: fd.label, value: val, type: fd.type || 'text', inputmode: fd.inputmode || '',
+          tag: fd.tag === 'select' ? 'select' : 'input',
+          options: fd.tag === 'select' ? unitOptions(it[fd.k] || '톤') : ''
+        });
+      }
+      h += '</div></div>';
+    }
+    h += '<button type="button" class="rq-add" data-add="' + o.key + '">＋ ' + o.addLabel + '</button></div>';
+    return h;
+  }
+
+  function privacyBox(items, purpose) {
+    return '<div class="rq-privacy"><b>개인정보 수집·이용 안내</b><ul>' +
+      '<li><b>수집 항목: </b>' + items + '</li>' +
+      '<li><b>이용 목적: </b>' + purpose + '</li>' +
+      '<li><b>보유 기간: </b>요청 처리 완료 시까지(계약을 체결한 경우 계약 종료 시까지), 관련 법령에 따라 보존이 필요한 경우 해당 기간</li></ul>' +
+      '<p>요청에 필요한 정보로, 「개인정보 보호법」 제15조 제1항 제4호에 따라 동의 없이 처리합니다. 자세한 내용은 <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">개인정보 처리방침</a>을 확인해 주세요.</p></div>';
+  }
+
+  function renderBody() {
+    var s = cur.state, kind = cur.kind, step = cur.step;
+    if (cur.view === 'summary') { elBody.innerHTML = summaryHTML(); return; }
+    var h = '';
+    if (kind === 'request') {
+      if (step === 1) {
+        h += '<h4 class="rq-step-title">1. 신청자 정보</h4>';
+        h += field('requestName', { label: '신청자 이름', req: true, value: s.requestName, help: '견적 요청을 진행하시는 분의 이름을 적어 주세요.', autofocus: true });
+        h += field('companyName', { label: '신청자 회사', req: true, value: s.companyName, help: '견적 요청을 진행하시는 분의 소속된 회사를 적어주세요.' });
+        h += field('phoneNumber', { label: '신청자 연락처', req: true, value: s.phoneNumber, type: 'tel', inputmode: 'numeric', help: '연락처를 적어주세요. 해당 연락처로 회신이 올 수 있습니다.' });
+        h += field('email', { label: '신청자 이메일', req: true, value: s.email, type: 'email', help: '이메일을 적어주세요. 해당 이메일로 회신이 올 수 있습니다.' });
+      } else if (step === 2) {
+        h += '<h4 class="rq-step-title">2. 현장 정보</h4>';
+        h += field('constructionName', { label: '현장명', req: true, value: s.constructionName, help: '공사 현장명 또는 운반 현장명을 입력 해 주세요.', autofocus: true });
+        h += field('startDate', { label: '공사 시작일', req: true, value: s.startDate, type: 'date', help: '공사 또는 운반 시작일을 입력 해 주세요.' });
+        h += field('duration', { label: '예상 사용 기간', req: true, value: s.duration, ph: 'ex) 3개월, 1년, 26년까지', help: '예상되는 공사 또는 운반 사용 기간을 입력 해 주세요.' });
+        h += field('orderCompany', { label: '발주처', value: s.orderCompany });
+        h += field('mainContractor', { label: '시공사 또는 원도급사', value: s.mainContractor, help: '협력업체 또는 하도급 업체 입니다.' });
+      } else if (step === 3) {
+        h += '<h4 class="rq-step-title">3. 화물 정보</h4>';
+        h += listEditor({ key: 'cargos', title: '화물', empty: '등록된 화물이 없습니다. 화물을 1개 이상 추가 해 주세요.', addLabel: '화물 추가', cols: 3, items: s.cargos,
+          fields: [{ k: 'name', label: '화물명' }, { k: 'amount', label: '수량', inputmode: 'numeric' }, { k: 'unit', label: '단위', tag: 'select' }] });
+      } else if (step === 4) {
+        h += '<h4 class="rq-step-title">4. 기타 정보</h4>';
+        h += field('description', { label: '현장 설명', value: s.description, tag: 'textarea' });
+        h += field('memo', { label: '비고', value: s.memo, tag: 'textarea' });
+        h += privacyBox('(필수) 신청자 이름, 소속 회사명, 휴대전화번호, 이메일', '견적 요청 접수, 상담 및 견적 회신');
+      }
+    } else {
+      var oc = s.orderCompany;
+      var isAri = oc === '서울아리수본부';
+      if (step === 1) {
+        h += '<h4 class="rq-step-title">1. 발주처</h4>';
+        h += '<div class="rq-field" data-fw="orderCompany"><label class="rq-label" for="rqf-orderCompany">발주처</label>' +
+          '<select class="rq-input rq-select" id="rqf-orderCompany" data-f="orderCompany">' +
+          '<option value="">발주처를 선택 해 주세요.</option>' +
+          ['도시기반시설본부', '서울아리수본부', '경기주택도시공사', '기타'].map(function (x) { return '<option value="' + x + '"' + (oc === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') +
+          '</select><p class="rq-help">개설하시려는 현장의 발주 기관이 어디인지 선택 해 주세요.</p><p class="rq-err" data-err="orderCompany"></p></div>';
+      } else if (step === 2) {
+        h += '<h4 class="rq-step-title">2. 신청자 정보</h4>';
+        h += field('requestName', { label: '신청자 이름', req: true, value: s.requestName, help: '현장 개설을 진행하시는 분의 이름을 적어 주세요.', autofocus: true });
+        h += field('requestCompanyName', { label: '신청자 회사', req: true, value: s.requestCompanyName, help: '현장 개설을 진행하시는 분의 소속된 회사를 적어주세요.' });
+        h += field('phoneNumber', { label: '신청자 연락처', req: true, value: s.phoneNumber, type: 'tel', inputmode: 'numeric', help: '연락처를 적어주세요. 해당 연락처로 회신이 올 수 있습니다.' });
+        h += field('email', { label: '신청자 이메일', req: true, value: s.email, type: 'email', help: '이메일을 적어주세요. 해당 이메일로 회신이 올 수 있습니다.' });
+      } else if (step === 3) {
+        h += '<h4 class="rq-step-title">3. 현장 정보</h4>';
+        if (isAri) h += field('chargeDivision', { label: '담당 사업소', req: true, value: s.chargeDivision, ph: 'ex) 중부수도사업소', help: '담당 지역의 사업소 이름을 입력 해 주세요.', autofocus: true });
+        if (oc !== '기타') {
+          h += '<div class="rq-consent"><label><input type="checkbox" data-chk="supConsent"' + (s.supConsent ? ' checked' : '') + '><span>[선택] 담당 주무관 정보 수집·이용에 동의합니다.</span></label>' +
+            '<ul><li>수집 항목: 담당 주무관 이름, 이메일</li><li>이용 목적: 현장 개설 및 기성 관련 발주처 담당자 연락</li><li>보유 기간: 요청 처리 완료 시까지(계약을 체결한 경우 계약 종료 시까지)</li><li>동의하지 않아도 현장 개설 요청에는 제한이 없습니다.</li></ul></div>';
+          h += field('chargeSupervisorName', { label: '담당 주무관 이름', value: s.chargeSupervisorName, help: '담당 주무관의 이름을 입력 해 주세요.', disabled: !s.supConsent });
+          h += field('chargeSupervisorEmail', { label: '담당 주무관 이메일', type: 'email', value: s.chargeSupervisorEmail, help: '담당 주무관의 이메일을 입력 해 주세요.', disabled: !s.supConsent });
+        } else {
+          h += field('customOrderCompany', { label: '발주처', req: true, value: s.customOrderCompany, help: '공사 현장 또는 운반 현장의 발주처를 입력 해 주세요.', autofocus: true });
+        }
+        h += field('constructionName', { label: '현장명', req: true, value: s.constructionName, help: '공사 현장명 또는 운반 현장명을 입력 해 주세요.', autofocus: !isAri && oc !== '기타' });
+        h += listEditor({ key: 'uploadPositions', title: '상차지', empty: '등록된 상차지가 없습니다. 상차지를 1개 이상 추가 해 주세요.', addLabel: '상차지 추가', cols: 2, items: s.uploadPositions,
+          fields: [{ k: 'positionName', label: '상차지명' }, { k: 'positionAddress', label: '상차지 주소' }] });
+        if (isAri) {
+          h += field('intermediateDepotName', { label: '중간 집하장명', value: s.intermediateDepotName, help: '중간 집하장을 입력 해 주세요.' });
+          h += field('intermediateDepotAddress', { label: '중간 집하장 주소', value: s.intermediateDepotAddress, help: '중간 집하장 주소를 입력 해 주세요.' });
+        }
+        h += listEditor({ key: 'cargos', title: '물량', empty: '등록된 물량이 없습니다. 물량을 1개 이상 추가 해 주세요.', addLabel: '화물 추가', cols: 3, items: s.cargos,
+          fields: [{ k: 'name', label: '화물명' }, { k: 'amount', label: '수량', inputmode: 'numeric' }, { k: 'unit', label: '단위', tag: 'select' }] });
+        h += listEditor({ key: 'downloadPositions', title: isAri ? '사토장' : '하차지', empty: isAri ? '등록된 사토장이 없습니다. 사토장을 1개 이상 추가 해 주세요.' : '등록된 하차지가 없습니다. 하차지를 1개 이상 추가 해 주세요.', addLabel: isAri ? '사토장 추가' : '하차지 추가', cols: 2, items: s.downloadPositions,
+          fields: [{ k: 'positionName', label: (isAri ? '사토장' : '하차지') + '명' }, { k: 'positionAddress', label: (isAri ? '사토장' : '하차지') + ' 주소' }] });
+        h += '<div class="rq-row2">' + field('startDate', { label: '공사 시작일', req: true, type: 'date', value: s.startDate, help: '공사 시작일을 입력 해 주세요.' }) +
+          field('endDate', { label: '공사 종료일', req: true, type: 'date', value: s.endDate, help: '공사 종료일을 입력 해 주세요.' }) + '</div>';
+        h += field('workStartDate', { label: '운행 시작일', type: 'date', value: s.workStartDate, help: '운행 시작일을 입력 해 주세요.' });
+      } else if (step === 4) {
+        if ((oc === '도시기반시설본부' || oc === '서울아리수본부') && s.amount !== '330원/(㎥), 180원/(t)') s.amount = '330원/(㎥), 180원/(t)';
+        h += '<h4 class="rq-step-title">4. 업체 정보</h4>';
+        h += field('companyName', { label: '업체명', req: true, value: s.companyName, help: '업체 이름을 입력 해 주세요.', autofocus: true });
+        h += field('companyAddress', { label: '업체주소', req: true, value: s.companyAddress, help: '업체 주소를 입력 해 주세요.' });
+        h += field('representativeName', { label: '대표자명', req: true, value: s.representativeName, help: '업체 대표 이름을 입력 해 주세요.' });
+        h += field('managerName', { label: '공사 책임자명', req: true, value: s.managerName, help: '공사 책임자 명을 입력 해 주세요.' });
+        h += field('managerPhoneNumber', { label: '공사 책임자 연락처', req: true, value: s.managerPhoneNumber, type: 'tel', inputmode: 'numeric', help: '공사 책임자 연락처를 입력 해 주세요.' });
+        h += field('billingManagerName', { label: '기성 담당자명', req: true, value: s.billingManagerName, help: '기성 담당자 명을 입력 해 주세요.' });
+        h += field('billingManagerPhoneNumber', { label: '기성 담당자 연락처', req: true, value: s.billingManagerPhoneNumber, type: 'tel', inputmode: 'numeric', help: '기성 담당자 연락처를 입력 해 주세요.' });
+        if (oc !== '기타') {
+          var fixed = (oc === '도시기반시설본부' || oc === '서울아리수본부');
+          var lbl = '계약 단가 (' + (fixed ? '낙찰률 미적용 단가' : '낙찰률 적용단가') + ')';
+          var amtHelp = fixed ? '* 입찰공고의 설계내역서(엑셀파일)에서 스마트송장 공종은 낙찰률 미적용 문구 확인 가능'
+            : (oc === '경기주택도시공사' ? '설계내역서 상에 낙찰률 적용 시, 낙찰률 적용 단가 입력' : '');
+          h += field('amount', { label: lbl, req: true, value: s.amount, help: amtHelp, readonly: fixed });
+        }
+        h += privacyBox('(필수) 신청자 이름, 소속 회사명, 휴대전화번호, 이메일, 업체명, 업체 주소, 대표자명, 공사 책임자 이름·연락처, 기성 담당자 이름·연락처', '현장 개설 요청 접수 및 처리, 서비스 계약 체결·이행, 기성 정산 관련 연락');
+      }
+    }
+    elBody.innerHTML = h;
+  }
+
+  function renderSteps() {
+    var def = cur.def, h = '';
+    for (var i = 0; i < 4; i++) {
+      var n = i + 1, done = (cur.view === 'summary' || n < cur.step), active = (cur.view !== 'summary' && n === cur.step);
+      var cls = 'rq-step' + (active ? ' is-active' : (done ? ' is-done' : ''));
+      var inner = '<span class="rq-step-n">' + (done ? '✓' : n) + '</span><span class="rq-step-t">' + def.shorts[i] + '</span>';
+      if (cur.view !== 'summary' && n < cur.step) h += '<button type="button" class="' + cls + '" data-goto="' + n + '" aria-label="' + n + '단계 ' + def.shorts[i] + '로 이동">' + inner + '</button>';
+      else h += '<span class="' + cls + '"' + (active ? ' aria-current="step"' : '') + '>' + inner + '</span>';
+    }
+    elSteps.innerHTML = h;
+  }
+
+  function renderFoot() {
+    var def = cur.def, step = cur.step;
+    if (cur.view === 'summary') {
+      var html = '';
+      html += '<a class="rq-btn primary" id="rqMail" href="' + esc(buildMailto()) + '">메일로 접수 내용 보내기</a>';
+      html += '<button class="rq-btn dark" type="button" id="rqCopy">내용 복사하기</button>';
+      html += '<a class="rq-btn" href="' + def.official + '" target="_blank" rel="noopener">공식 서버(b2tech.co.kr)에서 바로 접수하기 ↗</a>';
+      if (RQ_IS_MINI) html += '<a class="rq-mini-prompt" href="' + esc(PROMPT_TEXT[cur.kind]) + '">앱에서 메일이 열리지 않으면 · 피클에게 메일로 보내 달라고 하기</a>';
+      html += '<div class="rq-foot-row"><button class="rq-btn" type="button" id="rqPrev">← 이전 단계로</button><button class="rq-btn" type="button" id="rqClose2">닫기</button></div>';
+      elFoot.className = 'rq-foot stack';
+      elFoot.innerHTML = html;
+    } else {
+      elFoot.className = 'rq-foot';
+      elFoot.innerHTML = '<button class="rq-btn" type="button" id="rqPrev"' + (step === 1 ? ' disabled' : '') + '>이전</button>' +
+        '<button class="rq-btn primary" type="button" id="rqNext">' + (step === 4 ? def.submit : '다음') + '</button>';
+    }
+  }
+
+  function renderAll() {
+    elKicker.textContent = cur.def.kicker;
+    elTitle.textContent = cur.def.title;
+    renderSteps();
+    renderBody();
+    renderFoot();
+  }
+  function scrollBodyTop() { elBody.scrollTop = 0; }
+  function focusFirst() {
+    var el = elBody.querySelector('[autofocus]');
+    if (!el) el = elBody.querySelector('.rq-input:not([disabled])');
+    if (!el) el = elClose;
+    if (el && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+  }
+
+  /* ── 검증 (원본 스키마 규칙 동일) ── */
+  function validate(kind, step, s) {
+    var err = {};
+    if (kind === 'request') {
+      if (step === 1) {
+        if (!trim(s.requestName)) err.requestName = '필수 값 입니다.';
+        if (!trim(s.companyName)) err.companyName = '필수 값 입니다.';
+        if (!trim(s.phoneNumber)) err.phoneNumber = '필수 값 입니다.';
+        if (!trim(s.email)) err.email = '필수 값 입니다.';
+        else if (!EMAIL_RE.test(s.email)) err.email = '유효한 이메일 양식이 아닙니다.';
+      } else if (step === 2) {
+        if (!trim(s.constructionName)) err.constructionName = '필수 값 입니다.';
+        else if (s.constructionName.length >= 50) err.constructionName = '50자 미만이여야 합니다.';
+        if (!s.startDate) err.startDate = '필수 값 입니다.';
+        if (!trim(s.duration)) err.duration = '필수 값 입니다.';
+      } else if (step === 3) {
+        if (!s.cargos.length) err.cargos = '화물을 1개 이상 추가 해 주세요.';
+        for (var i = 0; i < s.cargos.length; i++) {
+          var c = s.cargos[i];
+          if (!trim(c.name)) err['cargos.' + i + '.name'] = '필수 값 입니다.';
+          if (!trim(c.amount)) err['cargos.' + i + '.amount'] = '필수 값 입니다.';
+          if (c.unit !== '톤' && c.unit !== '루베') err['cargos.' + i + '.unit'] = '필수 값 입니다.';
+        }
+      }
+    } else {
+      var oc = s.orderCompany;
+      var isAri = oc === '서울아리수본부';
+      if (step === 1) {
+        if (!oc) err.orderCompany = '필수 값 입니다.';
+      } else if (step === 2) {
+        if (!trim(s.requestName)) err.requestName = '필수 값 입니다.';
+        if (!trim(s.requestCompanyName)) err.requestCompanyName = '필수 값 입니다.';
+        if (!trim(s.phoneNumber)) err.phoneNumber = '필수 값 입니다.';
+        if (!trim(s.email)) err.email = '필수 값 입니다.';
+        else if (!EMAIL_RE.test(s.email)) err.email = '유효한 이메일 양식이 아닙니다.';
+      } else if (step === 3) {
+        if (isAri && !trim(s.chargeDivision)) err.chargeDivision = '필수 값 입니다.';
+        if (oc === '기타') {
+          if (!trim(s.customOrderCompany)) err.customOrderCompany = '필수 값 입니다.';
+        } else if (s.supConsent && trim(s.chargeSupervisorEmail) && !EMAIL_RE.test(s.chargeSupervisorEmail)) {
+          err.chargeSupervisorEmail = '유효한 이메일 양식이 아닙니다.';
+        }
+        if (!trim(s.constructionName)) err.constructionName = '필수 값 입니다.';
+        else if (s.constructionName.length >= 50) err.constructionName = '50자 미만이여야 합니다.';
+        if (!s.uploadPositions.length) err.uploadPositions = '상차지를 1개 이상 추가 해 주세요.';
+        for (var a = 0; a < s.uploadPositions.length; a++) {
+          if (!trim(s.uploadPositions[a].positionName)) err['uploadPositions.' + a + '.positionName'] = '필수 값 입니다.';
+        }
+        if (!s.cargos.length) err.cargos = '화물을 1개 이상 추가 해 주세요.';
+        for (var b = 0; b < s.cargos.length; b++) {
+          var cg = s.cargos[b];
+          if (!trim(cg.name)) err['cargos.' + b + '.name'] = '필수 값 입니다.';
+          if (!trim(cg.amount)) err['cargos.' + b + '.amount'] = '필수 값 입니다.';
+          if (cg.unit !== '톤' && cg.unit !== '루베') err['cargos.' + b + '.unit'] = '필수 값 입니다.';
+        }
+        if (!s.downloadPositions.length) err.downloadPositions = isAri ? '사토장을 1개 이상 추가 해 주세요.' : '하차지를 1개 이상 추가 해 주세요.';
+        for (var d = 0; d < s.downloadPositions.length; d++) {
+          if (!trim(s.downloadPositions[d].positionName)) err['downloadPositions.' + d + '.positionName'] = '필수 값 입니다.';
+        }
+        if (!s.startDate) err.startDate = '필수 값 입니다.';
+        if (!s.endDate) err.endDate = '필수 값 입니다.';
+        if (!s.workStartDate) err.workStartDate = '필수 값 입니다.';
+      } else if (step === 4) {
+        var ks = ['companyName', 'companyAddress', 'representativeName', 'managerName', 'managerPhoneNumber', 'billingManagerName', 'billingManagerPhoneNumber'];
+        for (var k = 0; k < ks.length; k++) { if (!trim(s[ks[k]])) err[ks[k]] = '필수 값 입니다.'; }
+        if (oc !== '기타' && !trim(s.amount)) err.amount = '필수 값 입니다.';
+      }
+    }
+    return err;
+  }
+
+  function clearAllErrors() {
+    var es = elBody.querySelectorAll('.rq-err');
+    for (var i = 0; i < es.length; i++) es[i].textContent = '';
+    var fs = elBody.querySelectorAll('.rq-field.is-error');
+    for (var j = 0; j < fs.length; j++) fs[j].classList.remove('is-error');
+  }
+  function clearError(f) {
+    var e = elBody.querySelector('[data-err="' + cssEsc(f) + '"]'); if (e) e.textContent = '';
+    var fw = elBody.querySelector('[data-fw="' + cssEsc(f) + '"]'); if (fw) fw.classList.remove('is-error');
+  }
+  function showErrors(errs) {
+    clearAllErrors();
+    var keys = Object.keys(errs), firstKey = keys[0];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      var e = elBody.querySelector('[data-err="' + cssEsc(k) + '"]'); if (e) e.textContent = errs[k];
+      var fw = elBody.querySelector('[data-fw="' + cssEsc(k) + '"]'); if (fw) fw.classList.add('is-error');
+    }
+    var fEl = elBody.querySelector('[data-fw="' + cssEsc(firstKey) + '"]');
+    if (fEl && fEl.scrollIntoView) { try { fEl.scrollIntoView({ block: 'center' }); } catch (e2) {} }
+    var inp = elBody.querySelector('[data-f="' + cssEsc(firstKey) + '"]');
+    if (inp && inp.focus) { try { inp.focus({ preventScroll: true }); } catch (e3) { inp.focus(); } }
+    else { /* 그룹 오류(화물 목록 등)는 오류 문구 영역으로 */ var ge = elBody.querySelector('[data-err="' + cssEsc(firstKey) + '"]'); if (ge && ge.scrollIntoView) { try { ge.scrollIntoView({ block: 'center' }); } catch (e4) {} } }
+  }
+
+  function goNext() {
+    var errs = validate(cur.kind, cur.step, cur.state);
+    if (Object.keys(errs).length) { showErrors(errs); return; }
+    if (cur.step < 4) { cur.step++; cur.view = 'form'; renderAll(); scrollBodyTop(); focusFirst(); }
+    else { cur.view = 'summary'; renderAll(); scrollBodyTop(); }
+  }
+  function goPrev() {
+    if (cur.view === 'summary') { cur.view = 'form'; renderAll(); scrollBodyTop(); return; }
+    if (cur.step > 1) { cur.step--; renderAll(); scrollBodyTop(); focusFirst(); }
+  }
+  function goToStep(n) {
+    if (cur.view === 'summary' || n >= cur.step) return;
+    cur.step = n; renderAll(); scrollBodyTop(); focusFirst();
+  }
+
+  /* ── 요약 · 메일 · 복사 ── */
+  function summaryGroups() {
+    var s = cur.state, kind = cur.kind;
+    function v(x) { x = trim(x); return x || '-'; }
+    var g = [];
+    if (kind === 'request') {
+      g.push({ t: '신청자 정보', r: [['신청자 이름', v(s.requestName)], ['신청자 회사', v(s.companyName)], ['신청자 연락처', v(s.phoneNumber)], ['신청자 이메일', v(s.email)]] });
+      var site = [['현장명', v(s.constructionName)], ['공사 시작일', fmtDate(s.startDate)], ['예상 사용 기간', v(s.duration)]];
+      if (trim(s.orderCompany)) site.push(['발주처', trim(s.orderCompany)]);
+      if (trim(s.mainContractor)) site.push(['시공사 또는 원도급사', trim(s.mainContractor)]);
+      g.push({ t: '현장 정보', r: site });
+      g.push({ t: '화물 정보', r: s.cargos.map(function (c, i) { return ['화물 ' + (i + 1), trim(c.name) + ' ' + fmtAmount(c.amount) + c.unit]; }) });
+      g.push({ t: '기타 정보', r: [['현장 설명', v(s.description)], ['비고', v(s.memo)]] });
+    } else {
+      var oc = s.orderCompany, isAri = oc === '서울아리수본부';
+      g.push({ t: '발주처', r: [['발주처', oc === '기타' ? ('기타 · ' + v(s.customOrderCompany)) : v(oc)]] });
+      g.push({ t: '신청자 정보', r: [['신청자 이름', v(s.requestName)], ['신청자 회사', v(s.requestCompanyName)], ['신청자 연락처', v(s.phoneNumber)], ['신청자 이메일', v(s.email)]] });
+      var site2 = [];
+      if (isAri) site2.push(['담당 사업소', v(s.chargeDivision)]);
+      if (oc !== '기타') {
+        if (trim(s.chargeSupervisorName)) site2.push(['담당 주무관 이름', trim(s.chargeSupervisorName)]);
+        if (trim(s.chargeSupervisorEmail)) site2.push(['담당 주무관 이메일', trim(s.chargeSupervisorEmail)]);
+      }
+      site2.push(['현장명', v(s.constructionName)]);
+      site2.push(['상차지', s.uploadPositions.map(function (p) { return trim(p.positionName) + (trim(p.positionAddress) ? ' (' + trim(p.positionAddress) + ')' : ''); }).join(' / ')]);
+      if (isAri) site2.push(['중간 집하장', (trim(s.intermediateDepotName) || trim(s.intermediateDepotAddress)) ? (v(s.intermediateDepotName) + (trim(s.intermediateDepotAddress) ? ' (' + trim(s.intermediateDepotAddress) + ')' : '')) : '-']);
+      site2.push(['물량', s.cargos.map(function (c) { return trim(c.name) + ' ' + fmtAmount(c.amount) + c.unit; }).join(' / ')]);
+      site2.push([isAri ? '사토장' : '하차지', s.downloadPositions.map(function (p) { return trim(p.positionName) + (trim(p.positionAddress) ? ' (' + trim(p.positionAddress) + ')' : ''); }).join(' / ')]);
+      site2.push(['공사 시작일', fmtDate(s.startDate)]);
+      site2.push(['공사 종료일', fmtDate(s.endDate)]);
+      site2.push(['운행 시작일', fmtDate(s.workStartDate)]);
+      g.push({ t: '현장 정보', r: site2 });
+      var co = [['업체명', v(s.companyName)], ['업체주소', v(s.companyAddress)], ['대표자명', v(s.representativeName)], ['공사 책임자명', v(s.managerName)], ['공사 책임자 연락처', v(s.managerPhoneNumber)], ['기성 담당자명', v(s.billingManagerName)], ['기성 담당자 연락처', v(s.billingManagerPhoneNumber)]];
+      if (oc !== '기타') co.push(['계약 단가 (' + (oc === '경기주택도시공사' ? '낙찰률 적용단가' : '낙찰률 미적용 단가') + ')', v(s.amount)]);
+      g.push({ t: '업체 정보', r: co });
+    }
+    return g;
+  }
+  function summaryHTML() {
+    var g = summaryGroups();
+    var h = '<h4 class="rq-step-title">접수 내용 확인</h4>';
+    h += '<p class="rq-sum-note">입력하신 내용을 확인해 주세요. 이 화면은 비투텍 공식 홈페이지(b2tech.co.kr)의 신청서를 같은 항목으로 구현한 화면이며, <b>아직 비투텍으로 전송되지 않았습니다.</b> 아래 접수 방법 중 하나를 눌러 주세요.</p>';
+    for (var i = 0; i < g.length; i++) {
+      h += '<div class="rq-sum-card"><h5>' + g[i].t + '</h5>';
+      for (var j = 0; j < g[i].r.length; j++) {
+        h += '<div class="rq-sum-row"><span>' + esc(g[i].r[j][0]) + '</span><b>' + esc(g[i].r[j][1]) + '</b></div>';
+      }
+      h += '</div>';
+    }
+    h += '<p class="rq-sum-contact">스마트송장 담당 메일 ' + MAIL_TO + ' · 대표전화 02-2624-1806</p>';
+    return h;
+  }
+  function buildText() {
+    var g = summaryGroups();
+    var title = cur.kind === 'request' ? '스마트송장 간편 견적 요청' : '스마트송장 현장 개설 요청';
+    var L = [title, ''];
+    for (var i = 0; i < g.length; i++) {
+      L.push('■ ' + g[i].t);
+      for (var j = 0; j < g[i].r.length; j++) L.push('- ' + g[i].r[j][0] + ': ' + g[i].r[j][1]);
+      L.push('');
+    }
+    return L.join('\n').replace(/\n+$/, '\n');
+  }
+  function buildMailto() {
+    var title = cur.kind === 'request' ? '스마트송장 간편 견적 요청' : '스마트송장 현장 개설 요청';
+    var nm = trim(cur.state.constructionName);
+    var subj = '[비투텍 홈페이지] ' + title + (nm ? ' - ' + nm : '');
+    var body = buildText().replace(/\n/g, '\r\n');
+    return 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+  function doCopy() {
+    var text = buildText();
+    function ok() { showToast('접수 내용이 복사되었습니다. 메일이나 공식 사이트에 붙여넣어 주세요.'); }
+    function fail() { showToast('복사에 실패했습니다. 내용을 길게 눌러 직접 복사해 주세요.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, function () { if (legacyCopy(text)) ok(); else fail(); });
+    } else if (legacyCopy(text)) ok(); else fail();
+  }
+  var toastTimer = null;
+  function showToast(msg) {
+    elToast.textContent = msg; elToast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { elToast.classList.remove('show'); }, 2800);
+  }
+
+  /* ── 입력 처리 ── */
+  function onBodyInput(e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var f = t.getAttribute('data-f');
+    if (!f) return;
+    var v = t.value;
+    if (f === 'phoneNumber' || f === 'managerPhoneNumber' || f === 'billingManagerPhoneNumber') {
+      v = fmtPhone(v);
+      if (t.value !== v) t.value = v;
+    } else if (/\.amount$/.test(f)) {
+      var d = String(v).replace(/[^\d]/g, '');
+      v = d;
+      var shown = d ? Number(d).toLocaleString('en-US') : '';
+      if (t.value !== shown) t.value = shown;
+    }
+    setPath(cur.state, f, v);
+    clearError(f);
+  }
+  function onBodyChange(e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    if (t.getAttribute('data-chk') === 'supConsent') {
+      cur.state.supConsent = !!t.checked;
+      if (!t.checked) { cur.state.chargeSupervisorName = ''; cur.state.chargeSupervisorEmail = ''; }
+      var st = elBody.scrollTop;
+      renderBody(); elBody.scrollTop = st;
+      return;
+    }
+    var f = t.getAttribute('data-f');
+    if (!f) return;
+    if (t.tagName === 'SELECT') { setPath(cur.state, f, t.value); clearError(f); }
+    if (f === 'orderCompany' && cur.kind === 'place' && cur.step === 1) {
+      var save = elBody.scrollTop; renderSteps(); elBody.scrollTop = save;
+    }
+  }
+  function onBodyClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var add = t.closest('[data-add]');
+    if (add) {
+      var k = add.getAttribute('data-add');
+      var arr = cur.state[k];
+      if (k === 'cargos') arr.push({ name: '', amount: '', unit: '톤' });
+      else arr.push({ positionName: '', positionAddress: '' });
+      var st = elBody.scrollTop; renderBody(); elBody.scrollTop = st;
+      var items = elBody.querySelectorAll('[data-grp="' + k + '"] .rq-item');
+      if (items.length) {
+        var last = items[items.length - 1];
+        var firstInp = last.querySelector('.rq-input');
+        if (firstInp && firstInp.focus) { try { firstInp.focus({ preventScroll: true }); } catch (er) { firstInp.focus(); } }
+        if (last.scrollIntoView) { try { last.scrollIntoView({ block: 'center' }); } catch (er2) {} }
+      }
+      clearError(k);
+      return;
+    }
+    var del = t.closest('[data-del]');
+    if (del) {
+      var k2 = del.getAttribute('data-del'), i2 = Number(del.getAttribute('data-i'));
+      cur.state[k2].splice(i2, 1);
+      var st2 = elBody.scrollTop; renderBody(); elBody.scrollTop = st2;
+      return;
+    }
+  }
+
+  /* ── 열기 · 닫기 ── */
+  function openWizard(kind) {
+    if (!DEFS[kind]) return;
+    cur = { kind: kind, def: DEFS[kind], step: 1, view: 'form', state: defaultState(kind) };
+    overlay.hidden = false;
+    document.body.classList.add('rq-lock');
+    renderAll();
+    scrollBodyTop();
+    setTimeout(focusFirst, 60);
+  }
+  function closeWizard() {
+    overlay.hidden = true;
+    document.body.classList.remove('rq-lock');
+    cur = null;
+    elBody.innerHTML = ''; elFoot.innerHTML = ''; elSteps.innerHTML = '';
+  }
+
+  elBody.addEventListener('input', onBodyInput);
+  elBody.addEventListener('change', onBodyChange);
+  elBody.addEventListener('click', onBodyClick);
+  elFoot.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#rqNext')) { goNext(); return; }
+    if (t.closest('#rqPrev')) { goPrev(); return; }
+    if (t.closest('#rqCopy')) { doCopy(); return; }
+    if (t.closest('#rqMail')) { showToast('메일 앱이 열리면 전송 버튼을 눌러 주세요.'); return; }
+    if (t.closest('#rqClose2')) { closeWizard(); return; }
+  });
+  elSteps.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-goto]') : null;
+    if (b) goToStep(Number(b.getAttribute('data-goto')));
+  });
+  elClose.addEventListener('click', closeWizard);
+  overlay.addEventListener('mousedown', function (e) { if (e.target === overlay) closeWizard(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeWizard(); });
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-rq-open]') : null;
+    if (b) { e.preventDefault(); openWizard(b.getAttribute('data-rq-open')); }
+  });
+})();
+</script>
 
 </body>
 </html>
