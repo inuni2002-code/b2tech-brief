@@ -3813,6 +3813,10 @@ button.rq-step { cursor: pointer; }
 .rq-sum-row b { color: #0F172A; font-weight: 800; text-align: right; word-break: break-word; overflow-wrap: anywhere; }
 .rq-sum-contact { margin: 12px 2px 0; font-size: 14px; color: #64748B; text-align: center; word-break: keep-all; }
 .rq-mini-prompt { display: block; margin-top: 0; text-align: center; font-size: 14.5px; font-weight: 800; color: #1D4ED8; text-decoration: underline; padding: 6px 0; line-height: 1.4; }
+.rq-plain { margin-top: 14px; padding: 12px 12px 10px; border: 1.5px solid #CBD5E1; border-radius: 16px; background: #F8FAFC; }
+.rq-plain-label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 800; color: #334155; line-height: 1.45; word-break: keep-all; }
+.rq-plain-ta { display: block; width: 100%; min-height: 190px; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 12px; background: #fff; color: #0F172A; font-family: inherit; font-size: 14px; line-height: 1.5; resize: vertical; -webkit-user-select: text; user-select: text; }
+.rq-plain-btn { display: block; margin-top: 8px; width: 100%; min-height: 46px; border: 1.5px solid #2563EB; border-radius: 12px; background: #EFF6FF; color: #1D4ED8; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer; }
 .rq-toast { position: fixed; left: 50%; bottom: 26px; z-index: 3100; max-width: 88vw; padding: 12px 18px; border-radius: 999px; background: #0F172A; color: #fff; font-size: 15px; font-weight: 800; text-align: center; line-height: 1.4; opacity: 0; pointer-events: none; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease; box-shadow: 0 16px 34px -14px rgba(0,0,0,.6); }
 .rq-toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 620px) {
@@ -3872,8 +3876,8 @@ button.rq-step { cursor: pointer; }
     }
   };
   var PROMPT_TEXT = {
-    request: 'prompt:비투텍 홈페이지에서 스마트송장 간편 견적 요청서를 작성했어. 내가 복사한 접수 내용을 스마트송장 담당 메일(ygkang099@gmail.com)로 보내는 메일 초안으로 정리해 줘.',
-    place: 'prompt:비투텍 홈페이지에서 스마트송장 현장 개설 요청서를 작성했어. 내가 복사한 접수 내용을 스마트송장 담당 메일(ygkang099@gmail.com)로 보내는 메일 초안으로 정리해 줘.'
+    request: 'prompt:비투텍 홈페이지 앱에서 스마트송장 간편 견적 요청서를 작성했어. 아래에 붙여넣는 접수 내용을 스마트송장 담당 메일(ygkang099@gmail.com)로 보내는 메일 초안으로 정리해 줘.',
+    place: 'prompt:비투텍 홈페이지 앱에서 스마트송장 현장 개설 요청서를 작성했어. 아래에 붙여넣는 접수 내용을 스마트송장 담당 메일(ygkang099@gmail.com)로 보내는 메일 초안으로 정리해 줘.'
   };
   var cur = null;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -4274,6 +4278,11 @@ button.rq-step { cursor: pointer; }
       h += '</div>';
     }
     h += '<p class="rq-sum-contact">스마트송장 담당 메일 ' + MAIL_TO + ' · 대표전화 02-2624-1806</p>';
+    if (RQ_IS_MINI) {
+      h += '<div class="rq-plain" id="rqPlainWrap"><label class="rq-plain-label" for="rqPlain">아래 접수 내용 텍스트를 길게 눌러 전체 선택·복사한 뒤, 메일이나 피클 대화에 붙여넣어 주세요.</label>' +
+        '<textarea class="rq-plain-ta" id="rqPlain" readonly rows="10">' + esc(buildText()) + '</textarea>' +
+        '<button type="button" class="rq-plain-btn" id="rqPlainSel">텍스트 전체 선택</button></div>';
+    }
     return h;
   }
   function buildText() {
@@ -4303,10 +4312,19 @@ button.rq-step { cursor: pointer; }
       document.body.removeChild(ta); return ok;
     } catch (e) { return false; }
   }
+  function revealPlain() {
+    var ta = document.getElementById('rqPlain');
+    if (!ta) return;
+    if (ta.scrollIntoView) { try { ta.scrollIntoView({ block: 'center' }); } catch (e) {} }
+    try { ta.focus(); ta.select(); } catch (e2) {}
+  }
   function doCopy() {
     var text = buildText();
     function ok() { showToast('접수 내용이 복사되었습니다. 메일이나 공식 사이트에 붙여넣어 주세요.'); }
-    function fail() { showToast('복사에 실패했습니다. 내용을 길게 눌러 직접 복사해 주세요.'); }
+    function fail() {
+      if (RQ_IS_MINI) { revealPlain(); showToast('아래 접수 내용 텍스트를 길게 눌러 전체 선택 후 복사해 주세요.'); }
+      else { showToast('복사에 실패했습니다. 내용을 길게 눌러 직접 복사해 주세요.'); }
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(ok, function () { if (legacyCopy(text)) ok(); else fail(); });
     } else if (legacyCopy(text)) ok(); else fail();
@@ -4357,6 +4375,7 @@ button.rq-step { cursor: pointer; }
   function onBodyClick(e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    if (t.closest('#rqPlainSel')) { revealPlain(); return; }
     var add = t.closest('[data-add]');
     if (add) {
       var k = add.getAttribute('data-add');
