@@ -6,12 +6,146 @@
 <title>RQ mobile check (임시 검증용 · 390×844)</title>
 <style>
   html, body { margin: 0; padding: 0; background: #1E293B; }
-  body { display: flex; gap: 12px; padding: 8px; }
-  iframe { border: 0; width: 390px; height: 844px; background: #fff; flex: 0 0 auto; }
+  iframe { display: block; border: 0; width: 390px; height: 844px; background: #fff; margin: 8px 0 0 8px; }
 </style>
 </head>
 <body>
-<iframe id="fweb" src="./home/index.html?v=rqcheck1" title="web 390"></iframe>
-<iframe id="fapp" src="./home/app/index.html?v=rqcheck1" title="app 390"></iframe>
+<iframe id="f" title="390x844 check"></iframe>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var m = q.get('m') || 'web';
+  var s = q.get('s') || 'btn1';
+  var f = document.getElementById('f');
+  f.src = (m === 'app' ? './home/app/index.html' : './home/index.html') + '?v=rqcheck2';
+  var done = false;
+  f.addEventListener('load', function () {
+    if (done) return; done = true;
+    var w = f.contentWindow, d = f.contentDocument;
+    function el(sel) { return d.querySelector(sel); }
+    function all(sel) { return d.querySelectorAll(sel); }
+    function scrollTo(sel, block) { var e = el(sel); if (e && e.scrollIntoView) e.scrollIntoView({ block: block || 'center' }); }
+    function setVal(e, v) {
+      if (!e) return;
+      var proto = e.tagName === 'TEXTAREA' ? w.HTMLTextAreaElement.prototype : w.HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, 'value').set.call(e, v);
+      e.dispatchEvent(new w.Event('input', { bubbles: true }));
+    }
+    function setSel(e, v) { if (!e) return; e.value = v; e.dispatchEvent(new w.Event('change', { bubbles: true })); }
+    function click(e) { if (e) e.click(); }
+    function wait(ms, fn) { setTimeout(fn, ms); }
+    function openWizard(kind) { click(el('[data-rq-open="' + kind + '"]')); }
+
+    function fillRequestStep1() {
+      setVal(el('[data-f="requestName"]'), '홍길동');
+      setVal(el('[data-f="companyName"]'), '테스트건설(주)');
+      setVal(el('[data-f="phoneNumber"]'), '01012345678');
+      setVal(el('[data-f="email"]'), 'hong@test.kr');
+    }
+    function fillRequestStep2() {
+      setVal(el('[data-f="constructionName"]'), '방배동 테스트 현장');
+      setVal(el('[data-f="startDate"]'), '2027-01-05');
+      setVal(el('[data-f="duration"]'), '3개월');
+      setVal(el('[data-f="orderCompany"]'), '도시기반시설본부');
+      setVal(el('[data-f="mainContractor"]'), '대우건설');
+    }
+    function fillRequestCargo() {
+      click(el('[data-add="cargos"]'));
+      wait(60, function () {
+        setVal(el('[data-f="cargos.0.name"]'), '절토토사');
+        setVal(el('[data-f="cargos.0.amount"]'), '1500');
+        setSel(el('[data-f="cargos.0.unit"]'), '루베');
+      });
+    }
+
+    if (s === 'btn1') { wait(300, function () { scrollTo('.biz-card.c-smart .rq-cta-row', 'center'); }); return; }
+    if (s === 'btn2') {
+      if (m === 'app') { click(el('[data-tab-btn="smart"]')); }
+      wait(300, function () { scrollTo('.rq-cta-section', 'center'); });
+      return;
+    }
+    if (s === 'req1') { wait(100, function () { openWizard('request'); }); return; }
+    if (s === 'reqerr') { wait(100, function () { openWizard('request'); wait(120, function () { click(el('#rqNext')); }); }); return; }
+    if (s === 'req3') {
+      wait(100, function () {
+        openWizard('request');
+        wait(120, function () {
+          fillRequestStep1();
+          click(el('#rqNext'));
+          wait(120, function () {
+            fillRequestStep2();
+            click(el('#rqNext'));
+            wait(120, function () {
+              fillRequestCargo();
+              wait(200, function () { scrollTo('[data-grp="cargos"]', 'start'); });
+            });
+          });
+        });
+      });
+      return;
+    }
+    if (s === 'reqsum') {
+      wait(100, function () {
+        openWizard('request');
+        wait(120, function () {
+          fillRequestStep1();
+          click(el('#rqNext'));
+          wait(120, function () {
+            fillRequestStep2();
+            click(el('#rqNext'));
+            wait(120, function () {
+              fillRequestCargo();
+              wait(200, function () {
+                click(el('#rqNext'));
+                wait(150, function () {
+                  setVal(el('[data-f="description"]'), '토사 반출 3개월, 덤프 10대');
+                  click(el('#rqNext'));
+                });
+              });
+            });
+          });
+        });
+      });
+      return;
+    }
+    if (s === 'place1') { wait(100, function () { openWizard('place'); }); return; }
+    if (s === 'place3') {
+      wait(100, function () {
+        openWizard('place');
+        wait(120, function () {
+          setSel(el('[data-f="orderCompany"]'), '서울아리수본부');
+          wait(80, function () {
+            click(el('#rqNext'));
+            wait(120, function () {
+              setVal(el('[data-f="requestName"]'), '김현장');
+              setVal(el('[data-f="requestCompanyName"]'), '한빛토공(주)');
+              setVal(el('[data-f="phoneNumber"]'), '0212345678');
+              setVal(el('[data-f="email"]'), 'kim@hanbit.kr');
+              click(el('#rqNext'));
+              wait(120, function () {
+                var chk = el('[data-chk="supConsent"]');
+                if (chk) chk.click();
+                wait(120, function () {
+                  setVal(el('[data-f="chargeDivision"]'), '중부수도사업소');
+                  setVal(el('[data-f="constructionName"]'), '아리수 관내 상수도 정비공사');
+                  click(el('[data-add="uploadPositions"]'));
+                  wait(80, function () {
+                    setVal(el('[data-f="uploadPositions.0.positionName"]'), '마포구 상암동 현장');
+                    setVal(el('[data-f="uploadPositions.0.positionAddress"]'), '서울 마포구 상암동 1');
+                    wait(50, function () {
+                      el('#rqBody').scrollTop = 0;
+                    });
+                  });
+                });
+              });
+            });
+          });
+        });
+      });
+      return;
+    }
+  });
+})();
+</script>
 </body>
 </html>
