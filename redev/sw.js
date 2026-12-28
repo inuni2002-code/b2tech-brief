@@ -1,8 +1,8 @@
 /* 비투텍 재개발·재건축 영업 상황판 — /b2tech-brief/redev/ 전용 Service Worker
-   · 캐시 이름 "b2tech-redev-v21" (2026-12-28 07:40 클로드 오전 회차 16곳 합산 295곳(20~21차) · 뮤즈 배너 12/28) — bid/ · home/ 등 다른 하위 경로 캐시와 섞이지 않습니다.
+   · 캐시 이름 "b2tech-redev-v22" (2026-12-28 12:00 클로드 점심 회차 2곳 합산 297곳(22차) · 뮤즈 배너 12/28) — bid/ · home/ 등 다른 하위 경로 캐시와 섞이지 않습니다.
    · 이 스코프(/b2tech-brief/redev/) 안의 GET 요청만 다룹니다.
    · 네트워크 우선: 온라인이면 항상 최신, 오프라인이면 마지막 캐시로 엽니다. */
-var CACHE = "b2tech-redev-v21";
+var CACHE = "b2tech-redev-v22";
 var CORE = [
   "./",
   "./index.html",
