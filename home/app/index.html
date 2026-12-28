@@ -3830,6 +3830,56 @@ button.rq-step { cursor: pointer; }
 }
 </style>
 
+<style id="b2tech-v15-press-compact-css">
+/* ══════════ v15: 언론 홍보 기사 타임라인 컴팩트화 (2026-12-28) ══════════ */
+/* 카드 세로 여백·간격 대폭 축소, 메타 한 줄([배지] 연도 · 언론사), ↗ 는 카드 우상단 작게 → 제목이 카드 가로폭 전체 사용 */
+.press-wrap { gap: 10px !important; }
+.press-top { padding: 9px 12px !important; border-radius: 12px !important; gap: 8px !important; }
+.press-summary { font-size: 13.5px !important; }
+.press-chip { font-size: 12.5px !important; padding: 5px 11px !important; min-height: 32px !important; }
+.press-timeline { margin-top: 2px !important; padding: 2px 0 2px 17px !important; }
+.press-timeline::before { left: 5px !important; top: 8px !important; bottom: 8px !important; width: 3px !important; }
+.press-item { margin-bottom: 8px !important; }
+.press-item:last-child { margin-bottom: 0 !important; }
+.press-item::before { left: -17px !important; top: 13px !important; width: 10px !important; height: 10px !important; border-width: 2px !important; box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.22) !important; }
+.press-item[data-cat="살리고"]::before { box-shadow: 0 0 0 2.5px rgba(5, 150, 105, 0.22) !important; }
+.press-card { position: relative !important; display: block !important; gap: 0 !important; padding: 9px 12px 10px !important; border-radius: 12px !important; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important; }
+.press-card:hover { transform: translateY(-1px) !important; }
+.press-main { display: block !important; }
+.press-meta { flex-wrap: nowrap !important; align-items: center !important; gap: 5px !important; margin-bottom: 3px !important; padding-right: 25px !important; line-height: 1.2 !important; min-width: 0 !important; }
+.press-badge { flex: 0 0 auto !important; font-size: 11px !important; padding: 2px 7px !important; gap: 3px !important; line-height: 1.25 !important; white-space: nowrap !important; }
+.press-date { flex: 0 0 auto !important; font-size: 11.5px !important; white-space: nowrap !important; }
+.press-media { flex: 0 1 auto !important; min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; font-size: 11.5px !important; padding: 2px 6px !important; border-radius: 5px !important; line-height: 1.25 !important; }
+.press-title { font-size: 14px !important; line-height: 1.34 !important; letter-spacing: -0.02em !important; word-break: keep-all !important; }
+.press-arrow { position: absolute !important; top: 7px !important; right: 7px !important; width: 22px !important; height: 22px !important; font-size: 12px !important; border-radius: 7px !important; }
+.press-card:hover .press-arrow { background: #2563EB !important; color: #FFFFFF !important; border-color: #2563EB !important; }
+.press-item[data-cat="살리고"] .press-arrow { color: #059669 !important; }
+.press-item[data-cat="살리고"] .press-card:hover .press-arrow { background: #059669 !important; color: #FFFFFF !important; border-color: #059669 !important; }
+
+@media (max-width: 640px) {
+  #company #co-press.co-sec, #tab-company #co-press.co-sec { padding: 14px 11px !important; }
+  .press-top { padding: 8px 10px !important; }
+  .press-chip { padding: 5px 10px !important; }
+  .press-wrap { gap: 8px !important; }
+  .press-timeline { padding-left: 15px !important; }
+  .press-item::before { left: -15px !important; top: 13px !important; }
+  .press-card { padding: 9px 11px 10px !important; }
+  .press-meta { gap: 4px !important; padding-right: 22px !important; }
+  .press-badge { font-size: 10.5px !important; padding: 2px 6px !important; }
+  .press-date { font-size: 11px !important; }
+  .press-media { font-size: 11px !important; padding: 2px 5px !important; }
+  .press-title { font-size: 13.5px !important; line-height: 1.33 !important; }
+  .press-arrow { top: 7px !important; right: 7px !important; width: 21px !important; height: 21px !important; font-size: 11.5px !important; }
+}
+
+@media (min-width: 1024px) {
+  .press-card { padding: 10px 14px 10px !important; }
+  .press-title { font-size: 15px !important; }
+  .press-meta { margin-bottom: 4px !important; }
+  .press-item::before { top: 14px !important; }
+}
+</style>
+
 <div class="rq-overlay" id="rqOverlay" hidden>
   <div class="rq-modal" role="dialog" aria-modal="true" aria-labelledby="rqTitle">
     <div class="rq-top">
