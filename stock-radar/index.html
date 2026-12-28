@@ -756,15 +756,19 @@ body.news-on .v9-cover{display:none!important}
 .sn-clear-btn{appearance:none;position:absolute;right:4px;width:40px;height:40px;border:0;background:transparent;color:#5C616A;border-radius:10px;display:none;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
 .sn-clear-btn.show{display:flex}
 .sn-clear-btn:active{transform:scale(.97)}
-.sn-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0;padding-bottom:2px}
+/* v15-chip-fit (2026-12-28): 필터 칩 3개(전체 55 · 🇰🇷 한국 증시 30 · 🇺🇸 미국 증시 25)가 320~430px 모든 폭에서 한 줄에 잘림 0 — gap·패딩·폰트를 폭에 맞춰 조임, 44px 터치 높이 유지 */
+.sn-chips{display:flex;flex-wrap:nowrap;gap:clamp(5px,1.6vw,7px);overflow-x:auto;scrollbar-width:none;min-width:0;padding-bottom:2px}
 .sn-chips::-webkit-scrollbar{display:none}
-.sn-chip{appearance:none;border:0;border-radius:999px;background:#F3F4F6;color:#111214;font-size:14px;font-weight:600;min-height:44px;padding:0 15px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform 120ms ease-out,opacity 120ms ease-out}
+.sn-chip{appearance:none;border:0;border-radius:999px;background:#F3F4F6;color:#111214;font-size:clamp(12.5px,3.45vw,13.5px);font-weight:600;min-height:44px;flex:0 0 auto;min-width:0;padding:0 clamp(8px,2.6vw,12px);white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:clamp(4px,1.2vw,5px);transition:transform 120ms ease-out,opacity 120ms ease-out}
 .sn-chip:active{transform:scale(.97)}
 .sn-chip.active{background:#111214;color:#fff}
-.sn-chip-count{font-size:12px;font-weight:600;opacity:.72}
+.sn-chip-count{font-size:clamp(11px,2.9vw,12px);font-weight:600;opacity:.72}
+@media (max-width:360px){.sn-chips{gap:5px}.sn-chip{padding:0 9px;font-size:12.5px;gap:4px}.sn-chip-count{font-size:11px}}
+@media (max-width:340px){.sn-chip{padding:0 8px;font-size:12px}}
+@media (min-width:480px){.sn-chips{gap:8px}.sn-chip{font-size:14px;padding:0 15px;gap:6px}.sn-chip-count{font-size:12px}}
 .sn-toolrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.sn-result{font-size:13px;font-weight:600;color:#5C616A}
-.sn-tools{display:inline-flex;gap:6px}
+.sn-result{font-size:13px;font-weight:600;color:#5C616A;flex:1 1 auto;min-width:0}
+.sn-tools{display:inline-flex;gap:6px;flex:0 0 auto}
 .sn-fold-btn{appearance:none;border:0;border-radius:10px;background:#F3F4F6;color:#111214;font-size:13px;font-weight:600;min-height:40px;padding:0 12px;cursor:pointer;white-space:nowrap}
 .sn-fold-btn:active{transform:scale(.97)}
 
