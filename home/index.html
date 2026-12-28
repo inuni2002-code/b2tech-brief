@@ -1373,9 +1373,9 @@ a { color: inherit; text-decoration: none; }
         <h3>스마트 차량운행관제(덤프) 시스템 - 스마트송장</h3>
         <p>상차·이동·하차·정산 전 과정을 GPS·IoT로 실시간 자동화합니다.</p>
         <div class="biz-metrics" aria-label="스마트송장 핵심 포인트">
-          <span class="biz-metric"><b>1,161개소</b><small>현장 적용</small></span>
-          <span class="biz-metric"><b>일 2,000+</b><small>차량 관제</small></span>
-          <span class="biz-metric"><b>특허 4건</b><small>보유 기술</small></span>
+          <span class="biz-metric"><b><span class="bm-num">1,161</span><span class="bm-unit">개소</span></b><small>현장 적용</small></span>
+          <span class="biz-metric"><b><span class="bm-unit bm-pre">일</span><span class="bm-num">2,000</span><span class="bm-unit bm-post">+</span></b><small>차량 관제</small></span>
+          <span class="biz-metric"><b><span class="bm-unit bm-pre">특허</span><span class="bm-num">4</span><span class="bm-unit bm-post">건</span></b><small>보유 기술</small></span>
         </div>
         <a class="biz-cta" href="#smart-invoice">스마트송장 자세히 보기 →</a>
         <div class="rq-cta-row" role="group" aria-label="스마트송장 견적 요청 · 현장 개설">
@@ -1386,9 +1386,12 @@ a { color: inherit; text-decoration: none; }
     </article>
 
     <article class="biz-card c-saligo">
-      <div class="biz-thumb">
-        <img src="assets/saligo/kimbyungman.webp" alt="최첨단 화재대피시설 살리고">
+      <div class="biz-head">
         <span class="biz-tag">BIZ ② · 스마트 피난안전</span>
+      </div>
+      <div class="biz-thumb">
+        <img src="assets/saligo/kimbyungman-v17.webp" alt="살리고 공식모델 개그맨 김병만 — 무동력 피난승강기 Global No.1 SALIGO">
+        <div class="biz-ceo-cap"><span class="biz-ceo-role">살리고 공식모델</span><strong class="biz-ceo-name">개그맨 김병만</strong></div>
       </div>
       <div class="biz-body">
         <h3>최첨단 화재대피시설 - 살리고</h3>
@@ -3962,6 +3965,51 @@ body.v16-modal-open { overflow: hidden; }
 }
 .v16-toast.show { opacity: 1; transform: translate(-50%, 0); }
 body.is-app .v16-toast { bottom: calc(78px + env(safe-area-inset-bottom)); }
+</style>
+
+<style id="b2tech-v17-css">
+/* ══════════ v17: 메인 카드 빨간펜 (2026-12-28) — BIZ① 숫자 3칸 정돈 · BIZ② 배지 분리 + 공식모델 캡션 ══════════ */
+
+/* ── 1) BIZ ① · 스마트송장 숫자 3칸: 큰 숫자 + 작은 단위, 둥근 박스 안쪽 패딩 안에 안착 ── */
+.c-smart .biz-metrics { gap: 6px !important; }
+.c-smart .biz-metric { padding: 12px 4px !important; min-width: 0; }
+.c-smart .biz-metric b {
+  display: inline-flex; align-items: baseline; justify-content: center;
+  font-size: clamp(14.5px, calc(4.7vw - 1.4px), 21px) !important;
+  letter-spacing: -.05em !important; line-height: 1.05; white-space: nowrap;
+}
+/* 기존 `.biz-metrics span`(칩 스타일: padding 5px 10px·12px·배경)이 안쪽 span에 상속되지 않게 초기화 */
+.c-smart .biz-metric b > span {
+  padding: 0 !important; margin: 0; border: 0 !important; border-radius: 0 !important;
+  background: transparent !important; font-size: inherit; font-weight: inherit; color: inherit !important;
+}
+.c-smart .biz-metric b .bm-num { font-weight: 900; }
+.c-smart .biz-metric b .bm-unit { font-size: .68em !important; font-weight: 800; letter-spacing: -.03em; }
+.c-smart .biz-metric b .bm-pre { margin-right: .16em !important; }
+.c-smart .biz-metric b .bm-post { margin-left: .02em !important; }
+.c-smart .biz-metric small { font-size: clamp(12px, calc(4.2vw - 1.2px), 14px) !important; letter-spacing: -.025em; }
+
+/* ── 2) BIZ ② · 살리고: 배지를 포스터 바깥 위 헤더 줄로 분리 (Global No.1 · SALIGO 안 가림) ── */
+.c-saligo .biz-head { display: flex; align-items: center; padding: 14px 16px 8px; background: linear-gradient(90deg, #FFF1F2 0%, #FFFFFF 68%); }
+.c-saligo .biz-head .biz-tag { position: static; top: auto; left: auto; display: inline-flex; align-items: center; }
+/* 3) 하단 잘린 글자 제거한 v17 포스터 + 공식모델 캡션 */
+.c-saligo .biz-thumb { position: relative; overflow: hidden; }
+.c-saligo .biz-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.c-saligo .biz-thumb::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 68%; height: 50%; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top right, rgba(6,20,32,.80) 0%, rgba(6,20,32,.50) 38%, rgba(6,20,32,0) 76%);
+}
+.c-saligo .biz-ceo-cap {
+  position: absolute; left: 14px; bottom: 12px; z-index: 2;
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding-left: 9px; border-left: 3px solid #FBBF24;
+  text-shadow: 0 1px 2px rgba(3,12,20,.8), 0 4px 14px rgba(3,12,20,.5);
+}
+.c-saligo .biz-ceo-role { font-size: clamp(11px, calc(4.1vw - 3.2px), 15px); font-weight: 800; color: #FDE68A; letter-spacing: .01em; line-height: 1.3; }
+.c-saligo .biz-ceo-name { font-size: clamp(15px, calc(5.9vw - 4.6px), 22px); font-weight: 900; color: #FFFFFF; letter-spacing: -.025em; line-height: 1.18; }
+@media (min-width: 641px) {
+  .c-saligo .biz-head { padding: 14px 20px 10px; }
+}
 </style>
 
 <div class="rq-overlay" id="rqOverlay" hidden>

@@ -1,8 +1,8 @@
-/* 비투텍 홈페이지 앱 PWA(v16) — /b2tech-brief/home/app/ 전용 Service Worker
-   · 캐시 이름 "b2tech-home-app-v16" — 구버전 "b2tech-home-app-*" 캐시는 activate에서 정리합니다.
+/* 비투텍 홈페이지 앱 PWA(v17) — /b2tech-brief/home/app/ 전용 Service Worker
+   · 캐시 이름 "b2tech-home-app-v17" — 구버전 "b2tech-home-app-*" 캐시는 activate에서 정리합니다.
    · 네트워크 우선: 온라인이면 항상 최신 페이지(index.html)를 받습니다.
    · 오프라인이면 최근에 본 페이지와 정적 자산(로고·사진·아이콘)을 캐시에서 보여 줍니다. */
-var CACHE = "b2tech-home-app-v16";
+var CACHE = "b2tech-home-app-v17";
 var PREFIX = "b2tech-home-app-";
 var CORE = [
   "./",
