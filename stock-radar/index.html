@@ -664,6 +664,12 @@ body.news-on .v9-cover{display:none!important}
 .v9-copy-field{width:100%;min-height:84px;padding:10px 12px;border-radius:12px;border:1px solid #0E1A29;background:#F6F7F9;color:#111214;font-family:inherit;font-size:14px;font-weight:700;line-height:1.5;resize:none;word-break:break-all;-webkit-user-select:text;user-select:text}
 .v9-copy-retry{width:100%;min-height:46px;border:0;border-radius:12px;background:#0E1A29;color:#F3E4BC;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
 @media (max-width:400px){.v9-cover-in{padding:12px 16px 12px}}
+
+.v9-sub{margin:1px 0 0;padding-left:2px;color:#E2D3AC;font-size:11px;font-weight:600;letter-spacing:.005em;line-height:1.35;white-space:nowrap;max-width:100%;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+</style>
+</head>
+<body class="news-on">
+<style>
 /* ---------- PWA 홈 화면 설치 안내 (배포본 전용) ---------- */
 .pwa-bar{display:flex;justify-content:center;margin-top:11px}
 .pwa-install{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 18px;border-radius:999px;border:1px solid rgba(198,164,90,.7);background:rgba(198,164,90,.16);color:#F3E4BC;font:inherit;font-size:13px;font-weight:800;letter-spacing:.01em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .18s ease,transform .12s ease}
@@ -692,8 +698,6 @@ body.news-on .v9-cover{display:none!important}
 .pwa-quick{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--navy);background:linear-gradient(165deg,#0A1B33,#14315A);color:#F3E4BC;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .pwa-sheet-note{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted)}
 </style>
-</head>
-<body>
 <style id="stock-news-css">
 /* ===== 📰 증권 뉴스 탭 — 비투텍 건축·토목 뉴스 브리핑(b2tech-brief)과 같은 포맷·디자인 (2026-12-26) ===== */
 #tab-8{margin:-14px -14px 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));background:#F6F7F9;color:#111214;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
@@ -846,13 +850,14 @@ body.news-on .v9-cover{display:none!important}
 .tabbar button .ti{font-size:13px!important}
 </style>
 <div id="app">
-  <header class="v9-cover" id="v9Cover" role="region" aria-label="5자 AI통합 데일리 주식분석 레이더 표지">
+  <header class="v9-cover" id="v9Cover" role="region" aria-label="5자 AI 통합분석 데일리 주식분석 레이더 표지">
     <img class="v9-cover-img" src="img/radar-cover-v9.webp" alt="" width="1200" height="400" decoding="async">
     <div class="v9-cover-in">
       <div class="v9-top-row">
-        <span class="v9-kicker"><span class="v9-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>5자 AI통합</span>
+        <span class="v9-kicker"><span class="v9-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>5자 AI 통합분석</span>
         <button type="button" class="v9-copy" id="v9CopyBtn" aria-label="데일리 주식 레이더 주소 복사"><span aria-hidden="true">🔗</span><span class="v9-copy-label">주소 복사</span></button>
       </div>
+      <div class="v9-sub">챗GPT · 클로드 · 제미나이 · 뮤즈 · 피클</div>
       <h1 class="v9-title">데일리 주식분석 레이더</h1>
       <span class="v9-updated" id="v9Updated" data-date="2026-12-28"><span class="v9-ico" aria-hidden="true">🔄</span>업데이트 <b id="v9UpdatedText">2026.12.28 (월)</b></span>
     </div>
@@ -860,7 +865,7 @@ body.news-on .v9-cover{display:none!important}
   <div class="mstrip"><div class="mkt-item"><span class="mkt-name">KOSPI · 12/24 종가</span><b class="mkt-val">5,246.43</b><span class="chg up">▲ 0.44%</span></div><div class="mkt-item"><span class="mkt-name">KOSDAQ · 12/24 종가</span><b class="mkt-val">737.23</b><span class="chg down">▼ 0.45%</span></div><div class="mkt-item"><span class="mkt-name">원/달러 · 12/24 종가</span><b class="mkt-val">1,335.4</b><span class="chg down">▼ 3.5원</span></div><div class="mstrip-basis">기준 2026-12-24 마감 확정 종가 · 12-28 장 개장 전 · 실시간 시세 아님</div></div>
 
   <main>
-    <section id="tab-1" class="tab-panel">
+    <section id="tab-1" class="tab-panel" hidden>
       <div class="fold-tools"><button type="button" class="fold-tool-btn" data-fold-all="open">전체 펼치기</button><button type="button" class="fold-tool-btn" data-fold-all="close">전체 접기</button></div>
 
 
@@ -2536,7 +2541,7 @@ body.news-on .v9-cover{display:none!important}
   </div>
   <p class="tiny">ETF 5종목 기준가(관찰 1일차): 국내 2026-12-24 확정 종가 · 미국 2026-12-23 현지 종가. ETF 수익률·Alpha 추적은 다음 갱신(12/28 장전)부터 누적합니다. 총보수·괴리율·배당락·리밸런싱 일정은 운용사·거래소 공시와 공개 자료 기준이며, '미확인'은 확인하지 못한 값입니다. 5자 AI 블록 중 종목별 4개 블록은 1호 회의록 대상이 아니어서 모두 '개별 원문 없음 · 피차이 초안(2026-12-24 · 공개 지표)'으로 표시했고, Muse Spark 블록은 2026-12-26 회의 전체 보강 원문입니다.</p>
 </section>
-  <section id="tab-8" class="tab-panel" hidden aria-label="증권 뉴스">
+  <section id="tab-8" class="tab-panel" aria-label="증권 뉴스">
   <div class="sn-wrap">
     <div class="sn-hero" role="region" aria-label="증권 뉴스 브리핑 표지">
       <div class="sn-hero-cover">
@@ -4085,11 +4090,11 @@ body.news-on .v9-cover{display:none!important}
   </footer>
 
   <nav class="tabbar" aria-label="탭">
-    <button type="button" data-tab="1" aria-selected="true"><span class="ti">📊</span>매수 관찰</button>
-    <button type="button" data-tab="7" aria-selected="false"><span class="ti">🧺</span>ETF 5</button>
+    <button type="button" data-tab="8" aria-selected="true"><span class="ti">📰</span>뉴스</button>
     <button type="button" data-tab="5" aria-selected="false"><span class="ti">⚠️</span>매도·주의</button>
+    <button type="button" data-tab="7" aria-selected="false"><span class="ti">🧺</span>ETF 5</button>
+    <button type="button" data-tab="1" aria-selected="false"><span class="ti">📊</span>매수 관찰</button>
     <button type="button" data-tab="6" aria-selected="false"><span class="ti">📈</span>리포트</button>
-    <button type="button" data-tab="8" aria-selected="false"><span class="ti">📰</span>뉴스</button>
     <button type="button" data-tab="2" aria-selected="false"><span class="ti">🗣️</span>5자 회의</button>
     <button type="button" data-tab="3" aria-selected="false"><span class="ti">📋</span>기준</button>
     <button type="button" data-tab="4" aria-selected="false"><span class="ti">🔁</span>사후관리</button>
@@ -4147,9 +4152,9 @@ body.news-on .v9-cover{display:none!important}
   try { DATA = window.initialData || null; } catch(e){ DATA = null; }
 
   /* 상태·상수는 hydrate 보다 먼저 모두 정의한다(호이스팅 undefined 참조 방지) */
-  var STATE = { tab: '1', region: 'all', horizon: '단기' };
+  var STATE = { tab: '8', region: 'all', horizon: '단기' };
   var t0 = sGet('radar_tab'), r0 = sGet('radar_region'), h0 = sGet('radar_horizon');
-  if (t0 === '1' || t0 === '2' || t0 === '3' || t0 === '4' || t0 === '5' || t0 === '6' || t0 === '7') STATE.tab = t0;
+  if (t0 === '1' || t0 === '2' || t0 === '3' || t0 === '4' || t0 === '5' || t0 === '6' || t0 === '7' || t0 === '8') STATE.tab = t0;
   if (r0 === 'all' || r0 === 'KR' || r0 === 'US') STATE.region = r0;
   if (h0 === '단기' || h0 === '중기' || h0 === '장기') STATE.horizon = h0;
 
@@ -4222,7 +4227,7 @@ body.news-on .v9-cover{display:none!important}
   }
 
   function showTab(n){
-    if (n !== '1' && n !== '2' && n !== '3' && n !== '4' && n !== '5' && n !== '6' && n !== '7') n = '1';
+    if (n !== '1' && n !== '2' && n !== '3' && n !== '4' && n !== '5' && n !== '6' && n !== '7' && n !== '8') n = '8';
     STATE.tab = n;
     sSet('radar_tab', n);
     all('.tab-panel').forEach(function(p){ p.hidden = (p.id !== 'tab-' + n); });
@@ -4788,29 +4793,8 @@ body.news-on .v9-cover{display:none!important}
   'use strict';
   var root = document.getElementById('tab-8');
   function qall(sel, el){ try { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); } catch(e){ return []; } }
-  var NEWS_FLAG = 'radar_news_active';
-  function sGet(k){ try { return window.sessionStorage.getItem(k); } catch(e){ return null; } }
-  function sSet(k, v){ try { if (v === null) window.sessionStorage.removeItem(k); else window.sessionStorage.setItem(k, v); } catch(e){} }
-  function showNews(){
-    qall('.tab-panel').forEach(function(p){ p.hidden = (p.id !== 'tab-8'); });
-    qall('.tabbar button').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-tab') === '8' ? 'true' : 'false'); });
-    sSet('radar_tab', '8');
-    sSet(NEWS_FLAG, '1');
-    try { window.scrollTo(0, 0); } catch(e){}
-  }
-  /* 탭바 클릭 — '📰 뉴스'는 메인 스크립트(showTab 1~7)보다 먼저 가로채고, 다른 탭을 누르면 뉴스 유지 플래그를 해제 */
-  try {
-    document.addEventListener('click', function(ev){
-      var t = ev && ev.target;
-      if (!t || !t.closest) return;
-      var tb = t.closest('.tabbar button');
-      if (!tb) return;
-      if (tb.getAttribute('data-tab') === '8') { ev.preventDefault(); ev.stopPropagation(); showNews(); }
-      else { sSet(NEWS_FLAG, null); }
-    }, true);
-  } catch(e){}
-  /* 새로고침 뒤에도 뉴스 탭 유지 (메인 boot이 radar_tab을 '1'로 덮어쓰므로 별도 플래그 사용) */
-  try { if (sGet(NEWS_FLAG) === '1') { showNews(); } } catch(e){}
+  /* 2026-12-28 v12: 탭 전환·기억은 메인 스크립트의 showTab('8') 하나로 통일한다(기본 첫 화면 = 📰 뉴스).
+     종전의 radar_news_active 플래그·가로채기 클릭 리스너는 제거 — showTab 이 data-tab 1~8 모두 처리. */
   if (!root) return;
 
   var cards = qall('details.sn-card', root);
