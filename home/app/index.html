@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="비투텍">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>비투텍 홈페이지</title>
 <style>
 :root {
@@ -1337,6 +1342,13 @@ a { color: inherit; text-decoration: none; }
     </nav>
   </div>
 </header>
+<!-- ══════════ v16: ↓ 홈 화면에 설치 · 🔗 친구 공유 (얇은 1줄 액션 바) ══════════ -->
+<div class="v16-utilbar" role="toolbar" aria-label="앱 설치 및 친구 공유">
+  <div class="container v16-utilbar-in">
+    <button class="v16-ubtn v16-ubtn-install" id="v16InstallBtn" type="button" aria-label="홈 화면에 설치 안내">↓ 홈 화면에 설치</button>
+    <button class="v16-ubtn v16-ubtn-share" id="v16ShareBtn" type="button" aria-label="친구에게 비투텍 홈페이지 공유">🔗 친구 공유</button>
+  </div>
+</div>
 
 <main class="container">
   <div class="tab-panel active" id="tab-home">
@@ -3880,6 +3892,127 @@ button.rq-step { cursor: pointer; }
 }
 </style>
 
+<style id="b2tech-v16-install-share-css">
+/* ══════════ v16: ↓ 홈 화면에 설치 · 🔗 친구 공유 (2026-12-28) — 웹 · 앱 PWA · 피클 미니앱 공통 ══════════ */
+body.v16-modal-open { overflow: hidden; }
+
+/* ── 헤더 바로 아래 얇은 1줄 액션 바 ── */
+.v16-utilbar { background: #FFFFFF; border-bottom: 1px solid var(--line); }
+.v16-utilbar-in {
+  display: flex !important; align-items: center; justify-content: flex-end; flex-wrap: nowrap;
+  gap: 8px; min-height: 46px; padding-top: 6px !important; padding-bottom: 6px !important;
+}
+.v16-ubtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  flex: 0 0 auto; min-height: 36px; padding: 7px 13px; border-radius: 999px;
+  font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2;
+  white-space: nowrap; cursor: pointer; touch-action: manipulation;
+  border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A;
+  box-shadow: 0 2px 8px -5px rgba(15, 23, 42, .22);
+  transition: background .15s ease, transform .1s ease;
+}
+.v16-ubtn:active { transform: translateY(1px); }
+.v16-ubtn:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+.v16-ubtn-install { border-color: #BFDBFE; background: #EFF6FF; color: #1D4ED8; }
+.v16-ubtn-install:hover { background: #DBEAFE; }
+.v16-ubtn-install.is-installed { border-color: #A7F3D0; background: #ECFDF5; color: #047857; }
+.v16-ubtn-share { border-color: #E2E8F0; background: #FFFFFF; color: #0F172A; }
+.v16-ubtn-share:hover { background: #F1F5F9; }
+@media (max-width: 360px) {
+  .v16-ubtn { font-size: 12px; padding: 6px 10px; }
+	.v16-utilbar-in { gap: 6px; }
+}
+
+/* ── 모달 (라이트 톤 시트) ── */
+.v16-modal {
+  position: fixed; inset: 0; z-index: 3200; display: none; align-items: flex-end; justify-content: center;
+  background: rgba(15, 23, 42, .55); padding: 0;
+}
+.v16-modal.show { display: flex; }
+.v16-sheet {
+  width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: #FFFFFF; color: #0F172A; border-radius: 22px 22px 0 0;
+  padding: 16px 18px calc(20px + env(safe-area-inset-bottom));
+  box-shadow: 0 -18px 50px rgba(15, 23, 42, .28);
+  display: flex; flex-direction: column; gap: 12px;
+}
+@media (min-width: 760px) {
+  .v16-modal { align-items: center; padding: 18px; }
+  .v16-sheet { border-radius: 22px; max-height: 84vh; }
+}
+.v16-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.v16-sheet-title { margin: 0; font-size: 18.5px; font-weight: 900; letter-spacing: -.02em; color: #0F172A; }
+.v16-sheet-close {
+  flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #E2E8F0;
+  background: #F8FAFC; color: #475569; font-size: 15px; line-height: 1; cursor: pointer;
+}
+.v16-sheet-lead { margin: 0; font-size: 14px; line-height: 1.55; color: #475569; word-break: keep-all; }
+.v16-sheet-lead b { color: #1D4ED8; }
+.v16-sheet-note { margin: 0; font-size: 12px; line-height: 1.5; color: #64748B; word-break: keep-all; }
+
+/* 설치 안내 */
+.v16-kakao-note {
+  margin: 0; padding: 9px 11px; border-radius: 12px; background: #FEF3C7; border: 1px solid #FDE68A;
+  font-size: 12.5px; line-height: 1.5; color: #78350F; word-break: keep-all;
+}
+.v16-kakao-note[hidden] { display: none !important; }
+.v16-quick {
+  width: 100%; min-height: 46px; border-radius: 14px; border: 0; cursor: pointer;
+  background: linear-gradient(135deg, #2563EB, #7C3AED); color: #FFFFFF;
+  font: inherit; font-size: 15px; font-weight: 900;
+}
+.v16-quick[hidden] { display: none !important; }
+.v16-guide { display: flex; flex-direction: column; gap: 8px; }
+.v16-gcard { border: 1px solid #E2E8F0; border-radius: 14px; padding: 10px 12px; background: #F8FAFC; }
+.v16-gcard.is-current { border-color: #93C5FD; background: #EFF6FF; box-shadow: 0 0 0 1px #BFDBFE; }
+.v16-ghead { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.v16-gname { font-size: 14px; font-weight: 900; color: #0F172A; }
+.v16-gcur {
+  font-size: 11px; font-weight: 800; color: #1D4ED8; background: #DBEAFE;
+  border-radius: 999px; padding: 2px 8px; line-height: 1.35;
+}
+.v16-gcur[hidden] { display: none !important; }
+.v16-gsteps { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.v16-gsteps li { display: flex; gap: 7px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #334155; word-break: keep-all; }
+.v16-gsteps .n {
+  flex: 0 0 auto; width: 17px; height: 17px; border-radius: 50%; background: #E2E8F0; color: #334155;
+  font-size: 10.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+}
+.v16-gcard.is-current .v16-gsteps .n { background: #2563EB; color: #FFFFFF; }
+.v16-gsteps b { font-weight: 900; color: #0F172A; }
+
+/* 친구 공유 */
+.v16-share-opts { display: flex; gap: 6px; }
+.v16-share-opt {
+  flex: 1 1 0; min-width: 0; min-height: 38px; padding: 7px 4px; border-radius: 10px;
+  border: 1px solid #E2E8F0; background: #F8FAFC; color: #475569;
+  font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.v16-share-opt[aria-pressed="true"] { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+.v16-share-box {
+  width: 100%; min-height: 96px; resize: none; border: 1px solid #CBD5E1; border-radius: 14px;
+  padding: 11px 12px; font: inherit; font-size: 14px; line-height: 1.5; color: #0F172A; background: #F8FAFC;
+  word-break: break-all;
+}
+.v16-share-copy {
+  width: 100%; min-height: 48px; border-radius: 14px; border: 0; cursor: pointer;
+  background: linear-gradient(135deg, #2563EB, #7C3AED); color: #FFFFFF;
+  font: inherit; font-size: 15.5px; font-weight: 900;
+}
+.v16-share-copy:active { transform: translateY(1px); }
+
+/* 토스트 */
+.v16-toast {
+  position: fixed; left: 50%; bottom: 26px; z-index: 3300; max-width: 88vw;
+  padding: 12px 18px; border-radius: 999px; background: #0F172A; color: #FFFFFF;
+  font-size: 14.5px; font-weight: 800; text-align: center; line-height: 1.4;
+  opacity: 0; pointer-events: none; transform: translate(-50%, 16px);
+  transition: opacity .2s ease, transform .2s ease; box-shadow: 0 16px 34px -14px rgba(0, 0, 0, .6);
+}
+.v16-toast.show { opacity: 1; transform: translate(-50%, 0); }
+body.is-app .v16-toast { bottom: calc(78px + env(safe-area-inset-bottom)); }
+</style>
+
 <div class="rq-overlay" id="rqOverlay" hidden>
   <div class="rq-modal" role="dialog" aria-modal="true" aria-labelledby="rqTitle">
     <div class="rq-top">
@@ -4495,5 +4628,293 @@ button.rq-step { cursor: pointer; }
 })();
 </script>
 
+<!-- ══════════ v16: ↓ 홈 화면에 설치 안내 모달 (기기별 한눈에 보기) ══════════ -->
+<div class="v16-modal" id="v16InstallModal" role="dialog" aria-modal="true" aria-labelledby="v16InstallTitle" aria-hidden="true">
+  <div class="v16-sheet">
+    <div class="v16-sheet-head">
+      <h2 class="v16-sheet-title" id="v16InstallTitle">↓ 홈 화면에 설치</h2>
+      <button class="v16-sheet-close" id="v16InstallClose" type="button" aria-label="설치 안내 닫기">✕</button>
+    </div>
+    <p class="v16-sheet-lead">비투텍 홈페이지를 휴대폰 홈 화면에 추가하면 <b>앱 아이콘</b>처럼 한 번에 열립니다. 자주 보는 기기에서 한 번만 설치해 두세요.</p>
+    <p class="v16-kakao-note" id="v16KakaoNote" hidden>카카오톡 안에서 열었다면 먼저 오른쪽 위 <b>⋯</b> → <b>다른 브라우저로 열기</b>에서 Chrome 또는 Safari를 선택해 주세요.</p>
+    <button class="v16-quick" id="v16InstallQuick" type="button" hidden>⚡ 지금 바로 설치하기</button>
+    <div class="v16-guide">
+      <div class="v16-gcard" data-kind="chrome">
+        <div class="v16-ghead"><span class="v16-gname">갤럭시 · 크롬 (Chrome)</span><span class="v16-gcur" hidden>이 기기</span></div>
+        <ol class="v16-gsteps">
+          <li><span class="n">1</span><span>오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.</span></li>
+          <li><span class="n">2</span><span><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택합니다.</span></li>
+          <li><span class="n">3</span><span><b>설치</b>(또는 추가)를 누르면 홈 화면에 아이콘이 생깁니다.</span></li>
+        </ol>
+      </div>
+      <div class="v16-gcard" data-kind="samsung">
+        <div class="v16-ghead"><span class="v16-gname">갤럭시 · 삼성 인터넷</span><span class="v16-gcur" hidden>이 기기</span></div>
+        <ol class="v16-gsteps">
+          <li><span class="n">1</span><span>오른쪽 아래 <b>≡</b> 메뉴를 누릅니다.</span></li>
+          <li><span class="n">2</span><span><b>현재 페이지 추가</b> → <b>홈 화면</b>을 선택합니다.</span></li>
+          <li><span class="n">3</span><span><b>추가</b>를 누르면 홈 화면에 아이콘이 생깁니다.</span></li>
+        </ol>
+      </div>
+      <div class="v16-gcard" data-kind="ios">
+        <div class="v16-ghead"><span class="v16-gname">아이폰 · Safari</span><span class="v16-gcur" hidden>이 기기</span></div>
+        <ol class="v16-gsteps">
+          <li><span class="n">1</span><span>하단 가운데 <b>공유 ↑</b> 버튼을 누릅니다.</span></li>
+          <li><span class="n">2</span><span><b>홈 화면에 추가</b>를 선택합니다.</span></li>
+          <li><span class="n">3</span><span>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 아이콘이 생깁니다.</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="v16-sheet-note">설치한 아이콘으로 열면 주소창 없이 앱처럼 전체 화면으로 열리고, 인터넷이 약할 때도 마지막으로 본 화면이 보입니다.</p>
+  </div>
+</div>
+
+<!-- ══════════ v16: 🔗 친구 공유 모달 ══════════ -->
+<div class="v16-modal" id="v16ShareModal" role="dialog" aria-modal="true" aria-labelledby="v16ShareTitle" aria-hidden="true">
+  <div class="v16-sheet">
+    <div class="v16-sheet-head">
+      <h2 class="v16-sheet-title" id="v16ShareTitle">🔗 친구 공유</h2>
+      <button class="v16-sheet-close" id="v16ShareClose" type="button" aria-label="공유 창 닫기">✕</button>
+    </div>
+    <p class="v16-sheet-lead">비투텍 홈페이지 주소를 카카오톡·문자로 보내 보세요. 받는 사람은 앱을 설치하지 않아도 브라우저에서 바로 열 수 있습니다.</p>
+    <div class="v16-share-opts" role="group" aria-label="공유 내용 선택">
+      <button class="v16-share-opt" type="button" data-kind="kakao" aria-pressed="true">카톡 문구 복사</button>
+      <button class="v16-share-opt" type="button" data-kind="web" aria-pressed="false">웹 주소 복사</button>
+      <button class="v16-share-opt" type="button" data-kind="app" aria-pressed="false">앱 주소 복사</button>
+    </div>
+    <textarea class="v16-share-box" id="v16ShareText" rows="4" readonly aria-label="공유할 내용"></textarea>
+    <button class="v16-share-copy" id="v16ShareCopy" type="button">📋 위 내용 복사하기</button>
+    <p class="v16-sheet-note">복사가 안 되면 위 내용을 길게 눌러 전체 선택 후 복사해 주세요.</p>
+  </div>
+</div>
+<div class="v16-toast" id="v16Toast" role="status" aria-live="polite"></div>
+
+<script id="b2tech-v16-install-share-js">
+/* ───── v16: ↓ 홈 화면에 설치 · 🔗 친구 공유 (웹 · 앱 PWA · 피클 미니앱 공통) ───── */
+(function () {
+  'use strict';
+  var IS_MINI = false; /* B2_MINI_FLAG — true: 피클 미니앱(b2tech-homepage-app) */
+  var WEB_URL = 'https://inuni2002-code.github.io/b2tech-brief/home/';
+  var APP_URL = 'https://inuni2002-code.github.io/b2tech-brief/home/app/';
+  var SHARE_TITLE = '(주)비투텍 공식 홈페이지 — 스마트송장 · 살리고';
+  var SHARE_DESC = '스마트송장 · 살리고 — (주)비투텍 공식 홈페이지';
+  var SHARE_KAKAO = '[비투텍 홈페이지] 스마트송장 · 살리고 — (주)비투텍 공식 홈페이지\n' + WEB_URL;
+
+  var installBtn = document.getElementById('v16InstallBtn');
+  var shareBtn = document.getElementById('v16ShareBtn');
+  var installModal = document.getElementById('v16InstallModal');
+  var shareModal = document.getElementById('v16ShareModal');
+  var toastEl = document.getElementById('v16Toast');
+  var deferredPrompt = null;
+  var toastTimer = null;
+
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+  }
+
+  /* ── 공통: 모달 열기/닫기 ── */
+  function openModal(m) {
+    if (!m) return;
+    m.classList.add('show');
+    m.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('v16-modal-open');
+  }
+  function closeModal(m) {
+    if (!m) return;
+    m.classList.remove('show');
+    m.setAttribute('aria-hidden', 'true');
+    if (!document.querySelector('.v16-modal.show')) document.body.classList.remove('v16-modal-open');
+  }
+
+  /* ══════ ↓ 홈 화면에 설치 ══════ */
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function markInstalled() {
+    if (!installBtn) return;
+    installBtn.textContent = '✓ 설치됨';
+    installBtn.classList.add('is-installed');
+    installBtn.setAttribute('aria-label', '홈 화면에 이미 설치됨');
+  }
+  function detectKind() {
+    var ua = String(navigator.userAgent || '');
+    if (/KAKAOTALK/i.test(ua)) return 'kakao';
+    if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
+    if (/SamsungBrowser/i.test(ua)) return 'samsung';
+    if (/Android/i.test(ua)) return 'chrome';
+    return 'desktop';
+  }
+  function renderInstallGuide() {
+    if (!installModal) return;
+    var kind = detectKind();
+    var mobile = kind === 'ios' || kind === 'samsung' || kind === 'chrome';
+    Array.prototype.forEach.call(installModal.querySelectorAll('.v16-gcard'), function (c) {
+      var cur = mobile && c.getAttribute('data-kind') === kind;
+      c.classList.toggle('is-current', cur);
+      var badge = c.querySelector('.v16-gcur');
+      if (badge) badge.hidden = !cur;
+    });
+    var kn = document.getElementById('v16KakaoNote');
+    if (kn) kn.hidden = kind !== 'kakao';
+    var q = document.getElementById('v16InstallQuick');
+    if (q) q.hidden = !(deferredPrompt && !isStandalone());
+  }
+  function openInstallModal() {
+    renderInstallGuide();
+    openModal(installModal);
+  }
+  function promptNativeInstall() {
+    if (!deferredPrompt) return false;
+    var ev = deferredPrompt;
+    deferredPrompt = null;
+    try {
+      ev.prompt();
+      if (ev.userChoice && typeof ev.userChoice.then === 'function') {
+        ev.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            toast('앱 설치를 시작했습니다. 홈 화면에서 열 수 있습니다.');
+          }
+        })['catch'](function () {});
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    try { e.preventDefault(); deferredPrompt = e; } catch (e2) {}
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    markInstalled();
+    toast('앱 설치가 완료되었습니다. 홈 화면에서 열 수 있습니다.');
+  });
+  if (installBtn) installBtn.addEventListener('click', function () {
+    if (isStandalone()) { toast('이미 홈 화면에 설치되어 앱처럼 실행 중입니다.'); return; }
+    if (deferredPrompt && promptNativeInstall()) return;
+    openInstallModal();
+  });
+  var installQuick = document.getElementById('v16InstallQuick');
+  if (installQuick) installQuick.addEventListener('click', function () {
+    if (deferredPrompt) { promptNativeInstall(); }
+    closeModal(installModal);
+  });
+  if (installModal) {
+    var ic = document.getElementById('v16InstallClose');
+    if (ic) ic.addEventListener('click', function () { closeModal(installModal); });
+    installModal.addEventListener('click', function (e) { if (e.target === installModal) closeModal(installModal); });
+  }
+
+  /* ══════ 🔗 친구 공유 ══════ */
+  var shareText = document.getElementById('v16ShareText');
+  var SHARE_OPTS = {
+    kakao: { text: SHARE_KAKAO, label: '카톡 문구' },
+    web: { text: WEB_URL, label: '웹 주소' },
+    app: { text: APP_URL, label: '앱 주소' }
+  };
+  var currentShareKind = 'kakao';
+
+  function copyFallback(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e0) {}
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e1) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function selectShareText() {
+    if (!shareText) return;
+    try { shareText.focus(); shareText.select(); } catch (e) {}
+  }
+  function copyShareText(text, okMsg) {
+    function ok() { toast(okMsg || '복사되었습니다. 카카오톡·문자에 붙여넣어 보내세요.'); }
+    function fail() {
+      selectShareText();
+      toast('자동 복사가 막혔습니다. 아래 내용을 길게 눌러 전체 선택 후 복사해 주세요.');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(ok, function () { if (copyFallback(text)) ok(); else fail(); });
+        return;
+      } catch (e) {}
+    }
+    if (copyFallback(text)) ok(); else fail();
+  }
+  function setShareKind(kind, doCopy) {
+    if (!SHARE_OPTS[kind]) kind = 'kakao';
+    currentShareKind = kind;
+    if (shareText) shareText.value = SHARE_OPTS[kind].text;
+    if (shareModal) {
+      Array.prototype.forEach.call(shareModal.querySelectorAll('.v16-share-opt'), function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-kind') === kind ? 'true' : 'false');
+      });
+    }
+    if (doCopy) copyShareText(SHARE_OPTS[kind].text, SHARE_OPTS[kind].label + '가 복사되었습니다. 카카오톡·문자에 붙여넣어 보내세요.');
+  }
+  function openShareModal() {
+    setShareKind(currentShareKind || 'kakao', false);
+    openModal(shareModal);
+  }
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    var ua = String(navigator.userAgent || '');
+    var mobile = /Android|iPhone|iPad|iPod/i.test(ua);
+    if (!IS_MINI && mobile && navigator.share) {
+      try {
+        navigator.share({ title: SHARE_TITLE, text: SHARE_DESC, url: WEB_URL }).then(function () {}, function (err) {
+          if (err && err.name === 'AbortError') return; /* 사용자가 취소 */
+          openShareModal();
+        });
+      } catch (e) { openShareModal(); }
+      return;
+    }
+    openShareModal();
+  });
+  if (shareModal) {
+    var sc = document.getElementById('v16ShareClose');
+    if (sc) sc.addEventListener('click', function () { closeModal(shareModal); });
+    shareModal.addEventListener('click', function (e) { if (e.target === shareModal) closeModal(shareModal); });
+    Array.prototype.forEach.call(shareModal.querySelectorAll('.v16-share-opt'), function (b) {
+      b.addEventListener('click', function () { setShareKind(b.getAttribute('data-kind'), true); });
+    });
+    var copyBtn = document.getElementById('v16ShareCopy');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      copyShareText(shareText ? shareText.value : SHARE_OPTS[currentShareKind].text);
+    });
+  }
+  if (shareText) {
+    shareText.addEventListener('focus', function () { try { shareText.select(); } catch (e) {} });
+    shareText.addEventListener('click', function () { try { shareText.select(); } catch (e) {} });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (installModal && installModal.classList.contains('show')) closeModal(installModal);
+    if (shareModal && shareModal.classList.contains('show')) closeModal(shareModal);
+  });
+
+  /* ── 초기 상태: 이미 홈 화면(standalone)에서 실행 중이면 '설치됨' 표시 ── */
+  if (isStandalone()) markInstalled();
+  setShareKind('kakao', false);
+
+  /* ── Service Worker 등록 (웹 PWA · 앱 PWA에서만, 피클 미니앱은 제외) ── */
+  if (!IS_MINI && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { scope: './' })['catch'](function () {});
+    });
+  }
+})();
+</script>
 </body>
 </html>
