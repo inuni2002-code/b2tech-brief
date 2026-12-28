@@ -617,10 +617,12 @@ details.acc>summary{min-height:48px}
 .masthead.v8-back .badges{flex-wrap:wrap;overflow:visible;padding-bottom:0}
 .masthead.v8-back + .foot{margin-top:0;border-top:0;padding-top:14px}
 @media (max-width:520px){.masthead.v8-back{padding:16px 16px 14px}}
-/* 📰 뉴스 탭: 상단 지수 스트립·여백을 모두 걷어내고 6:5 히어로 커버를 맨 위에서 시작 */
-body.news-on .mstrip{display:none!important}
+/* 📰 뉴스 탭: 상단 지수 스트립·여백을 모두 걷어내고 히어로 커버를 맨 위에서 시작 */
+/* v14-43835-mstrip-in-news: 뉴스 탭에서도 지수 스트립을 히어로 바로 아래에 보여 준다(JS 가 노드를 옮김) */
+body.news-on #app > .mstrip{display:none!important}
 body.news-on main{padding-top:0}
-body.news-on #tab-8{margin-top:0;padding-top:16px}
+body.news-on #tab-8{margin-top:0;padding-top:12px}
+#tab-8 .sn-wrap > .mstrip{flex:0 0 auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
 </style>
 <style id="stock-v9-css">
 /* ===== v9 (2026-12-26): 메인 표지 '5자 AI통합 · 데일리 주식분석 레이더' · 지수 스트립 · 필터·카드 바로 노출 ===== */
@@ -667,6 +669,7 @@ body.news-on .v9-cover{display:none!important}
 
 .v9-sub{margin:1px 0 0;padding-left:2px;color:#E2D3AC;font-size:11px;font-weight:600;letter-spacing:.005em;line-height:1.35;white-space:nowrap;max-width:100%;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 </style>
+<style id="stock-v14-css">/* v14 (#43835): 지수 스트립 라벨 한 글자도 안 잘리게 + 뉴스 탭 카드 모양 */.mstrip .mkt-item{padding:6px 4px 5px}.mstrip .mkt-name{font-size:10px;letter-spacing:-.03em;white-space:nowrap}.mstrip .mkt-val{font-size:14px}.mstrip .chg{font-size:11.5px}.mstrip .mstrip-basis{padding:3px 8px 4px;font-size:10.5px}#tab-8 .sn-wrap>.mstrip{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}</style>
 </head>
 <body class="news-on">
 <style>
@@ -703,25 +706,25 @@ body.news-on .v9-cover{display:none!important}
 #tab-8{margin:-14px -14px 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));background:#F6F7F9;color:#111214;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
 #tab-8 *{box-sizing:border-box}
 #tab-8 button{font-family:inherit}
-.sn-wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.sn-wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 
 /* ── 표지 (에디토리얼 커버 · 6:5) ── */
 .sn-hero{position:relative;border-radius:20px;overflow:hidden;background:#0E1A29;color:#fff;display:flex;flex-direction:column}
-.sn-hero-cover{position:relative;aspect-ratio:6/5;min-height:290px;max-height:440px;background:#0E1A29 url("img/sn-hero-2026-12-28.webp") 50% 42% / cover no-repeat;padding:16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sn-hero-cover{position:relative;height:clamp(210px,54vw,250px);min-height:0;max-height:250px;background:#0E1A29 url("img/sn-hero-2026-12-28.webp") 50% 38% / cover no-repeat;padding:12px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .sn-hero-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgb(8 16 28 / .58) 0%,rgb(8 16 28 / .22) 12%,rgb(8 16 28 / 0) 26%,rgb(8 16 28 / 0) 66%,rgb(14 26 41 / .34) 80%,rgb(14 26 41 / .80) 92%,#0E1A29 100%);pointer-events:none}
 .sn-logo-pill{position:relative;z-index:1;background:#fff;border-radius:10px;padding:5px 10px;display:inline-flex;align-items:center;height:34px;text-decoration:none}
 .sn-logo-pill img{height:21px;width:auto;display:block}
 .sn-hero-actions{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;min-width:0}
 .sn-share-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:10px;background:rgb(14 26 41 / .72);border:1px solid rgb(255 255 255 / .28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:600;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:transform 120ms ease-out,background-color 120ms ease-out}
 .sn-share-btn:active{transform:scale(.97);background:rgb(14 26 41 / .88)}
-.sn-hero-body{position:relative;padding:0 20px 22px;display:flex;flex-direction:column;gap:14px}
+.sn-hero-body{position:relative;padding:0 18px 14px;display:flex;flex-direction:column;gap:10px}
 .sn-hero-date-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sn-hero-date{font-size:13px;font-weight:500;letter-spacing:.015em;color:rgb(255 255 255 / .64)}
-.sn-hero-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;margin-top:-6px}
+.sn-hero-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;margin-top:-4px}
 .sn-hero-title{margin:0;font-size:clamp(23px,6.2vw,33px);font-weight:700;line-height:1.2;letter-spacing:-.025em;text-wrap:balance;color:#fff}
 .sn-hero-total{display:inline-flex;align-items:baseline;margin-left:auto;font-size:clamp(24px,6.6vw,32px);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:#fff;white-space:nowrap}
 .sn-hero-total span{font-size:14px;font-weight:500;color:rgb(255 255 255 / .62);margin-left:3px}
-.sn-stats-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 16px;align-items:center;margin-top:4px;padding-left:10px}
+.sn-stats-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;margin-top:0;padding-left:10px}
 .sn-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px;min-width:0}
 .sn-stat{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;gap:3px;min-width:0;background:transparent;border:0;padding:4px 6px;margin:-4px -6px;border-radius:10px;text-align:left;color:inherit;cursor:pointer;transition:background-color 140ms ease,transform 120ms ease}
 .sn-stat:hover{background:rgb(255 255 255 / .08)}
@@ -734,17 +737,17 @@ body.news-on .v9-cover{display:none!important}
 .sn-hero-link:active{transform:scale(.97);background:rgb(255 255 255 / .17)}
 .sn-glyph{font-size:12px;opacity:.72}
 @media (max-width:520px){.sn-stats-wrap{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding-left:8px}.sn-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.sn-hero-links{gap:6px}.sn-hero-link{min-height:36px;padding:0 5px 0 7px;gap:3px;border-radius:9px;font-size:clamp(9.5px,2.7vw,11.5px)}}
-@media (max-width:420px){.sn-hero-cover{padding:12px;gap:6px}.sn-hero-actions{gap:4px;flex-wrap:nowrap}.sn-hero-actions .sn-share-btn{padding:0 8px;font-size:12px;gap:3px}.sn-logo-pill{padding:3px 8px;height:30px}.sn-logo-pill img{height:19px}.sn-hero-body{padding:0 18px 20px}}
+@media (max-width:420px){.sn-hero-cover{padding:12px;gap:6px}.sn-hero-actions{gap:4px;flex-wrap:nowrap}.sn-hero-actions .sn-share-btn{padding:0 8px;font-size:12px;gap:3px}.sn-logo-pill{padding:3px 8px;height:30px}.sn-logo-pill img{height:19px}.sn-hero-body{padding:0 16px 14px}}
 @media (max-width:360px){.sn-stat-label{font-size:11.5px}.sn-stat-val{font-size:20px}}
 
 /* ── 요약 스트립 ── */
-.sn-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:#fff;border-radius:16px;padding:11px 14px;font-size:13px;font-weight:600;color:#5C616A;line-height:1.45}
+.sn-strip{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;background:#fff;border-radius:16px;padding:8px 12px;font-size:12.5px;font-weight:600;color:#5C616A;line-height:1.45}
 .sn-strip b{color:#111214;font-weight:700}
 .sn-dotsep{color:#C3C8D0}
-.sn-disc{margin-left:auto;font-size:12px;font-weight:600;color:#8D939C;white-space:nowrap}
+.sn-disc{margin-left:auto;font-size:11.5px;font-weight:600;color:#8D939C;white-space:nowrap}
 
 /* ── 검색·필터 (b2tech-brief .controls와 동일) ── */
-.sn-controls{background:#fff;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.sn-controls{background:#fff;border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .sn-search-row{position:relative;display:flex;align-items:center}
 .sn-search-icon{position:absolute;left:14px;color:#5C616A;pointer-events:none;display:flex}
 .sn-search-input{appearance:none;width:100%;min-height:46px;border:0;border-radius:12px;background:#F3F4F6;color:#111214;font-family:inherit;font-size:15px;padding:10px 44px 10px 42px;outline:none}
@@ -4091,9 +4094,9 @@ body.news-on .v9-cover{display:none!important}
 
   <nav class="tabbar" aria-label="탭">
     <button type="button" data-tab="8" aria-selected="true"><span class="ti">📰</span>뉴스</button>
-    <button type="button" data-tab="5" aria-selected="false"><span class="ti">⚠️</span>매도·주의</button>
-    <button type="button" data-tab="7" aria-selected="false"><span class="ti">🧺</span>ETF 5</button>
     <button type="button" data-tab="1" aria-selected="false"><span class="ti">📊</span>매수 관찰</button>
+    <button type="button" data-tab="7" aria-selected="false"><span class="ti">🧺</span>ETF 5</button>
+    <button type="button" data-tab="5" aria-selected="false"><span class="ti">⚠️</span>매도·주의</button>
     <button type="button" data-tab="6" aria-selected="false"><span class="ti">📈</span>리포트</button>
     <button type="button" data-tab="2" aria-selected="false"><span class="ti">🗣️</span>5자 회의</button>
     <button type="button" data-tab="3" aria-selected="false"><span class="ti">📋</span>기준</button>
@@ -4648,6 +4651,32 @@ body.news-on .v9-cover{display:none!important}
 <script id="stock-v8-js">
 (function(){
   'use strict';
+  /* v14-43835-mstrip-in-news: 뉴스 탭이면 지수 스트립(.mstrip)을 히어로 바로 아래(#tab-8 .sn-hero 다음)로,
+     다른 탭이면 원래 자리(#v9Cover 바로 아래, <main> 앞)로 옮긴다. 노드는 하나만 쓴다(복제 없음). */
+  function moveStrip(on){
+    try {
+      var ms = document.querySelector('.mstrip');
+      if (!ms) return;
+      var t8 = document.getElementById('tab-8');
+      if (on && t8 && t8.parentNode) {
+        var hero = t8.querySelector('.sn-hero');
+        var wrap = t8.querySelector('.sn-wrap');
+        if (hero && wrap && hero.parentNode === wrap) {
+          if (ms.parentNode !== wrap || ms.previousElementSibling !== hero) {
+            wrap.insertBefore(ms, hero.nextSibling);
+          }
+        }
+      } else {
+        var app = document.getElementById('app');
+        var main = document.querySelector('main');
+        if (app && main && ms.parentNode !== app) {
+          app.insertBefore(ms, main);
+        } else if (app && main && ms.nextElementSibling !== main) {
+          app.insertBefore(ms, main);
+        }
+      }
+    } catch(e){}
+  }
   function sync(){
     try {
       var t8 = document.getElementById('tab-8');
@@ -4659,6 +4688,7 @@ body.news-on .v9-cover{display:none!important}
         var c = String(b.className || '').replace(/(^|\s)news-on(?=\s|$)/g, ' ').replace(/^\s+|\s+$/g, '');
         b.className = on ? (c ? c + ' news-on' : 'news-on') : c;
       }
+      moveStrip(on);
     } catch(e){}
   }
   sync();
@@ -4674,6 +4704,7 @@ body.news-on .v9-cover{display:none!important}
   try { window.addEventListener('pageshow', sync); } catch(e){}
 })();
 </script>
+
 <!-- v9-copy-layer:start -->
 <div class="v9-copy-modal" id="copyModal" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle" aria-hidden="true">
   <div class="v9-copy-card">
