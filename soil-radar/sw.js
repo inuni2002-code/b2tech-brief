@@ -1,9 +1,9 @@
 /* 비투텍 토취원·사토 레이더 — /b2tech-brief/soil-radar/ 전용 Service Worker
-   · 캐시 이름 "b2tech-soil-v12" (2026-12-28 🔗 주소 복사 버튼·폴백 모달 추가 · 뮤즈(5자) 배너 유지) — b2tech-brief/ 아래 다른 하위 경로(bid·home·redev·stock-radar·friday-cinema 등) 캐시와 섞이지 않습니다.
+   · 캐시 이름 "b2tech-soil-v13" (2026-12-29 뮤즈(5자) 일일 체크 배너 12/29자 갱신 · 142건 유지) — b2tech-brief/ 아래 다른 하위 경로(bid·home·redev·stock-radar·friday-cinema 등) 캐시와 섞이지 않습니다.
    · 이 스코프(/b2tech-brief/soil-radar/) 안의 GET 요청만 다룹니다.
    · 네트워크 우선: 온라인이면 항상 최신(index.html·manifest), 오프라인이면 마지막 캐시로 엽니다.
    · 새 버전을 배포하면 index.html 은 항상 네트워크에서 새로 받아 자동으로 최신이 됩니다. */
-var CACHE = "b2tech-soil-v12";
+var CACHE = "b2tech-soil-v13";
 var CORE = [
   "./",
   "./index.html",
