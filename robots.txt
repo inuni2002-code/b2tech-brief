@@ -18,6 +18,10 @@ Disallow: /soil-radar/
 User-agent: *
 Disallow: /dogibon/
 
+# 비투텍 주소 복사 허브 (내부 전용) — 검색엔진 수집 차단
+User-agent: *
+Disallow: /share/
+
 # 2027 치앙마이 골프 여행 (비공개 PWA) — 검색엔진 수집 차단
 User-agent: *
 Disallow: /chiangmai-golf/

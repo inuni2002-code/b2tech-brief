@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>비투텍 주소 복사 허브</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#07111F">
+<meta name="description" content="비투텍 영업·브리핑 앱 주소 복사 허브 (내부용 · 검색 비노출)">
+<meta name="format-detection" content="telephone=no">
+<style>
+:root{
+  --bg:#07111F; --bg2:#0A1A2F; --card:#0E2138; --card2:#132B47; --fill:rgba(255,255,255,.06);
+  --line:rgba(217,182,107,.22); --line-strong:rgba(217,182,107,.42);
+  --gold:#E0BE73; --gold-strong:#F2D491; --gold-dim:rgba(217,182,107,.14);
+  --text:#F5F1E8; --muted:#A9B5C6; --faint:#8FA0B6;
+  --green:#5AD894;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 48% at 50% 0%, #123054 0%, rgba(18,48,84,0) 58%),
+    var(--bg);
+  color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  -webkit-tap-highlight-color:transparent;
+  line-height:1.5; font-size:15px;
+  min-height:100vh;
+}
+button, textarea{font-family:inherit; font-size:15px; color:var(--text)}
+button{cursor:pointer}
+.wrap{max-width:600px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+
+/* ── hero ── */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 16px;background:linear-gradient(160deg,#0F2A49 0%,#0A1D35 55%,#071425 100%);box-shadow:0 18px 40px -24px rgb(0 0 0 / .8), inset 0 0 0 1px var(--line)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo-pill{background:#fff;border-radius:11px;padding:6px 11px;display:inline-flex;align-items:center;height:36px;box-shadow:0 6px 18px -8px rgb(0 0 0 / .5)}
+.logo-pill img{height:20px;width:auto;display:block}
+.hero-badge{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.03em;color:#1A1406;background:linear-gradient(135deg,#F2D491,#D5AE5C);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.hero h1{margin:14px 0 0;font-size:24px;font-weight:900;letter-spacing:-.03em;line-height:1.25;color:#fff;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--gold-strong)}
+.hero-sub{margin:7px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.hero-tip{margin:12px 0 0;display:flex;align-items:flex-start;gap:7px;padding:9px 11px;border-radius:12px;background:#07111F;border:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--text);word-break:keep-all}
+.hero-tip b{color:var(--gold-strong)}
+
+/* ── group ── */
+.group{display:flex;flex-direction:column;gap:8px;min-width:0}
+.group-head{display:flex;align-items:center;gap:8px;padding:2px 2px 0;min-width:0}
+.group-head h2{margin:0;font-size:15px;font-weight:800;color:var(--gold-strong);letter-spacing:-.01em;word-break:keep-all}
+.group-head .cnt{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+
+/* ── card ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 13px 12px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.card.pin{border-color:rgba(243,223,182,.58);background:#10294A;box-shadow:0 14px 30px -24px rgba(224,190,115,.60)}
+.card-top{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.card-headtxt{flex:1 1 auto;min-width:0}
+.card-title{margin:0;font-size:16px;font-weight:800;color:#fff;line-height:1.32;letter-spacing:-.02em;word-break:keep-all}
+.card-desc{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+.badge{flex:0 0 auto;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.02em;margin-top:1px}
+.badge.internal{color:#1A1406;background:linear-gradient(135deg,#F2D491,#D5AE5C);border:1px solid #F2D491}
+.badge.public{color:#D7FFE9;background:#12402F;border:1px solid rgba(90,216,148,.55)}
+.card-url{margin:0;padding:9px 11px;border-radius:11px;background:#07111F;border:1px solid rgba(217,182,107,.20);font-size:12.5px;font-weight:600;color:#DCE5F0;line-height:1.5;word-break:break-all;font-family:ui-monospace, Menlo, Consolas, "JetBrains Mono", monospace;-webkit-user-select:text;user-select:text}
+
+/* ── action buttons ── */
+.card-actions{display:flex;gap:6px;align-items:stretch;min-width:0}
+.act{flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--line-strong);background:var(--fill);color:var(--gold-strong);font-size:12.5px;font-weight:800;line-height:1.15;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .1s ease}
+.act:active{transform:translateY(1px)}
+.act:focus{outline:none}
+.act:focus-visible{outline:2px solid var(--gold-strong);outline-offset:2px}
+.act .em{flex:0 0 auto;font-size:13px;line-height:1}
+.act.primary{flex:1.02 1 0;border-color:#F2D491;background:linear-gradient(135deg,#F2D491,#D5AE5C);color:#1A1406}
+.act.primary:hover{background:linear-gradient(135deg,#F7DFA9,#E0BE73)}
+.act.kakao{flex:1.36 1 0;color:#F3DFB6;border-color:rgba(243,223,182,.45);background:#0B1D33}
+.act.kakao:hover{background:#10284A}
+.act.open{flex:.68 1 0;color:#fff;border-color:var(--line-strong);background:#0A1A2F}
+.act.open:hover{background:#11294A}
+.act.done,.act.done:hover{background:#154634;border-color:#5AD894;color:#D7FFE9}
+
+/* ── all copy ── */
+.allcopy{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.btn-all{width:100%;min-height:54px;padding:8px 14px;border-radius:16px;border:1px solid #F2D491;background:linear-gradient(135deg,#F2D491,#D5AE5C);color:#1A1406;font-size:15px;font-weight:900;letter-spacing:-.01em;line-height:1.25;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent;transition:background .15s ease,transform .1s ease}
+.btn-all:active{transform:translateY(1px)}
+.btn-all:focus{outline:none}
+.btn-all:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn-all.done,.btn-all.done:hover{background:#154634;border-color:#5AD894;color:#D7FFE9}
+.foot{margin:4px 4px 0;font-size:12px;line-height:1.6;color:var(--faint);text-align:center;word-break:keep-all}
+
+/* ── toast ── */
+.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;background:#1A1406;color:var(--gold-strong);border:1px solid var(--line-strong);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:700;max-width:90vw;text-align:center;z-index:80;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── copy fallback modal ── */
+.copy-modal{position:fixed;inset:0;z-index:4100;display:none;align-items:center;justify-content:center;background:rgba(3,9,17,.80);padding:16px}
+.copy-modal.show{display:flex}
+.copy-card{width:100%;max-width:440px;background:#0B1B31;color:var(--text);border:1px solid var(--line-strong);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.copy-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.copy-card-title{margin:0;font-size:16px;font-weight:800;color:var(--gold-strong);letter-spacing:-.02em}
+.copy-card-close{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--fill);color:var(--muted);font-size:17px;line-height:1;cursor:pointer}
+.copy-card-close:focus{outline:none}
+.copy-card-close:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.copy-card-lead{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+.copy-card-lead b{color:var(--gold-strong)}
+.copy-card-field{width:100%;min-height:120px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-strong);background:#07111F;color:var(--text);font-family:inherit;font-size:14px;font-weight:700;line-height:1.55;resize:none;word-break:break-all;-webkit-user-select:text;user-select:text}
+.copy-card-field:focus{outline:2px solid var(--gold);outline-offset:1px}
+.copy-card-retry{width:100%;min-height:44px;border-radius:12px;border:1px solid #F2D491;background:linear-gradient(135deg,#F2D491,#D5AE5C);color:#1A1406;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+
+@media (min-width:760px){
+  .wrap{max-width:760px;padding-top:22px}
+  .hero h1{font-size:28px}
+  .cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+  .cards2 .card{height:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <span class="logo-pill"><img src="../b2tech-logo.png" alt="B2TECH"></span>
+      <span class="hero-badge">🔗 주소 복사 허브</span>
+    </div>
+    <h1>비투텍 <em>주소 복사</em> 허브</h1>
+    <p class="hero-sub">토취원·도기본부터 영업 현황판까지 — 버튼 한 번으로 주소를 복사해 카카오톡·문자로 바로 전달하세요.</p>
+    <p class="hero-tip"><span aria-hidden="true">💡</span><span><b>주소 복사</b>는 링크만, <b>카톡 문구 복사</b>는 앱 이름과 안내 문구가 붙은 상태로 복사됩니다. <b>열기</b>는 새 창에서 앱을 엽니다.</span></p>
+  </header>
+
+  <!-- ══════════ ① 핵심 전달 주소 (이번 요청 대상) ══════════ -->
+  <section class="group" aria-labelledby="pinTitle">
+    <div class="group-head"><h2 id="pinTitle">핵심 전달 주소 — 토취원 · 도기본·SH</h2><span class="cnt">2개 · 내부용</span></div>
+
+    <article class="card pin">
+      <div class="card-top">
+        <div class="card-headtxt">
+          <h3 class="card-title">비투텍 토취원·사토 레이더</h3>
+          <p class="card-desc">전국 토취원·사토 공급·수요 레이더 · 거리 매칭 · 실거래 상·하차 이력</p>
+        </div>
+        <span class="badge internal">내부용</span>
+      </div>
+      <p class="card-url">https://inuni2002-code.github.io/b2tech-brief/soil-radar/</p>
+      <div class="card-actions">
+        <button class="act primary" type="button" data-act="url" data-key="soil"><span class="em" aria-hidden="true">📋</span><span class="act-label">주소 복사</span></button>
+        <button class="act kakao" type="button" data-act="kakao" data-key="soil"><span class="em" aria-hidden="true">💬</span><span class="act-label">카톡 문구 복사</span></button>
+        <a class="act open" href="https://inuni2002-code.github.io/b2tech-brief/soil-radar/" target="_blank" rel="noopener">열기 <span class="em" aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="card pin">
+      <div class="card-top">
+        <div class="card-headtxt">
+          <h3 class="card-title">서울시 도기본 · SH공사 영업 현황판</h3>
+          <p class="card-desc">도기본·SH공사 발주 현장 · 공정단계 · 운반물량 · 담당 부서 연락처</p>
+        </div>
+        <span class="badge internal">내부용</span>
+      </div>
+      <p class="card-url">https://inuni2002-code.github.io/b2tech-brief/dogibon/</p>
+      <div class="card-actions">
+        <button class="act primary" type="button" data-act="url" data-key="dogibon"><span class="em" aria-hidden="true">📋</span><span class="act-label">주소 복사</span></button>
+        <button class="act kakao" type="button" data-act="kakao" data-key="dogibon"><span class="em" aria-hidden="true">💬</span><span class="act-label">카톡 문구 복사</span></button>
+        <a class="act open" href="https://inuni2002-code.github.io/b2tech-brief/dogibon/" target="_blank" rel="noopener">열기 <span class="em" aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ ② 기타 비투텍 영업·브리핑 현황판 ══════════ -->
+  <section class="group" aria-labelledby="moreTitle">
+    <div class="group-head"><h2 id="moreTitle">비투텍 영업·브리핑 현황판</h2><span class="cnt">5개</span></div>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="card-headtxt">
+          <h3 class="card-title">비투텍 재개발·재건축 영업 상황판</h3>
+          <p class="card-desc">전국 재개발·재건축 정비사업 · 단계별 영업 상태 관리</p>
+        </div>
+        <span class="badge internal">내부용</span>
+      </div>
+      <p class="card-url">https://inuni2002-code.github.io/b2tech-brief/redev/</p>
+      <div class="card-actions">
+        <button class="act primary" type="button" data-act="url" data-key="redev"><span class="em" aria-hidden="true">📋</span><span class="act-label">주소 복사</span></button>
+        <button class="act kakao" type="button" data-act="kakao" data-key="redev"><span class="em" aria-hidden="true">💬</span><span class="act-label">카톡 문구 복사</span></button>
+        <a class="act open" href="https://inuni2002-code.github.io/b2tech-brief/redev/" target="_blank" rel="noopener">열기 <span class="em" aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="card-headtxt">
+          <h3 class="card-title">스마트송장 영업 현황판</h3>
+          <p class="card-desc">토사 10만㎥·폐기물 5만 톤 이상 발주처·입찰·시공사 연락처</p>
+        </div>
+        <span class="badge public">공개</span>
+      </div>
+      <p class="card-url">https://inuni2002-code.github.io/b2tech-brief/bid/</p>
+      <div class="card-actions">
+        <button class="act primary" type="button" data-act="url" data-key="bid"><span class="em" aria-hidden="true">📋</span><span class="act-label">주소 복사</span></button>
+        <button class="act kakao" type="button" data-act="kakao" data-key="bid"><span class="em" aria-hidden="true">💬</span><span class="act-label">카톡 문구 복사</span></button>
+        <a class="act open" href="https://inuni2002-code.github.io/b2tech-brief/bid/" target="_blank" rel="noopener">열기 <span class="em" aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="card-headtxt">
+          <h3 class="card-title">비투텍 건축·토목 뉴스 브리핑</h3>
+          <p class="card-desc">부동산·재개발·KODA·토목 일일 뉴스 브리핑</p>
+        </div>
+        <span class="badge public">공개</span>
+      </div>
+      <p class="card-url">https://inuni2002-code.github.io/b2tech-brief/</p>
+      <div class="card-actions">
+        <button class="act primary" type="button" data-act="url" data-key="brief"><span class="em" aria-hidden="true">📋</span><span class="act-label">주소 복사</span></button>
+        <button class="act kakao" type="button" data-act="kakao" data-key="brief"><span class="em" aria-hidden="true">💬</span><span class="act-label">카톡 문구 복사</span></button>
+        <a class="act open" href="https://inuni2002-code.github.io/b2tech-brief/" target="_blank" rel="noopener">열기 <span class="em" aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="card-headtxt">
+          <h3 class="card-title">비투텍 홈페이지</h3>
+          <p class="card-desc">(주)비투텍 공식 홈페이지 — 스마트송장 · 살리고</p>
+        </div>
+        <span class="badge public">공개</span>
+      </div>
+      <p class="card-url">https://inuni2002-code.github.io/b2tech-brief/home/</p>
+      <div class="card-actions">
+        <button class="act primary" type="button" data-act="url" data-key="home"><span class="em" aria-hidden="true">📋</span><span class="act-label">주소 복사</span></button>
+        <button class="act kakao" type="button" data-act="kakao" data-key="home"><span class="em" aria-hidden="true">💬</span><span class="act-label">카톡 문구 복사</span></button>
+        <a class="act open" href="https://inuni2002-code.github.io/b2tech-brief/home/" target="_blank" rel="noopener">열기 <span class="em" aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="card-headtxt">
+          <h3 class="card-title">데일리 주식 레이더</h3>
+          <p class="card-desc">매일 관찰 종목·ETF·증권 뉴스 (매수 추천 아님)</p>
+        </div>
+        <span class="badge internal">내부용</span>
+      </div>
+      <p class="card-url">https://inuni2002-code.github.io/b2tech-brief/stock-radar/</p>
+      <div class="card-actions">
+        <button class="act primary" type="button" data-act="url" data-key="stock"><span class="em" aria-hidden="true">📋</span><span class="act-label">주소 복사</span></button>
+        <button class="act kakao" type="button" data-act="kakao" data-key="stock"><span class="em" aria-hidden="true">💬</span><span class="act-label">카톡 문구 복사</span></button>
+        <a class="act open" href="https://inuni2002-code.github.io/b2tech-brief/stock-radar/" target="_blank" rel="noopener">열기 <span class="em" aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ ③ 전체 한 번에 복사 ══════════ -->
+  <section class="allcopy" aria-label="전체 주소 한 번에 복사">
+    <button class="btn-all" id="copyAllBtn" type="button"><span aria-hidden="true">🗂️</span><span class="act-label">전체 내부·영업 주소 한 번에 복사</span></button>
+    <p class="foot">검색엔진에 노출되지 않는 주소입니다. <b>내부용</b> 앱 주소는 비투텍 내부 직원 외 외부 공유하지 마세요.</p>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ══════════ 복사가 막힐 때 직접 선택해 복사하는 모달 ══════════ -->
+<div class="copy-modal" id="copyModal" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle" aria-hidden="true">
+  <div class="copy-card">
+    <div class="copy-card-head">
+      <h2 class="copy-card-title" id="copyModalTitle">📋 복사할 내용</h2>
+      <button class="copy-card-close" id="copyClose" type="button" aria-label="복사 창 닫기">✕</button>
+    </div>
+    <p class="copy-card-lead">자동 복사가 막혀 있어요. 아래 내용을 <b>길게 눌러 전체 선택</b>한 뒤 복사해 주세요.</p>
+    <textarea class="copy-card-field" id="copyField" readonly rows="5" aria-label="복사할 내용"></textarea>
+    <button class="copy-card-retry" id="copyRetry" type="button">복사 다시 시도</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var APPS = [
+    { key: "soil",    name: "비투텍 토취원·사토 레이더",            url: "https://inuni2002-code.github.io/b2tech-brief/soil-radar/",  tag: "내부용" },
+    { key: "dogibon", name: "서울시 도기본 · SH공사 영업 현황판",   url: "https://inuni2002-code.github.io/b2tech-brief/dogibon/",     tag: "내부용" },
+    { key: "redev",   name: "비투텍 재개발·재건축 영업 상황판",     url: "https://inuni2002-code.github.io/b2tech-brief/redev/",       tag: "내부용" },
+    { key: "bid",     name: "스마트송장 영업 현황판",               url: "https://inuni2002-code.github.io/b2tech-brief/bid/",         tag: "공개" },
+    { key: "brief",   name: "비투텍 건축·토목 뉴스 브리핑",         url: "https://inuni2002-code.github.io/b2tech-brief/",             tag: "공개" },
+    { key: "home",    name: "비투텍 홈페이지",                      url: "https://inuni2002-code.github.io/b2tech-brief/home/",        tag: "공개" },
+    { key: "stock",   name: "데일리 주식 레이더",                   url: "https://inuni2002-code.github.io/b2tech-brief/stock-radar/", tag: "내부용" }
+  ];
+  var BY = {};
+  APPS.forEach(function (a) { BY[a.key] = a; });
+
+  function kakaoText(a) {
+    var lead = a.tag === "내부용" ? "내부용 앱입니다." : "비투텍 공개 앱입니다.";
+    return "[" + a.name + "]\n" + lead + "\n" + a.url;
+  }
+  function urlText(a) { return a.url; }
+  function allText() {
+    var lines = ["[비투텍 영업·브리핑 앱 주소 모음]"];
+    APPS.forEach(function (a, i) {
+      lines.push((i + 1) + ". " + a.name + " (" + a.tag + ")");
+      lines.push(a.url);
+    });
+    return lines.join("\n");
+  }
+
+  var toastEl = document.getElementById("toast");
+  function showToast(msg) {
+    try {
+      if (!toastEl) return;
+      toastEl.textContent = msg; toastEl.classList.add("show");
+      clearTimeout(toastEl._tm); toastEl._tm = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+    } catch (e) {}
+  }
+
+  var modal = document.getElementById("copyModal");
+  var field = document.getElementById("copyField");
+  var retry = document.getElementById("copyRetry");
+  var closeBtn = document.getElementById("copyClose");
+  var pending = null;
+
+  function openCopyModal(txt, okMsg) {
+    pending = { txt: txt, okMsg: okMsg };
+    try {
+      if (!modal || !field) { showToast("복사할 내용: " + txt); return; }
+      field.value = txt;
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden", "false");
+      try { field.focus(); field.select(); } catch (e) {}
+    } catch (e) {}
+  }
+  function closeCopyModal() {
+    try {
+      if (!modal) return;
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden", "true");
+    } catch (e) {}
+  }
+  function legacyCopy(txt) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length); } catch (e2) {}
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e3) { ok = false; }
+      try { document.body.removeChild(ta); } catch (e4) {}
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function flashBtn(btn) {
+    if (!btn) return;
+    try {
+      var label = btn.querySelector(".act-label");
+      if (!label) return;
+      if (!btn._origLabel) btn._origLabel = label.textContent;
+      label.textContent = "복사됨 ✓";
+      btn.classList.add("done");
+      clearTimeout(btn._dtm);
+      btn._dtm = setTimeout(function () {
+        btn.classList.remove("done");
+        var l = btn.querySelector(".act-label");
+        if (l && btn._origLabel) l.textContent = btn._origLabel;
+      }, 1800);
+    } catch (e) {}
+  }
+
+  function success(txt, okMsg, btn) {
+    flashBtn(btn);
+    closeCopyModal();
+    showToast(okMsg);
+  }
+
+  function copyText(txt, okMsg, btn) {
+    function fallbackAfterReject() {
+      if (legacyCopy(txt)) success(txt, okMsg, btn);
+      else openCopyModal(txt, okMsg);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { success(txt, okMsg, btn); }, fallbackAfterReject);
+        return;
+      }
+    } catch (e) {}
+    if (legacyCopy(txt)) success(txt, okMsg, btn); else openCopyModal(txt, okMsg);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var btn = null;
+    try { btn = t && t.closest ? t.closest("button[data-act]") : null; } catch (e) { btn = null; }
+    if (!btn) return;
+    var act = btn.getAttribute("data-act");
+    var app = BY[btn.getAttribute("data-key")];
+    if (!app) return;
+    try { ev.preventDefault(); } catch (e) {}
+    if (act === "url") copyText(urlText(app), "주소가 복사되었어요", btn);
+    else if (act === "kakao") copyText(kakaoText(app), "카톡 문구가 복사되었어요", btn);
+  });
+
+  var allBtn = document.getElementById("copyAllBtn");
+  if (allBtn) allBtn.addEventListener("click", function () {
+    copyText(allText(), "전체 주소 7개가 복사되었어요", allBtn);
+  });
+
+  if (retry) retry.addEventListener("click", function () {
+    if (!pending) return;
+    function again() {
+      if (legacyCopy(pending.txt)) success(pending.txt, pending.okMsg, null);
+      else { try { field.focus(); field.select(); } catch (e) {} showToast("길게 눌러 전체 선택 후 복사해 주세요"); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pending.txt).then(function () { success(pending.txt, pending.okMsg, null); }, again);
+        return;
+      }
+    } catch (e) {}
+    again();
+  });
+  if (closeBtn) closeBtn.addEventListener("click", closeCopyModal);
+  if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) closeCopyModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCopyModal(); });
+})();
+</script>
+</body>
+</html>
