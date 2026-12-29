@@ -1,9 +1,9 @@
 /* 비투텍 토취원·사토 레이더 — /b2tech-brief/soil-radar/ 전용 Service Worker
-   · 캐시 이름 "b2tech-soil-v15" (2026-12-29 13:41 점심 클로드 회차 — 신규 0 · SR-0142 동부화물터미널 주민설명회 답변 보완 · 142건 · 기본 42건) — b2tech-brief/ 아래 다른 하위 경로(bid·home·redev·stock-radar·friday-cinema 등) 캐시와 섞이지 않습니다.
+   · 캐시 이름 "b2tech-soil-v16" (2026-12-29 15:41 오후 AI 8건 회차 — 신규 0 · SR-0142 동부화물터미널 착공 목표 보도 상이 보완 · 142건 · 기본 42건) — b2tech-brief/ 아래 다른 하위 경로(bid·home·redev·stock-radar·friday-cinema 등) 캐시와 섞이지 않습니다.
    · 이 스코프(/b2tech-brief/soil-radar/) 안의 GET 요청만 다룹니다.
    · 네트워크 우선: 온라인이면 항상 최신(index.html·manifest), 오프라인이면 마지막 캐시로 엽니다.
    · 새 버전을 배포하면 index.html 은 항상 네트워크에서 새로 받아 자동으로 최신이 됩니다. */
-var CACHE = "b2tech-soil-v15";
+var CACHE = "b2tech-soil-v16";
 var CORE = [
   "./",
   "./index.html",
