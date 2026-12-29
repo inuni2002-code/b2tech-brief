@@ -2667,6 +2667,25 @@ body.detail-open{overflow:hidden}
   .muse-daily-note{border-color:rgb(255 255 255 / .14)}
   .muse-daily-note .mdn-body{border-top-color:rgb(255 255 255 / .1)}
 }
+
+/* ── LH 전담 칩·요약 카드 (2026-12-29 추가) ── */
+.chip.chip-lh{background:var(--card);color:var(--blue);font-weight:800;box-shadow:inset 0 0 0 1.5px var(--blue)}
+.chip.chip-lh b{font-weight:800;opacity:.92;font-variant-numeric:tabular-nums}
+.chip.chip-lh .lh-chip-ico{flex:none}
+.chip.chip-lh.active{background:var(--blue);color:var(--ground);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.pill.lh-pill{background:var(--fill);color:var(--blue);font-weight:800;box-shadow:inset 0 0 0 1px var(--blue)}
+.lh-note-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.lh-note-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:var(--blue);padding:3px 9px;border-radius:999px;background:var(--fill);box-shadow:inset 0 0 0 1.2px var(--blue);white-space:nowrap}
+.lh-note-title{font-size:15.5px;font-weight:800;margin:0;color:var(--text)}
+.lh-note-title b{font-weight:800;color:var(--blue)}
+.lh-note-base{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--faint);white-space:nowrap}
+.lh-note-lead{margin:2px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.5}
+.lh-note-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lh-note-list li{position:relative;padding-left:12px;font-size:13px;line-height:1.55;color:var(--text);overflow-wrap:anywhere}
+.lh-note-list li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.lh-note-foot{margin:4px 0 0;font-size:11.5px;color:var(--faint);line-height:1.5}
+/* hidden 그리드(지난호·누적)는 UA hidden 규칙이 .sites-grid display:grid 에 덮여 보이던 문제 보정 */
+.sites-grid[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -2963,7 +2982,7 @@ body.detail-open{overflow:hidden}
     </div>
 
     <div class="select-row2">
-      <div class="select-wrap"><select id="fieldSelect" class="cat-select" aria-label="분야 필터"><option value="전체">분야 전체</option><option value="철도">철도</option><option value="도로">도로</option><option value="항만">항만</option><option value="수자원">수자원</option><option value="지방국토관리청">지방국토관리청</option><option value="광역 도시공사">광역 도시공사</option><option value="광역 건설본부">광역 건설본부</option><option value="광역 철도국">광역 철도국</option><option value="지자체·민간">지자체·민간</option><option value="기타 토공·플랜트">기타 토공·플랜트</option></select><span class="select-chevron">▾</span></div>
+      <div class="select-wrap"><select id="fieldSelect" class="cat-select" aria-label="분야 필터"><option value="전체">분야 전체</option><option value="LH">LH 전담</option><option value="철도">철도</option><option value="도로">도로</option><option value="항만">항만</option><option value="수자원">수자원</option><option value="지방국토관리청">지방국토관리청</option><option value="광역 도시공사">광역 도시공사</option><option value="광역 건설본부">광역 건설본부</option><option value="광역 철도국">광역 철도국</option><option value="지자체·민간">지자체·민간</option><option value="기타 토공·플랜트">기타 토공·플랜트</option></select><span class="select-chevron">▾</span></div>
       <div class="select-wrap"><select id="stage6Select" class="cat-select" aria-label="진행 단계 6단계 필터"><option value="전체">진행 단계 전체</option><option value="사전·기본설계">사전·기본설계</option><option value="입찰·발주중">입찰·발주중</option><option value="시공사 선정">시공사 선정</option><option value="실시설계">실시설계</option><option value="착공·시공">착공·시공</option><option value="준공·정산">준공·정산</option></select><span class="select-chevron">▾</span></div>
       <div class="select-wrap"><select id="bidSelect" class="cat-select" aria-label="입찰 방식 필터"><option value="전체">입찰 방식 전체</option><option value="턴키(일괄입찰)">턴키(일괄입찰)</option><option value="기본설계 기술제안">기본설계 기술제안</option><option value="실시설계 기술제안">실시설계 기술제안</option><option value="대안입찰">대안입찰</option><option value="종합심사낙찰제(종심제)">종합심사낙찰제(종심제)</option><option value="적격심사">적격심사</option><option value="민간·수의">민간·수의</option><option value="확인 필요">확인 필요</option></select><span class="select-chevron">▾</span></div>
     </div>
@@ -2971,8 +2990,8 @@ body.detail-open{overflow:hidden}
       <div class="tg-cap">영업 타이밍 가이드 <span>단계순 · 누르면 그 단계만</span></div>
       <div class="tg-row"><button class="tg-item monitor" type="button" data-ext-stage6="사전·기본설계"><b>사전·기본설계</b><em>사전 모니터링</em><span data-ext-count="stage6:사전·기본설계">0</span></button><button class="tg-item bid" type="button" data-ext-stage6="입찰·발주중"><b>입찰·발주중</b><em>🔥 영업 적기 · 입찰 접촉</em><span data-ext-count="stage6:입찰·발주중">0</span></button><button class="tg-item select" type="button" data-ext-stage6="시공사 선정"><b>시공사 선정</b><em>🔥 영업 적기 · 선정 직후</em><span data-ext-count="stage6:시공사 선정">0</span></button><button class="tg-item design" type="button" data-ext-stage6="실시설계"><b>실시설계</b><em>⚡ 핵심 골든타임 · 설계 반영</em><span data-ext-count="stage6:실시설계">0</span></button><button class="tg-item build" type="button" data-ext-stage6="착공·시공"><b>착공·시공</b><em>⚠️ 잔여 토공 확인</em><span data-ext-count="stage6:착공·시공">0</span></button><button class="tg-item done" type="button" data-ext-stage6="준공·정산"><b>준공·정산</b><em>⛔ 운반 종료 · 기본 제외</em><span data-ext-count="stage6:준공·정산">0</span></button></div>
     </div>
-    <div class="chip-label">분야 <span class="chip-hint">(발주처 9개 분류 + 기타 토공·플랜트)</span></div>
-    <div class="chips" id="fieldChips"><button class="chip active" type="button" data-ext-field="전체">전체</button><button class="chip" type="button" data-ext-field="철도">철도 <b data-ext-count="field:철도">0</b></button><button class="chip" type="button" data-ext-field="도로">도로 <b data-ext-count="field:도로">0</b></button><button class="chip" type="button" data-ext-field="항만">항만 <b data-ext-count="field:항만">0</b></button><button class="chip" type="button" data-ext-field="수자원">수자원 <b data-ext-count="field:수자원">0</b></button><button class="chip" type="button" data-ext-field="지방국토관리청">지방국토관리청 <b data-ext-count="field:지방국토관리청">0</b></button><button class="chip" type="button" data-ext-field="광역 도시공사">광역 도시공사 <b data-ext-count="field:광역 도시공사">0</b></button><button class="chip" type="button" data-ext-field="광역 건설본부">광역 건설본부 <b data-ext-count="field:광역 건설본부">0</b></button><button class="chip" type="button" data-ext-field="광역 철도국">광역 철도국 <b data-ext-count="field:광역 철도국">0</b></button><button class="chip" type="button" data-ext-field="지자체·민간">지자체·민간 <b data-ext-count="field:지자체·민간">0</b></button><button class="chip" type="button" data-ext-field="기타 토공·플랜트">기타 토공·플랜트 <b data-ext-count="field:기타 토공·플랜트">0</b></button></div>
+    <div class="chip-label">분야 <span class="chip-hint">(발주처 9개 분류 + LH 전담 + 기타 토공·플랜트)</span></div>
+    <div class="chips" id="fieldChips"><button class="chip active" type="button" data-ext-field="전체">전체</button><button class="chip chip-lh" type="button" data-ext-field="LH" aria-label="LH 전담 현장만 보기"><svg class="lh-chip-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8.5L12 4l7 4.5V21"/><path d="M9.5 21v-5.5h5V21"/><path d="M9.5 10.5h.01M14.5 10.5h.01"/></svg>LH 전담 <b data-ext-count="field:LH">0</b></button><button class="chip" type="button" data-ext-field="철도">철도 <b data-ext-count="field:철도">0</b></button><button class="chip" type="button" data-ext-field="도로">도로 <b data-ext-count="field:도로">0</b></button><button class="chip" type="button" data-ext-field="항만">항만 <b data-ext-count="field:항만">0</b></button><button class="chip" type="button" data-ext-field="수자원">수자원 <b data-ext-count="field:수자원">0</b></button><button class="chip" type="button" data-ext-field="지방국토관리청">지방국토관리청 <b data-ext-count="field:지방국토관리청">0</b></button><button class="chip" type="button" data-ext-field="광역 도시공사">광역 도시공사 <b data-ext-count="field:광역 도시공사">0</b></button><button class="chip" type="button" data-ext-field="광역 건설본부">광역 건설본부 <b data-ext-count="field:광역 건설본부">0</b></button><button class="chip" type="button" data-ext-field="광역 철도국">광역 철도국 <b data-ext-count="field:광역 철도국">0</b></button><button class="chip" type="button" data-ext-field="지자체·민간">지자체·민간 <b data-ext-count="field:지자체·민간">0</b></button><button class="chip" type="button" data-ext-field="기타 토공·플랜트">기타 토공·플랜트 <b data-ext-count="field:기타 토공·플랜트">0</b></button></div>
     <div class="chip-label">운반 품목 <span class="chip-hint">원문 구분 확인분만 분리</span></div>
     <div class="chips" id="itemChips"><button class="chip active" type="button" data-ext-item="전체">전체</button><button class="chip" type="button" data-ext-item="사토">사토 <b data-ext-count="item:사토">0</b></button><button class="chip" type="button" data-ext-item="암">암 <b data-ext-count="item:암">0</b></button><button class="chip" type="button" data-ext-item="폐기물">폐기물 <b data-ext-count="item:폐기물">0</b></button><button class="chip" type="button" data-ext-item="오염토">오염토 <b data-ext-count="item:오염토">0</b></button><button class="chip" type="button" data-ext-item="확인 필요">확인 필요 <b data-ext-count="item:확인 필요">0</b></button></div>
     <div class="chip-label">물량 기준 · 출처 채널</div>
@@ -3002,6 +3021,26 @@ body.detail-open{overflow:hidden}
   <section class="cat-note-card" id="catNoteCard">
     <h2 class="cat-note-title" id="catNoteTitle"></h2>
     <p class="cat-note-body" id="catNoteBody"></p>
+  </section>
+
+  <section class="cat-note-card lh-note-card" id="lhNoteCard" aria-label="LH 전담 요약">
+    <div class="lh-note-head">
+      <span class="lh-note-badge">LH 전담</span>
+      <h2 class="lh-note-title">한국토지주택공사(LH) <b data-ext-count="field:LH">0</b>건</h2>
+      <span class="lh-note-base">2026-12-29 업데이트 · 12/29 08:30 기준</span>
+    </div>
+    <p class="lh-note-lead">LH가 발주하거나 LH 사업으로 진행되는 대규모 토사·암(10만㎥↑)·폐기물(5만 톤↑) 현장만 모았습니다. GH·iH는 제외.</p>
+    <ul class="lh-note-list">
+      <li><b>⛔ C52 과천주암 폐토석 224,089톤</b> — 12/28 15:35 LH 취소공고(02차, "매립폐기물의 분류 등에 대한 검토 필요") · 12/29 10:00 마감·11:00 개찰 취소 · 재공고 미게시</li>
+      <li><b>🔥 C60 평택고덕신도시 광역2AB도로</b> — 12/23 개찰 13개사, 1순위(예정) 동양건설산업 450.15억(95.683%, 미심사) · 종합심사·하도급 서류 12/31 17:00 · 이의(재심사) 12/30 17:00 · 12/29 08:30 계약 미등록(심사중)</li>
+      <li><b>⚠️ C123 용인 첨단시스템반도체 국가산단 1공구</b> — 대우건설 선정(계약 2026-10-28~2032-07-28) · 착공 전(본공사·덤프 운반 미개시) · 2공구 2027년 초 발주 검토</li>
+      <li><b>C51 세종 스마트 국가산단 1공구</b> — 추정 1,237.3억 · PQ 2027-01-05 20:00 마감 · 개찰 2027-02-17</li>
+      <li><b>C57 고양창릉 5공구·충주 바이오헬스 산단</b> — 12월 발주계획(1,452억·2,087억) · 본공고 미확인</li>
+      <li><b>C114 호남권 반도체 첨단 국가산단</b> — 438만평 확정 · 12/29 토지거래허가구역 축소(20.64㎢) 적용</li>
+      <li><b>C115 광주 임동 챔피언스시티 굴착토 → 호남 반도체 산단 성토</b> — 최대 200만㎥ · 2027년 상반기 반입</li>
+      <li><b>E67 하남교산 345kV 등 6개 선로 지중화</b> — 3,306억 발주계획(입찰 전) · <b>E71 행정중심복합도시 수질복원센터(C)</b> — 1,119억 턴키 발주계획(입찰 전)</li>
+    </ul>
+    <p class="lh-note-foot">정량 기준 미달 제외: 인천계양 A-17BL 6공구 건설오니 13,169톤(5만 톤 미만) · 서울영등포 A-1BL 건설폐기물(물량 미확인) · 평택청북 광역 접속시설B(13.86억) · 수서역세권 경계 재설정 시설물(7.16억) 등 · GH·iH 카드(E53~E58)는 LH 전담에서 제외(기존 분류 유지)</p>
   </section>
 
   <div class="empty-state" id="emptyState">
@@ -3462,7 +3501,7 @@ body.detail-open{overflow:hidden}
           <a class="link-btn" href="https://news.mtn.co.kr/news-detail/2026101418442156694">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
         </div>
       </article>
-      <article class="site-card" data-id="C51" data-cat="6" data-stage="공고중" data-stage6="입찰·발주중" data-field="기타 토공·플랜트" data-bid="종합심사낙찰제(종심제)" data-item="확인 필요" data-verified="0" data-channel="조달청(나라장터)|뉴스 클리핑" data-region="세종 연서면" data-search="c51 세종 스마트 국가산업단지 조성공사 1공구 한국토지주택공사(lh) lh2604396-001 추정 1,237.30억 / 기초 1,361.03억원 공고 12/8(정정) → pq 12/22~1/5 → 입찰 2/15~2/17 → 개찰 2/17 13:30 세종 연서면 와촌리 2,422,106㎡(73만평), 58개월, 부지조성 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 미정 — 입찰 전 (공고중) lh·gh·ih 사토·암 10만㎥ 이상 2,422,106㎡(73만평) 부지조성, 1,237억·58개월 → 10만㎥ 이상">
+      <article class="site-card" data-id="C51" data-lh="1" data-cat="6" data-stage="공고중" data-stage6="입찰·발주중" data-field="기타 토공·플랜트" data-bid="종합심사낙찰제(종심제)" data-item="확인 필요" data-verified="0" data-channel="조달청(나라장터)|뉴스 클리핑" data-region="세종 연서면" data-search="c51 세종 스마트 국가산업단지 조성공사 1공구 한국토지주택공사(lh) lh2604396-001 추정 1,237.30억 / 기초 1,361.03억원 공고 12/8(정정) → pq 12/22~1/5 → 입찰 2/15~2/17 → 개찰 2/17 13:30 세종 연서면 와촌리 2,422,106㎡(73만평), 58개월, 부지조성 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 미정 — 입찰 전 (공고중) lh·gh·ih 사토·암 10만㎥ 이상 2,422,106㎡(73만평) 부지조성, 1,237억·58개월 → 10만㎥ 이상">
         <div class="site-top">
           <div class="badges">
             <span class="pill">C51 · LH·GH·iH</span>
@@ -3471,7 +3510,7 @@ body.detail-open{overflow:hidden}
           </div>
         </div>
         <h3 class="site-title">세종 스마트 국가산업단지 조성공사 1공구</h3>
-        <div class="c-line2"><span class="pill field-pill">기타 토공·플랜트</span><span class="pill region-pill">세종 연서면</span><span class="pill timing-pill bid">🔥 영업 적기 · 입찰 접촉</span><span class="pill item-pill">확인 필요</span><span class="pill bid-pill">종합심사낙찰제(종심제)</span></div>
+        <div class="c-line2"><span class="pill field-pill">기타 토공·플랜트</span><span class="pill lh-pill">LH 전담</span><span class="pill region-pill">세종 연서면</span><span class="pill timing-pill bid">🔥 영업 적기 · 입찰 접촉</span><span class="pill item-pill">확인 필요</span><span class="pill bid-pill">종합심사낙찰제(종심제)</span></div>
         <p class="c-line3"><span class="c-vol">사토·암 10만㎥↑ (부지 242만㎡)</span> · <span class="c-ctor">입찰 전 · PQ 12/22~1/5</span> · <span class="c-chan">조달청(나라장터)</span> <span class="c-more">상세 보기 ›</span></p>
         <div class="kv-list">
           <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국토지주택공사(LH)</span></div>
@@ -3512,7 +3551,7 @@ body.detail-open{overflow:hidden}
           <a class="link-btn" href="https://work.00data.kr/projects/LH2604396">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
         </div>
       </article>
-      <article class="site-card" data-id="C52" data-cat="6" data-stage="예정·계획" data-stage6="사전·기본설계" data-field="기타 토공·플랜트" data-bid="적격심사" data-item="폐기물" data-verified="1" data-channel="조달청(나라장터)" data-region="경기 과천" data-search="c52 과천주암 조성공사 매립폐기물[건설폐기물(폐토석)] 위탁처리용역 lh 경기남부지역본부 2604544-01 (정정 12/21) 추정 91.89억 / 기초 101.08억원 공고 12/15 → 정정 12/21 17:05 → 12/28 15:35 취소공고(02차) → 재공고 대기 과천주암 조성공사 매립 폐토석 위탁처리 (분담이행) 폐기물 lh 경기남부지역본부 공고 원문 미기재 공고 원문 미기재 미정 — 입찰 전 (공고중) lh·gh·ih 폐기물 5만 톤 이상 건설폐토석 224,089톤(터파기 추정량), 18개월·1일 587톤, 91.89억 → 5만 톤 이상(과업내용서 확인)">
+      <article class="site-card" data-id="C52" data-lh="1" data-cat="6" data-stage="예정·계획" data-stage6="사전·기본설계" data-field="기타 토공·플랜트" data-bid="적격심사" data-item="폐기물" data-verified="1" data-channel="조달청(나라장터)" data-region="경기 과천" data-search="c52 과천주암 조성공사 매립폐기물[건설폐기물(폐토석)] 위탁처리용역 lh 경기남부지역본부 2604544-01 (정정 12/21) 추정 91.89억 / 기초 101.08억원 공고 12/15 → 정정 12/21 17:05 → 12/28 15:35 취소공고(02차) → 재공고 대기 과천주암 조성공사 매립 폐토석 위탁처리 (분담이행) 폐기물 lh 경기남부지역본부 공고 원문 미기재 공고 원문 미기재 미정 — 12/28 15:35 취소공고(02차) · 재공고 대기 lh·gh·ih 폐기물 5만 톤 이상 건설폐토석 224,089톤(터파기 추정량), 18개월·1일 587톤, 91.89억 → 5만 톤 이상(과업내용서 확인)">
         <div class="site-top">
           <div class="badges">
             <span class="pill">C52 · LH·GH·iH</span>
@@ -3521,7 +3560,7 @@ body.detail-open{overflow:hidden}
           </div>
         </div>
         <h3 class="site-title">과천주암 조성공사 매립폐기물[건설폐기물(폐토석)] 위탁처리용역</h3>
-        <div class="c-line2"><span class="pill field-pill">기타 토공·플랜트</span><span class="pill region-pill">경기 과천</span><span class="pill timing-pill monitor">⛔ 12/28 취소 · 재공고 대기</span><span class="pill item-pill">폐기물</span><span class="pill bid-pill">적격심사</span></div>
+        <div class="c-line2"><span class="pill field-pill">기타 토공·플랜트</span><span class="pill lh-pill">LH 전담</span><span class="pill region-pill">경기 과천</span><span class="pill timing-pill monitor">⛔ 12/28 취소 · 재공고 대기</span><span class="pill item-pill">폐기물</span><span class="pill bid-pill">적격심사</span></div>
         <p class="c-line3"><span class="c-vol">폐토석 224,089톤 (확정)</span> · <span class="c-ctor">12/28 15:35 취소 · 재공고 대기</span> · <span class="c-chan">조달청(나라장터)</span> <span class="c-more">상세 보기 ›</span></p>
         <div class="kv-list">
           <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">LH 경기남부지역본부</span></div>
@@ -3530,7 +3569,7 @@ body.detail-open{overflow:hidden}
           <div class="kv-row"><span class="kv-k">최신 동향</span><span class="kv-v">12/28 15:35 LH 취소공고(02차, 2604544-02) — 사유: 의왕과천단지조성4팀-4540(2026.12.28.)호 "매립폐기물의 분류 등에 대한 검토 필요에 따라 취소 요청" · 12/21 17:05 정정공고(2604544-01)의 공동수급협정 12/28 18:00(협정 전 취소)·마감 12/29 10:00·개찰 12/29 11:00 모두 취소 · 12/29 08:30 LH 전자조달 "정정공고 (취소처리)"·공공일감·서울비드 "취소" 확인 — 재공고 미게시. 입찰 전 위험: 폐기물 분류 논란(LH는 건설폐기물, 환경부·과천시는 생활쓰레기·연탄재를 사업장폐기물로 처리해야 한다는 취지 답변 보도 — 분류 변경 시 허가 범위 변동 가능) · 재공고 설계금액 약 6.67억(+7.07%)·탈수·건조시설 조건 삭제, 224,089톤 추정치·실계량 정산 · 과업내용서 문의처: LH 의왕과천사업본부 070-8808-8738 · 건설사업관리단(책임감리) 02-3418-3751</span></div>
           <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">과천주암 조성공사 매립 폐토석 위탁처리 (분담이행)</span></div>
           <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">폐기물 5만 톤 이상 — 건설폐토석 224,089톤(터파기 추정량), 18개월·1일 587톤, 91.89억 → 5만 톤 이상(과업내용서 확인)</span></div>
-          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">2604544-01 (정정 12/21)</span></div>
+          <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">2604544-01(정정 12/21) → 2604544-02(취소 12/28 15:35)</span></div>
           <div class="kv-row"><span class="kv-k">진행 단계</span><span class="kv-v">사전·기본설계 · ⛔ 12/28 취소 · 재공고 대기</span></div>
           <div class="kv-row"><span class="kv-k">운반 품목</span><span class="kv-v">폐기물 — 물량 기준 충족(확정)</span></div>
           <div class="kv-row"><span class="kv-k">입찰 방식</span><span class="kv-v">적격심사</span></div>
@@ -3547,10 +3586,10 @@ body.detail-open{overflow:hidden}
           </div>
           <div class="contact-group">
             <div class="contact-head">낙찰자 · 시공사 상세</div>
-            <div class="contact-line"><strong>회사명</strong> 미정 — 입찰 전 (공고중)</div>
+            <div class="contact-line"><strong>회사명</strong> 미정 — 12/28 15:35 취소공고(02차) · 재공고 대기</div>
             <div class="contact-line"><strong>전화</strong> 미정</div>
             <div class="contact-line"><strong>본사</strong> 미정</div>
-            <div class="contact-line"><strong>현장</strong> 미개설(입찰 전)</div>
+            <div class="contact-line"><strong>현장</strong> 미개설(입찰 취소)</div>
             
           </div>
         </div>
@@ -3562,7 +3601,7 @@ body.detail-open{overflow:hidden}
           <a class="link-btn" href="https://ebid.lh.or.kr/ebid.et.tp.cmd.BidsrvcsDetailListCmd.dev?bidDegree=01&amp;bidNum=2604544">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
         </div>
       </article>
-      <article class="site-card" data-id="C57" data-cat="6" data-stage="예정·계획" data-stage6="사전·기본설계" data-field="기타 토공·플랜트" data-bid="종합심사낙찰제(종심제)" data-item="확인 필요" data-verified="0" data-channel="뉴스 클리핑" data-region="경기 고양 · 충북 충주" data-search="c57 lh 12월 토목 발주계획 — 고양창릉 5공구·충주 바이오헬스 산단 lh 발주계획(12월) 고양창릉 5공구 1,452억 / 충주 바이오헬스 2,087억원 12월 발주계획 (종심제·적격심사) 고양창릉 조성공사 5공구(종심제), 충주 바이오헬스 국가산단 조성(적격심사) 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 미정 — 발주 전 (예정·계획) lh·gh·ih 사토·암 10만㎥ 이상 고양창릉 5공구 1,452억·충주 바이오헬스 국가산단 2,087억 조성">
+      <article class="site-card" data-id="C57" data-lh="1" data-cat="6" data-stage="예정·계획" data-stage6="사전·기본설계" data-field="기타 토공·플랜트" data-bid="종합심사낙찰제(종심제)" data-item="확인 필요" data-verified="0" data-channel="뉴스 클리핑" data-region="경기 고양 · 충북 충주" data-search="c57 lh 12월 토목 발주계획 — 고양창릉 5공구·충주 바이오헬스 산단 lh 발주계획(12월) 고양창릉 5공구 1,452억 / 충주 바이오헬스 2,087억원 12월 발주계획 (종심제·적격심사) 고양창릉 조성공사 5공구(종심제), 충주 바이오헬스 국가산단 조성(적격심사) 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 미정 — 발주 전 (예정·계획) lh·gh·ih 사토·암 10만㎥ 이상 고양창릉 5공구 1,452억·충주 바이오헬스 국가산단 2,087억 조성">
         <div class="site-top">
           <div class="badges">
             <span class="pill">C57 · LH·GH·iH</span>
@@ -3571,12 +3610,13 @@ body.detail-open{overflow:hidden}
           </div>
         </div>
         <h3 class="site-title">LH 12월 토목 발주계획 — 고양창릉 5공구·충주 바이오헬스 산단</h3>
-        <div class="c-line2"><span class="pill field-pill">기타 토공·플랜트</span><span class="pill region-pill">경기 고양 · 충북 충주</span><span class="pill timing-pill monitor">사전 모니터링</span><span class="pill item-pill">확인 필요</span><span class="pill bid-pill">종합심사낙찰제(종심제)</span></div>
+        <div class="c-line2"><span class="pill field-pill">기타 토공·플랜트</span><span class="pill lh-pill">LH 전담</span><span class="pill region-pill">경기 고양 · 충북 충주</span><span class="pill timing-pill monitor">사전 모니터링</span><span class="pill item-pill">확인 필요</span><span class="pill bid-pill">종합심사낙찰제(종심제)</span></div>
         <p class="c-line3"><span class="c-vol">사토·암 10만㎥↑ (규모 환산)</span> · <span class="c-ctor">발주계획 · 시공사 미정</span> · <span class="c-chan">뉴스 클리핑</span> <span class="c-more">상세 보기 ›</span></p>
         <div class="kv-list">
           <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">LH</span></div>
           <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">고양창릉 5공구 1,452억 / 충주 바이오헬스 2,087억원</span></div>
           <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">12월 발주계획 (종심제·적격심사)</span></div>
+          <div class="kv-row"><span class="kv-k">최신 동향</span><span class="kv-v">12/29 08:30 확인: 고양창릉 5공구·충주 바이오헬스 국가산단 본공고 미확인 — LH 12월 토목 발주계획(고양창릉 5공구 1,452억 종심제, 충주 바이오헬스 2,087억 적격심사, 행정중심복합도시 수질복원센터(C) 1,119억 턴키)</span></div>
           <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">고양창릉 조성공사 5공구(종심제), 충주 바이오헬스 국가산단 조성(적격심사)</span></div>
           <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 고양창릉 5공구 1,452억·충주 바이오헬스 국가산단 2,087억 조성</span></div>
           <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">발주계획(12월)</span></div>
@@ -3612,7 +3652,7 @@ body.detail-open{overflow:hidden}
           <a class="link-btn" href="https://www.cenews.co.kr/news/articleView.html?idxno=19908">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
         </div>
       </article>
-      <article class="site-card" data-id="C60" data-cat="6" data-stage="개찰낙찰" data-stage6="시공사 선정" data-field="도로" data-bid="종합심사낙찰제(종심제)" data-item="확인 필요" data-verified="0" data-channel="조달청(나라장터)|뉴스 클리핑" data-region="경기 평택" data-search="c60 평택고덕신도시 광역2ab도로 건설공사 한국토지주택공사(lh) 2603651-01 (정정 12/7) 추정 431억 / 기초 473.85억원 공고 10/13 → 정정 12/7 → 투찰 12/21 10:00~12/23 11:00 → 개찰 12/23 13:30 → 입찰금액점수 공개 12/24 09:58 → 종합심사 서류 12/24~12/31 17:00 경기 평택 서탄면~진위면, l=3.51km·b=18.45~20.25m 왕복4차로 신설·확장, 교량 452m 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 동양건설산업(주) — 개찰 1순위(예정) (45,015,434,089원 · 투찰률 95.683%, 미심사) lh·gh·ih 사토·암 10만㎥ 이상 도로 3.51km·왕복4차로 신설·확장(교량 452m), 추정 431억·48개월 → 10만㎥ 이상(규모 환산) 동양건설산업 1순위(예정) 450.15억·95.683% · 13개사 투찰 · 종합심사 12/24~12/31 · 12/24 입찰금액점수 공개">
+      <article class="site-card" data-id="C60" data-lh="1" data-cat="6" data-stage="개찰낙찰" data-stage6="시공사 선정" data-field="도로" data-bid="종합심사낙찰제(종심제)" data-item="확인 필요" data-verified="0" data-channel="조달청(나라장터)|뉴스 클리핑" data-region="경기 평택" data-search="c60 평택고덕신도시 광역2ab도로 건설공사 한국토지주택공사(lh) 2603651-01 (정정 12/7) 추정 431억 / 기초 473.85억원 공고 10/13 → 정정 12/7 → 투찰 12/21 10:00~12/23 11:00 → 개찰 12/23 13:30 → 입찰금액점수 공개 12/24 09:58 → 종합심사 서류 12/24~12/31 17:00 경기 평택 서탄면~진위면, l=3.51km·b=18.45~20.25m 왕복4차로 신설·확장, 교량 452m 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 동양건설산업(주) — 개찰 1순위(예정) (45,015,434,089원 · 투찰률 95.683%, 미심사) lh·gh·ih 사토·암 10만㎥ 이상 도로 3.51km·왕복4차로 신설·확장(교량 452m), 추정 431억·48개월 → 10만㎥ 이상(규모 환산) 동양건설산업 1순위(예정) 450.15억·95.683% · 13개사 투찰 · 종합심사 12/24~12/31 · 12/24 입찰금액점수 공개">
         <div class="site-top">
           <div class="badges">
             <span class="pill">C60 · LH·GH·iH</span>
@@ -3621,7 +3661,7 @@ body.detail-open{overflow:hidden}
           </div>
         </div>
         <h3 class="site-title">평택고덕신도시 광역2AB도로 건설공사</h3>
-        <div class="c-line2"><span class="pill field-pill">도로</span><span class="pill region-pill">경기 평택</span><span class="pill timing-pill select">🔥 영업 적기 · 선정 직후</span><span class="pill item-pill">확인 필요</span><span class="pill bid-pill">종합심사낙찰제(종심제)</span></div>
+        <div class="c-line2"><span class="pill field-pill">도로</span><span class="pill lh-pill">LH 전담</span><span class="pill region-pill">경기 평택</span><span class="pill timing-pill select">🔥 영업 적기 · 선정 직후</span><span class="pill item-pill">확인 필요</span><span class="pill bid-pill">종합심사낙찰제(종심제)</span></div>
         <p class="c-line3"><span class="c-vol">사토·암 10만㎥↑ (도로 3.51km·교량 452m)</span> · <span class="c-ctor">동양건설산업 1순위(예정) · 13개사 투찰</span> · <span class="c-chan">조달청(나라장터)</span> <span class="c-more">상세 보기 ›</span></p>
         <div class="kv-list">
           <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국토지주택공사(LH)</span></div>
@@ -3652,7 +3692,7 @@ body.detail-open{overflow:hidden}
             <div class="contact-line"><strong>본사</strong> 경기도 하남시 미사강변동로 100-1, 2074호 (망월동, 미사역 파라곤 스퀘어, 12912)</div>
             <div class="contact-line"><strong>현장</strong> 미개설(개찰 후 종합심사 중)</div>
             
-            <div class="contact-line"><strong>비고</strong> 2위 케이알산업 45,165,975,764원(96.003%) / 3위 롯데건설 45,377,332,724원(96.452%) / 13개사 투찰(정상 8·하한 미달 5), 예정가 47,046,084,000원. 종합심사·하도급 서류 12/24 10:00~12/31 17:00 제출 후 낙찰자 확정 — 12/28 기준 계약 미등록(심사중 · 이의(재심사) 요청 12/30 17:00) · 근거: 금융위 기업기본정보·동양건설산업 홈페이지·서울비드·디마툴즈 2026-12-23 개찰결과·LH e-Bid 공지사항 12/24 09:58</div>
+            <div class="contact-line"><strong>비고</strong> 2위 케이알산업 45,165,975,764원(96.003%) / 3위 롯데건설 45,377,332,724원(96.452%) / 13개사 투찰(정상 8·하한 미달 5), 예정가 47,046,084,000원. 종합심사·하도급 서류 12/24 10:00~12/31 17:00 제출 후 낙찰자 확정 — 12/29 08:30 기준 계약 미등록(심사중 · 이의(재심사) 요청 12/30 17:00) · 근거: 금융위 기업기본정보·동양건설산업 홈페이지·서울비드·디마툴즈 2026-12-23 개찰결과·LH e-Bid 공지사항 12/24 09:58</div>
           </div>
         </div>
         <div class="site-bottom">
@@ -4117,7 +4157,7 @@ body.detail-open{overflow:hidden}
           <a class="link-btn" href="https://works.dima.tools/plans/R26DD20539347">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
         </div>
       </article>
-      <article class="site-card" data-id="C114" data-cat="12" data-stage="예정·계획" data-stage6="사전·기본설계" data-field="기타 토공·플랜트" data-bid="확인 필요" data-item="확인 필요" data-verified="0" data-channel="발주처 홈페이지|뉴스 클리핑" data-region="광주 · 전남" data-search="c114 호남권 반도체 첨단 국가산업단지 조성공사 한국토지주택공사(lh) 조사설계용역 389억(2026) 공사비 4,455억원(당초) / 438만평(1,447.9만㎡) / 46개월 조사설계·토질조사(30개월) → 2027년 상반기 팹 부지 우선 착공 → 2030년 6월 첫 양산 목표 광주 군공항 부지 250만평 + 인접 확장부지 188만평 = 438만평, 연약층 평균 2m·최대 6.5m, 성토재 사전 확보(11/11~) 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 미정 — 발주 전 (예정·계획) 광주·전남 반도체 단지 사토·암 10만㎥ 이상 438만평(1,447.9만㎡) 국가산단 조성, 공사비 4,455억·46개월 → 10만㎥ 이상">
+      <article class="site-card" data-id="C114" data-lh="1" data-cat="12" data-stage="예정·계획" data-stage6="사전·기본설계" data-field="기타 토공·플랜트" data-bid="확인 필요" data-item="확인 필요" data-verified="0" data-channel="발주처 홈페이지|뉴스 클리핑" data-region="광주 · 전남" data-search="c114 호남권 반도체 첨단 국가산업단지 조성공사 한국토지주택공사(lh) 조사설계용역 389억(2026) 공사비 4,455억원(당초) / 438만평(1,447.9만㎡) / 46개월 조사설계·토질조사(30개월) → 2027년 상반기 팹 부지 우선 착공 → 2030년 6월 첫 양산 목표 광주 군공항 부지 250만평 + 인접 확장부지 188만평 = 438만평, 연약층 평균 2m·최대 6.5m, 성토재 사전 확보(11/11~) 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 미정 — 발주 전 (예정·계획) 광주·전남 반도체 단지 사토·암 10만㎥ 이상 438만평(1,447.9만㎡) 국가산단 조성, 공사비 4,455억·46개월 → 10만㎥ 이상">
         <div class="site-top">
           <div class="badges">
             <span class="pill">C114 · 광주·전남 반도체 단지</span>
@@ -4126,7 +4166,7 @@ body.detail-open{overflow:hidden}
           </div>
         </div>
         <h3 class="site-title">호남권 반도체 첨단 국가산업단지 조성공사</h3>
-        <div class="c-line2"><span class="pill field-pill">기타 토공·플랜트</span><span class="pill region-pill">광주 · 전남</span><span class="pill timing-pill monitor">사전 모니터링</span><span class="pill item-pill">확인 필요</span><span class="pill bid-pill">확인 필요</span></div>
+        <div class="c-line2"><span class="pill field-pill">기타 토공·플랜트</span><span class="pill lh-pill">LH 전담</span><span class="pill region-pill">광주 · 전남</span><span class="pill timing-pill monitor">사전 모니터링</span><span class="pill item-pill">확인 필요</span><span class="pill bid-pill">확인 필요</span></div>
         <p class="c-line3"><span class="c-vol">438만평 성토 (확인 필요)</span> · <span class="c-ctor">조사설계용역 단계</span> · <span class="c-chan">발주처 홈페이지</span> <span class="c-more">상세 보기 ›</span></p>
         <div class="kv-list">
           <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국토지주택공사(LH)</span></div>
@@ -4167,7 +4207,7 @@ body.detail-open{overflow:hidden}
           <a class="link-btn" href="https://www.newsis.com/view/NISX20261215_0003909665">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
         </div>
       </article>
-      <article class="site-card" data-id="C115" data-cat="12" data-stage="개찰낙찰" data-stage6="착공·시공" data-field="기타 토공·플랜트" data-bid="확인 필요" data-item="사토" data-verified="1" data-channel="뉴스 클리핑" data-region="광주 서구 · 전남" data-search="c115 광주 임동 챔피언스시티 굴착토 → 호남 반도체 산단 성토 (최대 200만㎥) 전남광주통합특별시 · lh(호남 반도체 산단) · 챔피언스시티복합개발 사토·성토 연계 (25t 덤프 약 13~20만 대) 굴착·성토 최대 200만㎥ (산단 1단계 필요량 200~300만㎥) 2026-11-11 서구 덕흥동 야적 개시 → 2027년 상반기 산단 지반공사 성토재 공급 임동 전방·일신방직터(3,000여 세대) 지하층 굴착토를 인근 시유지 야적장(4.7km) 경유 → 호남 반도체 산단(5.1km) 성토재 반입 토사·암 전남광주통합특별시 · lh(호남 반도체 산단) · ㈜챔피언스시티복합개발피에프브이 공고 원문 미기재 공고 원문 미기재 미정 — 발주·입찰 공고 전 (챔피언스시티 시공: 우미건설·신영씨앤디) 광주·전남 반도체 단지 사토·암 10만㎥ 이상 굴착토 최대 200만㎥(25t 덤프 13~20만 대) → 10만㎥ 이상">
+      <article class="site-card" data-id="C115" data-lh="1" data-cat="12" data-stage="개찰낙찰" data-stage6="착공·시공" data-field="기타 토공·플랜트" data-bid="확인 필요" data-item="사토" data-verified="1" data-channel="뉴스 클리핑" data-region="광주 서구 · 전남" data-search="c115 광주 임동 챔피언스시티 굴착토 → 호남 반도체 산단 성토 (최대 200만㎥) 전남광주통합특별시 · lh(호남 반도체 산단) · 챔피언스시티복합개발 사토·성토 연계 (25t 덤프 약 13~20만 대) 굴착·성토 최대 200만㎥ (산단 1단계 필요량 200~300만㎥) 2026-11-11 서구 덕흥동 야적 개시 → 2027년 상반기 산단 지반공사 성토재 공급 임동 전방·일신방직터(3,000여 세대) 지하층 굴착토를 인근 시유지 야적장(4.7km) 경유 → 호남 반도체 산단(5.1km) 성토재 반입 토사·암 전남광주통합특별시 · lh(호남 반도체 산단) · ㈜챔피언스시티복합개발피에프브이 공고 원문 미기재 공고 원문 미기재 미정 — 발주·입찰 공고 전 (챔피언스시티 시공: 우미건설·신영씨앤디) 광주·전남 반도체 단지 사토·암 10만㎥ 이상 굴착토 최대 200만㎥(25t 덤프 13~20만 대) → 10만㎥ 이상">
         <div class="site-top">
           <div class="badges">
             <span class="pill">C115 · 광주·전남 반도체 단지</span>
@@ -4176,13 +4216,13 @@ body.detail-open{overflow:hidden}
           </div>
         </div>
         <h3 class="site-title">광주 임동 챔피언스시티 굴착토 → 호남 반도체 산단 성토 (최대 200만㎥)</h3>
-        <div class="c-line2"><span class="pill field-pill">기타 토공·플랜트</span><span class="pill region-pill">광주 서구 · 전남</span><span class="pill timing-pill build">⚠️ 잔여 토공 확인</span><span class="pill item-pill">사토</span><span class="pill bid-pill">확인 필요</span></div>
+        <div class="c-line2"><span class="pill field-pill">기타 토공·플랜트</span><span class="pill lh-pill">LH 전담</span><span class="pill region-pill">광주 서구 · 전남</span><span class="pill timing-pill build">⚠️ 잔여 토공 확인</span><span class="pill item-pill">사토</span><span class="pill bid-pill">확인 필요</span></div>
         <p class="c-line3"><span class="c-vol">굴착토 최대 200만㎥ (확정)</span> · <span class="c-ctor">토사 야적·반입 (2027 상반기)</span> · <span class="c-chan">뉴스 클리핑</span> <span class="c-more">상세 보기 ›</span></p>
         <div class="kv-list">
           <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">전남광주통합특별시 · LH(호남 반도체 산단) · 챔피언스시티복합개발</span></div>
           <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">굴착·성토 최대 200만㎥ (산단 1단계 필요량 200~300만㎥)</span></div>
           <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">2026-11-11 서구 덕흥동 야적 개시 → 2027년 상반기 산단 지반공사 성토재 공급</span></div>
-          <div class="kv-row"><span class="kv-k">최신 동향</span><span class="kv-v">11/11부터 서구 덕흥동 시유지 야적(하루 덤프 100여 대) · 12/15 산단 438만평 확정·예타 면제 추진 · 12/17~18 예정지 개발행위 제한 의견청취 공고 — 출발지·임시야적장·산단 출차·반입 대조 스마트송장 핵심 영업 대상</span></div>
+          <div class="kv-row"><span class="kv-k">최신 동향</span><span class="kv-v">11/11부터 서구 덕흥동 시유지 야적(하루 덤프 100여 대) · 12/15 산단 438만평 확정·예타 면제 추진 · 12/17~18 예정지 개발행위 제한 의견청취 공고 · 12/22 「2027년 경제정책방향」 2027년 7월 산단 지정·하반기 송수관로 · 12/29 토지거래허가구역 축소(20.64㎢) 적용 — 출발지·임시야적장·산단 출차·반입 대조 스마트송장 핵심 영업 대상</span></div>
           <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">임동 전방·일신방직터(3,000여 세대) 지하층 굴착토를 인근 시유지 야적장(4.7km) 경유 → 호남 반도체 산단(5.1km) 성토재 반입</span></div>
           <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 굴착토 최대 200만㎥(25t 덤프 13~20만 대) → 10만㎥ 이상</span></div>
           <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">사토·성토 연계 (25t 덤프 약 13~20만 대)</span></div>
@@ -4319,7 +4359,7 @@ body.detail-open{overflow:hidden}
           <a class="link-btn" href="https://www.greenkorea.org/activity/general-green/121494/">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
         </div>
       </article>
-      <article class="site-card" data-id="C123" data-cat="13" data-stage="개찰낙찰" data-stage6="시공사 선정" data-field="기타 토공·플랜트" data-bid="확인 필요" data-item="확인 필요" data-verified="0" data-channel="뉴스 클리핑" data-region="경기 용인 남사·원삼" data-search="c123 용인 첨단시스템반도체 클러스터 국가산업단지 조성공사 1·2공구 한국토지주택공사(lh) 2602580(1공구) 1공구 기초 1조 859.6억 / 추정 9,872.4억원, 2공구 약 8,000억원 1공구 공고 7/16 → 개찰 11/2 / 2공구 발주방식(cmr vs 종심제) 검토, 발주 내년 초 용인 남사·원삼 일원 반도체 산단 1공구 부지조성, 2공구 cmr·종심제 기로 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 대우건설(주) — 1공구 선정 (기초 1조 859.6억원 · 추정 9,872.4억원) 대규모 국책사업 사토·암 10만㎥ 이상 1공구 기초 1조 859.6억·추정 9,872.4억, 2공구 약 8,000억 → 10만㎥ 이상">
+      <article class="site-card" data-id="C123" data-lh="1" data-cat="13" data-stage="개찰낙찰" data-stage6="시공사 선정" data-field="기타 토공·플랜트" data-bid="확인 필요" data-item="확인 필요" data-verified="0" data-channel="뉴스 클리핑" data-region="경기 용인 남사·원삼" data-search="c123 용인 첨단시스템반도체 클러스터 국가산업단지 조성공사 1·2공구 한국토지주택공사(lh) 2602580(1공구) 1공구 기초 1조 859.6억 / 추정 9,872.4억원, 2공구 약 8,000억원 1공구 공고 7/16 → 개찰 11/2 / 2공구 발주방식(cmr vs 종심제) 검토, 발주 내년 초 용인 남사·원삼 일원 반도체 산단 1공구 부지조성, 2공구 cmr·종심제 기로 토사·암 한국토지주택공사(lh) 공고 원문 미기재 공고 원문 미기재 대우건설(주) — 1공구 선정 (기초 1조 859.6억원 · 추정 9,872.4억원) 대규모 국책사업 사토·암 10만㎥ 이상 1공구 기초 1조 859.6억·추정 9,872.4억, 2공구 약 8,000억 → 10만㎥ 이상 착공 전(본공사·덤프 운반 미개시) 계약 2026-10-28">
         <div class="site-top">
           <div class="badges">
             <span class="pill">C123 · 대규모 국책사업</span>
@@ -4328,13 +4368,13 @@ body.detail-open{overflow:hidden}
           </div>
         </div>
         <h3 class="site-title">용인 첨단시스템반도체 클러스터 국가산업단지 조성공사 1·2공구</h3>
-        <div class="c-line2"><span class="pill field-pill">기타 토공·플랜트</span><span class="pill region-pill">경기 용인 남사·원삼</span><span class="pill timing-pill build">⚠️ 잔여 토공 확인</span><span class="pill item-pill">확인 필요</span><span class="pill bid-pill">확인 필요</span></div>
+        <div class="c-line2"><span class="pill field-pill">기타 토공·플랜트</span><span class="pill lh-pill">LH 전담</span><span class="pill region-pill">경기 용인 남사·원삼</span><span class="pill timing-pill build">⚠️ 잔여 토공 확인</span><span class="pill item-pill">확인 필요</span><span class="pill bid-pill">확인 필요</span></div>
         <p class="c-line3"><span class="c-vol">산단 조성 (확인 필요)</span> · <span class="c-ctor">대우건설 (1공구)</span> · <span class="c-chan">뉴스 클리핑</span> <span class="c-more">상세 보기 ›</span></p>
         <div class="kv-list">
           <div class="kv-row"><span class="kv-k">발주처</span><span class="kv-v">한국토지주택공사(LH)</span></div>
           <div class="kv-row"><span class="kv-k">금액·규모</span><span class="kv-v">1공구 기초 1조 859.6억 / 추정 9,872.4억원, 2공구 약 8,000억원</span></div>
           <div class="kv-row"><span class="kv-k">일정</span><span class="kv-v">1공구 공고 7/16 → 개찰 11/2 → 계약 10/28 → 착공 전 / 2공구 발주방식(CMR vs 종심제) 검토, 2027년 초 발주</span></div>
-          <div class="kv-row"><span class="kv-k">최신 동향</span><span class="kv-v">12/28 확인: 착공 전(본공사·덤프 운반 미개시 — LH·국토부 11/19 답변 "본공사 착수 전 준비작업") · 대우건설 선정(계약기간 2026-10-28~2032-07-28) · 종전 "10월 중 착공" 표기 정정(뉴스핌 10/1은 "10월 중순 계약·같은 달 우선구역 착공 예정" 보도) · 1공구 발생 토사 약 1,500만㎥(산단 내부 이동 포함, 외부 반출량 미확인) · 2공구 발주방식(CMR vs 종심제) 검토 계속, 2027년 초 발주</span></div>
+          <div class="kv-row"><span class="kv-k">최신 동향</span><span class="kv-v">12/29 확인: 착공 전(본공사·덤프 운반 미개시 — LH·국토부 11/19 답변 "본공사 착수 전 준비작업", 계약 2026-10-28) · 대우건설 선정(계약기간 2026-10-28~2032-07-28) · 종전 "10월 중 착공" 표기 정정(뉴스핌 10/1은 "10월 중순 계약·같은 달 우선구역 착공 예정" 보도) · 1공구 발생 토사 약 1,500만㎥(산단 내부 이동 포함, 외부 반출량 미확인) · 2공구 발주방식(CMR vs 종심제) 검토 계속, 2027년 초 발주</span></div>
           <div class="kv-row"><span class="kv-k">송장 포인트</span><span class="kv-v">용인 남사·원삼 일원 반도체 산단 1공구 부지조성, 2공구 CMR·종심제 기로</span></div>
           <div class="kv-row"><span class="kv-k">물량 근거</span><span class="kv-v">사토·암 10만㎥ 이상 — 1공구 기초 1조 859.6억·추정 9,872.4억, 2공구 약 8,000억 → 10만㎥ 이상</span></div>
           <div class="kv-row"><span class="kv-k">공고번호</span><span class="kv-v">2602580(1공구)</span></div>
@@ -7177,7 +7217,7 @@ body.detail-open{overflow:hidden}
           <span class="link-plain">원문: https://www.joongang.co.kr/article/25489013</span>
         </div>
       </article>
-      <article class="site-card" data-id="E67" data-cat="6" data-stage="공고중" data-stage6="입찰·발주중" data-field="기타 토공·플랜트" data-bid="종합심사낙찰제(종심제)" data-item="확인 필요" data-verified="0" data-channel="뉴스 클리핑" data-search="E67 하남교산 345kV 동서울~신장 송전선로 등 6개 선로 지중화공사 기타 토공·플랜트 경기 하남 교산 한국토지주택공사(LH) 3,306억원 하남교산 지구 송전선로 6개 선로 지중화 — 전력구·흙막이·지반보강 전력구·지중화 토공 (확인 필요) 입찰 전 확인 필요 종합심사낙찰제(종심제) 입찰·발주중 LH 11~12월 토목 발주계획 중 최대 규모 토목신문 뉴스 클리핑">
+      <article class="site-card" data-id="E67" data-lh="1" data-cat="6" data-stage="공고중" data-stage6="입찰·발주중" data-field="기타 토공·플랜트" data-bid="종합심사낙찰제(종심제)" data-item="확인 필요" data-verified="0" data-channel="뉴스 클리핑" data-search="E67 하남교산 345kV 동서울~신장 송전선로 등 6개 선로 지중화공사 기타 토공·플랜트 경기 하남 교산 한국토지주택공사(LH) 3,306억원 하남교산 지구 송전선로 6개 선로 지중화 — 전력구·흙막이·지반보강 전력구·지중화 토공 (확인 필요) 입찰 전 확인 필요 종합심사낙찰제(종심제) 입찰·발주중 LH 11~12월 토목 발주계획 중 최대 규모 토목신문 뉴스 클리핑">
         <div class="site-top">
           <div class="badges">
             <span class="pill">E67 · 한국토지주택공사(LH)</span>
@@ -7187,7 +7227,7 @@ body.detail-open{overflow:hidden}
         </div>
         <h3 class="site-title">하남교산 345kV 동서울~신장 송전선로 등 6개 선로 지중화공사</h3>
         <div class="c-line2">
-          <span class="pill field-pill">기타 토공·플랜트</span>
+          <span class="pill field-pill">기타 토공·플랜트</span><span class="pill lh-pill">LH 전담</span>
           <span class="pill region-pill">경기 하남 교산</span>
           <span class="pill timing-pill bid">🔥 영업 적기 · 입찰 접촉</span>
           <span class="pill item-pill">확인 필요</span>
@@ -7207,13 +7247,13 @@ body.detail-open{overflow:hidden}
           <div class="kv-row"><span class="kv-k">참여 설계사</span><span class="kv-v">확인 필요</span></div>
           <div class="kv-row"><span class="kv-k">출처 채널</span><span class="kv-v">뉴스 클리핑</span></div>
           <div class="kv-row"><span class="kv-k">기준일·출처</span><span class="kv-v">2026-10-25 · 토목신문</span></div>
-          <div class="kv-row"><span class="kv-k">최신 동향</span><span class="kv-v">LH 11~12월 토목 발주계획 중 최대 규모</span></div>
+          <div class="kv-row"><span class="kv-k">최신 동향</span><span class="kv-v">LH 11~12월 토목 발주계획 중 최대 규모 — 12/29 08:30 본공고 미확인(발주계획 단계)</span></div>
         </div>
         <div class="contact-box">
           <div class="contact-group">
             <div class="contact-head">발주처 상세 · 공개 대표번호</div>
             <div class="contact-line"><strong>기관</strong> 한국토지주택공사(LH)</div>
-            <div class="contact-line"><strong>대표전화</strong> <span>한국토지주택공사(LH)</span></div>
+            <div class="contact-line"><strong>대표전화</strong> <span>1600-1004</span> (대표)</div>
             <div class="contact-line"><strong>담당부서·담당자</strong> 공고 원문 미기재 (상세 화면에서 수기 입력 가능)</div>
           </div>
         </div>
@@ -7357,7 +7397,7 @@ body.detail-open{overflow:hidden}
           <a class="link-btn" href="https://www.gonggoitda.com/bids/R26BK01831224">원문 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
         </div>
       </article>
-      <article class="site-card" data-id="E71" data-cat="6" data-stage="예정·계획" data-stage6="사전·기본설계" data-field="기타 토공·플랜트" data-bid="턴키(일괄입찰)" data-item="확인 필요" data-verified="0" data-channel="뉴스 클리핑" data-search="E71 행정중심복합도시 수질복원센터 건설공사 (C) 기타 토공·플랜트 세종 세종 한국토지주택공사(LH) 1,119억원 행정중심복합도시 수질복원센터 시설 부지·구조물 토공 (확인 필요) 발주 전 확인 필요 턴키(일괄입찰) 사전·기본설계 LH 12월 토목 발주계획 토목신문 뉴스 클리핑">
+      <article class="site-card" data-id="E71" data-lh="1" data-cat="6" data-stage="예정·계획" data-stage6="사전·기본설계" data-field="기타 토공·플랜트" data-bid="턴키(일괄입찰)" data-item="확인 필요" data-verified="0" data-channel="뉴스 클리핑" data-search="E71 행정중심복합도시 수질복원센터 건설공사 (C) 기타 토공·플랜트 세종 세종 한국토지주택공사(LH) 1,119억원 행정중심복합도시 수질복원센터 시설 부지·구조물 토공 (확인 필요) 발주 전 확인 필요 턴키(일괄입찰) 사전·기본설계 LH 12월 토목 발주계획 토목신문 뉴스 클리핑">
         <div class="site-top">
           <div class="badges">
             <span class="pill">E71 · 한국토지주택공사(LH)</span>
@@ -7367,7 +7407,7 @@ body.detail-open{overflow:hidden}
         </div>
         <h3 class="site-title">행정중심복합도시 수질복원센터 건설공사 (C)</h3>
         <div class="c-line2">
-          <span class="pill field-pill">기타 토공·플랜트</span>
+          <span class="pill field-pill">기타 토공·플랜트</span><span class="pill lh-pill">LH 전담</span>
           <span class="pill region-pill">세종 세종</span>
           <span class="pill timing-pill monitor">사전 모니터링</span>
           <span class="pill item-pill">확인 필요</span>
@@ -7387,13 +7427,13 @@ body.detail-open{overflow:hidden}
           <div class="kv-row"><span class="kv-k">참여 설계사</span><span class="kv-v">확인 필요</span></div>
           <div class="kv-row"><span class="kv-k">출처 채널</span><span class="kv-v">뉴스 클리핑</span></div>
           <div class="kv-row"><span class="kv-k">기준일·출처</span><span class="kv-v">2026-10-25 · 토목신문</span></div>
-          <div class="kv-row"><span class="kv-k">최신 동향</span><span class="kv-v">LH 12월 토목 발주계획</span></div>
+          <div class="kv-row"><span class="kv-k">최신 동향</span><span class="kv-v">LH 12월 토목 발주계획(턴키 1,119억) — 12/29 08:30 본공고 미확인</span></div>
         </div>
         <div class="contact-box">
           <div class="contact-group">
             <div class="contact-head">발주처 상세 · 공개 대표번호</div>
             <div class="contact-line"><strong>기관</strong> 한국토지주택공사(LH)</div>
-            <div class="contact-line"><strong>대표전화</strong> <span>한국토지주택공사(LH)</span></div>
+            <div class="contact-line"><strong>대표전화</strong> <span>1600-1004</span> (대표)</div>
             <div class="contact-line"><strong>담당부서·담당자</strong> 공고 원문 미기재 (상세 화면에서 수기 입력 가능)</div>
           </div>
         </div>
@@ -17286,6 +17326,7 @@ function applyFilter() {
       if (activeStatus === "done") parts.push("완료");
       if (activeStage !== "all") parts.push(activeStage === "공고중" ? "진행 공고" : activeStage);
       if (activeCat > 0 && catMap[activeCat]) parts.push(catMap[activeCat].name);
+      if (typeof extFieldName === "function") { const _fn = extFieldName(); if (_fn) parts.push(_fn); }
       if (inToday) {
         resultCountEl.innerHTML = "영업 현황: " + parts.join(" · ") + " <b>" + visibleCount + "건</b> / 누적 현황 " + totalCount + "건";
       } else {
@@ -18288,6 +18329,24 @@ if (copyLinkBtn) {
   }
   function itemOf(card) { return card.getAttribute("data-item") || "확인 필요"; }
   function fieldOf(card) { return card.getAttribute("data-field") || ""; }
+  function ownerOf(card) {
+    try {
+      var rows = card.querySelectorAll(".kv-row");
+      for (var i = 0; i < rows.length; i++) {
+        var k = rows[i].querySelector(".kv-k"), v = rows[i].querySelector(".kv-v");
+        if (k && v && k.textContent.trim() === "발주처") return v.textContent.trim();
+      }
+    } catch (e) {}
+    return "";
+  }
+  function isLhOf(card) {
+    var a = card.getAttribute("data-lh");
+    if (a === "1") return true;
+    if (a === "0") return false;
+    var o = ownerOf(card);
+    if (!o) { var b = card.querySelector(".badges .pill"); o = b ? b.textContent : ""; }
+    return /한국토지주택공사|(^|[^A-Za-z])LH([^A-Za-z]|$)/.test(o);
+  }
   function bidOf(card) { return card.getAttribute("data-bid") || "확인 필요"; }
   function chanOf(card) { return card.getAttribute("data-channel") || ""; }
   function verifiedOf(card) { return card.getAttribute("data-verified") === "1"; }
@@ -18296,7 +18355,10 @@ if (copyLinkBtn) {
     var s6 = s6Of(card);
     if (s6 === "준공·정산" && !ext.includeClosed) return false;
     if (ext.stage6 !== "전체" && s6 !== ext.stage6) return false;
-    if (ext.field !== "전체" && fieldOf(card) !== ext.field) return false;
+    if (ext.field !== "전체") {
+      if (ext.field === "LH") { if (!isLhOf(card)) return false; }
+      else if (fieldOf(card) !== ext.field) return false;
+    }
     if (ext.bid !== "전체" && bidOf(card) !== ext.bid) return false;
     if (ext.item !== "전체") {
       var it = itemOf(card);
@@ -18312,6 +18374,10 @@ if (copyLinkBtn) {
     }
     if (ext.channel !== "전체" && chanOf(card).split("|").indexOf(ext.channel) < 0) return false;
     return true;
+  };
+  window.extFieldName = function () {
+    if (ext.field === "전체") return "";
+    return ext.field === "LH" ? "LH 전담" : ext.field;
   };
   window.extActive = function () {
     return ext.field !== "전체" || ext.stage6 !== "전체" || ext.bid !== "전체" || ext.item !== "전체" || ext.vol !== "전체" || ext.channel !== "전체" || !ext.includeClosed;
@@ -18335,9 +18401,10 @@ if (copyLinkBtn) {
   window.extAfterFilter = function () {
     try {
       var cards = activeCards();
-      var cnt = { field: {}, stage6: {}, bid: {}, item: {}, channel: {}, volume: 0, closed: 0 };
+      var cnt = { field: {}, stage6: {}, bid: {}, item: {}, channel: {}, volume: 0, closed: 0, lh: 0 };
       cards.forEach(function (c) {
         var f = fieldOf(c) || "미분류"; cnt.field[f] = (cnt.field[f] || 0) + 1;
+        if (isLhOf(c)) cnt.lh++;
         var s = s6Of(c); cnt.stage6[s] = (cnt.stage6[s] || 0) + 1;
         if (s === "준공·정산") cnt.closed++;
         var b = bidOf(c); cnt.bid[b] = (cnt.bid[b] || 0) + 1;
@@ -18347,7 +18414,7 @@ if (copyLinkBtn) {
       });
       document.querySelectorAll("[data-ext-count]").forEach(function (el) {
         var k = el.getAttribute("data-ext-count"); var parts = k.split(":"); var v = 0;
-        if (parts[0] === "field") v = cnt.field[parts[1]] || 0;
+        if (parts[0] === "field") v = parts[1] === "LH" ? cnt.lh : (cnt.field[parts[1]] || 0);
         else if (parts[0] === "stage6") v = cnt.stage6[parts[1]] || 0;
         else if (parts[0] === "item") v = cnt.item[parts[1]] || 0;
         else if (parts[0] === "channel") v = cnt.channel[parts[1]] || 0;
@@ -18356,6 +18423,12 @@ if (copyLinkBtn) {
       });
       var hid = document.getElementById("closedHiddenNote");
       if (hid) hid.textContent = ext.includeClosed ? "운반 종료(준공·정산) 포함" : "운반 종료 " + cnt.closed + "건 숨김";
+      var lhNote = document.getElementById("lhNoteCard");
+      if (lhNote) {
+        var inTodayIssue = true;
+        try { if (typeof activeIssue !== "undefined" && activeIssue) inTodayIssue = false; } catch (e) {}
+        lhNote.classList.toggle("show", ext.field === "LH" && inTodayIssue);
+      }
       var hid2 = document.getElementById("closedHiddenNote2");
       if (hid2) hid2.textContent = ext.includeClosed ? "운반 종료(준공·정산) 포함" : "운반 종료 " + cnt.closed + "건 숨김";
       decorateAllCards();
