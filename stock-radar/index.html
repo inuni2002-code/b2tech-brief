@@ -710,10 +710,9 @@ body.news-on .v9-cover{display:none!important}
 
 /* ── 표지 (에디토리얼 커버 · 6:5) ── */
 .sn-hero{position:relative;border-radius:20px;overflow:hidden;background:#0E1A29;color:#fff;display:flex;flex-direction:column}
-.sn-hero-cover{position:relative;height:clamp(210px,54vw,250px);min-height:0;max-height:250px;background:#0E1A29 url("img/sn-hero-2026-12-30.webp") 50% 38% / cover no-repeat;padding:12px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+/* v19-hero-no-logo (2026-12-30 #46096): 히어로 좌상단 비투텍(B2Tech) 로고 필 영구 삭제 — 우상단 주소 복사·뉴스 공유만 남아 우측 정렬(flex-end) */
+.sn-hero-cover{position:relative;height:clamp(210px,54vw,250px);min-height:0;max-height:250px;background:#0E1A29 url("img/sn-hero-2026-12-30.webp") 50% 38% / cover no-repeat;padding:12px;display:flex;align-items:flex-start;justify-content:flex-end;gap:8px}
 .sn-hero-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgb(8 16 28 / .58) 0%,rgb(8 16 28 / .22) 12%,rgb(8 16 28 / 0) 26%,rgb(8 16 28 / 0) 66%,rgb(14 26 41 / .34) 80%,rgb(14 26 41 / .80) 92%,#0E1A29 100%);pointer-events:none}
-.sn-logo-pill{position:relative;z-index:1;background:#fff;border-radius:10px;padding:5px 10px;display:inline-flex;align-items:center;height:34px;text-decoration:none}
-.sn-logo-pill img{height:21px;width:auto;display:block}
 .sn-hero-actions{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;min-width:0}
 .sn-share-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:10px;background:rgb(14 26 41 / .72);border:1px solid rgb(255 255 255 / .28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:600;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:transform 120ms ease-out,background-color 120ms ease-out}
 .sn-share-btn:active{transform:scale(.97);background:rgb(14 26 41 / .88)}
@@ -734,7 +733,7 @@ body.news-on .v9-cover{display:none!important}
 .sn-stat-val .unit{font-size:12.5px;font-weight:500;letter-spacing:0;color:rgb(255 255 255 / .62);margin-left:2px}
 .sn-stat-label{font-size:12.5px;font-weight:500;color:rgb(255 255 255 / .62);line-height:1.3;white-space:nowrap}
 @media (max-width:520px){.sn-stats-wrap{grid-template-columns:minmax(0,1fr);gap:12px;padding-left:8px}.sn-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-@media (max-width:420px){.sn-hero-cover{padding:12px;gap:6px}.sn-hero-actions{gap:4px;flex-wrap:nowrap}.sn-hero-actions .sn-share-btn{padding:0 8px;font-size:12px;gap:3px}.sn-logo-pill{padding:3px 8px;height:30px}.sn-logo-pill img{height:19px}.sn-hero-body{padding:0 16px 14px}}
+@media (max-width:420px){.sn-hero-cover{padding:12px;gap:6px}.sn-hero-actions{gap:4px;flex-wrap:nowrap}.sn-hero-actions .sn-share-btn{padding:0 8px;font-size:12px;gap:3px}.sn-hero-body{padding:0 16px 14px}}
 @media (max-width:360px){.sn-stat-label{font-size:11.5px}.sn-stat-val{font-size:20px}}
 
 /* ── 요약 스트립 ── */
@@ -873,9 +872,7 @@ body.news-on .v9-cover{display:none!important}
   <div class="sn-wrap">
     <div class="sn-hero" role="region" aria-label="증권 뉴스 브리핑 표지">
       <div class="sn-hero-cover">
-        <a class="sn-logo-pill" href="https://inuni2002-code.github.io/b2tech-brief/home/" target="_blank" rel="noopener noreferrer" aria-label="주식회사 비투텍 홈페이지 열기">
-          <img src="img/b2tech-logo-pill.webp" alt="주식회사 비투텍">
-        </a>
+        <!-- v19 (2026-12-30 #46096): 좌상단 비투텍 로고 필 영구 삭제 — 우상단 주소 복사·뉴스 공유만 우측 정렬 -->
         <div class="sn-hero-actions">
           <button id="snCopyBtn" class="sn-share-btn sn-copy-btn" type="button" aria-label="데일리 주식 레이더 주소 복사">
             <span aria-hidden="true">🔗</span><span class="sn-copy-label">주소 복사</span>
