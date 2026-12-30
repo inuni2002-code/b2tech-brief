@@ -4768,6 +4768,120 @@ body.news-on .v9-cover{display:none!important}
   apply();
 })();
 </script>
+<!-- ══════════ v20 (2026-12-30) 백그라운드 방문자·클릭 집계 — Abacus 카운터, 네임스페이스 b2tech-stock (화면 표시 없음) ══════════ -->
+<script id="stock-stats-js">
+/* 데일리 주식 레이더 통계 집계(백그라운드·화면 비표시) — Abacus 카운터, 네임스페이스 b2tech-stock · v20-stats-counter
+   · 페이지 열기 → pv-total +1, pv-YYYY-MM-DD +1 (KST 날짜)
+   · 일일 방문자 uv-YYYY-MM-DD — 이 브라우저에서 그날 처음 열었을 때만 1회
+   · 앱 설치(홈 화면 설치·standalone 실행) install-total / install-YYYY-MM-DD — 기기당 최초 1회
+   · 뉴스 기사 카드(55건) 펼침/원문·전문 번역 클릭 → click-YYYY-MM-DD-{kr01…us25}
+   · 종목 카드 2depth 상세(모달) 클릭 → click-YYYY-MM-DD-stk-{티커}
+   · HTTPS 웹·PWA에서만 동작. 오프라인·로컬 파일(file:)·로컬 검증 서버(127.0.0.1/localhost)에서는 조용히 건너뜁니다. */
+(function () {
+  try {
+    if (!window.location || !/^https?:$/.test(String(window.location.protocol || ""))) return;
+    var host = String(window.location.hostname || "").toLowerCase();
+    if (host === "localhost" || host === "127.0.0.1" || host === "0.0.0.0" || host === "::1" || host === "[::1]") return;
+    try { if (window.navigator && window.navigator.onLine === false) return; } catch (_) {}
+    var COUNTER_BASE = "https://abacus.jasoncameron.dev";
+    var COUNTER_NS = "b2tech-stock";
+    function kstDate() {
+      try { return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10); } catch (_) { return ""; }
+    }
+    function counterUrl(action, key) {
+      return COUNTER_BASE + "/" + action + "/" + COUNTER_NS + "/" + encodeURIComponent(key);
+    }
+    function hitCounter(key) {
+      try {
+        if (typeof window.fetch !== "function") return;
+        var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 8000) : null;
+        var opts = { mode: "cors", cache: "no-store", keepalive: true };
+        if (ctrl) opts.signal = ctrl.signal;
+        window.fetch(counterUrl("hit", key), opts).then(function (res) {
+          if (timer) clearTimeout(timer);
+        })["catch"](function () { if (timer) clearTimeout(timer); });
+      } catch (_) {}
+    }
+    var today = kstDate();
+    if (!today) return;
+    /* 페이지 열기 — 누적 조회수 +1, 오늘 조회수 +1 */
+    hitCounter("pv-total");
+    hitCounter("pv-" + today);
+    /* 일일 방문자(UV) — 이 브라우저에서 오늘 처음 열었을 때만 */
+    try {
+      var uvKey = "b2tech-stock-uv-" + today;
+      if (!window.localStorage.getItem(uvKey)) {
+        window.localStorage.setItem(uvKey, "1");
+        hitCounter("uv-" + today);
+      }
+    } catch (_) {}
+    /* 앱 설치 — 총(install-total) & 일일(install-YYYY-MM-DD), 기기당 최초 1회 */
+    function countInstall() {
+      try {
+        var ik = "b2tech-stock-installed";
+        if (!window.localStorage.getItem(ik)) {
+          window.localStorage.setItem(ik, today);
+          hitCounter("install-total");
+          hitCounter("install-" + today);
+        }
+      } catch (_) {}
+    }
+    try {
+      var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      if (isStandalone) countInstall();
+    } catch (_) {}
+    try {
+      window.addEventListener("appinstalled", function () { countInstall(); });
+    } catch (_) {}
+    /* 클릭 집계 — 페이지 열기당 같은 id 1회만 (비차단: preventDefault·stopPropagation 없음) */
+    var counted = {};
+    function countClick(id) {
+      try {
+        if (!id || counted[id]) return;
+        counted[id] = 1;
+        hitCounter("click-" + today + "-" + id);
+      } catch (_) {}
+    }
+    function closest(el, sel) {
+      try { return el && el.closest ? el.closest(sel) : null; } catch (_) { return null; }
+    }
+    document.addEventListener("click", function (e) {
+      try {
+        var t = e && e.target;
+        if (!t) return;
+        /* 1) 뉴스 기사 카드 — 요약(펼침) 클릭 또는 카드 안 링크·전문 번역 버튼 클릭 */
+        var card = closest(t, "details.sn-card[data-id]");
+        if (card) {
+          var cid = card.getAttribute("data-id") || "";
+          if (!cid) return;
+          var sum = closest(t, "summary");
+          if (sum) {
+            /* 클릭 기본동작으로 토글되기 전 상태: 닫혀 있으면 이번 클릭이 '펼침' */
+            if (!card.open) countClick(cid);
+            return;
+          }
+          if (closest(t, "a, .sn-tr-btn")) countClick(cid);
+          return;
+        }
+        /* 2) 종목 카드 2depth 상세 모달 — 기존 클릭 핸들러(openDetail)와 같은 조건 */
+        var key = null;
+        var db = closest(t, "[data-detail]");
+        if (db) {
+          key = db.getAttribute("data-detail");
+        } else if (!closest(t, "a,button,summary,details,input,select,textarea,label")) {
+          var c = closest(t, ".card[data-detail-key]");
+          if (c) key = c.getAttribute("data-detail-key");
+        }
+        if (key) {
+          var tk = String(key).replace(/^[a-z]+_/i, "");
+          if (tk) countClick("stk-" + tk);
+        }
+      } catch (_) {}
+    }, true);
+  } catch (_) {}
+})();
+</script>
 <!-- ══════════ PWA: Service Worker 등록 · 홈 화면 설치 안내 (배포본 전용) ══════════ -->
 <script>
 (function () {
