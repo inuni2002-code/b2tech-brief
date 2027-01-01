@@ -479,7 +479,23 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   const STORAGE_PREFIX = 'lantern2027_wish_';
   const GLOBAL_COUNTER_GET = 'https://abacus.jasoncameron.dev/get/inuni2002-new-year-lantern-2027/launches';
   const GLOBAL_COUNTER_HIT = 'https://abacus.jasoncameron.dev/hit/inuni2002-new-year-lantern-2027/launches';
+  const SHARED_WISH_TOPIC = 'https://ntfy.sh/inuni2002-wish-lantern-2027';
+  const MY_CLIENT_ID = (() => {
+    try {
+      let id = localStorage.getItem('lantern2027_client_id');
+      if (!id) {
+        id = 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+        localStorage.setItem('lantern2027_client_id', id);
+      }
+      return id;
+    } catch (_) {
+      return 'c_' + Math.random().toString(36).slice(2, 9);
+    }
+  })();
   let globalLaunchCount = null;
+  let sharedWishes = [];
+  const seenSharedIds = new Set();
+  let sharedInitialLoaded = false;
   const canvas = document.getElementById('scene');
   const ctx = canvas.getContext('2d');
   const bgSunrise = document.getElementById('bgSunrise');
@@ -672,6 +688,102 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
     }
   }
 
+  async function publishSharedWish(text, variant) {
+    try {
+      const payload = JSON.stringify({
+        text: text.slice(0, 60),
+        ts: Date.now(),
+        v: variant === 'red' ? 'red' : 'gold',
+        cid: MY_CLIENT_ID
+      });
+      await fetch(SHARED_WISH_TOPIC, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        body: payload
+      });
+    } catch (_) {}
+  }
+
+  function formatRelativeTime(ts) {
+    if (!ts) return '함께 띄운 소원';
+    const diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+    if (diff < 60) return '방금 전 · 함께 띄운 소원';
+    if (diff < 3600) return `${Math.floor(diff / 60)}분 전 · 함께 띄운 소원`;
+    return `${Math.floor(diff / 3600)}시간 전 · 함께 띄운 소원`;
+  }
+
+  async function fetchSharedWishes() {
+    try {
+      const res = await fetch(SHARED_WISH_TOPIC + '/json?poll=1&since=all', { cache: 'no-store' });
+      if (!res.ok) return;
+      const raw = await res.text();
+      if (!raw.trim()) {
+        sharedInitialLoaded = true;
+        return;
+      }
+      const lines = raw.trim().split('\n');
+      const incoming = [];
+      const brandNew = [];
+      for (const line of lines) {
+        try {
+          const evt = JSON.parse(line);
+          if (!evt || evt.event !== 'message' || !evt.message) continue;
+          const body = JSON.parse(evt.message);
+          if (!body || typeof body.text !== 'string') continue;
+          const text = body.text.trim().slice(0, 60);
+          if (!text) continue;
+          const item = {
+            id: 's_' + evt.id,
+            text,
+            ts: typeof body.ts === 'number' ? body.ts : (evt.time * 1000),
+            v: body.v === 'red' ? 'red' : 'gold',
+            cid: body.cid || '',
+            shared: true,
+            base: false
+          };
+          incoming.push(item);
+          if (!seenSharedIds.has(item.id)) {
+            seenSharedIds.add(item.id);
+            if (sharedInitialLoaded && item.cid !== MY_CLIENT_ID) {
+              brandNew.push(item);
+            }
+          }
+        } catch (_) {}
+      }
+      incoming.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      sharedWishes = incoming.slice(0, 80);
+      if (sheetWish.classList.contains('open')) {
+        renderWishList();
+      }
+      if (!sharedInitialLoaded) {
+        sharedInitialLoaded = true;
+        // 첫 로드 시 최근 다른 사람의 소원을 하늘에 바로 띄우기
+        sharedWishes.slice(0, 5).forEach((w, idx) => {
+          spawnLantern({
+            x: W * (0.14 + ((idx * 0.21) % 0.72) + Math.random() * 0.08),
+            y: H * (0.28 + Math.random() * 0.34),
+            z: 0.56 + Math.random() * 0.22,
+            variant: w.v,
+            wish: w.text
+          });
+          const last = lanterns[lanterns.length - 1];
+          last.alpha = last.targetAlpha;
+          last.age = Math.random() * 5;
+        });
+      } else if (brandNew.length > 0) {
+        const latest = brandNew[brandNew.length - 1];
+        spawnLantern({
+          x: W * (0.24 + Math.random() * 0.52),
+          y: H * 0.78,
+          hero: true,
+          variant: latest.v,
+          wish: latest.text
+        });
+        showToast(`새 소원이 올라왔어요: "${latest.text.slice(0, 20)}${latest.text.length > 20 ? '…' : ''}"`);
+      }
+    } catch (_) {}
+  }
+
   // ── 토스트 ────────────────────────────────────────────────────
   let toastTimer = null;
   function showToast(msg) {
@@ -814,15 +926,17 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
       wishInput.focus();
       return;
     }
+    const variant = Math.random() < 0.72 ? 'gold' : 'red';
     saveWish(txt);
     incrementGlobalCount();
+    publishSharedWish(txt, variant);
     wishInput.value = '';
     wishInput.blur();
     spawnLantern({
       x: W * (0.36 + Math.random() * 0.28),
       y: H * 0.80,
       hero: true,
-      variant: Math.random() < 0.72 ? 'gold' : 'red',
+      variant,
       wish: txt
     });
     setMusicPlaying(true, true);
@@ -852,7 +966,9 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   });
 
   function renderWishList() {
-    const all = [...userWishes, ...BASE_WISHES];
+    const myTexts = new Set(userWishes.map(w => w.text));
+    const othersOnly = sharedWishes.filter(w => !(w.cid === MY_CLIENT_ID && myTexts.has(w.text)));
+    const all = [...othersOnly, ...userWishes, ...BASE_WISHES];
     wishListEl.innerHTML = '';
     const summary = document.createElement('div');
     summary.className = 'guide-note';
@@ -863,10 +979,24 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
       ? globalLaunchCount.toLocaleString('ko-KR')
       : String(userWishes.length);
     const label = (typeof globalLaunchCount === 'number') ? '전체 누적 연등 (실시간 합산)' : '내 기기 입력 연등';
-    summary.innerHTML = `${label}: <strong style="color:#ffd98e;font-size:15px;">${shownCount}개</strong>`;
+    const strong = document.createElement('strong');
+    strong.style.color = '#ffd98e';
+    strong.style.fontSize = '15px';
+    strong.textContent = `${shownCount}개`;
+    summary.appendChild(document.createTextNode(`${label}: `));
+    summary.appendChild(strong);
+    if (sharedWishes.length > 0 || typeof globalLaunchCount === 'number') {
+      const sub = document.createElement('div');
+      sub.style.marginTop = '4px';
+      sub.style.fontSize = '11px';
+      sub.style.color = 'rgba(255,244,224,.65)';
+      sub.textContent = '다른 분이 올린 소원도 최근 12시간 실시간으로 함께 보여요';
+      summary.appendChild(sub);
+    }
     wishListEl.appendChild(summary);
     all.forEach(w => {
-      if (!w.base && deleteConfirmId === w.id) {
+      const isMine = !w.base && !w.shared;
+      if (isMine && deleteConfirmId === w.id) {
         const row = document.createElement('div');
         row.className = 'confirm-row';
         row.innerHTML = '<span>이 소원을 지울까요?</span><div class="wish-acts"><button class="act" type="button" data-cancel>취소</button><button class="act danger" type="button" data-yes>삭제</button></div>';
@@ -883,7 +1013,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
       t.textContent = w.text;
       const m = document.createElement('div');
       m.className = 'wish-meta';
-      m.textContent = w.base ? '기본 덕담 풍등' : '내가 띄운 소원';
+      m.textContent = w.base ? '기본 덕담 풍등' : (w.shared ? formatRelativeTime(w.ts) : '내가 띄운 소원');
       left.appendChild(t);
       left.appendChild(m);
 
@@ -900,20 +1030,22 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
           holdProgress = 0;
           setHoldStateClasses();
         }
+        const v = w.v || (Math.random() < 0.72 ? 'gold' : 'red');
         spawnLantern({
           x: W * (0.35 + Math.random() * 0.30),
           y: H * 0.80,
           hero: true,
-          variant: Math.random() < 0.72 ? 'gold' : 'red',
+          variant: v,
           wish: w.text
         });
         incrementGlobalCount();
+        publishSharedWish(w.text, v);
         setMusicPlaying(true, true);
         showToast('"' + w.text + '" 다시 띄웠어요');
       };
       acts.appendChild(btnRel);
 
-      if (!w.base) {
+      if (isMine) {
         const btnDel = document.createElement('button');
         btnDel.className = 'act danger';
         btnDel.type = 'button';
@@ -1216,10 +1348,19 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   }
 
   loadWishes();
-  fetchGlobalCount();
-  setInterval(fetchGlobalCount, 5000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchGlobalCount(); });
   seedInitialSky();
+  fetchGlobalCount();
+  fetchSharedWishes();
+  setInterval(() => {
+    fetchGlobalCount();
+    fetchSharedWishes();
+  }, 5000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      fetchGlobalCount();
+      fetchSharedWishes();
+    }
+  });
   requestAnimationFrame(tick);
 
   // 열자마자 자동 재생 시도 (브라우저가 차단하면 첫 터치 어디서든 즉시 시작)
