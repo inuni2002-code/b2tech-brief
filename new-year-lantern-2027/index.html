@@ -432,7 +432,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   </div>
 </section>
 
-<audio id="bgm" src="lantern-music.mp3" loop preload="auto" playsinline></audio>
+<audio id="bgm" src="lantern-music.mp3" loop autoplay preload="auto" playsinline></audio>
 
 <script>
 (() => {
@@ -1126,6 +1126,36 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   loadWishes();
   seedInitialSky();
   requestAnimationFrame(tick);
+
+  // 열자마자 자동 재생 시도 (브라우저가 차단하면 첫 터치 어디서든 즉시 시작)
+  let autoplayBound = false;
+  function tryInitialAutoplay() {
+    bgm.volume = 0.72;
+    const p = bgm.play();
+    if (p && p.then) {
+      p.then(() => {
+        musicUnlocked = true;
+        soundWanted = true;
+        btnSound.setAttribute('aria-pressed', 'true');
+        btnSound.classList.add('playing');
+      }).catch(() => {
+        if (!autoplayBound) {
+          autoplayBound = true;
+          const unlockOnce = () => {
+            if (!musicUnlocked) setMusicPlaying(true, true);
+            window.removeEventListener('pointerdown', unlockOnce, true);
+            window.removeEventListener('touchstart', unlockOnce, true);
+            window.removeEventListener('keydown', unlockOnce, true);
+          };
+          window.addEventListener('pointerdown', unlockOnce, true);
+          window.addEventListener('touchstart', unlockOnce, true);
+          window.addEventListener('keydown', unlockOnce, true);
+        }
+      });
+    }
+  }
+  tryInitialAutoplay();
+  window.addEventListener('load', () => { if (!musicUnlocked) tryInitialAutoplay(); }, { once: true });
 })();
 </script>
 </body>
