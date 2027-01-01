@@ -406,6 +406,21 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   </div>
 </section>
 
+<section id="sheetShare" class="sheet" aria-labelledby="sheetShareTitle">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h3 id="sheetShareTitle">✨ 행복공유</h3>
+    <button class="xbtn" type="button" data-close aria-label="닫기">×</button>
+  </div>
+  <div class="sheet-body guide">
+    <p>아래 주소를 길게 눌러 복사하거나, 바로 열어서 가족·지인분들께 카톡으로 전해 보세요.</p>
+    <div class="guide-note" style="user-select:text;-webkit-user-select:text;word-break:break-all;font-size:13.5px;color:#fff4df;">https://inuni2002-code.github.io/b2tech-brief/new-year-lantern-2027/</div>
+    <div style="margin-top:14px;display:flex;gap:8px;">
+      <a class="act primary" href="https://inuni2002-code.github.io/b2tech-brief/new-year-lantern-2027/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex:1;height:42px;">외부 브라우저로 열기</a>
+    </div>
+  </div>
+</section>
+
 <audio id="bgm" src="lantern-music.mp3" loop preload="auto" playsinline></audio>
 
 <script>
@@ -449,19 +464,18 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
         url: SHARE_URL
       };
       if (navigator.share) {
-        navigator.share(shareData).catch(() => {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(SHARE_URL)
-          .then(() => showToast('행복공유 링크를 복사했어요! 카톡에 붙여 넣어 보세요'))
-          .catch(() => showToast(SHARE_URL));
+        navigator.share(shareData).catch(() => {
+          openSheet(sheetShare);
+        });
       } else {
-        showToast('공유 주소: ' + SHARE_URL);
+        openSheet(sheetShare);
       }
     });
   }
   const backdrop = document.getElementById('backdrop');
   const sheetWish = document.getElementById('sheetWish');
   const sheetHelp = document.getElementById('sheetHelp');
+  const sheetShare = document.getElementById('sheetShare');
   const wishListEl = document.getElementById('wishList');
   const bgm = document.getElementById('bgm');
 
@@ -748,6 +762,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
     backdrop.classList.remove('show');
     sheetWish.classList.remove('open');
     sheetHelp.classList.remove('open');
+    if (sheetShare) sheetShare.classList.remove('open');
     deleteConfirmId = null;
   }
   backdrop.addEventListener('click', closeSheets);
