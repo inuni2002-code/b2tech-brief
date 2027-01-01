@@ -217,23 +217,31 @@ body.sunrise .composer{opacity:0;transform:translateX(-50%) translateY(18px);poi
 
 /* 하단 행복공유 링크 & 제작 표기 */
 .footer-bar{
-  position:absolute;left:18px;right:18px;bottom:calc(var(--sab) + 10px);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  position:absolute;left:14px;right:14px;bottom:calc(var(--sab) + 10px);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
   pointer-events:none;z-index:6;
 }
+.share-group{
+  display:flex;align-items:center;gap:6px;min-width:0;pointer-events:none;
+}
 .share-link{
-  pointer-events:auto;display:inline-flex;align-items:center;gap:5px;
-  padding:5px 12px;border-radius:999px;border:1px solid rgba(255,216,138,.42);
+  pointer-events:auto;flex:none;display:inline-flex;align-items:center;gap:4px;
+  padding:5px 10px;border-radius:999px;border:1px solid rgba(255,216,138,.42);
   background:rgba(14,14,26,.54);color:#ffd98e;text-decoration:none;
-  font:700 12.5px/1 "Pretendard",sans-serif;letter-spacing:.01em;
+  font:700 11.5px/1 "Pretendard",sans-serif;letter-spacing:.01em;
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 2px 12px rgba(0,0,0,.45);cursor:pointer;
+  box-shadow:0 2px 12px rgba(0,0,0,.45);cursor:pointer;white-space:nowrap;
   transition:transform .14s ease, background .2s, border-color .2s;
 }
 .share-link:active{transform:scale(.94);background:rgba(48,34,18,.68)}
+.share-sub{
+  font:500 10.5px/1.2 "Pretendard",sans-serif;letter-spacing:-.02em;
+  color:rgba(255,244,226,.76);text-shadow:0 1px 6px rgba(0,0,0,.92);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
 .credit{
-  font:500 12px/1 "Pretendard",sans-serif;letter-spacing:.02em;
-  color:rgba(255,244,226,.76);text-shadow:0 1px 6px rgba(0,0,0,.9);
+  flex:none;font:500 11px/1 "Pretendard",sans-serif;letter-spacing:.01em;
+  color:rgba(255,244,226,.74);text-shadow:0 1px 6px rgba(0,0,0,.9);
   white-space:nowrap;
 }
 body.sunrise .back{opacity:1;pointer-events:auto;transform:translate(-50%,0);transition:opacity 1s ease 2s, transform 1s ease 2s}
@@ -374,7 +382,10 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   <button id="btnBack" class="back" type="button">밤하늘로 돌아가기</button>
 
   <div class="footer-bar">
-    <a id="btnShare" class="share-link" href="https://inuni2002-code.github.io/b2tech-brief/new-year-lantern-2027/" target="_blank" rel="noopener">✨ 행복공유</a>
+    <div class="share-group">
+      <a id="btnShare" class="share-link" href="https://inuni2002-code.github.io/b2tech-brief/new-year-lantern-2027/" target="_blank" rel="noopener">✨ 행복공유</a>
+      <span class="share-sub">지인에게 복사해서 복을 전하세요</span>
+    </div>
     <span class="credit">제작 Lee B.W</span>
   </div>
 </div>
