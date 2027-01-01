@@ -141,9 +141,9 @@ body.holding .hold-bar-wrap, body.returning .hold-bar-wrap{opacity:1;transform:s
   box-shadow:0 0 10px rgba(255,214,130,.85);
 }
 .hold-hint{
-  font:500 12.5px/1.3 "Pretendard",sans-serif;letter-spacing:.01em;
-  color:rgba(255,244,224,.82);text-shadow:0 1px 8px rgba(0,0,0,.8);
-  transition:opacity .4s ease;
+  font:500 12.5px/1.3 "Pretendard",sans-serif;letter-spacing:-.01em;
+  color:rgba(255,244,224,.84);text-shadow:0 1px 8px rgba(0,0,0,.85);
+  white-space:nowrap;transition:opacity .4s ease;
 }
 
 /* 일출 인사 */
@@ -368,12 +368,12 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
       </svg>
       <div>
         <h1>2027 소원 풍등</h1>
-        <p>정월 초하루 · 실사 &amp; 음악 에디션</p>
+        <p>정월 초하루 · 2027</p>
       </div>
     </div>
     <div class="tools">
-      <button id="btnCount" class="tool" type="button" aria-label="소원 연등 수 및 목록 열기">
-        <span>연등</span><span id="countNum">0</span><span>개</span>
+      <button id="btnCount" class="tool" type="button" aria-label="전체 누적 연등 수 및 소원 목록 열기">
+        <span>전체</span><span id="countNum">0</span><span>개</span>
       </button>
       <button id="btnHelp" class="tool" type="button" aria-label="사용 안내">
         <span class="q">?</span>
@@ -400,7 +400,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
 
   <div id="holdIndicator">
     <div class="hold-bar-wrap"><div id="holdFill"></div></div>
-    <div class="hold-hint" id="holdHint">하늘을 꾹 누르고 있으면 첫 해가 떠올라요</div>
+    <div class="hold-hint" id="holdHint">하늘을 꾹 누르면 첫 해가 떠올라요</div>
   </div>
 
   <form id="wishForm" class="composer" autocomplete="off">
@@ -862,7 +862,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
     const shownCount = (typeof globalLaunchCount === 'number')
       ? globalLaunchCount.toLocaleString('ko-KR')
       : String(userWishes.length);
-    const label = (typeof globalLaunchCount === 'number') ? '실제 누적 입력 연등' : '내 기기 입력 연등';
+    const label = (typeof globalLaunchCount === 'number') ? '전체 누적 연등 (실시간 합산)' : '내 기기 입력 연등';
     summary.innerHTML = `${label}: <strong style="color:#ffd98e;font-size:15px;">${shownCount}개</strong>`;
     wishListEl.appendChild(summary);
     all.forEach(w => {
@@ -907,6 +907,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
           variant: Math.random() < 0.72 ? 'gold' : 'red',
           wish: w.text
         });
+        incrementGlobalCount();
         setMusicPlaying(true, true);
         showToast('"' + w.text + '" 다시 띄웠어요');
       };
@@ -1108,7 +1109,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
     } else if (returnDelay > 0 && !isSunrise) {
       holdHint.textContent = '다시 누르면 이어서 차올라요';
     } else {
-      holdHint.textContent = '하늘을 꾹 누르고 있으면 첫 해가 떠올라요';
+      holdHint.textContent = '하늘을 꾹 누르면 첫 해가 떠올라요';
     }
 
     // 홀드 중 덕담 풍등 떼 생성
@@ -1202,7 +1203,8 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
 
   loadWishes();
   fetchGlobalCount();
-  setInterval(fetchGlobalCount, 20000);
+  setInterval(fetchGlobalCount, 5000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchGlobalCount(); });
   seedInitialSky();
   requestAnimationFrame(tick);
 
