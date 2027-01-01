@@ -688,6 +688,14 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
     }
   }
 
+  let sharedRotateIdx = 0;
+  function nextSharedWish() {
+    if (!sharedWishes.length) return null;
+    const w = sharedWishes[sharedRotateIdx % sharedWishes.length];
+    sharedRotateIdx++;
+    return w;
+  }
+
   async function publishSharedWish(text, variant) {
     try {
       const clean = text.trim().slice(0, 60);
@@ -703,7 +711,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
       // 최신 목록을 먼저 읽어 다른 사람 소원을 덮어쓰지 않도록 병합
       let existing = [];
       try {
-        const curRes = await fetch(SHARED_WISH_URL, { cache: 'no-store' });
+        const curRes = await fetch(SHARED_WISH_URL + '?t=' + Date.now(), { cache: 'no-store' });
         if (curRes.ok) {
           const curObj = await curRes.json();
           if (curObj && curObj.data && Array.isArray(curObj.data.wishes)) {
@@ -744,7 +752,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
 
   async function fetchSharedWishes() {
     try {
-      const res = await fetch(SHARED_WISH_URL, { cache: 'no-store' });
+      const res = await fetch(SHARED_WISH_URL + '?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) return;
       const obj = await res.json();
       const rawList = (obj && obj.data && Array.isArray(obj.data.wishes)) ? obj.data.wishes : [];
@@ -779,19 +787,22 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
       }
       if (!sharedInitialLoaded) {
         sharedInitialLoaded = true;
-        // 첫 로드 시 최근 다른 사람의 소원을 하늘에 바로 띄우기
-        sharedWishes.slice(0, 5).forEach((w, idx) => {
+        // 첫 로드 시 최근 다른 사람의 소원을 하늘 한가운데에 선명하게 바로 띄우기
+        const count = Math.min(sharedWishes.length, 6);
+        for (let idx = 0; idx < count; idx++) {
+          const w = sharedWishes[idx];
           spawnLantern({
-            x: W * (0.14 + ((idx * 0.21) % 0.72) + Math.random() * 0.08),
-            y: H * (0.28 + Math.random() * 0.34),
-            z: 0.56 + Math.random() * 0.22,
+            x: W * (0.16 + ((idx * 0.17) % 0.68) + Math.random() * 0.04),
+            y: H * (0.24 + (idx % 3) * 0.16 + Math.random() * 0.06),
+            z: 0.72 + Math.random() * 0.20,
             variant: w.v,
             wish: w.text
           });
           const last = lanterns[lanterns.length - 1];
           last.alpha = last.targetAlpha;
-          last.age = Math.random() * 5;
-        });
+          last.age = Math.random() * 4;
+        }
+        sharedRotateIdx = count;
       } else if (brandNew.length > 0) {
         const latest = brandNew[brandNew.length - 1];
         spawnLantern({
@@ -899,6 +910,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   let isSunrise = false;
   let returnDelay = 0;
   let lastSwarmTime = 0;
+  let lastAmbientSharedTime = 0;
 
   function setHoldStateClasses() {
     document.body.classList.toggle('holding', isHolding && !isSunrise);
@@ -1280,13 +1292,29 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
       holdHint.textContent = '하늘을 꾹 누르면 첫 해가 떠올라요';
     }
 
-    // 홀드 중 덕담 풍등 떼 생성
+    // 홀드 중 덕담/공유 소원 풍등 떼 생성
     if ((isHolding || (isSunrise && Math.random() < 0.14)) && now - lastSwarmTime > (isSunrise ? 380 : 210)) {
       if (lanterns.length < (isSunrise ? 42 : 52)) {
         lastSwarmTime = now;
-        const pool = [...userWishes, ...BASE_WISHES];
-        const pick = Math.random() < 0.28 ? pool[Math.floor(Math.random() * pool.length)].text : '';
-        spawnLantern({ swarm: true, wish: pick });
+        const pool = [...sharedWishes, ...userWishes, ...BASE_WISHES];
+        const chosen = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+        const pick = (chosen && Math.random() < 0.65) ? chosen.text : '';
+        const chosenVariant = chosen && chosen.v ? chosen.v : undefined;
+        spawnLantern({ swarm: true, wish: pick, variant: chosenVariant });
+      }
+    }
+    // 평상시 밤하늘에도 다른 사람들의 소원이 계속 올라오도록 순환 표시
+    if (sharedWishes.length > 0 && now - lastAmbientSharedTime > 3600 && lanterns.length < 52) {
+      lastAmbientSharedTime = now;
+      const w = nextSharedWish();
+      if (w) {
+        spawnLantern({
+          x: W * (0.18 + Math.random() * 0.64),
+          y: H * 0.86,
+          z: 0.74 + Math.random() * 0.18,
+          variant: w.v,
+          wish: w.text
+        });
       }
     }
 
