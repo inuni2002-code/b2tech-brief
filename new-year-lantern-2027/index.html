@@ -123,6 +123,42 @@ body.sunrise #vignette{opacity:.38}
   50%{transform:scale(1.1)}
 }
 
+/* 상단 실시간 함께 띄운 소원 배너 (누르면 전체 목록 열림) */
+.live-ticker{
+  position:absolute;left:50%;top:calc(var(--sat) + 64px);transform:translateX(-50%);
+  max-width:min(92vw, 420px);width:max-content;
+  display:flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(255,214,128,.36);
+  background:rgba(16,12,10,.62);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#fff6e5;font:500 12.5px/1.25 "Pretendard",sans-serif;
+  box-shadow:0 4px 18px rgba(0,0,0,.38);
+  cursor:pointer;z-index:5;
+  opacity:0;pointer-events:none;
+  transition:opacity .45s ease, transform .2s ease;
+}
+.live-ticker.show{opacity:1;pointer-events:auto}
+.live-ticker:active{transform:translateX(-50%) scale(.96)}
+body.sunrise .live-ticker{opacity:0;pointer-events:none}
+.live-dot{
+  width:7px;height:7px;border-radius:50%;flex:0 0 7px;
+  background:#ffbe55;box-shadow:0 0 8px rgba(255,190,85,.95);
+  animation:livePulse 1.8s ease-in-out infinite;
+}
+@keyframes livePulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.45;transform:scale(.82)}
+}
+.live-badge{
+  flex:0 0 auto;font-size:11px;font-weight:700;color:#ffd98e;letter-spacing:-.01em;
+}
+.live-text{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(58vw, 280px);
+  color:#fff6e5;transition:opacity .3s ease;
+}
+.live-text.fading{opacity:0}
+
 /* 12초 홀드 진행 링 (중앙 상단 근처 은은하게) */
 #holdIndicator{
   position:absolute;left:50%;bottom:calc(var(--sab) + 106px);transform:translateX(-50%);
@@ -390,6 +426,12 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
     </div>
   </header>
 
+  <button id="liveWishTicker" class="live-ticker" type="button" aria-label="함께 띄운 실시간 소원 전체 보기">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span class="live-badge" id="liveTickerBadge">함께 띄운 소원</span>
+    <span class="live-text" id="liveTickerText"></span>
+  </button>
+
   <section id="greet" class="greet" aria-live="polite">
     <div class="orn"></div>
     <h2>2027 새해 복 많이 받으세요</h2>
@@ -493,9 +535,59 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
     }
   })();
   let globalLaunchCount = null;
-  let sharedWishes = [];
-  const seenSharedIds = new Set();
+  const SHARED_CACHE_KEY = 'nl2027_shared_cache_v1';
+  const liveTicker = document.getElementById('liveWishTicker');
+  const liveTickerBadge = document.getElementById('liveTickerBadge');
+  const liveTickerText = document.getElementById('liveTickerText');
+  let liveTickerIdx = 0;
+
+  function loadSharedCache() {
+    try {
+      const raw = localStorage.getItem(SHARED_CACHE_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter(x => x && typeof x.text === 'string') : [];
+    } catch (_) { return []; }
+  }
+  function saveSharedCache(list) {
+    try {
+      localStorage.setItem(SHARED_CACHE_KEY, JSON.stringify(list.slice(0, 60)));
+    } catch (_) {}
+  }
+
+  let sharedWishes = loadSharedCache();
+  const seenSharedIds = new Set(sharedWishes.map(x => x.id));
   let sharedInitialLoaded = false;
+
+  function updateLiveTicker(step) {
+    if (!liveTicker) return;
+    if (!sharedWishes.length) {
+      liveTicker.classList.remove('show');
+      return;
+    }
+    if (step) liveTickerIdx = (liveTickerIdx + 1) % sharedWishes.length;
+    else if (liveTickerIdx >= sharedWishes.length) liveTickerIdx = 0;
+    const item = sharedWishes[liveTickerIdx];
+    liveTickerBadge.textContent = `함께 ${sharedWishes.length}개`;
+    if (step) {
+      liveTickerText.classList.add('fading');
+      setTimeout(() => {
+        liveTickerText.textContent = `“${item.text}”`;
+        liveTickerText.classList.remove('fading');
+      }, 260);
+    } else {
+      liveTickerText.textContent = `“${item.text}”`;
+    }
+    liveTicker.classList.add('show');
+  }
+  if (liveTicker) {
+    liveTicker.addEventListener('click', () => {
+      renderWishList();
+      openSheet(sheetWish);
+    });
+  }
+  if (sharedWishes.length) updateLiveTicker(false);
+  setInterval(() => updateLiveTicker(true), 3500);
   const canvas = document.getElementById('scene');
   const ctx = canvas.getContext('2d');
   const bgSunrise = document.getElementById('bgSunrise');
@@ -736,6 +828,9 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
           shared: true,
           base: false
         }));
+        saveSharedCache(sharedWishes);
+        liveTickerIdx = 0;
+        updateLiveTicker(false);
         if (sheetWish.classList.contains('open')) renderWishList();
       }
     } catch (_) {}
@@ -782,6 +877,8 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
       }
       incoming.sort((a, b) => (b.ts || 0) - (a.ts || 0));
       sharedWishes = incoming.slice(0, 120);
+      saveSharedCache(sharedWishes);
+      updateLiveTicker(false);
       if (sheetWish.classList.contains('open')) {
         renderWishList();
       }
