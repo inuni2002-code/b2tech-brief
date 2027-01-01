@@ -479,7 +479,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   const STORAGE_PREFIX = 'lantern2027_wish_';
   const GLOBAL_COUNTER_GET = 'https://abacus.jasoncameron.dev/get/inuni2002-new-year-lantern-2027/launches';
   const GLOBAL_COUNTER_HIT = 'https://abacus.jasoncameron.dev/hit/inuni2002-new-year-lantern-2027/launches';
-  const SHARED_WISH_TOPIC = 'https://ntfy.sh/inuni2002-wish-lantern-2027';
+  const SHARED_WISH_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a2d06f501f37b0';
   const MY_CLIENT_ID = (() => {
     try {
       let id = localStorage.getItem('lantern2027_client_id');
@@ -690,17 +690,46 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
 
   async function publishSharedWish(text, variant) {
     try {
-      const payload = JSON.stringify({
-        text: text.slice(0, 60),
+      const clean = text.trim().slice(0, 60);
+      if (!clean) return;
+      const id = 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      const newItem = {
+        id,
+        text: clean,
         ts: Date.now(),
         v: variant === 'red' ? 'red' : 'gold',
         cid: MY_CLIENT_ID
+      };
+      // 최신 목록을 먼저 읽어 다른 사람 소원을 덮어쓰지 않도록 병합
+      let existing = [];
+      try {
+        const curRes = await fetch(SHARED_WISH_URL, { cache: 'no-store' });
+        if (curRes.ok) {
+          const curObj = await curRes.json();
+          if (curObj && curObj.data && Array.isArray(curObj.data.wishes)) {
+            existing = curObj.data.wishes;
+          }
+        }
+      } catch (_) {}
+      const merged = [newItem, ...existing.filter(x => x && x.id !== id && typeof x.text === 'string')].slice(0, 120);
+      const putRes = await fetch(SHARED_WISH_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'b2tech-lantern-2027', data: { wishes: merged } })
       });
-      await fetch(SHARED_WISH_TOPIC, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-        body: payload
-      });
+      if (putRes.ok) {
+        seenSharedIds.add(id);
+        sharedWishes = merged.map(item => ({
+          id: item.id,
+          text: item.text.trim().slice(0, 60),
+          ts: typeof item.ts === 'number' ? item.ts : Date.now(),
+          v: item.v === 'red' ? 'red' : 'gold',
+          cid: item.cid || '',
+          shared: true,
+          base: false
+        }));
+        if (sheetWish.classList.contains('open')) renderWishList();
+      }
     } catch (_) {}
   }
 
@@ -709,49 +738,42 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
     const diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
     if (diff < 60) return '방금 전 · 함께 띄운 소원';
     if (diff < 3600) return `${Math.floor(diff / 60)}분 전 · 함께 띄운 소원`;
-    return `${Math.floor(diff / 3600)}시간 전 · 함께 띄운 소원`;
+    if (diff < 86400) return `${Math.floor(diff / 3600)}시간 전 · 함께 띄운 소원`;
+    return `${Math.floor(diff / 86400)}일 전 · 함께 띄운 소원`;
   }
 
   async function fetchSharedWishes() {
     try {
-      const res = await fetch(SHARED_WISH_TOPIC + '/json?poll=1&since=all', { cache: 'no-store' });
+      const res = await fetch(SHARED_WISH_URL, { cache: 'no-store' });
       if (!res.ok) return;
-      const raw = await res.text();
-      if (!raw.trim()) {
-        sharedInitialLoaded = true;
-        return;
-      }
-      const lines = raw.trim().split('\n');
+      const obj = await res.json();
+      const rawList = (obj && obj.data && Array.isArray(obj.data.wishes)) ? obj.data.wishes : [];
       const incoming = [];
       const brandNew = [];
-      for (const line of lines) {
-        try {
-          const evt = JSON.parse(line);
-          if (!evt || evt.event !== 'message' || !evt.message) continue;
-          const body = JSON.parse(evt.message);
-          if (!body || typeof body.text !== 'string') continue;
-          const text = body.text.trim().slice(0, 60);
-          if (!text) continue;
-          const item = {
-            id: 's_' + evt.id,
-            text,
-            ts: typeof body.ts === 'number' ? body.ts : (evt.time * 1000),
-            v: body.v === 'red' ? 'red' : 'gold',
-            cid: body.cid || '',
-            shared: true,
-            base: false
-          };
-          incoming.push(item);
-          if (!seenSharedIds.has(item.id)) {
-            seenSharedIds.add(item.id);
-            if (sharedInitialLoaded && item.cid !== MY_CLIENT_ID) {
-              brandNew.push(item);
-            }
+      for (const body of rawList) {
+        if (!body || typeof body.text !== 'string') continue;
+        const text = body.text.trim().slice(0, 60);
+        if (!text) continue;
+        const id = body.id || ('s_' + text + '_' + (body.ts || 0));
+        const item = {
+          id,
+          text,
+          ts: typeof body.ts === 'number' ? body.ts : Date.now(),
+          v: body.v === 'red' ? 'red' : 'gold',
+          cid: body.cid || '',
+          shared: true,
+          base: false
+        };
+        incoming.push(item);
+        if (!seenSharedIds.has(item.id)) {
+          seenSharedIds.add(item.id);
+          if (sharedInitialLoaded && item.cid !== MY_CLIENT_ID) {
+            brandNew.push(item);
           }
-        } catch (_) {}
+        }
       }
       incoming.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-      sharedWishes = incoming.slice(0, 80);
+      sharedWishes = incoming.slice(0, 120);
       if (sheetWish.classList.contains('open')) {
         renderWishList();
       }
@@ -990,7 +1012,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
       sub.style.marginTop = '4px';
       sub.style.fontSize = '11px';
       sub.style.color = 'rgba(255,244,224,.65)';
-      sub.textContent = '다른 분이 올린 소원도 최근 12시간 실시간으로 함께 보여요';
+      sub.textContent = '다른 분이 올린 소원도 최대 120개까지 실시간 공유돼요';
       summary.appendChild(sub);
     }
     wishListEl.appendChild(summary);
