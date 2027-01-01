@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040814">
+<title>2027 소원 풍등 (실사 에디션)</title>
+<meta name="description" content="정월 초하루 밤, 소원을 하늘로 띄우고 12초 동안 누르면 2027년 새해 첫 해가 떠오릅니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 소원 풍등 · 새해 복 많이 받으세요">
+<meta property="og:description" content="소원을 적어 밤하늘에 띄우고, 12초 동안 누르면 장엄한 음악과 함께 2027년 첫 해가 떠오릅니다.">
+<meta property="og:image" content="https://inuni2002-code.github.io/b2tech-brief/new-year-lantern-2027/og-thumb.jpg">
+<meta property="og:url" content="https://inuni2002-code.github.io/b2tech-brief/new-year-lantern-2027/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#fff6e8;
+  --gold:#ffd98e;
+  --gold-deep:#f0a23d;
+  --glass:rgba(8,11,22,.46);
+  --line:rgba(255,228,180,.26);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{
+  margin:0;height:100%;overflow:hidden;background:#040712;color:var(--ink);
+  font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  overscroll-behavior:none;touch-action:manipulation;
+}
+button,input{font-family:inherit}
+
+/* ── 실사 배경 레이어 (밤 → 일출 크로스페이드) ────────────────── */
+.stage{
+  position:fixed;inset:0;overflow:hidden;background:#040712;z-index:0;
+}
+.bg-photo{
+  position:absolute;inset:-2%;width:104%;height:104%;
+  object-fit:cover;object-position:center 58%;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  will-change:opacity,transform;
+}
+#bgNight{
+  opacity:1;
+  transform:scale(1.0);
+  filter:brightness(0.46) contrast(1.22) saturate(0.92);
+  animation:slowBreath 26s ease-in-out infinite alternate;
+}
+#bgSunrise{
+  opacity:0;
+  transform:scale(1.02);
+  filter:brightness(1.04) saturate(1.06);
+}
+@keyframes slowBreath{
+  from{transform:scale(1.00) translateY(0)}
+  to{transform:scale(1.04) translateY(-0.6%)}
+}
+
+/* 일출 빛번짐 보강 */
+#sunGlow{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;
+  background:radial-gradient(60% 42% at 50% 56%, rgba(255,214,128,.45) 0%, rgba(255,152,72,.18) 38%, rgba(255,120,40,0) 76%);
+  mix-blend-mode:screen;will-change:opacity;
+}
+
+/* 캔버스: 실사 풍등 & 수면 반사 & 잔별/불티 */
+#scene{
+  position:fixed;inset:0;width:100%;height:100%;display:block;z-index:2;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  cursor:pointer;
+}
+
+#vignette{
+  position:fixed;inset:0;z-index:3;pointer-events:none;
+  background:
+    radial-gradient(125% 95% at 50% 45%, rgba(0,0,0,0) 44%, rgba(1,2,8,.76) 100%),
+    linear-gradient(180deg, rgba(1,2,8,.72) 0%, rgba(1,2,8,.28) 28%, rgba(1,2,8,.08) 60%, rgba(1,2,8,.76) 100%);
+  transition:opacity 1.6s ease;
+}
+body.sunrise #vignette{opacity:.38}
+
+/* ── UI 레이어 ─────────────────────────────────────────── */
+#ui{position:fixed;inset:0;z-index:6;pointer-events:none}
+
+.top{
+  position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:calc(var(--sat) + 12px) 14px 0 16px;pointer-events:none;
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;text-shadow:0 2px 12px rgba(0,0,0,.72)}
+.brand svg{width:21px;height:28px;flex:none;filter:drop-shadow(0 0 8px rgba(255,190,85,.75))}
+.brand h1{
+  margin:0;font:700 clamp(17px,4.5vw,21px)/1.15 "Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
+  letter-spacing:-.01em;color:#fff8ec;white-space:nowrap;
+}
+.brand p{
+  margin:2px 0 0;font:500 11.5px/1.25 "Pretendard",sans-serif;
+  letter-spacing:.01em;color:rgba(255,240,218,.82);white-space:nowrap;
+}
+.tools{display:flex;align-items:center;gap:7px}
+.tool{
+  pointer-events:auto;height:44px;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;
+  justify-content:center;gap:5px;border-radius:999px;border:1px solid var(--line);
+  background:var(--glass);color:#ffebd0;font:600 13.5px/1 "Pretendard",sans-serif;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer;
+  transition:transform .14s ease, background .2s, border-color .2s, box-shadow .2s;
+  font-variant-numeric:tabular-nums;
+}
+.tool:active{transform:scale(.93)}
+.tool .q{font:700 17px/1 "Pretendard",sans-serif}
+#btnSound .slash{display:none}
+#btnSound[aria-pressed="false"] .wv{display:none}
+#btnSound[aria-pressed="false"] .slash{display:inline}
+#btnSound[aria-pressed="true"]{
+  color:#ffd982;border-color:rgba(255,214,128,.62);background:rgba(48,32,16,.56);
+  box-shadow:0 0 18px rgba(255,190,85,.28);
+}
+#btnSound.playing svg{animation:pulseSound 2s ease-in-out infinite}
+@keyframes pulseSound{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+}
+
+/* 12초 홀드 진행 링 (중앙 상단 근처 은은하게) */
+#holdIndicator{
+  position:absolute;left:50%;bottom:calc(var(--sab) + 106px);transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  pointer-events:none;opacity:.88;transition:opacity .6s ease;
+}
+body.sunrise #holdIndicator{opacity:0}
+.hold-bar-wrap{
+  width:140px;height:3px;border-radius:999px;background:rgba(255,236,204,.22);overflow:hidden;
+  opacity:0;transform:scaleX(.85);transition:opacity .35s ease, transform .35s ease;
+}
+body.holding .hold-bar-wrap, body.returning .hold-bar-wrap{opacity:1;transform:scaleX(1)}
+#holdFill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#ffb85a,#fff1bf);
+  box-shadow:0 0 10px rgba(255,214,130,.85);
+}
+.hold-hint{
+  font:500 12.5px/1.3 "Pretendard",sans-serif;letter-spacing:.01em;
+  color:rgba(255,244,224,.82);text-shadow:0 1px 8px rgba(0,0,0,.8);
+  transition:opacity .4s ease;
+}
+
+/* 일출 인사 */
+.greet{
+  position:absolute;left:0;right:0;top:calc(var(--sat) + 13vh);padding:0 22px;text-align:center;
+  pointer-events:none;opacity:0;transform:translateY(12px);
+  transition:opacity 1.2s ease, transform 1.2s ease;z-index:4;
+}
+body.sunrise .greet{opacity:1;transform:none;transition:opacity 2.2s ease .6s, transform 2.2s ease .6s}
+.greet::before{
+  content:"";position:absolute;left:-6%;right:-6%;top:-44px;bottom:-36px;z-index:-1;
+  background:radial-gradient(ellipse 62% 58% at 50% 48%, rgba(28,12,18,.52) 0%, rgba(28,12,18,.26) 52%, rgba(28,12,18,0) 82%);
+  filter:blur(6px);
+}
+.greet .orn{
+  width:68px;height:1px;margin:0 auto 14px;
+  background:linear-gradient(90deg, rgba(255,236,190,0), rgba(255,236,190,.92), rgba(255,236,190,0));
+  box-shadow:0 0 10px rgba(255,214,140,.7);
+}
+.greet h2{
+  margin:0;font:800 clamp(26px,6.8vw,48px)/1.28 "Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
+  letter-spacing:-.02em;word-break:keep-all;
+  color:#fff8e6;
+  background:linear-gradient(180deg,#ffffff 10%,#fff3cf 55%,#ffd078 96%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 3px rgba(42,14,14,.92)) drop-shadow(0 4px 16px rgba(42,14,14,.72));
+}
+.greet p{
+  margin:12px 0 0;font:600 clamp(14.5px,3.8vw,19px)/1.5 "Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
+  letter-spacing:-.01em;color:#fff8ee;word-break:keep-all;
+  text-shadow:0 1px 3px rgba(36,10,12,.94),0 0 14px rgba(36,10,12,.68);
+}
+
+/* 소원 입력창 */
+.composer{
+  position:absolute;left:50%;bottom:calc(var(--sab) + 42px);transform:translateX(-50%);
+  width:min(460px,calc(100vw - 28px));display:flex;align-items:center;gap:6px;
+  padding:5px 5px 5px 16px;border-radius:999px;border:1px solid rgba(255,228,180,.34);
+  background:rgba(8,10,20,.56);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 12px 36px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,244,220,.1);
+  pointer-events:auto;transition:opacity .65s ease, transform .65s ease, border-color .25s;
+}
+.composer:focus-within{border-color:rgba(255,212,135,.8)}
+.composer input{
+  flex:1;min-width:0;height:46px;border:0;outline:0;background:transparent;color:#fff8ea;
+  font:500 15.5px/1.2 "Pretendard",sans-serif;padding:0 4px;
+}
+.composer input::placeholder{color:rgba(255,240,218,.68);font-size:13.5px}
+.composer button{
+  flex:none;height:46px;padding:0 18px;border:0;border-radius:999px;
+  background:linear-gradient(180deg,#ffe4a6,#f0a442);color:#3a1b04;
+  font:700 15px/1 "Pretendard",sans-serif;cursor:pointer;
+  box-shadow:0 4px 16px rgba(240,160,60,.42), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .14s ease, filter .2s;
+}
+.composer button:active{transform:scale(.94);filter:brightness(1.06)}
+body.sunrise .composer{opacity:0;transform:translateX(-50%) translateY(18px);pointer-events:none}
+.composer.shake{animation:shake .4s ease}
+@keyframes shake{
+  20%{transform:translateX(-50%) translateX(-6px)}
+  40%{transform:translateX(-50%) translateX(6px)}
+  60%{transform:translateX(-50%) translateX(-4px)}
+  80%{transform:translateX(-50%) translateX(3px)}
+}
+
+.back{
+  position:absolute;left:50%;bottom:calc(var(--sab) + 48px);transform:translate(-50%,12px);
+  height:46px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,232,192,.48);
+  background:rgba(26,14,20,.5);color:#fff4df;font:600 14.5px/1 "Pretendard",sans-serif;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .7s ease, transform .7s ease;z-index:5;
+}
+
+/* 하단 행복공유 링크 & 제작 표기 */
+.footer-bar{
+  position:absolute;left:18px;right:18px;bottom:calc(var(--sab) + 10px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  pointer-events:none;z-index:6;
+}
+.share-link{
+  pointer-events:auto;display:inline-flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:999px;border:1px solid rgba(255,216,138,.42);
+  background:rgba(14,14,26,.54);color:#ffd98e;text-decoration:none;
+  font:700 12.5px/1 "Pretendard",sans-serif;letter-spacing:.01em;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 2px 12px rgba(0,0,0,.45);cursor:pointer;
+  transition:transform .14s ease, background .2s, border-color .2s;
+}
+.share-link:active{transform:scale(.94);background:rgba(48,34,18,.68)}
+.credit{
+  font:500 12px/1 "Pretendard",sans-serif;letter-spacing:.02em;
+  color:rgba(255,244,226,.76);text-shadow:0 1px 6px rgba(0,0,0,.9);
+  white-space:nowrap;
+}
+body.sunrise .back{opacity:1;pointer-events:auto;transform:translate(-50%,0);transition:opacity 1s ease 2s, transform 1s ease 2s}
+body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
+
+/* 토스트 */
+.toast{
+  position:absolute;left:50%;top:calc(var(--sat) + 74px);transform:translate(-50%,-8px);
+  padding:9px 18px;border-radius:999px;background:rgba(10,12,24,.78);border:1px solid rgba(255,218,148,.48);
+  color:#fff2d6;font:600 13.5px/1.2 "Pretendard",sans-serif;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 8px 28px rgba(0,0,0,.45);white-space:nowrap;max-width:calc(100vw - 32px);
+  overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;
+  transition:opacity .35s ease, transform .35s ease;z-index:8;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 시트 */
+.backdrop{
+  position:fixed;inset:0;z-index:10;background:rgba(2,4,10,.58);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s ease, visibility 0s linear .32s;
+}
+.backdrop.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .32s ease}
+.sheet{
+  position:fixed;left:50%;bottom:0;z-index:12;width:min(100%,480px);max-height:min(78dvh,640px);
+  transform:translate(-50%,105%);visibility:hidden;pointer-events:none;display:flex;flex-direction:column;
+  background:linear-gradient(180deg, rgba(22,25,44,.95) 0%, rgba(10,12,24,.98) 100%);
+  border:1px solid rgba(255,224,170,.24);border-bottom:0;border-radius:24px 24px 0 0;
+  box-shadow:0 -18px 54px rgba(0,0,0,.65);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  padding-bottom:var(--sab);
+  transition:transform .38s cubic-bezier(.2,.86,.24,1), visibility 0s linear .38s;
+}
+.sheet.open{transform:translate(-50%,0);visibility:visible;pointer-events:auto;transition:transform .38s cubic-bezier(.2,.86,.24,1)}
+.grab{width:38px;height:4px;border-radius:4px;background:rgba(255,232,196,.28);margin:10px auto 2px;flex:none}
+.sheet-head{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 16px 12px 20px;
+  border-bottom:1px solid rgba(255,224,170,.12);
+}
+.sheet-head h3{margin:0;font:700 17px/1.2 "Pretendard",sans-serif;color:#fff5e2}
+.xbtn{
+  width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,232,196,.08);
+  color:#ffebd0;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.sheet-body{padding:14px 18px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wish-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px;border-radius:14px;background:rgba(255,236,204,.06);
+  border:1px solid rgba(255,224,170,.12);margin-bottom:9px;
+}
+.wish-text{font:600 15px/1.4 "Pretendard",sans-serif;color:#fff6e6;word-break:keep-all}
+.wish-meta{font:400 11.5px/1.3 "Pretendard",sans-serif;color:rgba(255,232,196,.58);margin-top:3px}
+.wish-acts{display:flex;gap:6px;flex:none}
+.act{
+  height:34px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,224,170,.24);
+  background:rgba(255,224,170,.1);color:#ffeac8;font:600 12.5px/1 "Pretendard",sans-serif;cursor:pointer;
+}
+.act.primary{background:rgba(246,178,78,.28);border-color:rgba(255,214,132,.48);color:#ffe8b8}
+.act.danger{background:rgba(220,86,70,.18);border-color:rgba(240,120,100,.36);color:#ffbdb2}
+.confirm-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-radius:14px;background:rgba(210,70,55,.18);
+  border:1px solid rgba(240,120,100,.38);margin-bottom:9px;font-size:13.5px;color:#ffdcd5;
+}
+.guide p{margin:0 0 11px;font:400 14.5px/1.6 "Pretendard",sans-serif;color:rgba(255,244,226,.88)}
+.guide strong{color:#ffd98e}
+.guide-note{
+  margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(255,214,130,.08);
+  border:1px solid rgba(255,214,130,.2);font:400 13px/1.55 "Pretendard",sans-serif;color:rgba(255,238,210,.78);
+}
+</style>
+</head>
+<body>
+
+<div class="stage" aria-hidden="true">
+  <img id="bgNight" class="bg-photo" src="night-bg.jpg" alt="">
+  <img id="bgSunrise" class="bg-photo" src="sunrise-bg.jpg" alt="">
+</div>
+<div id="sunGlow" aria-hidden="true"></div>
+<canvas id="scene"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+
+<div id="ui">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 32" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="lg" cx="50%" cy="62%" r="60%">
+            <stop offset="0%" stop-color="#fff9dc"/>
+            <stop offset="48%" stop-color="#ffbb52"/>
+            <stop offset="100%" stop-color="#c44f1a"/>
+          </radialGradient>
+        </defs>
+        <path d="M12 2C7 2 3.2 6.8 3.6 13.6C4 19.8 6.8 25.2 8.2 27.6H15.8C17.2 25.2 20 19.8 20.4 13.6C20.8 6.8 17 2 12 2Z" fill="url(#lg)"/>
+        <rect x="8.5" y="27.6" width="7" height="1.5" rx=".6" fill="#4a2610"/>
+      </svg>
+      <div>
+        <h1>2027 소원 풍등</h1>
+        <p>정월 초하루 · 실사 &amp; 음악 에디션</p>
+      </div>
+    </div>
+    <div class="tools">
+      <button id="btnCount" class="tool" type="button" aria-label="소원 목록 열기">
+        <span id="countNum">0</span>
+      </button>
+      <button id="btnHelp" class="tool" type="button" aria-label="사용 안내">
+        <span class="q">?</span>
+      </button>
+      <button id="btnSound" class="tool" type="button" aria-pressed="false" aria-label="배경 음악 켜고 끄기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path class="wv" d="M19 5a9.5 9.5 0 0 1 0 14"/>
+          <line class="slash" x1="22" y1="9" x2="16" y2="15"/>
+          <line class="slash" x1="16" y1="9" x2="22" y2="15"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section id="greet" class="greet" aria-live="polite">
+    <div class="orn"></div>
+    <h2>2027 새해 복 많이 받으세요</h2>
+    <p>당신의 모든 소원이 이루어지길 바랍니다</p>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="holdIndicator">
+    <div class="hold-bar-wrap"><div id="holdFill"></div></div>
+    <div class="hold-hint" id="holdHint">하늘을 꾹 누르고 있으면 첫 해가 떠올라요</div>
+  </div>
+
+  <form id="wishForm" class="composer" autocomplete="off">
+    <input id="wishInput" type="text" maxlength="22" placeholder="소원을 적어 하늘로 띄워 보세요" aria-label="소원 입력">
+    <button id="launchBtn" type="submit">띄우기</button>
+  </form>
+
+  <button id="btnBack" class="back" type="button">밤하늘로 돌아가기</button>
+
+  <div class="footer-bar">
+    <a id="btnShare" class="share-link" href="https://inuni2002-code.github.io/b2tech-brief/new-year-lantern-2027/" target="_blank" rel="noopener">✨ 행복공유</a>
+    <span class="credit">제작 Lee B.W</span>
+  </div>
+</div>
+
+<div id="backdrop" class="backdrop"></div>
+
+<section id="sheetWish" class="sheet" aria-labelledby="sheetWishTitle">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h3 id="sheetWishTitle">띄운 소원함</h3>
+    <button class="xbtn" type="button" data-close aria-label="닫기">×</button>
+  </div>
+  <div class="sheet-body" id="wishList"></div>
+</section>
+
+<section id="sheetHelp" class="sheet" aria-labelledby="sheetHelpTitle">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h3 id="sheetHelpTitle">이용 안내</h3>
+    <button class="xbtn" type="button" data-close aria-label="닫기">×</button>
+  </div>
+  <div class="sheet-body guide">
+    <p><strong>소원 띄우기</strong> — 아래 칸에 소원을 적고 ‘띄우기’를 누르면 실사 천등에 글씨가 새겨져 호수 위로 천천히 떠올라요.</p>
+    <p><strong>2027 첫 해돋이</strong> — 밤하늘 아무 곳이나 <strong>12초 동안</strong> 꾹 누르고 있으면 덕담 풍등이 하늘 가득 차오르며, 산능선 너머로 새해 첫 해가 떠오릅니다.</p>
+    <p><strong>배경 음악</strong> — 오른쪽 위 스피커 버튼을 누르거나 하늘을 터치하면 잔잔한 새해 풍등 연주곡이 흘러나와요.</p>
+    <div class="guide-note">
+      손을 일찍 떼면 3초쯤 머문 뒤 천천히 밤하늘로 돌아갑니다. 그사이 다시 누르면 이어서 차오릅니다.
+    </div>
+  </div>
+</section>
+
+<audio id="bgm" src="lantern-music.mp3" loop preload="auto" playsinline></audio>
+
+<script>
+(() => {
+  'use strict';
+
+  const BASE_WISHES = [
+    { id: 'base-1', text: '건강과 평안', base: true },
+    { id: 'base-2', text: '온 가족 행복', base: true },
+    { id: 'base-3', text: '2027 만사형통', base: true },
+    { id: 'base-4', text: '하는 일 대박', base: true },
+    { id: 'base-5', text: '웃음 가득한 한 해', base: true },
+    { id: 'base-6', text: '안전하고 행복한 여행', base: true }
+  ];
+
+  const STORAGE_PREFIX = 'lantern2027_wish_';
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+  const bgSunrise = document.getElementById('bgSunrise');
+  const sunGlow = document.getElementById('sunGlow');
+  const holdFill = document.getElementById('holdFill');
+  const holdHint = document.getElementById('holdHint');
+  const toastEl = document.getElementById('toast');
+  const countNum = document.getElementById('countNum');
+  const wishInput = document.getElementById('wishInput');
+  const wishForm = document.getElementById('wishForm');
+  const btnCount = document.getElementById('btnCount');
+  const btnHelp = document.getElementById('btnHelp');
+  const btnSound = document.getElementById('btnSound');
+  const btnBack = document.getElementById('btnBack');
+  const btnShare = document.getElementById('btnShare');
+  const SHARE_URL = 'https://inuni2002-code.github.io/b2tech-brief/new-year-lantern-2027/';
+
+  if (btnShare) {
+    btnShare.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const shareData = {
+        title: '2027 소원 풍등 · 새해 복 많이 받으세요',
+        text: '소원을 적어 밤하늘에 띄우고, 12초 동안 누르면 2027년 첫 해가 떠오릅니다. ✨',
+        url: SHARE_URL
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SHARE_URL)
+          .then(() => showToast('행복공유 링크를 복사했어요! 카톡에 붙여 넣어 보세요'))
+          .catch(() => showToast(SHARE_URL));
+      } else {
+        showToast('공유 주소: ' + SHARE_URL);
+      }
+    });
+  }
+  const backdrop = document.getElementById('backdrop');
+  const sheetWish = document.getElementById('sheetWish');
+  const sheetHelp = document.getElementById('sheetHelp');
+  const wishListEl = document.getElementById('wishList');
+  const bgm = document.getElementById('bgm');
+
+  // 실사 풍등 이미지 로드
+  const imgGold = new Image();
+  const imgRed = new Image();
+  imgGold.src = 'lantern-gold-alpha.webp';
+  imgRed.src = 'lantern-red-alpha.webp';
+
+  let W = 0, H = 0, DPR = 1;
+  let horizonY = 0;
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    // night-bg.jpg / sunrise-bg.jpg의 호수 수면 경계 비율
+    horizonY = H * 0.695;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // ── 음악 제어 (부드러운 페이드 인/아웃) ─────────────────────────
+  let soundWanted = false;
+  let musicUnlocked = false;
+  let fadeTimer = null;
+
+  function setMusicPlaying(on, fromAuto) {
+    if (fromAuto && musicUnlocked) return;
+    musicUnlocked = true;
+    soundWanted = on;
+    btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btnSound.classList.toggle('playing', on);
+    clearInterval(fadeTimer);
+    if (on) {
+      if (bgm.paused) {
+        bgm.volume = 0.0;
+        const p = bgm.play();
+        if (p && p.catch) p.catch(() => {
+          soundWanted = false;
+          btnSound.setAttribute('aria-pressed', 'false');
+          btnSound.classList.remove('playing');
+          showToast('화면을 한 번 더 탭하면 음악이 켜져요');
+        });
+      }
+      const target = 0.72;
+      fadeTimer = setInterval(() => {
+        if (bgm.volume < target - 0.03) {
+          bgm.volume = Math.min(target, bgm.volume + 0.04);
+        } else {
+          bgm.volume = target;
+          clearInterval(fadeTimer);
+        }
+      }, 60);
+    } else {
+      fadeTimer = setInterval(() => {
+        if (bgm.volume > 0.04) {
+          bgm.volume = Math.max(0, bgm.volume - 0.05);
+        } else {
+          bgm.volume = 0;
+          bgm.pause();
+          clearInterval(fadeTimer);
+        }
+      }, 50);
+    }
+  }
+
+  btnSound.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMusicPlaying(!soundWanted, false);
+  });
+
+  // ── 소원 저장소 (키별 개별 저장) ────────────────────────────────
+  let userWishes = [];
+  let deleteConfirmId = null;
+
+  function loadWishes() {
+    userWishes = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(STORAGE_PREFIX)) {
+          const val = localStorage.getItem(k);
+          if (val) {
+            try {
+              const obj = JSON.parse(val);
+              if (obj && obj.text) userWishes.push(obj);
+            } catch (_) {}
+          }
+        }
+      }
+      userWishes.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    } catch (_) {}
+    updateCount();
+  }
+
+  function saveWish(text) {
+    const id = 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    const obj = { id, text, ts: Date.now(), base: false };
+    userWishes.unshift(obj);
+    try { localStorage.setItem(STORAGE_PREFIX + id, JSON.stringify(obj)); } catch (_) {}
+    updateCount();
+    return obj;
+  }
+
+  function removeWish(id) {
+    userWishes = userWishes.filter(w => w.id !== id);
+    try { localStorage.removeItem(STORAGE_PREFIX + id); } catch (_) {}
+    updateCount();
+  }
+
+  function updateCount() {
+    countNum.textContent = String(userWishes.length + BASE_WISHES.length);
+  }
+
+  // ── 토스트 ────────────────────────────────────────────────────
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+
+  // ── 실사 풍등 & 미세 불티 & 별 반짝임 ─────────────────────────
+  const lanterns = [];
+  const embers = [];
+  const sparkles = [];
+
+  for (let i = 0; i < 42; i++) {
+    sparkles.push({
+      x: Math.random(),
+      y: Math.random() * 0.56,
+      r: 0.6 + Math.random() * 1.4,
+      p: Math.random() * Math.PI * 2,
+      s: 0.8 + Math.random() * 1.8
+    });
+  }
+
+  function spawnLantern(opts = {}) {
+    const isHero = !!opts.hero;
+    const isSwarm = !!opts.swarm;
+    const z = isHero ? 0.92 : isSwarm ? (0.18 + Math.random() * 0.72) : (0.22 + Math.random() * 0.58);
+    const baseSize = isHero ? Math.min(W * 0.28, 128) : (26 + z * 78);
+    const variant = opts.variant || (Math.random() < 0.68 ? 'gold' : 'red');
+    const startX = opts.x !== undefined ? opts.x : (W * (0.06 + Math.random() * 0.88));
+    const startY = opts.y !== undefined ? opts.y : (isHero ? (H * 0.82) : (horizonY + 12 + Math.random() * 44));
+    lanterns.push({
+      x: startX,
+      y: startY,
+      size: baseSize,
+      z,
+      variant,
+      vy: isHero ? (26 + Math.random() * 6) : (10 + z * 22 + (isSwarm ? 14 : 0)),
+      swayAmp: isHero ? 14 : (6 + z * 16),
+      swayFreq: 0.35 + Math.random() * 0.45,
+      phase: Math.random() * Math.PI * 2,
+      tiltBase: (Math.random() - 0.5) * 0.14,
+      alpha: isHero ? 0.0 : (0.0),
+      targetAlpha: isHero ? 1.0 : (0.58 + z * 0.42),
+      flickerSeed: Math.random() * 100,
+      wish: opts.wish || '',
+      hero: isHero,
+      swarm: isSwarm,
+      age: 0,
+      life: isHero ? 55 : (26 + Math.random() * 20)
+    });
+  }
+
+  function seedInitialSky() {
+    lanterns.length = 0;
+    const initialCount = 11;
+    for (let i = 0; i < initialCount; i++) {
+      const z = 0.22 + (i / initialCount) * 0.56;
+      const y = H * (0.14 + Math.random() * 0.52);
+      const x = W * (0.08 + Math.random() * 0.84);
+      const lWish = i < 4 ? BASE_WISHES[i % BASE_WISHES.length].text : '';
+      spawnLantern({
+        x, y,
+        z,
+        wish: (z > 0.5 && lWish) ? lWish : '',
+        variant: Math.random() < 0.72 ? 'gold' : 'red'
+      });
+      const last = lanterns[lanterns.length - 1];
+      last.alpha = last.targetAlpha;
+      last.age = Math.random() * 8;
+    }
+  }
+
+  function spawnEmber(x, y, size) {
+    if (embers.length > 90) return;
+    embers.push({
+      x: x + (Math.random() - 0.5) * size * 0.4,
+      y: y + size * 0.36,
+      vx: (Math.random() - 0.5) * 8,
+      vy: 8 + Math.random() * 16,
+      life: 1.0,
+      r: 0.9 + Math.random() * 1.4
+    });
+  }
+
+  // ── 12초 홀드 → 2027 일출 상태머신 ────────────────────────────
+  const HOLD_DURATION = 12.0;
+  let holdProgress = 0; // 0..1
+  let isHolding = false;
+  let isSunrise = false;
+  let returnDelay = 0;
+  let lastSwarmTime = 0;
+
+  function setHoldStateClasses() {
+    document.body.classList.toggle('holding', isHolding && !isSunrise);
+    document.body.classList.toggle('sunrise', isSunrise);
+    document.body.classList.toggle('returning', !isHolding && !isSunrise && holdProgress > 0.01);
+  }
+
+  function startHold(e) {
+    if (e.target !== canvas) return;
+    if (isSunrise) return;
+    isHolding = true;
+    returnDelay = 0;
+    setHoldStateClasses();
+    // 첫 터치 시 자동으로 음악 시작 시도
+    setMusicPlaying(true, true);
+  }
+
+  function endHold() {
+    if (!isHolding) return;
+    isHolding = false;
+    if (!isSunrise && holdProgress > 0.02) {
+      returnDelay = 3.0;
+    }
+    setHoldStateClasses();
+  }
+
+  canvas.addEventListener('pointerdown', startHold);
+  window.addEventListener('pointerup', endHold);
+  window.addEventListener('pointercancel', endHold);
+
+  btnBack.addEventListener('click', () => {
+    isSunrise = false;
+    isHolding = false;
+    returnDelay = 0;
+    setHoldStateClasses();
+  });
+
+  // ── 소원 띄우기 폼 ────────────────────────────────────────────
+  wishForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const txt = (wishInput.value || '').trim();
+    if (!txt) {
+      wishForm.classList.remove('shake');
+      void wishForm.offsetWidth;
+      wishForm.classList.add('shake');
+      showToast('소원을 한 줄 적어 주세요');
+      wishInput.focus();
+      return;
+    }
+    saveWish(txt);
+    wishInput.value = '';
+    wishInput.blur();
+    spawnLantern({
+      x: W * (0.36 + Math.random() * 0.28),
+      y: H * 0.80,
+      hero: true,
+      variant: Math.random() < 0.72 ? 'gold' : 'red',
+      wish: txt
+    });
+    setMusicPlaying(true, true);
+    showToast('"' + txt + '" 풍등을 하늘로 띄웠어요');
+  });
+
+  // ── 시트 열기/닫기 ────────────────────────────────────────────
+  function openSheet(el) {
+    closeSheets();
+    backdrop.classList.add('show');
+    el.classList.add('open');
+  }
+  function closeSheets() {
+    backdrop.classList.remove('show');
+    sheetWish.classList.remove('open');
+    sheetHelp.classList.remove('open');
+    deleteConfirmId = null;
+  }
+  backdrop.addEventListener('click', closeSheets);
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeSheets));
+
+  btnHelp.addEventListener('click', () => openSheet(sheetHelp));
+  btnCount.addEventListener('click', () => {
+    renderWishList();
+    openSheet(sheetWish);
+  });
+
+  function renderWishList() {
+    const all = [...userWishes, ...BASE_WISHES];
+    wishListEl.innerHTML = '';
+    all.forEach(w => {
+      if (!w.base && deleteConfirmId === w.id) {
+        const row = document.createElement('div');
+        row.className = 'confirm-row';
+        row.innerHTML = '<span>이 소원을 지울까요?</span><div class="wish-acts"><button class="act" type="button" data-cancel>취소</button><button class="act danger" type="button" data-yes>삭제</button></div>';
+        row.querySelector('[data-cancel]').onclick = () => { deleteConfirmId = null; renderWishList(); };
+        row.querySelector('[data-yes]').onclick = () => { removeWish(w.id); deleteConfirmId = null; renderWishList(); };
+        wishListEl.appendChild(row);
+        return;
+      }
+      const item = document.createElement('div');
+      item.className = 'wish-item';
+      const left = document.createElement('div');
+      const t = document.createElement('div');
+      t.className = 'wish-text';
+      t.textContent = w.text;
+      const m = document.createElement('div');
+      m.className = 'wish-meta';
+      m.textContent = w.base ? '기본 덕담 풍등' : '내가 띄운 소원';
+      left.appendChild(t);
+      left.appendChild(m);
+
+      const acts = document.createElement('div');
+      acts.className = 'wish-acts';
+      const btnRel = document.createElement('button');
+      btnRel.className = 'act primary';
+      btnRel.type = 'button';
+      btnRel.textContent = '다시 띄우기';
+      btnRel.onclick = () => {
+        closeSheets();
+        if (isSunrise) {
+          isSunrise = false;
+          holdProgress = 0;
+          setHoldStateClasses();
+        }
+        spawnLantern({
+          x: W * (0.35 + Math.random() * 0.30),
+          y: H * 0.80,
+          hero: true,
+          variant: Math.random() < 0.72 ? 'gold' : 'red',
+          wish: w.text
+        });
+        setMusicPlaying(true, true);
+        showToast('"' + w.text + '" 다시 띄웠어요');
+      };
+      acts.appendChild(btnRel);
+
+      if (!w.base) {
+        const btnDel = document.createElement('button');
+        btnDel.className = 'act danger';
+        btnDel.type = 'button';
+        btnDel.textContent = '삭제';
+        btnDel.onclick = () => { deleteConfirmId = w.id; renderWishList(); };
+        acts.appendChild(btnDel);
+      }
+
+      item.appendChild(left);
+      item.appendChild(acts);
+      wishListEl.appendChild(item);
+    });
+  }
+
+  // ── 그리기 루프 ───────────────────────────────────────────────
+  let lastT = performance.now();
+  let ambientTimer = 0;
+
+  function drawLanternSprite(l, t, isReflection) {
+    const img = l.variant === 'red' ? imgRed : imgGold;
+    if (!img.complete || !img.naturalWidth) return;
+
+    const aspect = img.naturalWidth / img.naturalHeight;
+    // 원근감 스케일: 올라오는 초반에 커졌다가(최대 약 1.38배), 하늘 높이 멀어질수록 작아짐(최소 0.28배)
+    const riseProgress = Math.max(0, Math.min(1, (horizonY + H * 0.14 - l.y) / (horizonY + H * 0.28)));
+    let perspScale;
+    if (l.hero) {
+      // 사용자가 띄운 메인 풍등: 초반에 0.85 → 1.48로 크게 차오른 뒤, 높이 올라가며 0.30까지 아득하게 작아짐
+      if (riseProgress < 0.28) {
+        const u = riseProgress / 0.28;
+        perspScale = 0.85 + 0.63 * Math.sin(u * Math.PI / 2);
+      } else {
+        const u = (riseProgress - 0.28) / 0.72;
+        perspScale = 1.48 - 1.18 * Math.pow(u, 0.88);
+      }
+    } else {
+      // 일반/덕담 풍등: 0.72 → 1.24로 부풀어 올랐다가, 멀어지며 0.24까지 작아짐
+      if (riseProgress < 0.24) {
+        const u = riseProgress / 0.24;
+        perspScale = 0.72 + 0.52 * Math.sin(u * Math.PI / 2);
+      } else {
+        const u = (riseProgress - 0.24) / 0.76;
+        perspScale = 1.24 - 1.00 * Math.pow(u, 0.82);
+      }
+    }
+    const h = l.size * perspScale;
+    const w = h * aspect;
+
+    const flicker = 0.94 + 0.06 * Math.sin(t * 7.8 + l.flickerSeed) + 0.04 * Math.cos(t * 14.3 + l.flickerSeed * 1.7);
+    const sway = Math.sin(t * l.swayFreq + l.phase) * l.swayAmp;
+    const tilt = l.tiltBase + Math.cos(t * l.swayFreq + l.phase) * 0.055;
+
+    const drawX = l.x + sway;
+    const drawY = isReflection ? (horizonY + (horizonY - l.y) * 0.56) : l.y;
+
+    ctx.save();
+    ctx.translate(drawX, drawY);
+    if (isReflection) {
+      ctx.scale(1.08 + 0.06 * Math.sin(t * 2.1 + l.phase), -0.62);
+      ctx.globalAlpha = l.alpha * (0.28 + 0.14 * (1 - holdProgress * 0.5));
+      ctx.filter = 'blur(3px) brightness(1.35) saturate(1.3)';
+    } else {
+      ctx.rotate(tilt);
+      ctx.globalAlpha = l.alpha * flicker;
+    }
+
+    // 강렬하고 선명한 이중 광륜 (외부 앰버 후광 + 내부 백열 코어)
+    if (!isReflection) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const glowR = h * (l.hero ? 1.55 : 1.32);
+      const grad = ctx.createRadialGradient(0, h * 0.12, h * 0.02, 0, h * 0.12, glowR);
+      if (l.variant === 'red') {
+        grad.addColorStop(0, 'rgba(255,225,130,.72)');
+        grad.addColorStop(0.22, 'rgba(255,130,38,.48)');
+        grad.addColorStop(0.55, 'rgba(255,70,18,.18)');
+        grad.addColorStop(1, 'rgba(255,50,10,0)');
+      } else {
+        grad.addColorStop(0, 'rgba(255,244,175,.82)');
+        grad.addColorStop(0.24, 'rgba(255,180,55,.52)');
+        grad.addColorStop(0.58, 'rgba(255,115,24,.18)');
+        grad.addColorStop(1, 'rgba(255,90,15,0)');
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, h * 0.12, glowR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 실제 촬영된 한지 천등 이미지 (채도·밝기 보정으로 더욱 선명하게)
+    if (!isReflection) {
+      ctx.filter = 'brightness(1.24) contrast(1.16) saturate(1.32)';
+    }
+    ctx.drawImage(img, -w / 2, -h / 2, w, h);
+    ctx.filter = 'none';
+
+    // 하단 촛불 화염 중심 코어 하이라이트
+    if (!isReflection) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const coreR = h * 0.24;
+      const core = ctx.createRadialGradient(0, h * 0.20, 0, 0, h * 0.20, coreR);
+      core.addColorStop(0, 'rgba(255,255,235,.72)');
+      core.addColorStop(0.45, 'rgba(255,215,105,.32)');
+      core.addColorStop(1, 'rgba(255,160,40,0)');
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(0, h * 0.20, coreR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 소원 글씨 (고딕체, 어두운 고동빛으로 선명하게)
+    if (!isReflection && l.wish && h > 54) {
+      const fSize = Math.max(10, Math.min(18, Math.round(h * (l.hero ? 0.118 : 0.125))));
+      ctx.save();
+      ctx.font = `700 ${fSize}px "Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(42,14,4,.92)';
+      ctx.shadowColor = 'rgba(255,235,160,.75)';
+      ctx.shadowBlur = 5;
+      const lines = wrapKorean(l.wish, w * 0.72, ctx);
+      const lh = fSize * 1.24;
+      const topY = -h * 0.09 - ((lines.length - 1) * lh) / 2;
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, 0, topY + idx * lh);
+      });
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function wrapKorean(text, maxW, context) {
+    if (context.measureText(text).width <= maxW) return [text];
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    if (words.length > 1) {
+      for (const word of words) {
+        const test = cur ? (cur + ' ' + word) : word;
+        if (context.measureText(test).width <= maxW) cur = test;
+        else { if (cur) lines.push(cur); cur = word; }
+      }
+      if (cur) lines.push(cur);
+      return lines.slice(0, 3);
+    }
+    for (const ch of text) {
+      const test = cur + ch;
+      if (context.measureText(test).width <= maxW) cur = test;
+      else { if (cur) lines.push(cur); cur = ch; }
+    }
+    if (cur) lines.push(cur);
+    return lines.slice(0, 3);
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    const t = now / 1000;
+
+    // 12초 홀드 진행 계산
+    if (isHolding && !isSunrise) {
+      holdProgress = Math.min(1, holdProgress + dt / HOLD_DURATION);
+      if (holdProgress >= 1) {
+        isSunrise = true;
+        isHolding = false;
+        showToast('2027년 새해 첫 해가 떠올랐어요 ✨');
+      }
+      setHoldStateClasses();
+    } else if (!isHolding && !isSunrise) {
+      if (returnDelay > 0) {
+        returnDelay = Math.max(0, returnDelay - dt);
+      } else if (holdProgress > 0) {
+        holdProgress = Math.max(0, holdProgress - dt * 0.22);
+      }
+      setHoldStateClasses();
+    }
+
+    // 배경 크로스페이드 (실사 밤하늘 → 실사 일출)
+    const eased = holdProgress < 0.5
+      ? 2 * holdProgress * holdProgress
+      : 1 - Math.pow(-2 * holdProgress + 2, 2) / 2;
+    bgSunrise.style.opacity = eased.toFixed(4);
+    sunGlow.style.opacity = (Math.pow(eased, 1.35) * 0.92).toFixed(4);
+    holdFill.style.width = (holdProgress * 100).toFixed(1) + '%';
+
+    if (isHolding && !isSunrise) {
+      const left = Math.ceil((1 - holdProgress) * HOLD_DURATION);
+      holdHint.textContent = left > 0 ? `조금만 더… ${left}초` : '첫 해가 떠오릅니다';
+    } else if (returnDelay > 0 && !isSunrise) {
+      holdHint.textContent = '다시 누르면 이어서 차올라요';
+    } else {
+      holdHint.textContent = '하늘을 꾹 누르고 있으면 첫 해가 떠올라요';
+    }
+
+    // 홀드 중 덕담 풍등 떼 생성
+    if ((isHolding || (isSunrise && Math.random() < 0.14)) && now - lastSwarmTime > (isSunrise ? 380 : 210)) {
+      if (lanterns.length < (isSunrise ? 42 : 52)) {
+        lastSwarmTime = now;
+        const pool = [...userWishes, ...BASE_WISHES];
+        const pick = Math.random() < 0.28 ? pool[Math.floor(Math.random() * pool.length)].text : '';
+        spawnLantern({ swarm: true, wish: pick });
+      }
+    }
+
+    // 평소 밤하늘 풍등 유지
+    ambientTimer += dt;
+    if (ambientTimer > 1.8 && lanterns.length < 15) {
+      ambientTimer = 0;
+      spawnLantern({ variant: Math.random() < 0.72 ? 'gold' : 'red' });
+    }
+
+    // 캔버스 클리어
+    ctx.clearRect(0, 0, W, H);
+
+    // 밤하늘 미세 별 반짝임 (일출 전까지)
+    if (eased < 0.85) {
+      const starVis = (1 - eased) * 0.85;
+      ctx.save();
+      for (const s of sparkles) {
+        const a = starVis * (0.28 + 0.72 * (0.5 + 0.5 * Math.sin(t * s.s + s.p)));
+        ctx.fillStyle = `rgba(255,248,230,${a.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 풍등 업데이트 및 정렬 (먼 것 → 가까운 것)
+    for (let i = lanterns.length - 1; i >= 0; i--) {
+      const l = lanterns[i];
+      l.age += dt;
+      l.y -= l.vy * dt;
+      if (l.age < 1.2) {
+        l.alpha = Math.min(l.targetAlpha, l.alpha + dt * 0.9);
+      } else if (l.y < -l.size * 0.8 || l.age > l.life) {
+        l.alpha -= dt * 0.55;
+      }
+      if (Math.random() < (l.hero ? 0.35 : 0.08) && l.alpha > 0.3) {
+        spawnEmber(l.x + Math.sin(t * l.swayFreq + l.phase) * l.swayAmp, l.y, l.size);
+      }
+      if (l.alpha <= 0 || l.y < -l.size * 1.4) {
+        lanterns.splice(i, 1);
+      }
+    }
+
+    lanterns.sort((a, b) => a.z - b.z);
+
+    // 1) 호수 수면 반사 먼저 클리핑해서 그리기
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, horizonY, W, H - horizonY);
+    ctx.clip();
+    for (const l of lanterns) {
+      if (l.y < horizonY + 30 && l.y > -l.size) {
+        drawLanternSprite(l, t, true);
+      }
+    }
+    ctx.restore();
+
+    // 2) 하늘의 실사 풍등 본체
+    for (const l of lanterns) {
+      drawLanternSprite(l, t, false);
+    }
+
+    // 3) 미세 불티
+    ctx.save();
+    for (let i = embers.length - 1; i >= 0; i--) {
+      const em = embers[i];
+      em.x += em.vx * dt;
+      em.y += em.vy * dt;
+      em.life -= dt * 0.72;
+      if (em.life <= 0) { embers.splice(i, 1); continue; }
+      ctx.fillStyle = `rgba(255,214,132,${(em.life * 0.65).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    requestAnimationFrame(tick);
+  }
+
+  loadWishes();
+  seedInitialSky();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
