@@ -477,6 +477,9 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   ];
 
   const STORAGE_PREFIX = 'lantern2027_wish_';
+  const GLOBAL_COUNTER_GET = 'https://abacus.jasoncameron.dev/get/inuni2002-new-year-lantern-2027/launches';
+  const GLOBAL_COUNTER_HIT = 'https://abacus.jasoncameron.dev/hit/inuni2002-new-year-lantern-2027/launches';
+  let globalLaunchCount = null;
   const canvas = document.getElementById('scene');
   const ctx = canvas.getContext('2d');
   const bgSunrise = document.getElementById('bgSunrise');
@@ -633,7 +636,40 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   }
 
   function updateCount() {
-    countNum.textContent = String(userWishes.length + BASE_WISHES.length);
+    if (typeof globalLaunchCount === 'number' && !Number.isNaN(globalLaunchCount)) {
+      countNum.textContent = globalLaunchCount.toLocaleString('ko-KR');
+    } else {
+      countNum.textContent = String(userWishes.length);
+    }
+  }
+
+  async function fetchGlobalCount() {
+    try {
+      const res = await fetch(GLOBAL_COUNTER_GET, { cache: 'no-store' });
+      const data = await res.json();
+      if (data && typeof data.value === 'number') {
+        globalLaunchCount = data.value;
+      } else if (data && data.error) {
+        globalLaunchCount = 0;
+      }
+      updateCount();
+    } catch (_) {
+      // 미니앱 샌드박스 등 외부 네트워크 차단 시 로컬 입력 수로 자동 표시
+      updateCount();
+    }
+  }
+
+  async function incrementGlobalCount() {
+    try {
+      const res = await fetch(GLOBAL_COUNTER_HIT, { cache: 'no-store' });
+      const data = await res.json();
+      if (data && typeof data.value === 'number') {
+        globalLaunchCount = data.value;
+        updateCount();
+      }
+    } catch (_) {
+      updateCount();
+    }
   }
 
   // ── 토스트 ────────────────────────────────────────────────────
@@ -779,6 +815,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
       return;
     }
     saveWish(txt);
+    incrementGlobalCount();
     wishInput.value = '';
     wishInput.blur();
     spawnLantern({
@@ -817,6 +854,17 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   function renderWishList() {
     const all = [...userWishes, ...BASE_WISHES];
     wishListEl.innerHTML = '';
+    const summary = document.createElement('div');
+    summary.className = 'guide-note';
+    summary.style.marginTop = '0';
+    summary.style.marginBottom = '12px';
+    summary.style.textAlign = 'center';
+    const shownCount = (typeof globalLaunchCount === 'number')
+      ? globalLaunchCount.toLocaleString('ko-KR')
+      : String(userWishes.length);
+    const label = (typeof globalLaunchCount === 'number') ? '실제 누적 입력 연등' : '내 기기 입력 연등';
+    summary.innerHTML = `${label}: <strong style="color:#ffd98e;font-size:15px;">${shownCount}개</strong>`;
+    wishListEl.appendChild(summary);
     all.forEach(w => {
       if (!w.base && deleteConfirmId === w.id) {
         const row = document.createElement('div');
@@ -1153,6 +1201,8 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   }
 
   loadWishes();
+  fetchGlobalCount();
+  setInterval(fetchGlobalCount, 20000);
   seedInitialSky();
   requestAnimationFrame(tick);
 
