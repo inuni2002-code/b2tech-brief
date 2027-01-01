@@ -404,7 +404,7 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   </div>
 
   <form id="wishForm" class="composer" autocomplete="off">
-    <input id="wishInput" type="text" maxlength="22" placeholder="소원을 적어 하늘로 띄워 보세요" aria-label="소원 입력">
+    <input id="wishInput" type="text" maxlength="60" placeholder="소원을 적어 하늘로 띄워 보세요 (최대 60자)" aria-label="소원 입력">
     <button id="launchBtn" type="submit">띄우기</button>
   </form>
 
@@ -1027,21 +1027,25 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
       ctx.restore();
     }
 
-    // 소원 글씨 (고딕체, 어두운 고동빛으로 선명하게)
+    // 소원 글씨 (고딕체, 글자 수에 맞춰 크기·줄 수 자동 조절)
     if (!isReflection && l.wish && h > 54) {
-      const fSize = Math.max(10, Math.min(18, Math.round(h * (l.hero ? 0.118 : 0.125))));
+      const len = l.wish.length;
+      const baseRatio = l.hero ? 0.118 : 0.122;
+      const lenFactor = len <= 12 ? 1 : len <= 22 ? 0.88 : len <= 36 ? 0.76 : len <= 48 ? 0.68 : 0.62;
+      const fSize = Math.max(8, Math.min(18, Math.round(h * baseRatio * lenFactor)));
       ctx.save();
       ctx.font = `700 ${fSize}px "Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = 'rgba(42,14,4,.92)';
-      ctx.shadowColor = 'rgba(255,235,160,.75)';
-      ctx.shadowBlur = 5;
-      const lines = wrapKorean(l.wish, w * 0.72, ctx);
-      const lh = fSize * 1.24;
-      const topY = -h * 0.09 - ((lines.length - 1) * lh) / 2;
+      ctx.fillStyle = 'rgba(42,14,4,.94)';
+      ctx.shadowColor = 'rgba(255,235,160,.8)';
+      ctx.shadowBlur = 4;
+      const maxTextW = w * 0.76;
+      const lines = wrapKorean(l.wish, maxTextW, ctx, 6);
+      const lh = fSize * (lines.length >= 4 ? 1.18 : 1.24);
+      const topY = -h * 0.08 - ((lines.length - 1) * lh) / 2;
       lines.forEach((line, idx) => {
-        ctx.fillText(line, 0, topY + idx * lh);
+        ctx.fillText(line, 0, topY + idx * lh, maxTextW);
       });
       ctx.restore();
     }
@@ -1049,27 +1053,37 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
     ctx.restore();
   }
 
-  function wrapKorean(text, maxW, context) {
+  function wrapKorean(text, maxW, context, maxLines = 6) {
     if (context.measureText(text).width <= maxW) return [text];
-    const words = text.split(' ');
+    const words = text.split(/\s+/).filter(Boolean);
     const lines = [];
     let cur = '';
+    const pushLongWord = (word) => {
+      for (const ch of word) {
+        const test = cur + ch;
+        if (!cur || context.measureText(test).width <= maxW) cur = test;
+        else { lines.push(cur); cur = ch; }
+      }
+    };
     if (words.length > 1) {
       for (const word of words) {
         const test = cur ? (cur + ' ' + word) : word;
-        if (context.measureText(test).width <= maxW) cur = test;
-        else { if (cur) lines.push(cur); cur = word; }
+        if (context.measureText(test).width <= maxW) {
+          cur = test;
+        } else if (context.measureText(word).width <= maxW) {
+          if (cur) lines.push(cur);
+          cur = word;
+        } else {
+          if (cur) { lines.push(cur); cur = ''; }
+          pushLongWord(word);
+        }
       }
       if (cur) lines.push(cur);
-      return lines.slice(0, 3);
+      return lines.slice(0, maxLines);
     }
-    for (const ch of text) {
-      const test = cur + ch;
-      if (context.measureText(test).width <= maxW) cur = test;
-      else { if (cur) lines.push(cur); cur = ch; }
-    }
+    pushLongWord(text);
     if (cur) lines.push(cur);
-    return lines.slice(0, 3);
+    return lines.slice(0, maxLines);
   }
 
   function tick(now) {
