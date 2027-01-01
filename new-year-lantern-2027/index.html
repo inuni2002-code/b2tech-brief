@@ -884,22 +884,33 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
       }
       if (!sharedInitialLoaded) {
         sharedInitialLoaded = true;
-        // 첫 로드 시 최근 다른 사람의 소원을 하늘 한가운데에 선명하게 바로 띄우기
-        const count = Math.min(sharedWishes.length, 6);
-        for (let idx = 0; idx < count; idx++) {
-          const w = sharedWishes[idx];
-          spawnLantern({
-            x: W * (0.16 + ((idx * 0.17) % 0.68) + Math.random() * 0.04),
-            y: H * (0.24 + (idx % 3) * 0.16 + Math.random() * 0.06),
-            z: 0.72 + Math.random() * 0.20,
-            variant: w.v,
-            wish: w.text
+        // 첫 로드 직후 터치 전부터 실제 다른 사람 소원 풍등을 하늘 가득 큼직하게 배치
+        const existingTexts = new Set(lanterns.map(l => l.wish).filter(Boolean));
+        const toShow = sharedWishes.slice(0, 6);
+        // 기본 덕담 문구가 떠 있으면 실제 공유 소원으로 즉시 교체
+        if (toShow.length > 0) {
+          const baseSet = new Set(BASE_WISHES.map(b => b.text));
+          for (let i = lanterns.length - 1; i >= 0; i--) {
+            if (baseSet.has(lanterns[i].wish)) lanterns.splice(i, 1);
+          }
+          toShow.forEach((w, idx) => {
+            if (existingTexts.has(w.text)) return;
+            const col = idx % 3;
+            const row = Math.floor(idx / 3);
+            spawnLantern({
+              x: W * (0.20 + col * 0.30 + (row % 2 === 1 ? 0.04 : -0.02)),
+              y: H * (0.26 + row * 0.24 + (idx % 2) * 0.04),
+              z: 0.80 + (idx % 2) * 0.08,
+              size: Math.min(W * 0.27, 114),
+              variant: w.v,
+              wish: w.text
+            });
+            const last = lanterns[lanterns.length - 1];
+            last.alpha = last.targetAlpha;
+            last.age = 0.4 + idx * 0.3;
           });
-          const last = lanterns[lanterns.length - 1];
-          last.alpha = last.targetAlpha;
-          last.age = Math.random() * 4;
         }
-        sharedRotateIdx = count;
+        sharedRotateIdx = toShow.length;
       } else if (brandNew.length > 0) {
         const latest = brandNew[brandNew.length - 1];
         spawnLantern({
@@ -941,8 +952,12 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
   function spawnLantern(opts = {}) {
     const isHero = !!opts.hero;
     const isSwarm = !!opts.swarm;
-    const z = isHero ? 0.92 : isSwarm ? (0.18 + Math.random() * 0.72) : (0.22 + Math.random() * 0.58);
-    const baseSize = isHero ? Math.min(W * 0.28, 128) : (26 + z * 78);
+    const z = (opts.z !== undefined)
+      ? opts.z
+      : isHero ? 0.92 : isSwarm ? (0.18 + Math.random() * 0.72) : (0.22 + Math.random() * 0.58);
+    const baseSize = opts.size !== undefined
+      ? opts.size
+      : isHero ? Math.min(W * 0.28, 128) : (30 + z * 86);
     const variant = opts.variant || (Math.random() < 0.68 ? 'gold' : 'red');
     const startX = opts.x !== undefined ? opts.x : (W * (0.06 + Math.random() * 0.88));
     const startY = opts.y !== undefined ? opts.y : (isHero ? (H * 0.82) : (horizonY + 12 + Math.random() * 44));
@@ -970,22 +985,37 @@ body.sunrise .back:active{transform:translate(-50%,0) scale(.95)}
 
   function seedInitialSky() {
     lanterns.length = 0;
-    const initialCount = 11;
-    for (let i = 0; i < initialCount; i++) {
-      const z = 0.22 + (i / initialCount) * 0.56;
-      const y = H * (0.14 + Math.random() * 0.52);
-      const x = W * (0.08 + Math.random() * 0.84);
-      const lWish = i < 4 ? BASE_WISHES[i % BASE_WISHES.length].text : '';
+    const bgCount = 7;
+    for (let i = 0; i < bgCount; i++) {
+      const z = 0.22 + (i / bgCount) * 0.34;
       spawnLantern({
-        x, y,
+        x: W * (0.08 + Math.random() * 0.84),
+        y: H * (0.14 + Math.random() * 0.52),
         z,
-        wish: (z > 0.5 && lWish) ? lWish : '',
+        wish: '',
         variant: Math.random() < 0.72 ? 'gold' : 'red'
       });
       const last = lanterns[lanterns.length - 1];
       last.alpha = last.targetAlpha;
       last.age = Math.random() * 8;
     }
+    // 캐시된 다른 사람 소원이 있으면 터치하기 전부터 즉시 큰 풍등으로 배치
+    const frontPool = sharedWishes.length > 0 ? sharedWishes.slice(0, 6) : BASE_WISHES.slice(0, 4);
+    frontPool.forEach((w, idx) => {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      spawnLantern({
+        x: W * (0.20 + col * 0.30 + (row % 2 === 1 ? 0.04 : -0.02)),
+        y: H * (0.26 + row * 0.24 + (idx % 2) * 0.04),
+        z: 0.80 + (idx % 2) * 0.08,
+        size: Math.min(W * 0.27, 114),
+        variant: w.v || (idx % 2 === 0 ? 'gold' : 'red'),
+        wish: w.text
+      });
+      const last = lanterns[lanterns.length - 1];
+      last.alpha = last.targetAlpha;
+      last.age = 0.4 + idx * 0.3;
+    });
   }
 
   function spawnEmber(x, y, size) {
