@@ -769,32 +769,27 @@ body.news-on .v9-cover{display:none!important}
 .sn-fold-btn{appearance:none;border:0;border-radius:10px;background:#F3F4F6;color:#111214;font-size:13px;font-weight:600;min-height:40px;padding:0 12px;cursor:pointer;white-space:nowrap}
 .sn-fold-btn:active{transform:scale(.97)}
 
-/* ── 기사 카드 (b2tech-brief .article-card와 동일) ── */
+/* ── 기사 카드 (b2tech-brief .article-card와 동일 · v26 2027-01-02: 요약·출처·원문 상시 노출) ── */
 .sn-grid{display:grid;grid-template-columns:1fr;gap:14px}
-.sn-card{background:#fff;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sn-card{background:#fff;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .sn-card[hidden]{display:none}
-.sn-sum{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-width:0}
-.sn-sum::-webkit-details-marker{display:none}
 .sn-media{height:110px;width:100%;border-radius:12px;overflow:hidden;background:#F3F4F6}
 .sn-media img{width:100%;height:100%;object-fit:cover;display:block}
-.sn-body{display:flex;flex-direction:column;gap:8px;min-width:0}
-.sn-top{display:flex;align-items:center;gap:8px;margin-top:-2px}
+.sn-body{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.sn-top{display:flex;align-items:center;gap:8px;margin-top:-2px;min-width:0}
 .sn-dot{width:8px;height:8px;border-radius:999px;flex-shrink:0}
 .sn-dot.kr{background:#1D4ED8}
 .sn-dot.us{background:#B91C1C}
-.sn-cat{font-size:13px;font-weight:600;color:#5C616A}
-.sn-idx{font-size:13px;font-weight:500;color:#8D939C}
-.sn-chev{margin-left:auto;font-size:12px;color:#8D939C;transition:transform 150ms ease}
-.sn-card[open] .sn-chev{transform:rotate(180deg)}
-.sn-title{margin:0;font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.015em;text-wrap:balance;color:#111214}
-.sn-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sn-press{font-size:13px;color:#5C616A;font-weight:500}
-.sn-tag{font-size:12px;font-weight:700;color:#1D4ED8;background:#EEF2FF;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.sn-cat{font-size:13px;font-weight:600;color:#5C616A;white-space:nowrap}
+.sn-idx{font-size:13px;font-weight:500;color:#8D939C;white-space:nowrap}
+.sn-tag{margin-left:auto;font-size:12px;font-weight:700;line-height:1.3;color:#1D4ED8;background:#EEF2FF;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .sn-tag.us{color:#B91C1C;background:#FEF2F2}
-.sn-detail{display:flex;flex-direction:column;gap:10px;border-top:1px solid #EEF0F3;padding-top:10px}
-.sn-summary{margin:0;font-size:15px;line-height:1.62;color:#5C616A}
+.sn-title{margin:0;font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.015em;text-wrap:balance;color:#111214}
+.sn-summary{margin:0;font-size:15px;line-height:1.62;letter-spacing:-.005em;color:#5C616A;word-break:keep-all;overflow-wrap:break-word}
 .sn-bottom{margin-top:auto;padding-top:2px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px}
-.sn-ticker{font-size:13px;color:#5C616A;font-weight:500;min-width:0;flex:1 1 auto}
+.sn-meta{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.sn-press{font-size:13px;color:#5C616A;font-weight:500;line-height:1.4;white-space:nowrap}
+.sn-ticker{font-size:12.5px;color:#8D939C;font-weight:500;line-height:1.35;min-width:0}
 .sn-actions{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:auto}
 .sn-tr-btn{appearance:none;-webkit-appearance:none;border:1px solid #0E1A29;border-radius:12px;background:#0E1A29;color:#fff;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.01em;min-height:44px;padding:0 13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer;transition:transform 120ms ease-out,background-color 120ms ease-out}
 .sn-tr-btn:active{transform:scale(.97);background:#1B3152}
@@ -925,1104 +920,825 @@ body.news-on .v9-cover{display:none!important}
       </div>
       <div class="sn-toolrow">
         <span class="sn-result" id="snResult">전체 — 55건</span>
-        <span class="sn-tools">
-          <button type="button" class="sn-fold-btn" data-sn-all="open">전체 펼치기</button>
-          <button type="button" class="sn-fold-btn" data-sn-all="close">전체 접기</button>
-        </span>
       </div>
     </div>
     <div class="sn-empty" id="snEmpty">조건에 맞는 기사가 없습니다.</div>
     <div class="sn-grid" id="snGrid" role="list" aria-label="오늘의 증권 뉴스">
-      <details class="sn-card" data-id="kr01" data-region="kr" data-groups="macro" data-search="반도체가 쏘아올린 수출 1조2천억달러…새해에도 이어지나 대한민국 수출이 사상 처음 1조달러를 돌파한 데 이어 1조2천억달러에 육박했고, 새해에도 이 흐름이 이어질지에 관심이 쏠린다. 지난해 수출 1조1천931억달러(세계 4위 전망) 가운데 반도체가 5천342억달러로 절반 가까이를 이끌었다. 다만 반도체 쏠림과 ai 피크아웃 우려 속에 철강·자동차 등 주력산업의 경쟁력이 시험대에 올랐다. #수출 수출 · 반도체 연합뉴스 한국 증시 macro">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr01.webp" alt="반도체가 쏘아올린 수출 1조2천억달러…새해에도 이어지나" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">01 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">반도체가 쏘아올린 수출 1조2천억달러…새해에도 이어지나</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-01 11:14</span><span class="sn-tag kr">#수출</span></div>
+      <article class="sn-card" data-id="kr01" data-region="kr" data-groups="macro" data-search="반도체가 쏘아올린 수출 1조2천억달러…새해에도 이어지나 지난해 수출은 사상 처음 1조달러를 돌파한 데 이어 1조2천억달러에 육박했고, 1조1천931억달러 가운데 반도체가 5천342억달러를 차지했다. 새해에도 이 흐름이 이어질지, 반도체 쏠림과 ai 피크아웃 우려가 변수다. #수출 수출 · 반도체 연합뉴스 한국 증시 macro">
+        <div class="sn-media"><img src="img/sn-kr01.webp" alt="반도체가 쏘아올린 수출 1조2천억달러…새해에도 이어지나" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">01 / 30</span><span class="sn-tag kr">#수출</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">대한민국 수출이 사상 처음 1조달러를 돌파한 데 이어 1조2천억달러에 육박했고, 새해에도 이 흐름이 이어질지에 관심이 쏠린다. 지난해 수출 1조1천931억달러(세계 4위 전망) 가운데 반도체가 5천342억달러로 절반 가까이를 이끌었다. 다만 반도체 쏠림과 AI 피크아웃 우려 속에 철강·자동차 등 주력산업의 경쟁력이 시험대에 올랐다.</p>
+          <h3 class="sn-title">반도체가 쏘아올린 수출 1조2천억달러…새해에도 이어지나</h3>
+          <p class="sn-summary">지난해 수출은 사상 처음 1조달러를 돌파한 데 이어 1조2천억달러에 육박했고, 1조1천931억달러 가운데 반도체가 5천342억달러를 차지했다. 새해에도 이 흐름이 이어질지, 반도체 쏠림과 AI 피크아웃 우려가 변수다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">수출 · 반도체</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101032500003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/1 11:14</span><span class="sn-ticker">수출 · 반도체</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101032500003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr02" data-region="kr" data-groups="" data-search="새해 첫주 크레딧 493억 발행…cj제일제당 등 수요예측도 줄줄이 새해 첫 주(4~8일) 발행 예고된 크레딧물은 9건·493억2천700만원으로, 연말·연초 공백기에 전환사채(cb)와 유동화증권 위주로 잡혔다. 다만 aa급 이상 기업 4곳이 총 1조원 규모 수요예측에 나서 흥행 시 최대 1조9천500억원까지 증액 발행될 수 있다. 5일에는 cj제일제당이 2년물 500억원·3년물 2천억원 등 총 2천500억원(최대 5천억원)으로 수요예측을 진행한다. #회사채 회사채 · 수요예측 연합뉴스 한국 증시 flow">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr02.webp" alt="새해 첫주 크레딧 493억 발행…CJ제일제당 등 수요예측도 줄줄이" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">02 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">새해 첫주 크레딧 493억 발행…CJ제일제당 등 수요예측도 줄줄이</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-02 07:01</span><span class="sn-tag kr">#회사채</span></div>
+      </article>
+      <article class="sn-card" data-id="kr02" data-region="kr" data-groups="" data-search="새해 첫주 크레딧 493억 발행…cj제일제당 등 수요예측도 줄줄이 새해 첫 주(4~8일) 크레딧물 발행은 9건·493억원대로, 연말연초 공백기에 전환사채와 유동화증권 위주로 잡혔다. aa급 이상 4곳은 총 1조원 규모 수요예측에 나서 흥행 시 최대 1조9천500억원까지 증액될 수 있다. #회사채 회사채 · 수요예측 연합뉴스 한국 증시 flow">
+        <div class="sn-media"><img src="img/sn-kr02.webp" alt="새해 첫주 크레딧 493억 발행…CJ제일제당 등 수요예측도 줄줄이" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">02 / 30</span><span class="sn-tag kr">#회사채</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">새해 첫 주(4~8일) 발행 예고된 크레딧물은 9건·493억2천700만원으로, 연말·연초 공백기에 전환사채(CB)와 유동화증권 위주로 잡혔다. 다만 AA급 이상 기업 4곳이 총 1조원 규모 수요예측에 나서 흥행 시 최대 1조9천500억원까지 증액 발행될 수 있다. 5일에는 CJ제일제당이 2년물 500억원·3년물 2천억원 등 총 2천500억원(최대 5천억원)으로 수요예측을 진행한다.</p>
+          <h3 class="sn-title">새해 첫주 크레딧 493억 발행…CJ제일제당 등 수요예측도 줄줄이</h3>
+          <p class="sn-summary">새해 첫 주(4~8일) 크레딧물 발행은 9건·493억원대로, 연말연초 공백기에 전환사채와 유동화증권 위주로 잡혔다. AA급 이상 4곳은 총 1조원 규모 수요예측에 나서 흥행 시 최대 1조9천500억원까지 증액될 수 있다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">회사채 · 수요예측</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261231122700008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/2 07:01</span><span class="sn-ticker">회사채 · 수요예측</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261231122700008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr03" data-region="kr" data-groups="" data-search="[ipo챗] 새해 첫 주 제이앤티지 등 3개사 기관 수요예측 새해 첫 주(4~8일) ipo 시장에서 제이앤티지·태석광학·이나인페이 3개사가 기관투자자 수요예측에 나선다. 지난해 공모 일정을 미룬 기업들이 해를 넘겨 상장 절차를 재개하는 것으로, 제이앤티지는 희망 공모가를 2만1천~2만6천원으로 기존보다 18~20% 낮춰 다시 평가받는다. 제이앤티지는 12일 공모가를 확정한 뒤 13~14일 일반투자자 청약을 진행한다. #공모주 ipo 연합뉴스 한국 증시 ipo">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr03.webp" alt="[IPO챗] 새해 첫 주 제이앤티지 등 3개사 기관 수요예측" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">03 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">[IPO챗] 새해 첫 주 제이앤티지 등 3개사 기관 수요예측</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-02 09:00</span><span class="sn-tag kr">#공모주</span></div>
+      </article>
+      <article class="sn-card" data-id="kr03" data-region="kr" data-groups="" data-search="[ipo챗] 새해 첫 주 제이앤티지 등 3개사 기관 수요예측 새해 첫 주 ipo 시장에서 제이앤티지·태석광학·이나인페이 3개사가 기관 수요예측에 나선다. 제이앤티지는 희망 공모가를 기존보다 18~20% 낮춘 2만1천~2만6천원으로 제시했고, 13~14일 일반 청약을 받는다. #공모주 ipo 연합뉴스 한국 증시 ipo">
+        <div class="sn-media"><img src="img/sn-kr03.webp" alt="[IPO챗] 새해 첫 주 제이앤티지 등 3개사 기관 수요예측" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">03 / 30</span><span class="sn-tag kr">#공모주</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">새해 첫 주(4~8일) IPO 시장에서 제이앤티지·태석광학·이나인페이 3개사가 기관투자자 수요예측에 나선다. 지난해 공모 일정을 미룬 기업들이 해를 넘겨 상장 절차를 재개하는 것으로, 제이앤티지는 희망 공모가를 2만1천~2만6천원으로 기존보다 18~20% 낮춰 다시 평가받는다. 제이앤티지는 12일 공모가를 확정한 뒤 13~14일 일반투자자 청약을 진행한다.</p>
+          <h3 class="sn-title">[IPO챗] 새해 첫 주 제이앤티지 등 3개사 기관 수요예측</h3>
+          <p class="sn-summary">새해 첫 주 IPO 시장에서 제이앤티지·태석광학·이나인페이 3개사가 기관 수요예측에 나선다. 제이앤티지는 희망 공모가를 기존보다 18~20% 낮춘 2만1천~2만6천원으로 제시했고, 13~14일 일반 청약을 받는다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">IPO</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261231144300008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/2 09:00</span><span class="sn-ticker">IPO</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261231144300008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr04" data-region="kr" data-groups="" data-search="sk하이닉스, 그룹 본사에 전략·영업 모은다…강남엔 신사옥 sk하이닉스가 전략·재무·법무와 글로벌 영업·마케팅, 홍보 부서를 서울 종로구 sk서린빌딩으로 옮겨 2028년 1월께 입주한다. 이천·분당·서울에 흩어져 있던 경영 지원과 영업 기능을 한곳에 모으는 것으로, 30년 가까이 서린빌딩을 지켜온 sk이노베이션은 인근 수송동 건물로 이동한다. #sk하이닉스 sk하이닉스 연합뉴스 한국 증시 industry">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr04.webp" alt="SK하이닉스, 그룹 본사에 전략·영업 모은다…강남엔 신사옥" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">04 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">SK하이닉스, 그룹 본사에 전략·영업 모은다…강남엔 신사옥</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-02 07:05</span><span class="sn-tag kr">#SK하이닉스</span></div>
+      </article>
+      <article class="sn-card" data-id="kr04" data-region="kr" data-groups="" data-search="sk하이닉스, 그룹 본사에 전략·영업 모은다…강남엔 신사옥 sk하이닉스가 전략·재무·법무와 글로벌 영업·마케팅, 홍보 부서를 서울 종로 sk서린빌딩으로 옮겨 2028년 1월께 입주한다. 30년 가까이 서린빌딩을 지켜온 sk이노베이션은 인근 수송동 건물로 이동한다. #sk하이닉스 sk하이닉스 연합뉴스 한국 증시 industry">
+        <div class="sn-media"><img src="img/sn-kr04.webp" alt="SK하이닉스, 그룹 본사에 전략·영업 모은다…강남엔 신사옥" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">04 / 30</span><span class="sn-tag kr">#SK하이닉스</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">SK하이닉스가 전략·재무·법무와 글로벌 영업·마케팅, 홍보 부서를 서울 종로구 SK서린빌딩으로 옮겨 2028년 1월께 입주한다. 이천·분당·서울에 흩어져 있던 경영 지원과 영업 기능을 한곳에 모으는 것으로, 30년 가까이 서린빌딩을 지켜온 SK이노베이션은 인근 수송동 건물로 이동한다.</p>
+          <h3 class="sn-title">SK하이닉스, 그룹 본사에 전략·영업 모은다…강남엔 신사옥</h3>
+          <p class="sn-summary">SK하이닉스가 전략·재무·법무와 글로벌 영업·마케팅, 홍보 부서를 서울 종로 SK서린빌딩으로 옮겨 2028년 1월께 입주한다. 30년 가까이 서린빌딩을 지켜온 SK이노베이션은 인근 수송동 건물로 이동한다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">SK하이닉스</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261231151700003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/2 07:05</span><span class="sn-ticker">SK하이닉스</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261231151700003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr05" data-region="kr" data-groups="macro" data-search="[다음주 경제] 수출 호황에 외환보유액 4천500억달러 넘었나 한국은행이 6일 발표하는 작년 12월 말 외환보유액이 4천500억달러를 넘었을지에 관심이 쏠린다. 11월 말 외환보유액은 4천492억6천만달러로 전월보다 61억달러 늘어 4년 7개월 만에 최대를 기록했다. 작년 수출이 1조2천억달러에 육박하고 10월 경상수지가 503억6천만달러 흑자(역대 두 번째)를 낸 흐름도 배경으로 꼽힌다. #외환보유액 외환보유액 · 경상수지 연합뉴스 한국 증시 macro">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr05.webp" alt="[다음주 경제] 수출 호황에 외환보유액 4천500억달러 넘었나" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">05 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">[다음주 경제] 수출 호황에 외환보유액 4천500억달러 넘었나</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-02 07:49</span><span class="sn-tag kr">#외환보유액</span></div>
+      </article>
+      <article class="sn-card" data-id="kr05" data-region="kr" data-groups="macro" data-search="[다음주 경제] 수출 호황에 외환보유액 4천500억달러 넘었나 한국은행이 6일 발표하는 작년 12월 말 외환보유액이 4천500억달러를 넘었을지에 관심이 쏠린다. 11월 말 외환보유액은 4천492억6천만달러로 4년 7개월 만에 최대를 기록했고, 수출 호조와 경상수지 흑자가 배경으로 꼽힌다. #외환보유액 외환보유액 · 경상수지 연합뉴스 한국 증시 macro">
+        <div class="sn-media"><img src="img/sn-kr05.webp" alt="[다음주 경제] 수출 호황에 외환보유액 4천500억달러 넘었나" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">05 / 30</span><span class="sn-tag kr">#외환보유액</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">한국은행이 6일 발표하는 작년 12월 말 외환보유액이 4천500억달러를 넘었을지에 관심이 쏠린다. 11월 말 외환보유액은 4천492억6천만달러로 전월보다 61억달러 늘어 4년 7개월 만에 최대를 기록했다. 작년 수출이 1조2천억달러에 육박하고 10월 경상수지가 503억6천만달러 흑자(역대 두 번째)를 낸 흐름도 배경으로 꼽힌다.</p>
+          <h3 class="sn-title">[다음주 경제] 수출 호황에 외환보유액 4천500억달러 넘었나</h3>
+          <p class="sn-summary">한국은행이 6일 발표하는 작년 12월 말 외환보유액이 4천500억달러를 넘었을지에 관심이 쏠린다. 11월 말 외환보유액은 4천492억6천만달러로 4년 7개월 만에 최대를 기록했고, 수출 호조와 경상수지 흑자가 배경으로 꼽힌다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">외환보유액 · 경상수지</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270102010400002" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/2 07:49</span><span class="sn-ticker">외환보유액 · 경상수지</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270102010400002" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr06" data-region="kr" data-groups="" data-search="테슬라, 모델y·모델3 가격 최대 170만원 기습 인상 테슬라가 새해 첫날부터 국내에서 판매하는 모델y·모델3의 6개 트림 중 4개 트림 가격을 110만~170만원(1.8~2.4%) 인상했다. 모델y 프리미엄 롱레인지 awd는 6천699만원에서 6천859만원으로, 6인승 모델y l은 7천299만원에서 7천469만원으로 올랐다. 전기차 보조금 전액 지급 기준을 충족하는 트림(모델y 프리미엄 rwd 4천999만원·모델3 rwd 4천699만원)은 동결됐다. #테슬라 테슬라 연합뉴스 한국 증시 industry">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr06.webp" alt="테슬라, 모델Y·모델3 가격 최대 170만원 기습 인상" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">06 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">테슬라, 모델Y·모델3 가격 최대 170만원 기습 인상</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-01 19:48</span><span class="sn-tag kr">#테슬라</span></div>
+      </article>
+      <article class="sn-card" data-id="kr06" data-region="kr" data-groups="" data-search="테슬라, 모델y·모델3 가격 최대 170만원 기습 인상 테슬라가 새해 첫날부터 국내 모델y·모델3의 6개 트림 중 4개 가격을 110만~170만원(1.8~2.4%) 인상했다. 전기차 보조금 전액 지급 기준을 충족하는 모델y 프리미엄 rwd와 모델3 rwd는 동결됐다. #테슬라 테슬라 연합뉴스 한국 증시 industry">
+        <div class="sn-media"><img src="img/sn-kr06.webp" alt="테슬라, 모델Y·모델3 가격 최대 170만원 기습 인상" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">06 / 30</span><span class="sn-tag kr">#테슬라</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">테슬라가 새해 첫날부터 국내에서 판매하는 모델Y·모델3의 6개 트림 중 4개 트림 가격을 110만~170만원(1.8~2.4%) 인상했다. 모델Y 프리미엄 롱레인지 AWD는 6천699만원에서 6천859만원으로, 6인승 모델Y L은 7천299만원에서 7천469만원으로 올랐다. 전기차 보조금 전액 지급 기준을 충족하는 트림(모델Y 프리미엄 RWD 4천999만원·모델3 RWD 4천699만원)은 동결됐다.</p>
+          <h3 class="sn-title">테슬라, 모델Y·모델3 가격 최대 170만원 기습 인상</h3>
+          <p class="sn-summary">테슬라가 새해 첫날부터 국내 모델Y·모델3의 6개 트림 중 4개 가격을 110만~170만원(1.8~2.4%) 인상했다. 전기차 보조금 전액 지급 기준을 충족하는 모델Y 프리미엄 RWD와 모델3 RWD는 동결됐다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">테슬라</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101065500003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/1 19:48</span><span class="sn-ticker">테슬라</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101065500003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr07" data-region="kr" data-groups="macro" data-search="&quot;수출 호조땐 달러당 원화값 1200원대 갈듯&quot; 매일경제가 전문가 7명을 인터뷰하고 국내외 기관 5곳의 전망을 분석한 결과, 올해 원화값은 상반기 1,300~1,350원에서 하반기 1,250~1,300원대로 오를 것이란 전망이 우세했다. 반도체 수출 호조에 따른 달러 공급 증가로 바클레이스는 하반기 1,230원까지, 하나은행은 4분기 1,200원대 진입을 내다봤다. 반면 반도체 피크아웃과 한미 금리차·해외투자 확대를 들어 하반기 1,400원 재하락을 점치는 경고도 나왔다. #환율 원/달러 매일경제 한국 증시 macro">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr07.webp" alt="&quot;수출 호조땐 달러당 원화값 1200원대 갈듯&quot;" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">07 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">&quot;수출 호조땐 달러당 원화값 1200원대 갈듯&quot;</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-01 18:15</span><span class="sn-tag kr">#환율</span></div>
+      </article>
+      <article class="sn-card" data-id="kr07" data-region="kr" data-groups="macro" data-search="&quot;수출 호조땐 달러당 원화값 1200원대 갈듯&quot; 매일경제가 전문가 7명과 기관 5곳 전망을 분석한 결과, 올해 원화값은 상반기 1,300~1,350원에서 하반기 1,250~1,300원대로 오를 것이란 전망이 우세했다. 반도체 수출 호조에 바클레이스는 하반기 1,230원까지 내다봤다. #환율 원/달러 매일경제 한국 증시 macro">
+        <div class="sn-media"><img src="img/sn-kr07.webp" alt="&quot;수출 호조땐 달러당 원화값 1200원대 갈듯&quot;" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">07 / 30</span><span class="sn-tag kr">#환율</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">매일경제가 전문가 7명을 인터뷰하고 국내외 기관 5곳의 전망을 분석한 결과, 올해 원화값은 상반기 1,300~1,350원에서 하반기 1,250~1,300원대로 오를 것이란 전망이 우세했다. 반도체 수출 호조에 따른 달러 공급 증가로 바클레이스는 하반기 1,230원까지, 하나은행은 4분기 1,200원대 진입을 내다봤다. 반면 반도체 피크아웃과 한미 금리차·해외투자 확대를 들어 하반기 1,400원 재하락을 점치는 경고도 나왔다.</p>
+          <h3 class="sn-title">&quot;수출 호조땐 달러당 원화값 1200원대 갈듯&quot;</h3>
+          <p class="sn-summary">매일경제가 전문가 7명과 기관 5곳 전망을 분석한 결과, 올해 원화값은 상반기 1,300~1,350원에서 하반기 1,250~1,300원대로 오를 것이란 전망이 우세했다. 반도체 수출 호조에 바클레이스는 하반기 1,230원까지 내다봤다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">원/달러</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247801" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/1 18:15</span><span class="sn-ticker">원/달러</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247801" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr08" data-region="kr" data-groups="chip" data-search="메모리만 만들면 1위 못지켜 … &#x27;차세대 후공정&#x27;에 사활 걸어야 [초기술강국 α 알파코리아] 매일경제가 진대제 스카이레이크인베스트먼트 회장과 박성현 리벨리온 대표의 대담을 통해 한국 반도체의 다음 승부처를 짚었다. 두 사람은 사상 첫 수출 1조달러·세계 4위라는 성적 뒤에 메모리 쏠림이라는 불균형이 있다고 진단하고, 추격형 전략을 넘어 초격차 원천기술과 시스템 반도체·ai로 판을 넓혀야 한다고 강조했다. 팹리스도 제조업처럼 위험을 감수하되 메모리 중심 아키텍처의 맥락을 이어받으면 승산이 있다고 봤다. #반도체 반도체 매일경제 한국 증시 chip">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr08.webp" alt="메모리만 만들면 1위 못지켜 … &#x27;차세대 후공정&#x27;에 사활 걸어야 [초기술강국 α 알파코리아]" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">08 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">메모리만 만들면 1위 못지켜 … &#x27;차세대 후공정&#x27;에 사활 걸어야 [초기술강국 α 알파코리아]</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-01 18:36</span><span class="sn-tag kr">#반도체</span></div>
+      </article>
+      <article class="sn-card" data-id="kr08" data-region="kr" data-groups="chip" data-search="메모리만 만들면 1위 못지켜 … &#x27;차세대 후공정&#x27;에 사활 걸어야 [초기술강국 α 알파코리아] 진대제 스카이레이크인베스트먼트 회장과 박성현 리벨리온 대표는 사상 첫 수출 1조달러 뒤에 메모리 쏠림이라는 불균형이 있다고 진단했다. 추격형 전략을 넘어 초격차 원천기술과 시스템 반도체·ai로 판을 넓혀야 한다고 강조했다. #반도체 반도체 매일경제 한국 증시 chip">
+        <div class="sn-media"><img src="img/sn-kr08.webp" alt="메모리만 만들면 1위 못지켜 … &#x27;차세대 후공정&#x27;에 사활 걸어야 [초기술강국 α 알파코리아]" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">08 / 30</span><span class="sn-tag kr">#반도체</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">매일경제가 진대제 스카이레이크인베스트먼트 회장과 박성현 리벨리온 대표의 대담을 통해 한국 반도체의 다음 승부처를 짚었다. 두 사람은 사상 첫 수출 1조달러·세계 4위라는 성적 뒤에 메모리 쏠림이라는 불균형이 있다고 진단하고, 추격형 전략을 넘어 초격차 원천기술과 시스템 반도체·AI로 판을 넓혀야 한다고 강조했다. 팹리스도 제조업처럼 위험을 감수하되 메모리 중심 아키텍처의 맥락을 이어받으면 승산이 있다고 봤다.</p>
+          <h3 class="sn-title">메모리만 만들면 1위 못지켜 … &#x27;차세대 후공정&#x27;에 사활 걸어야 [초기술강국 α 알파코리아]</h3>
+          <p class="sn-summary">진대제 스카이레이크인베스트먼트 회장과 박성현 리벨리온 대표는 사상 첫 수출 1조달러 뒤에 메모리 쏠림이라는 불균형이 있다고 진단했다. 추격형 전략을 넘어 초격차 원천기술과 시스템 반도체·AI로 판을 넓혀야 한다고 강조했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">반도체</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/business/12247854" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/1 18:36</span><span class="sn-ticker">반도체</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/business/12247854" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr09" data-region="kr" data-groups="" data-search="새마을금고 대출 문턱 낮춘다 … 출자 1년 안돼도 주담대 가능 새마을금고가 지난달 24일부터 출자한 지 1년이 되지 않은 회원도 주택담보대출을 받을 수 있도록 규정을 완화했다. 지난해 상반기부터 가계대출 총량 관리를 위해 묶어 둔 규제를, 새해 총량 한도가 새로 산정되면서 실수요 회원을 위해 푼 것이다. 주요 시중은행들도 새해 들어 대출 문턱을 조금씩 낮추는 흐름이다. #가계대출 새마을금고 매일경제 한국 증시 finance">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr09.webp" alt="새마을금고 대출 문턱 낮춘다 … 출자 1년 안돼도 주담대 가능" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">09 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">새마을금고 대출 문턱 낮춘다 … 출자 1년 안돼도 주담대 가능</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-01 18:15</span><span class="sn-tag kr">#가계대출</span></div>
+      </article>
+      <article class="sn-card" data-id="kr09" data-region="kr" data-groups="" data-search="새마을금고 대출 문턱 낮춘다 … 출자 1년 안돼도 주담대 가능 새마을금고가 지난달 24일부터 출자한 지 1년이 안 된 회원도 주택담보대출을 받을 수 있게 규정을 완화했다. 새해 가계대출 총량 한도가 새로 산정되면서 실수요 회원을 위해 묶어 둔 규제를 푼 것이다. #가계대출 새마을금고 매일경제 한국 증시 finance">
+        <div class="sn-media"><img src="img/sn-kr09.webp" alt="새마을금고 대출 문턱 낮춘다 … 출자 1년 안돼도 주담대 가능" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">09 / 30</span><span class="sn-tag kr">#가계대출</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">새마을금고가 지난달 24일부터 출자한 지 1년이 되지 않은 회원도 주택담보대출을 받을 수 있도록 규정을 완화했다. 지난해 상반기부터 가계대출 총량 관리를 위해 묶어 둔 규제를, 새해 총량 한도가 새로 산정되면서 실수요 회원을 위해 푼 것이다. 주요 시중은행들도 새해 들어 대출 문턱을 조금씩 낮추는 흐름이다.</p>
+          <h3 class="sn-title">새마을금고 대출 문턱 낮춘다 … 출자 1년 안돼도 주담대 가능</h3>
+          <p class="sn-summary">새마을금고가 지난달 24일부터 출자한 지 1년이 안 된 회원도 주택담보대출을 받을 수 있게 규정을 완화했다. 새해 가계대출 총량 한도가 새로 산정되면서 실수요 회원을 위해 묶어 둔 규제를 푼 것이다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">새마을금고</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247806" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/1 18:15</span><span class="sn-ticker">새마을금고</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247806" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr10" data-region="kr" data-groups="" data-search="정부, 교통안전에 7.6조 투입 … &quot;사고 사망자 2380명 이하로&quot; 정부가 &#x27;2027년 국가교통안전시행계획&#x27;에서 올해 교통안전 분야에 7조5천560억원을 투입해 교통사고 사망자를 2천380명 이하로 줄이기로 했다. 예산은 전년보다 22.5% 늘었고 철도 3조5천918억원, 도로 3조4천969억원(전년 대비 38.9% 증가), 해양 3천823억원, 항공 850억원이다. 2031년까지 사망자를 1천530명(2025년 2천549명 대비 40% 감축)으로 낮추는 것이 목표다. #교통안전 교통안전 예산 매일경제 한국 증시 industry">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr10.webp" alt="정부, 교통안전에 7.6조 투입 … &quot;사고 사망자 2380명 이하로&quot;" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">10 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">정부, 교통안전에 7.6조 투입 … &quot;사고 사망자 2380명 이하로&quot;</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-01 18:15</span><span class="sn-tag kr">#교통안전</span></div>
+      </article>
+      <article class="sn-card" data-id="kr10" data-region="kr" data-groups="" data-search="정부, 교통안전에 7.6조 투입 … &quot;사고 사망자 2380명 이하로&quot; 정부가 &#x27;2027년 국가교통안전시행계획&#x27;에서 올해 교통안전에 7조5천560억원을 투입해 사망자를 2천380명 이하로 줄이기로 했다. 예산은 전년보다 22.5% 늘었고 도로 예산은 38.9% 증가한 3조4천969억원이다. #교통안전 교통안전 예산 매일경제 한국 증시 industry">
+        <div class="sn-media"><img src="img/sn-kr10.webp" alt="정부, 교통안전에 7.6조 투입 … &quot;사고 사망자 2380명 이하로&quot;" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">10 / 30</span><span class="sn-tag kr">#교통안전</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">정부가 &#x27;2027년 국가교통안전시행계획&#x27;에서 올해 교통안전 분야에 7조5천560억원을 투입해 교통사고 사망자를 2천380명 이하로 줄이기로 했다. 예산은 전년보다 22.5% 늘었고 철도 3조5천918억원, 도로 3조4천969억원(전년 대비 38.9% 증가), 해양 3천823억원, 항공 850억원이다. 2031년까지 사망자를 1천530명(2025년 2천549명 대비 40% 감축)으로 낮추는 것이 목표다.</p>
+          <h3 class="sn-title">정부, 교통안전에 7.6조 투입 … &quot;사고 사망자 2380명 이하로&quot;</h3>
+          <p class="sn-summary">정부가 &#x27;2027년 국가교통안전시행계획&#x27;에서 올해 교통안전에 7조5천560억원을 투입해 사망자를 2천380명 이하로 줄이기로 했다. 예산은 전년보다 22.5% 늘었고 도로 예산은 38.9% 증가한 3조4천969억원이다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">교통안전 예산</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247805" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/1 18:15</span><span class="sn-ticker">교통안전 예산</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247805" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr11" data-region="kr" data-groups="macro" data-search="10년째 동결된 수도요금 … 정부, 인상카드 &#x27;만지작&#x27; 기후에너지환경부가 10년 넘게 동결된 광역상수도 요금 인상을 검토하고 나섰다. 전기요금 급등으로 한국수자원공사의 원가 회수율이 92.6%에서 78.1%로 떨어지고 최근 5년 미회수 원가가 1조6천896억원에 달한 데다, 반도체·ai 데이터센터 등 첨단산업 용수 인프라에 향후 10년 24조4천억원이 필요하기 때문이다. 금한승 차관은 &quot;물값이 원가에 못 미치는 78% 수준&quot;이라며 물값 현실화를 언급했다. #수도요금 광역상수도 요금 매일경제 한국 증시 macro">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr11.webp" alt="10년째 동결된 수도요금 … 정부, 인상카드 &#x27;만지작&#x27;" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">11 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">10년째 동결된 수도요금 … 정부, 인상카드 &#x27;만지작&#x27;</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-01 18:15</span><span class="sn-tag kr">#수도요금</span></div>
+      </article>
+      <article class="sn-card" data-id="kr11" data-region="kr" data-groups="macro" data-search="10년째 동결된 수도요금 … 정부, 인상카드 &#x27;만지작&#x27; 기후에너지환경부가 10년 넘게 동결된 광역상수도 요금 인상을 검토하고 나섰다. 전기요금 급등으로 한국수자원공사 원가 회수율이 78.1%까지 떨어져 최근 5년 미회수 원가가 1조6천896억원에 달한 영향이다. #수도요금 광역상수도 요금 매일경제 한국 증시 macro">
+        <div class="sn-media"><img src="img/sn-kr11.webp" alt="10년째 동결된 수도요금 … 정부, 인상카드 &#x27;만지작&#x27;" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">11 / 30</span><span class="sn-tag kr">#수도요금</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">기후에너지환경부가 10년 넘게 동결된 광역상수도 요금 인상을 검토하고 나섰다. 전기요금 급등으로 한국수자원공사의 원가 회수율이 92.6%에서 78.1%로 떨어지고 최근 5년 미회수 원가가 1조6천896억원에 달한 데다, 반도체·AI 데이터센터 등 첨단산업 용수 인프라에 향후 10년 24조4천억원이 필요하기 때문이다. 금한승 차관은 &quot;물값이 원가에 못 미치는 78% 수준&quot;이라며 물값 현실화를 언급했다.</p>
+          <h3 class="sn-title">10년째 동결된 수도요금 … 정부, 인상카드 &#x27;만지작&#x27;</h3>
+          <p class="sn-summary">기후에너지환경부가 10년 넘게 동결된 광역상수도 요금 인상을 검토하고 나섰다. 전기요금 급등으로 한국수자원공사 원가 회수율이 78.1%까지 떨어져 최근 5년 미회수 원가가 1조6천896억원에 달한 영향이다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">광역상수도 요금</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247802" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/1 18:15</span><span class="sn-ticker">광역상수도 요금</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247802" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr12" data-region="kr" data-groups="macro" data-search="김민석 k보너스 또 꺼냈다…“반도체 추가세수, 국민께 돌려드릴것” 김민석 더불어민주당 대표가 새해 첫날 신년인사회에서 반도체 호황으로 늘어난 추가 세수 일부를 국민에게 돌려주겠다는 구상을 다시 꺼냈다. 구체적인 지급 대상·규모·방식은 아직 나오지 않았고, 박홍근 기획예산처 장관은 정부 차원에서 검토한 바 없다고 밝혔다. 중앙일보·케이스탯리서치 여론조사에서는 &#x27;k보너스&#x27;에 반대한다는 응답이 66%로 집계됐다. #k보너스 반도체 초과세수 매일경제 한국 증시 macro">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr12.webp" alt="김민석 K보너스 또 꺼냈다…“반도체 추가세수, 국민께 돌려드릴것”" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">12 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">김민석 K보너스 또 꺼냈다…“반도체 추가세수, 국민께 돌려드릴것”</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-01 14:35</span><span class="sn-tag kr">#K보너스</span></div>
+      </article>
+      <article class="sn-card" data-id="kr12" data-region="kr" data-groups="macro" data-search="김민석 k보너스 또 꺼냈다…“반도체 추가세수, 국민께 돌려드릴것” 김민석 더불어민주당 대표가 신년인사회에서 반도체 호황으로 늘어난 추가 세수 일부를 국민에게 돌려주겠다는 구상을 다시 꺼냈다. 구체적 대상·규모·방식은 아직 없고, 여론조사에서는 반대 응답이 66%로 집계됐다. #k보너스 반도체 초과세수 매일경제 한국 증시 macro">
+        <div class="sn-media"><img src="img/sn-kr12.webp" alt="김민석 K보너스 또 꺼냈다…“반도체 추가세수, 국민께 돌려드릴것”" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">12 / 30</span><span class="sn-tag kr">#K보너스</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">김민석 더불어민주당 대표가 새해 첫날 신년인사회에서 반도체 호황으로 늘어난 추가 세수 일부를 국민에게 돌려주겠다는 구상을 다시 꺼냈다. 구체적인 지급 대상·규모·방식은 아직 나오지 않았고, 박홍근 기획예산처 장관은 정부 차원에서 검토한 바 없다고 밝혔다. 중앙일보·케이스탯리서치 여론조사에서는 &#x27;K보너스&#x27;에 반대한다는 응답이 66%로 집계됐다.</p>
+          <h3 class="sn-title">김민석 K보너스 또 꺼냈다…“반도체 추가세수, 국민께 돌려드릴것”</h3>
+          <p class="sn-summary">김민석 더불어민주당 대표가 신년인사회에서 반도체 호황으로 늘어난 추가 세수 일부를 국민에게 돌려주겠다는 구상을 다시 꺼냈다. 구체적 대상·규모·방식은 아직 없고, 여론조사에서는 반대 응답이 66%로 집계됐다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">반도체 초과세수</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/politics/12247690" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/1 14:35</span><span class="sn-ticker">반도체 초과세수</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/politics/12247690" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr13" data-region="kr" data-groups="" data-search="[신년사] sk 최태원 &quot;기회 맞물려 더 큰 성장 이끄는 ai 플라이휠 돌려야&quot; 최태원 sk그룹 회장이 신년사에서 반도체에서 입증한 경쟁력을 토대로 ai 인프라 사업을 키우고 전기화 분야에서 새 길을 열자고 했다. &quot;반도체부터 인프라, 에너지와 서비스까지 아우르는 ai 풀스택 역량을 갖춘 우리에게 유례없는 기회의 문이 열리고 있다&quot;며 기업의 작동 원리를 근본부터 다시 설계해야 한다고 강조했다. #신년사 sk그룹 연합뉴스 한국 증시 industry">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr13.webp" alt="[신년사] SK 최태원 &quot;기회 맞물려 더 큰 성장 이끄는 AI 플라이휠 돌려야&quot;" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">13 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">[신년사] SK 최태원 &quot;기회 맞물려 더 큰 성장 이끄는 AI 플라이휠 돌려야&quot;</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-01 10:14</span><span class="sn-tag kr">#신년사</span></div>
+      </article>
+      <article class="sn-card" data-id="kr13" data-region="kr" data-groups="" data-search="[신년사] sk 최태원 &quot;기회 맞물려 더 큰 성장 이끄는 ai 플라이휠 돌려야&quot; 최태원 sk그룹 회장이 신년사에서 반도체 경쟁력을 토대로 ai 인프라 사업을 키우고 전기화 분야에서 새 길을 열자고 했다. 반도체부터 인프라·에너지·서비스까지 ai 풀스택 역량을 갖췄다며 기업의 작동 원리를 다시 설계해야 한다고 강조했다. #신년사 sk그룹 연합뉴스 한국 증시 industry">
+        <div class="sn-media"><img src="img/sn-kr13.webp" alt="[신년사] SK 최태원 &quot;기회 맞물려 더 큰 성장 이끄는 AI 플라이휠 돌려야&quot;" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">13 / 30</span><span class="sn-tag kr">#신년사</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">최태원 SK그룹 회장이 신년사에서 반도체에서 입증한 경쟁력을 토대로 AI 인프라 사업을 키우고 전기화 분야에서 새 길을 열자고 했다. &quot;반도체부터 인프라, 에너지와 서비스까지 아우르는 AI 풀스택 역량을 갖춘 우리에게 유례없는 기회의 문이 열리고 있다&quot;며 기업의 작동 원리를 근본부터 다시 설계해야 한다고 강조했다.</p>
+          <h3 class="sn-title">[신년사] SK 최태원 &quot;기회 맞물려 더 큰 성장 이끄는 AI 플라이휠 돌려야&quot;</h3>
+          <p class="sn-summary">최태원 SK그룹 회장이 신년사에서 반도체 경쟁력을 토대로 AI 인프라 사업을 키우고 전기화 분야에서 새 길을 열자고 했다. 반도체부터 인프라·에너지·서비스까지 AI 풀스택 역량을 갖췄다며 기업의 작동 원리를 다시 설계해야 한다고 강조했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">SK그룹</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101028900003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/1 10:14</span><span class="sn-ticker">SK그룹</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101028900003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr14" data-region="kr" data-groups="" data-search="[신년사] 두산 박정원 &quot;적기 투자로 ai 시대 성장 기반 강화&quot; 박정원 두산그룹 회장이 신년사에서 적기 투자와 차질 없는 실행으로 ai 시대 성장 기반을 공고히 하자고 강조했다. 지난해 전자bg 사상 최대 실적, 두산에너빌리티의 미국 가스터빈 첫 출하와 잇단 수주, 하이엑시엄·두산퓨얼셀의 ai 데이터센터 전원 시장 진출, sk실트론 인수 계약을 성과로 꼽았다. 올해 핵심 변수로 지정학적 리스크와 ai를 들며 클린에너지·스마트머신·반도체를 3대 축으로 제시했다. #신년사 두산그룹 연합뉴스 한국 증시 industry">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr14.webp" alt="[신년사] 두산 박정원 &quot;적기 투자로 AI 시대 성장 기반 강화&quot;" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">14 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">[신년사] 두산 박정원 &quot;적기 투자로 AI 시대 성장 기반 강화&quot;</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-01 10:13</span><span class="sn-tag kr">#신년사</span></div>
+      </article>
+      <article class="sn-card" data-id="kr14" data-region="kr" data-groups="" data-search="[신년사] 두산 박정원 &quot;적기 투자로 ai 시대 성장 기반 강화&quot; 박정원 두산그룹 회장이 신년사에서 적기 투자와 차질 없는 실행으로 ai 시대 성장 기반을 공고히 하자고 강조했다. 전자bg 최대 실적, 미국 가스터빈 수주, sk실트론 인수 계약을 성과로 꼽고 클린에너지·스마트머신·반도체를 3대 축으로 제시했다. #신년사 두산그룹 연합뉴스 한국 증시 industry">
+        <div class="sn-media"><img src="img/sn-kr14.webp" alt="[신년사] 두산 박정원 &quot;적기 투자로 AI 시대 성장 기반 강화&quot;" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">14 / 30</span><span class="sn-tag kr">#신년사</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">박정원 두산그룹 회장이 신년사에서 적기 투자와 차질 없는 실행으로 AI 시대 성장 기반을 공고히 하자고 강조했다. 지난해 전자BG 사상 최대 실적, 두산에너빌리티의 미국 가스터빈 첫 출하와 잇단 수주, 하이엑시엄·두산퓨얼셀의 AI 데이터센터 전원 시장 진출, SK실트론 인수 계약을 성과로 꼽았다. 올해 핵심 변수로 지정학적 리스크와 AI를 들며 클린에너지·스마트머신·반도체를 3대 축으로 제시했다.</p>
+          <h3 class="sn-title">[신년사] 두산 박정원 &quot;적기 투자로 AI 시대 성장 기반 강화&quot;</h3>
+          <p class="sn-summary">박정원 두산그룹 회장이 신년사에서 적기 투자와 차질 없는 실행으로 AI 시대 성장 기반을 공고히 하자고 강조했다. 전자BG 최대 실적, 미국 가스터빈 수주, SK실트론 인수 계약을 성과로 꼽고 클린에너지·스마트머신·반도체를 3대 축으로 제시했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">두산그룹</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101031700003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/1 10:13</span><span class="sn-ticker">두산그룹</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101031700003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr15" data-region="kr" data-groups="macro" data-search="산업연구원장 &quot;올해 경제 3.5% 성장 전망, ai 회의론은 부담&quot; 권남훈 산업연구원장은 새해 한국 경제가 잠재성장률을 웃도는 3.5% 성장률을 기록할 것으로 전망했다. 반도체 중심 수출 호조와 첨단산업 투자가 성장을 이끌고 민간 소비와 건설 투자도 점차 나아질 것으로 봤다. 다만 반도체 쏠림에 따른 업종 간 회복 격차, 가계부채·고금리·pf 부담, ai 투자 수익성 회의론, 중동 정세 불안, 주요국 금리 인상, 미국발 보호무역 강화를 부담 요인으로 꼽았다. #경제전망 gdp 연합뉴스 한국 증시 macro">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr15.webp" alt="산업연구원장 &quot;올해 경제 3.5% 성장 전망, AI 회의론은 부담&quot;" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">15 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">산업연구원장 &quot;올해 경제 3.5% 성장 전망, AI 회의론은 부담&quot;</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-01 10:00</span><span class="sn-tag kr">#경제전망</span></div>
+      </article>
+      <article class="sn-card" data-id="kr15" data-region="kr" data-groups="macro" data-search="산업연구원장 &quot;올해 경제 3.5% 성장 전망, ai 회의론은 부담&quot; 권남훈 산업연구원장은 새해 한국 경제가 잠재성장률을 웃도는 3.5% 성장률을 기록할 것으로 전망했다. 다만 반도체 쏠림, 가계부채·pf 부담, ai 투자 수익성 회의론, 미국발 보호무역 강화를 부담 요인으로 꼽았다. #경제전망 gdp 연합뉴스 한국 증시 macro">
+        <div class="sn-media"><img src="img/sn-kr15.webp" alt="산업연구원장 &quot;올해 경제 3.5% 성장 전망, AI 회의론은 부담&quot;" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">15 / 30</span><span class="sn-tag kr">#경제전망</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">권남훈 산업연구원장은 새해 한국 경제가 잠재성장률을 웃도는 3.5% 성장률을 기록할 것으로 전망했다. 반도체 중심 수출 호조와 첨단산업 투자가 성장을 이끌고 민간 소비와 건설 투자도 점차 나아질 것으로 봤다. 다만 반도체 쏠림에 따른 업종 간 회복 격차, 가계부채·고금리·PF 부담, AI 투자 수익성 회의론, 중동 정세 불안, 주요국 금리 인상, 미국발 보호무역 강화를 부담 요인으로 꼽았다.</p>
+          <h3 class="sn-title">산업연구원장 &quot;올해 경제 3.5% 성장 전망, AI 회의론은 부담&quot;</h3>
+          <p class="sn-summary">권남훈 산업연구원장은 새해 한국 경제가 잠재성장률을 웃도는 3.5% 성장률을 기록할 것으로 전망했다. 다만 반도체 쏠림, 가계부채·PF 부담, AI 투자 수익성 회의론, 미국발 보호무역 강화를 부담 요인으로 꼽았다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">GDP</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261231140900003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/1 10:00</span><span class="sn-ticker">GDP</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261231140900003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr16" data-region="kr" data-groups="chip" data-search="&quot;삼전닉스에 물려 울고 있었는데&quot;…개미들 &#x27;깜짝&#x27; 놀랄 1월 전망[주末머니] 하나증권이 2007~2026년 1월 수익률을 분석한 결과 per·pbr 하위 10% 저밸류 기업이 상위 10%를 앞섰다. 지난해 12월 기준 12개월 예상 per 하위 10% 기준(5.4배 이하)에 sk하이닉스(2.2배)·삼성전자(2.6배) 등이 포함돼 새해 반등 기대가 커졌다. 다만 이재만 연구원은 코스피 반도체 12개월 예상 순이익이 923조원을 정점으로 3주 연속 하향 조정되고 있다며, 하향이 이미 주가에 반영됐거나 자사주 매입 여력이 큰 종목을 선별해야 한다고 강조했다. #반도체 삼성전자 · sk하이닉스 아시아경제 한국 증시 chip">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr16.webp" alt="&quot;삼전닉스에 물려 울고 있었는데&quot;…개미들 &#x27;깜짝&#x27; 놀랄 1월 전망[주末머니]" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">16 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">&quot;삼전닉스에 물려 울고 있었는데&quot;…개미들 &#x27;깜짝&#x27; 놀랄 1월 전망[주末머니]</h3>
-            <div class="sn-meta"><span class="sn-press">아시아경제 · 2027-01-01 10:39</span><span class="sn-tag kr">#반도체</span></div>
+      </article>
+      <article class="sn-card" data-id="kr16" data-region="kr" data-groups="chip" data-search="&quot;삼전닉스에 물려 울고 있었는데&quot;…개미들 &#x27;깜짝&#x27; 놀랄 1월 전망[주末머니] 하나증권 분석에 따르면 2007~2026년 1월에는 per·pbr 하위 10% 저밸류 기업이 상위 10%를 앞섰다. sk하이닉스(2.2배)·삼성전자(2.6배) 등이 저평가군에 포함돼 새해 반등 기대가 커졌다는 분석이다. #반도체 삼성전자 · sk하이닉스 아시아경제 한국 증시 chip">
+        <div class="sn-media"><img src="img/sn-kr16.webp" alt="&quot;삼전닉스에 물려 울고 있었는데&quot;…개미들 &#x27;깜짝&#x27; 놀랄 1월 전망[주末머니]" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">16 / 30</span><span class="sn-tag kr">#반도체</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">하나증권이 2007~2026년 1월 수익률을 분석한 결과 PER·PBR 하위 10% 저밸류 기업이 상위 10%를 앞섰다. 지난해 12월 기준 12개월 예상 PER 하위 10% 기준(5.4배 이하)에 SK하이닉스(2.2배)·삼성전자(2.6배) 등이 포함돼 새해 반등 기대가 커졌다. 다만 이재만 연구원은 코스피 반도체 12개월 예상 순이익이 923조원을 정점으로 3주 연속 하향 조정되고 있다며, 하향이 이미 주가에 반영됐거나 자사주 매입 여력이 큰 종목을 선별해야 한다고 강조했다.</p>
+          <h3 class="sn-title">&quot;삼전닉스에 물려 울고 있었는데&quot;…개미들 &#x27;깜짝&#x27; 놀랄 1월 전망[주末머니]</h3>
+          <p class="sn-summary">하나증권 분석에 따르면 2007~2026년 1월에는 PER·PBR 하위 10% 저밸류 기업이 상위 10%를 앞섰다. SK하이닉스(2.2배)·삼성전자(2.6배) 등이 저평가군에 포함돼 새해 반등 기대가 커졌다는 분석이다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">삼성전자 · SK하이닉스</span>
-            <a class="sn-link-btn" href="https://view.asiae.co.kr/article/2026123110070576705" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">아시아경제 · 1/1 10:39</span><span class="sn-ticker">삼성전자 · SK하이닉스</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://view.asiae.co.kr/article/2026123110070576705" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr17" data-region="kr" data-groups="" data-search="ces 앞두고 &#x27;로봇&#x27; 투자할까…&quot;대형주 담은 etf 주목&quot; [주末머니] ces 2027을 앞두고 피지컬 ai·휴머노이드 로봇 투자 열기가 뜨거운 가운데 nh투자증권은 하방이 튼튼한 대형주 위주 투자를 제안했다. 레인보우로보틱스가 ces 직전인 2025년 84.1%, 지난해 54.7% 오른 것처럼 연초 이벤트 기대감이 반복될 수 있으나, 국내 로봇주는 실적이 아직 가시화되지 않아 변동성이 크다고 봤다. 지난달 24일 기준 최근 1개월 rise 현대차고정피지컬ai(23.1%) 등 대형주 비중이 높은 etf가 우수한 성과를 냈다. #로봇 로봇 etf 아시아경제 한국 증시 robot">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr17.webp" alt="CES 앞두고 &#x27;로봇&#x27; 투자할까…&quot;대형주 담은 ETF 주목&quot; [주末머니]" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">17 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">CES 앞두고 &#x27;로봇&#x27; 투자할까…&quot;대형주 담은 ETF 주목&quot; [주末머니]</h3>
-            <div class="sn-meta"><span class="sn-press">아시아경제 · 2027-01-01 17:38</span><span class="sn-tag kr">#로봇</span></div>
+      </article>
+      <article class="sn-card" data-id="kr17" data-region="kr" data-groups="" data-search="ces 앞두고 &#x27;로봇&#x27; 투자할까…&quot;대형주 담은 etf 주목&quot; [주末머니] ces 2027을 앞두고 nh투자증권은 로봇 투자에 대해 하방이 튼튼한 대형주 위주 접근을 제안했다. 국내 로봇주는 실적이 아직 가시화되지 않아 변동성이 크다며, 최근 1개월 rise 현대차고정피지컬ai(23.1%) 등 etf 성과를 예로 들었다. #로봇 로봇 etf 아시아경제 한국 증시 robot">
+        <div class="sn-media"><img src="img/sn-kr17.webp" alt="CES 앞두고 &#x27;로봇&#x27; 투자할까…&quot;대형주 담은 ETF 주목&quot; [주末머니]" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">17 / 30</span><span class="sn-tag kr">#로봇</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">CES 2027을 앞두고 피지컬 AI·휴머노이드 로봇 투자 열기가 뜨거운 가운데 NH투자증권은 하방이 튼튼한 대형주 위주 투자를 제안했다. 레인보우로보틱스가 CES 직전인 2025년 84.1%, 지난해 54.7% 오른 것처럼 연초 이벤트 기대감이 반복될 수 있으나, 국내 로봇주는 실적이 아직 가시화되지 않아 변동성이 크다고 봤다. 지난달 24일 기준 최근 1개월 RISE 현대차고정피지컬AI(23.1%) 등 대형주 비중이 높은 ETF가 우수한 성과를 냈다.</p>
+          <h3 class="sn-title">CES 앞두고 &#x27;로봇&#x27; 투자할까…&quot;대형주 담은 ETF 주목&quot; [주末머니]</h3>
+          <p class="sn-summary">CES 2027을 앞두고 NH투자증권은 로봇 투자에 대해 하방이 튼튼한 대형주 위주 접근을 제안했다. 국내 로봇주는 실적이 아직 가시화되지 않아 변동성이 크다며, 최근 1개월 RISE 현대차고정피지컬AI(23.1%) 등 ETF 성과를 예로 들었다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">로봇 ETF</span>
-            <a class="sn-link-btn" href="https://view.asiae.co.kr/article/2026123014162120891" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">아시아경제 · 1/1 17:38</span><span class="sn-ticker">로봇 ETF</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://view.asiae.co.kr/article/2026123014162120891" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr18" data-region="kr" data-groups="" data-search="[주末머니]해약환급금 규제 완화…진짜 보험 수혜주는 금융위원회가 해약환급금준비금 적립 대상에서 음의 시가부채와 변액보험을 제외하는 보완방안을 내놓으면서 보험업권 배당 여력이 개선됐다. 한국투자증권은 업종 최선호주로 메리츠금융지주를 꼽으며, 배당가능이익을 소진해 가던 상위 보험사에 실질 수혜가 집중될 것으로 봤다. 현대해상(배당수익률 5.3% 추정)·한화생명(2.0%)은 이미 선반영돼 추가 급등 여력은 제한적이라고 평가했다. #보험 메리츠금융지주 아시아경제 한국 증시 finance">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr18.webp" alt="[주末머니]해약환급금 규제 완화…진짜 보험 수혜주는" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">18 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">[주末머니]해약환급금 규제 완화…진짜 보험 수혜주는</h3>
-            <div class="sn-meta"><span class="sn-press">아시아경제 · 2027-01-01 16:36</span><span class="sn-tag kr">#보험</span></div>
+      </article>
+      <article class="sn-card" data-id="kr18" data-region="kr" data-groups="" data-search="[주末머니]해약환급금 규제 완화…진짜 보험 수혜주는 금융위원회가 해약환급금준비금 적립 대상에서 음의 시가부채와 변액보험을 제외하면서 보험업권 배당 여력이 개선됐다. 한국투자증권은 배당가능이익을 소진해 가던 상위 보험사에 수혜가 집중된다며 메리츠금융지주를 업종 최선호주로 꼽았다. #보험 메리츠금융지주 아시아경제 한국 증시 finance">
+        <div class="sn-media"><img src="img/sn-kr18.webp" alt="[주末머니]해약환급금 규제 완화…진짜 보험 수혜주는" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">18 / 30</span><span class="sn-tag kr">#보험</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">금융위원회가 해약환급금준비금 적립 대상에서 음의 시가부채와 변액보험을 제외하는 보완방안을 내놓으면서 보험업권 배당 여력이 개선됐다. 한국투자증권은 업종 최선호주로 메리츠금융지주를 꼽으며, 배당가능이익을 소진해 가던 상위 보험사에 실질 수혜가 집중될 것으로 봤다. 현대해상(배당수익률 5.3% 추정)·한화생명(2.0%)은 이미 선반영돼 추가 급등 여력은 제한적이라고 평가했다.</p>
+          <h3 class="sn-title">[주末머니]해약환급금 규제 완화…진짜 보험 수혜주는</h3>
+          <p class="sn-summary">금융위원회가 해약환급금준비금 적립 대상에서 음의 시가부채와 변액보험을 제외하면서 보험업권 배당 여력이 개선됐다. 한국투자증권은 배당가능이익을 소진해 가던 상위 보험사에 수혜가 집중된다며 메리츠금융지주를 업종 최선호주로 꼽았다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">메리츠금융지주</span>
-            <a class="sn-link-btn" href="https://view.asiae.co.kr/article/2026123015522797457" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">아시아경제 · 1/1 16:36</span><span class="sn-ticker">메리츠금융지주</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://view.asiae.co.kr/article/2026123015522797457" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr19" data-region="kr" data-groups="" data-search="&quot;희토류 끊으면 우리도 손해잖아&quot;…中이 美 농산물에 눈독 들이는 이유[주末머니] 한화투자증권은 쿠바 공습보다 미국 증시에 더 오래 영향을 미칠 변수로 &#x27;수출통제 현대화법&#x27;을 꼽았다. 법안이 의회를 통과한 12월 21일 이후 28일까지 주요 반도체 장비업체 4곳의 주가는 평균 5.6% 하락한 반면, 대규모 데이터센터를 운영하는 클라우드 업체 4곳은 평균 2.8% 올랐다. 다만 중국이 내수 부진 속에 희토류 전면 금지보다 미국산 농산물 구매 중단 등 개별 대응에 나설 가능성이 크다고 봤다. #희토류 희토류 · 수출통제 아시아경제 한국 증시 global">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr19.webp" alt="&quot;희토류 끊으면 우리도 손해잖아&quot;…中이 美 농산물에 눈독 들이는 이유[주末머니]" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">19 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">&quot;희토류 끊으면 우리도 손해잖아&quot;…中이 美 농산물에 눈독 들이는 이유[주末머니]</h3>
-            <div class="sn-meta"><span class="sn-press">아시아경제 · 2027-01-01 15:47</span><span class="sn-tag kr">#희토류</span></div>
+      </article>
+      <article class="sn-card" data-id="kr19" data-region="kr" data-groups="" data-search="&quot;희토류 끊으면 우리도 손해잖아&quot;…中이 美 농산물에 눈독 들이는 이유[주末머니] 한화투자증권은 쿠바 공습보다 미국 증시에 오래 영향을 미칠 변수로 &#x27;수출통제 현대화법&#x27;을 꼽았다. 법안 통과 이후 반도체 장비업체 4곳은 평균 5.6% 하락한 반면 대규모 데이터센터를 운영하는 클라우드 업체 4곳은 평균 2.8% 올랐다. #희토류 희토류 · 수출통제 아시아경제 한국 증시 global">
+        <div class="sn-media"><img src="img/sn-kr19.webp" alt="&quot;희토류 끊으면 우리도 손해잖아&quot;…中이 美 농산물에 눈독 들이는 이유[주末머니]" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">19 / 30</span><span class="sn-tag kr">#희토류</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">한화투자증권은 쿠바 공습보다 미국 증시에 더 오래 영향을 미칠 변수로 &#x27;수출통제 현대화법&#x27;을 꼽았다. 법안이 의회를 통과한 12월 21일 이후 28일까지 주요 반도체 장비업체 4곳의 주가는 평균 5.6% 하락한 반면, 대규모 데이터센터를 운영하는 클라우드 업체 4곳은 평균 2.8% 올랐다. 다만 중국이 내수 부진 속에 희토류 전면 금지보다 미국산 농산물 구매 중단 등 개별 대응에 나설 가능성이 크다고 봤다.</p>
+          <h3 class="sn-title">&quot;희토류 끊으면 우리도 손해잖아&quot;…中이 美 농산물에 눈독 들이는 이유[주末머니]</h3>
+          <p class="sn-summary">한화투자증권은 쿠바 공습보다 미국 증시에 오래 영향을 미칠 변수로 &#x27;수출통제 현대화법&#x27;을 꼽았다. 법안 통과 이후 반도체 장비업체 4곳은 평균 5.6% 하락한 반면 대규모 데이터센터를 운영하는 클라우드 업체 4곳은 평균 2.8% 올랐다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">희토류 · 수출통제</span>
-            <a class="sn-link-btn" href="https://view.asiae.co.kr/article/2026123015095362658" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">아시아경제 · 1/1 15:47</span><span class="sn-ticker">희토류 · 수출통제</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://view.asiae.co.kr/article/2026123015095362658" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr20" data-region="kr" data-groups="" data-search="휴머노이드가 전구도 간다고?…ces 관전포인트 셋 [주末머니] kb증권은 1월 6~9일 라스베이거스 ces 2027의 로보틱스 관전 포인트로 휴머노이드 양산 목표 시기, 핵심 부품 밸류체인, 로봇 핸드 기술력을 제시했다. 삼성전자는 제조용 &#x27;hr&#x27;·연구용 &#x27;he&#x27;를 처음 공개하고 손당 모터 20개를 탑재해 전구를 교체하는 시연을 준비하며, lg전자는 이족보행 &#x27;cloid&#x27;를, 현대차그룹은 2028년 아틀라스 양산 계획을 내놓는다. 로보틱스 참가 기업은 793곳(전년 598곳)으로 32.6% 늘었고 중국 281곳·미국 214곳·한국 146곳 순이다. #ces 휴머노이드 로봇 아시아경제 한국 증시 robot">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr20.webp" alt="휴머노이드가 전구도 간다고?…CES 관전포인트 셋 [주末머니]" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">20 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">휴머노이드가 전구도 간다고?…CES 관전포인트 셋 [주末머니]</h3>
-            <div class="sn-meta"><span class="sn-press">아시아경제 · 2027-01-01 14:37</span><span class="sn-tag kr">#CES</span></div>
+      </article>
+      <article class="sn-card" data-id="kr20" data-region="kr" data-groups="" data-search="휴머노이드가 전구도 간다고?…ces 관전포인트 셋 [주末머니] kb증권이 ces 2027(1월 6~9일) 로보틱스 관전 포인트로 휴머노이드 양산 목표 시기, 핵심 부품 밸류체인, 로봇 핸드 기술력을 제시했다. 삼성전자는 손당 모터 20개를 탑재해 전구를 교체하는 휴머노이드를 처음 공개할 예정이다. #ces 휴머노이드 로봇 아시아경제 한국 증시 robot">
+        <div class="sn-media"><img src="img/sn-kr20.webp" alt="휴머노이드가 전구도 간다고?…CES 관전포인트 셋 [주末머니]" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">20 / 30</span><span class="sn-tag kr">#CES</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">KB증권은 1월 6~9일 라스베이거스 CES 2027의 로보틱스 관전 포인트로 휴머노이드 양산 목표 시기, 핵심 부품 밸류체인, 로봇 핸드 기술력을 제시했다. 삼성전자는 제조용 &#x27;HR&#x27;·연구용 &#x27;HE&#x27;를 처음 공개하고 손당 모터 20개를 탑재해 전구를 교체하는 시연을 준비하며, LG전자는 이족보행 &#x27;CLOiD&#x27;를, 현대차그룹은 2028년 아틀라스 양산 계획을 내놓는다. 로보틱스 참가 기업은 793곳(전년 598곳)으로 32.6% 늘었고 중국 281곳·미국 214곳·한국 146곳 순이다.</p>
+          <h3 class="sn-title">휴머노이드가 전구도 간다고?…CES 관전포인트 셋 [주末머니]</h3>
+          <p class="sn-summary">KB증권이 CES 2027(1월 6~9일) 로보틱스 관전 포인트로 휴머노이드 양산 목표 시기, 핵심 부품 밸류체인, 로봇 핸드 기술력을 제시했다. 삼성전자는 손당 모터 20개를 탑재해 전구를 교체하는 휴머노이드를 처음 공개할 예정이다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">휴머노이드 로봇</span>
-            <a class="sn-link-btn" href="https://view.asiae.co.kr/article/2026123013535568050" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">아시아경제 · 1/1 14:37</span><span class="sn-ticker">휴머노이드 로봇</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://view.asiae.co.kr/article/2026123013535568050" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr21" data-region="kr" data-groups="" data-search="[주末머니]올해 태양광 시장 40% 성장 전망…수혜 종목은 정부가 전력망 혁신대책 후속조치로 조기접속 재생에너지 7.9gw 가운데 6.8gw를 앞당겨 연결하고 배전망 대기 물량 4.3gw 중 1.4gw를 즉시 허용하면서 태양광 설치 확대가 기대된다. 교보증권은 지난해 국내 태양광 설치량 4.24gw(6년 만에 4gw대 회복)에 이어 올해 6.0gw로 41.5% 증가할 것으로 전망했다. 내수 비중이 높은 모듈·인버터 업체가 우선 수혜로 꼽혔다. #태양광 태양광 아시아경제 한국 증시 industry">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr21.webp" alt="[주末머니]올해 태양광 시장 40% 성장 전망…수혜 종목은" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">21 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">[주末머니]올해 태양광 시장 40% 성장 전망…수혜 종목은</h3>
-            <div class="sn-meta"><span class="sn-press">아시아경제 · 2027-01-01 11:00</span><span class="sn-tag kr">#태양광</span></div>
+      </article>
+      <article class="sn-card" data-id="kr21" data-region="kr" data-groups="" data-search="[주末머니]올해 태양광 시장 40% 성장 전망…수혜 종목은 정부가 전력망 혁신대책 후속조치로 재생에너지 접속을 앞당기면서 태양광 설치 확대가 기대된다. 교보증권은 지난해 4.24gw였던 국내 태양광 설치량이 올해 6.0gw로 41.5% 늘고 모듈·인버터 업체가 우선 수혜를 볼 것으로 전망했다. #태양광 태양광 아시아경제 한국 증시 industry">
+        <div class="sn-media"><img src="img/sn-kr21.webp" alt="[주末머니]올해 태양광 시장 40% 성장 전망…수혜 종목은" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">21 / 30</span><span class="sn-tag kr">#태양광</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">정부가 전력망 혁신대책 후속조치로 조기접속 재생에너지 7.9GW 가운데 6.8GW를 앞당겨 연결하고 배전망 대기 물량 4.3GW 중 1.4GW를 즉시 허용하면서 태양광 설치 확대가 기대된다. 교보증권은 지난해 국내 태양광 설치량 4.24GW(6년 만에 4GW대 회복)에 이어 올해 6.0GW로 41.5% 증가할 것으로 전망했다. 내수 비중이 높은 모듈·인버터 업체가 우선 수혜로 꼽혔다.</p>
+          <h3 class="sn-title">[주末머니]올해 태양광 시장 40% 성장 전망…수혜 종목은</h3>
+          <p class="sn-summary">정부가 전력망 혁신대책 후속조치로 재생에너지 접속을 앞당기면서 태양광 설치 확대가 기대된다. 교보증권은 지난해 4.24GW였던 국내 태양광 설치량이 올해 6.0GW로 41.5% 늘고 모듈·인버터 업체가 우선 수혜를 볼 것으로 전망했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">태양광</span>
-            <a class="sn-link-btn" href="https://view.asiae.co.kr/article/2026123010220036441" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">아시아경제 · 1/1 11:00</span><span class="sn-ticker">태양광</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://view.asiae.co.kr/article/2026123010220036441" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr22" data-region="kr" data-groups="" data-search="정기예금 한 달 만에 28조 ‘썰물’…개인은 맡겼지만 기업은 빼갔다 5대 시중은행 정기예금 잔액이 지난달 29일 기준 1,009조6천830억원으로 한 달 만에 28조800억원 줄어 8개월 만에 감소로 돌아섰다. 연말 결산을 앞둔 기업이 29조5천36억원을 빼간 반면, 개인은 증시 불안과 예금금리 상승에 1조4천234억원을 맡긴 것으로 나타났다. 같은 기간 기업대출도 3조7천486억원 감소했다. #예금 정기예금 매일경제 한국 증시 flow">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr22.webp" alt="정기예금 한 달 만에 28조 ‘썰물’…개인은 맡겼지만 기업은 빼갔다" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">22 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">정기예금 한 달 만에 28조 ‘썰물’…개인은 맡겼지만 기업은 빼갔다</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-01 10:00</span><span class="sn-tag kr">#예금</span></div>
+      </article>
+      <article class="sn-card" data-id="kr22" data-region="kr" data-groups="" data-search="정기예금 한 달 만에 28조 ‘썰물’…개인은 맡겼지만 기업은 빼갔다 5대 시중은행 정기예금 잔액이 지난달 29일 기준 1,009조6천830억원으로 한 달 만에 28조800억원 줄어 8개월 만에 감소로 돌아섰다. 연말 결산을 앞둔 기업이 29조5천억원을 빼간 반면 개인은 1조4천234억원을 맡겼다. #예금 정기예금 매일경제 한국 증시 flow">
+        <div class="sn-media"><img src="img/sn-kr22.webp" alt="정기예금 한 달 만에 28조 ‘썰물’…개인은 맡겼지만 기업은 빼갔다" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">22 / 30</span><span class="sn-tag kr">#예금</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">5대 시중은행 정기예금 잔액이 지난달 29일 기준 1,009조6천830억원으로 한 달 만에 28조800억원 줄어 8개월 만에 감소로 돌아섰다. 연말 결산을 앞둔 기업이 29조5천36억원을 빼간 반면, 개인은 증시 불안과 예금금리 상승에 1조4천234억원을 맡긴 것으로 나타났다. 같은 기간 기업대출도 3조7천486억원 감소했다.</p>
+          <h3 class="sn-title">정기예금 한 달 만에 28조 ‘썰물’…개인은 맡겼지만 기업은 빼갔다</h3>
+          <p class="sn-summary">5대 시중은행 정기예금 잔액이 지난달 29일 기준 1,009조6천830억원으로 한 달 만에 28조800억원 줄어 8개월 만에 감소로 돌아섰다. 연말 결산을 앞둔 기업이 29조5천억원을 빼간 반면 개인은 1조4천234억원을 맡겼다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">정기예금</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247625" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/1 10:00</span><span class="sn-ticker">정기예금</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247625" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr23" data-region="kr" data-groups="" data-search="“오늘부터 전세대출 꽉 막힌다”…서울 아파트 실거주 안 한 1주택자 규제 강화 1일부터 수도권·규제지역 아파트를 보유하면서 한 번도 실거주하지 않고 임대만 준 &#x27;투기 목적 비거주 1주택자&#x27;는 전세대출 보증이 중단돼 신규 대출과 만기 연장이 막힌다. 1주택자의 전세대출 보증비율도 수도권·규제지역 80%→70%, 그 외 지역 90%→80%로 10%포인트씩 낮아진다. 금융당국은 규제 대상 전세대출을 9조3천억원·6만건으로 추산하면서도 예외를 적용하면 실제 대상은 드물 것이라고 밝혔다. #전세대출 가계대출 규제 매일경제 한국 증시 finance">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr23.webp" alt="“오늘부터 전세대출 꽉 막힌다”…서울 아파트 실거주 안 한 1주택자 규제 강화" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">23 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">“오늘부터 전세대출 꽉 막힌다”…서울 아파트 실거주 안 한 1주택자 규제 강화</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-01 10:00</span><span class="sn-tag kr">#전세대출</span></div>
+      </article>
+      <article class="sn-card" data-id="kr23" data-region="kr" data-groups="" data-search="“오늘부터 전세대출 꽉 막힌다”…서울 아파트 실거주 안 한 1주택자 규제 강화 1일부터 수도권·규제지역 아파트를 보유하면서 한 번도 실거주하지 않고 임대만 한 &#x27;비거주 1주택자&#x27;는 전세대출 보증이 중단돼 신규 대출과 만기 연장이 막힌다. 1주택자 전세대출 보증비율도 10%포인트씩 낮아진다. #전세대출 가계대출 규제 매일경제 한국 증시 finance">
+        <div class="sn-media"><img src="img/sn-kr23.webp" alt="“오늘부터 전세대출 꽉 막힌다”…서울 아파트 실거주 안 한 1주택자 규제 강화" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">23 / 30</span><span class="sn-tag kr">#전세대출</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">1일부터 수도권·규제지역 아파트를 보유하면서 한 번도 실거주하지 않고 임대만 준 &#x27;투기 목적 비거주 1주택자&#x27;는 전세대출 보증이 중단돼 신규 대출과 만기 연장이 막힌다. 1주택자의 전세대출 보증비율도 수도권·규제지역 80%→70%, 그 외 지역 90%→80%로 10%포인트씩 낮아진다. 금융당국은 규제 대상 전세대출을 9조3천억원·6만건으로 추산하면서도 예외를 적용하면 실제 대상은 드물 것이라고 밝혔다.</p>
+          <h3 class="sn-title">“오늘부터 전세대출 꽉 막힌다”…서울 아파트 실거주 안 한 1주택자 규제 강화</h3>
+          <p class="sn-summary">1일부터 수도권·규제지역 아파트를 보유하면서 한 번도 실거주하지 않고 임대만 한 &#x27;비거주 1주택자&#x27;는 전세대출 보증이 중단돼 신규 대출과 만기 연장이 막힌다. 1주택자 전세대출 보증비율도 10%포인트씩 낮아진다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">가계대출 규제</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247626" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/1 10:00</span><span class="sn-ticker">가계대출 규제</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247626" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr24" data-region="kr" data-groups="macro" data-search="작년 국내기업 반덤핑 조사신청 15건 역대 최다…4년새 3배로 지난해 한국 기업의 수입제품 반덤핑 조사 신청이 15건으로 무역위원회 설립(1987년) 이후 가장 많았다. 2022년 5건에서 4년 만에 3배로 늘었으며, 신청 대상국은 중국이 13건으로 압도적이었다. 중국발 과잉공급과 주요국의 보호무역 강화에 대응한 움직임으로 풀이된다. #반덤핑 무역위원회 연합뉴스 한국 증시 macro">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr24.webp" alt="작년 국내기업 반덤핑 조사신청 15건 역대 최다…4년새 3배로" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">24 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">작년 국내기업 반덤핑 조사신청 15건 역대 최다…4년새 3배로</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-02 06:31</span><span class="sn-tag kr">#반덤핑</span></div>
+      </article>
+      <article class="sn-card" data-id="kr24" data-region="kr" data-groups="macro" data-search="작년 국내기업 반덤핑 조사신청 15건 역대 최다…4년새 3배로 지난해 한국 기업의 수입제품 반덤핑 조사 신청이 15건으로 무역위원회 설립(1987년) 이후 가장 많았다. 2022년 5건에서 4년 만에 3배로 늘었으며, 대상국은 중국이 13건으로 압도적이었다. #반덤핑 무역위원회 연합뉴스 한국 증시 macro">
+        <div class="sn-media"><img src="img/sn-kr24.webp" alt="작년 국내기업 반덤핑 조사신청 15건 역대 최다…4년새 3배로" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">24 / 30</span><span class="sn-tag kr">#반덤핑</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">지난해 한국 기업의 수입제품 반덤핑 조사 신청이 15건으로 무역위원회 설립(1987년) 이후 가장 많았다. 2022년 5건에서 4년 만에 3배로 늘었으며, 신청 대상국은 중국이 13건으로 압도적이었다. 중국발 과잉공급과 주요국의 보호무역 강화에 대응한 움직임으로 풀이된다.</p>
+          <h3 class="sn-title">작년 국내기업 반덤핑 조사신청 15건 역대 최다…4년새 3배로</h3>
+          <p class="sn-summary">지난해 한국 기업의 수입제품 반덤핑 조사 신청이 15건으로 무역위원회 설립(1987년) 이후 가장 많았다. 2022년 5건에서 4년 만에 3배로 늘었으며, 대상국은 중국이 13건으로 압도적이었다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">무역위원회</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261231163700003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/2 06:31</span><span class="sn-ticker">무역위원회</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261231163700003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr25" data-region="kr" data-groups="macro" data-search="주유소 휘발윳값 33주째 하락…경유 10개월만에 1천800원 밑돌아 12월 다섯째 주(27~31일) 전국 주유소 휘발유 평균 판매가격은 전주보다 6.4원 내린 l당 1천804.4원으로 33주 연속 하락했고, 경유는 6.0원 내린 1천796.9원으로 43주 만에 1천800원을 밑돌았다. 정부는 국제유가 안정 흐름을 고려해 1월 1일부로 휘발유 최고가격제를 해제했고, 경유·등유에 대해서는 당분간 최고가격제를 유지한다. #유가 휘발유 · 경유 연합뉴스 한국 증시 commodity">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr25.webp" alt="주유소 휘발윳값 33주째 하락…경유 10개월만에 1천800원 밑돌아" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">25 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">주유소 휘발윳값 33주째 하락…경유 10개월만에 1천800원 밑돌아</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-02 06:00</span><span class="sn-tag kr">#유가</span></div>
+      </article>
+      <article class="sn-card" data-id="kr25" data-region="kr" data-groups="macro" data-search="주유소 휘발윳값 33주째 하락…경유 10개월만에 1천800원 밑돌아 12월 다섯째 주 전국 주유소 휘발유 평균 가격은 l당 1천804.4원으로 33주 연속 하락했고, 경유는 1천796.9원으로 43주 만에 1천800원을 밑돌았다. 정부는 1일부로 휘발유 최고가격제를 해제하고 경유·등유는 유지한다. #유가 휘발유 · 경유 연합뉴스 한국 증시 commodity">
+        <div class="sn-media"><img src="img/sn-kr25.webp" alt="주유소 휘발윳값 33주째 하락…경유 10개월만에 1천800원 밑돌아" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">25 / 30</span><span class="sn-tag kr">#유가</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">12월 다섯째 주(27~31일) 전국 주유소 휘발유 평균 판매가격은 전주보다 6.4원 내린 L당 1천804.4원으로 33주 연속 하락했고, 경유는 6.0원 내린 1천796.9원으로 43주 만에 1천800원을 밑돌았다. 정부는 국제유가 안정 흐름을 고려해 1월 1일부로 휘발유 최고가격제를 해제했고, 경유·등유에 대해서는 당분간 최고가격제를 유지한다.</p>
+          <h3 class="sn-title">주유소 휘발윳값 33주째 하락…경유 10개월만에 1천800원 밑돌아</h3>
+          <p class="sn-summary">12월 다섯째 주 전국 주유소 휘발유 평균 가격은 L당 1천804.4원으로 33주 연속 하락했고, 경유는 1천796.9원으로 43주 만에 1천800원을 밑돌았다. 정부는 1일부로 휘발유 최고가격제를 해제하고 경유·등유는 유지한다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">휘발유 · 경유</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101064700003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/2 06:00</span><span class="sn-ticker">휘발유 · 경유</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101064700003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr26" data-region="kr" data-groups="macro" data-search="[코인인사이트] 거래도 상담도 멈췄다…&#x27;개점휴업&#x27; 코인 거래소 국내 코인마켓 거래소 11곳 중 6곳이 하루 거래량 &#x27;0&#x27;을 기록하는 등 사실상 개점휴업 상태인 것으로 파악됐다. 가상자산 시장 침체 속에 이용자를 확보하지 못해 홈페이지 접속과 고객센터 이용이 불가능한 거래소까지 등장했다. 장기간 거래가 없어 비트코인 표시 가격이 실제 시세와 동떨어진 1억4천만원대에 머문 곳도 있었다. #가상자산 코인 거래소 연합뉴스 한국 증시 crypto">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr26.webp" alt="[코인인사이트] 거래도 상담도 멈췄다…&#x27;개점휴업&#x27; 코인 거래소" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">26 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">[코인인사이트] 거래도 상담도 멈췄다…&#x27;개점휴업&#x27; 코인 거래소</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-02 09:00</span><span class="sn-tag kr">#가상자산</span></div>
+      </article>
+      <article class="sn-card" data-id="kr26" data-region="kr" data-groups="macro" data-search="[코인인사이트] 거래도 상담도 멈췄다…&#x27;개점휴업&#x27; 코인 거래소 국내 코인마켓 거래소 11곳 중 6곳이 하루 거래량 &#x27;0&#x27;을 기록하는 등 사실상 개점휴업 상태인 것으로 파악됐다. 장기간 거래가 없어 비트코인 표시 가격이 실제 시세와 동떨어진 1억4천만원대에 머문 곳도 있었다. #가상자산 코인 거래소 연합뉴스 한국 증시 crypto">
+        <div class="sn-media"><img src="img/sn-kr26.webp" alt="[코인인사이트] 거래도 상담도 멈췄다…&#x27;개점휴업&#x27; 코인 거래소" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">26 / 30</span><span class="sn-tag kr">#가상자산</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">국내 코인마켓 거래소 11곳 중 6곳이 하루 거래량 &#x27;0&#x27;을 기록하는 등 사실상 개점휴업 상태인 것으로 파악됐다. 가상자산 시장 침체 속에 이용자를 확보하지 못해 홈페이지 접속과 고객센터 이용이 불가능한 거래소까지 등장했다. 장기간 거래가 없어 비트코인 표시 가격이 실제 시세와 동떨어진 1억4천만원대에 머문 곳도 있었다.</p>
+          <h3 class="sn-title">[코인인사이트] 거래도 상담도 멈췄다…&#x27;개점휴업&#x27; 코인 거래소</h3>
+          <p class="sn-summary">국내 코인마켓 거래소 11곳 중 6곳이 하루 거래량 &#x27;0&#x27;을 기록하는 등 사실상 개점휴업 상태인 것으로 파악됐다. 장기간 거래가 없어 비트코인 표시 가격이 실제 시세와 동떨어진 1억4천만원대에 머문 곳도 있었다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">코인 거래소</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101059600002" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/2 09:00</span><span class="sn-ticker">코인 거래소</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101059600002" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr27" data-region="kr" data-groups="" data-search="[바이오2027] ①국산 에페 가세로 3파전 된 비만약 시장…경쟁 본격화할까 한미약품이 지난해 10월 국산 첫 glp-1 계열 비만 신약 &#x27;에페&#x27;를 출시하면서 노보노디스크 &#x27;위고비&#x27;·일라이릴리 &#x27;마운자로&#x27;의 양강 구도가 3파전으로 재편될 전망이다. 마운자로는 지난해 3분기 누적 매출 1조2천억원을 넘어섰고 위고비는 성장세가 둔화된 가운데, 월 1회 주사·먹는 비만약 개발과 적응증 확대 경쟁이 본격화한다. 에페는 한국인 임상과 가격 경쟁력으로 도전한다. #비만약 비만치료제 연합뉴스 한국 증시 bio">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr27.webp" alt="[바이오2027] ①국산 에페 가세로 3파전 된 비만약 시장…경쟁 본격화할까" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">27 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">[바이오2027] ①국산 에페 가세로 3파전 된 비만약 시장…경쟁 본격화할까</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-02 07:01</span><span class="sn-tag kr">#비만약</span></div>
+      </article>
+      <article class="sn-card" data-id="kr27" data-region="kr" data-groups="" data-search="[바이오2027] ①국산 에페 가세로 3파전 된 비만약 시장…경쟁 본격화할까 한미약품이 국산 첫 glp-1 비만 신약 &#x27;에페&#x27;를 출시하면서 위고비·마운자로의 양강 구도가 3파전으로 재편될 전망이다. 마운자로는 3분기 누적 매출 1조2천억원을 넘어섰고, 월 1회 주사·먹는 비만약 경쟁도 본격화한다. #비만약 비만치료제 연합뉴스 한국 증시 bio">
+        <div class="sn-media"><img src="img/sn-kr27.webp" alt="[바이오2027] ①국산 에페 가세로 3파전 된 비만약 시장…경쟁 본격화할까" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">27 / 30</span><span class="sn-tag kr">#비만약</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">한미약품이 지난해 10월 국산 첫 GLP-1 계열 비만 신약 &#x27;에페&#x27;를 출시하면서 노보노디스크 &#x27;위고비&#x27;·일라이릴리 &#x27;마운자로&#x27;의 양강 구도가 3파전으로 재편될 전망이다. 마운자로는 지난해 3분기 누적 매출 1조2천억원을 넘어섰고 위고비는 성장세가 둔화된 가운데, 월 1회 주사·먹는 비만약 개발과 적응증 확대 경쟁이 본격화한다. 에페는 한국인 임상과 가격 경쟁력으로 도전한다.</p>
+          <h3 class="sn-title">[바이오2027] ①국산 에페 가세로 3파전 된 비만약 시장…경쟁 본격화할까</h3>
+          <p class="sn-summary">한미약품이 국산 첫 GLP-1 비만 신약 &#x27;에페&#x27;를 출시하면서 위고비·마운자로의 양강 구도가 3파전으로 재편될 전망이다. 마운자로는 3분기 누적 매출 1조2천억원을 넘어섰고, 월 1회 주사·먹는 비만약 경쟁도 본격화한다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">비만치료제</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261225028300017" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/2 07:01</span><span class="sn-ticker">비만치료제</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261225028300017" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr28" data-region="kr" data-groups="" data-search="“더 이상 밀리진 않아”…현대차·기아 ‘진격의 中 자동차’에 신차로 맞불 중국 완성차의 가격 공세에 맞서 현대차는 올 상반기 소형 suv 코나 완전변경과 하반기 쏘나타 부분변경을, 기아는 하반기 스포티지 완전변경과 상반기 k5·모닝 부분변경을 내놓는다. 지난달 유럽에서 기아와 byd의 판매량 격차는 183대까지 좁혀졌고, byd는 국내에서도 수입차 판매 4위로 올라섰다. 한국자동차모빌리티산업협회는 올해 국내 자동차 판매가 1.2% 늘어난 168만대에 그칠 것으로 봤다. #자동차 현대차 · 기아 매일경제 한국 증시 industry">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr28.webp" alt="“더 이상 밀리진 않아”…현대차·기아 ‘진격의 中 자동차’에 신차로 맞불" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">28 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">“더 이상 밀리진 않아”…현대차·기아 ‘진격의 中 자동차’에 신차로 맞불</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-02 07:50</span><span class="sn-tag kr">#자동차</span></div>
+      </article>
+      <article class="sn-card" data-id="kr28" data-region="kr" data-groups="" data-search="“더 이상 밀리진 않아”…현대차·기아 ‘진격의 中 자동차’에 신차로 맞불 현대차는 상반기 코나 완전변경과 하반기 쏘나타 부분변경을, 기아는 하반기 스포티지 완전변경과 상반기 k5·모닝 부분변경으로 중국차 가격 공세에 맞선다. byd는 국내 수입차 판매 4위로 올라섰다. #자동차 현대차 · 기아 매일경제 한국 증시 industry">
+        <div class="sn-media"><img src="img/sn-kr28.webp" alt="“더 이상 밀리진 않아”…현대차·기아 ‘진격의 中 자동차’에 신차로 맞불" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">28 / 30</span><span class="sn-tag kr">#자동차</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">중국 완성차의 가격 공세에 맞서 현대차는 올 상반기 소형 SUV 코나 완전변경과 하반기 쏘나타 부분변경을, 기아는 하반기 스포티지 완전변경과 상반기 K5·모닝 부분변경을 내놓는다. 지난달 유럽에서 기아와 BYD의 판매량 격차는 183대까지 좁혀졌고, BYD는 국내에서도 수입차 판매 4위로 올라섰다. 한국자동차모빌리티산업협회는 올해 국내 자동차 판매가 1.2% 늘어난 168만대에 그칠 것으로 봤다.</p>
+          <h3 class="sn-title">“더 이상 밀리진 않아”…현대차·기아 ‘진격의 中 자동차’에 신차로 맞불</h3>
+          <p class="sn-summary">현대차는 상반기 코나 완전변경과 하반기 쏘나타 부분변경을, 기아는 하반기 스포티지 완전변경과 상반기 K5·모닝 부분변경으로 중국차 가격 공세에 맞선다. BYD는 국내 수입차 판매 4위로 올라섰다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">현대차 · 기아</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/business/12247909" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/2 07:50</span><span class="sn-ticker">현대차 · 기아</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/business/12247909" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr29" data-region="kr" data-groups="" data-search="[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약 새해 첫 주 전국 6개 단지에서 2천83가구가 분양에 나선다. 서울에서만 4개 단지 1천921가구로 전체의 92.2%를 차지하며, 서초구 &#x27;디에이치 반포124&#x27;(반포주공1단지 1·2·4주구 재건축, 총 5천7가구)가 5일 1순위 청약을 받는다. 분양가상한제가 적용돼 전용 84㎡ 분양가는 최고 34억7천710만원으로 책정됐다. #청약 분양 · 청약 연합뉴스 한국 증시 finance">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr29.webp" alt="[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">29 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-02 06:05</span><span class="sn-tag kr">#청약</span></div>
+      </article>
+      <article class="sn-card" data-id="kr29" data-region="kr" data-groups="" data-search="[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약 새해 첫 주 전국 6개 단지에서 2천83가구가 분양에 나선다. 서울에서만 4개 단지 1천921가구로 전체의 92.2%를 차지하며, 서초 &#x27;디에이치 반포124&#x27;가 5일 1순위 청약을 받는다. #청약 분양 · 청약 연합뉴스 한국 증시 finance">
+        <div class="sn-media"><img src="img/sn-kr29.webp" alt="[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">29 / 30</span><span class="sn-tag kr">#청약</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">새해 첫 주 전국 6개 단지에서 2천83가구가 분양에 나선다. 서울에서만 4개 단지 1천921가구로 전체의 92.2%를 차지하며, 서초구 &#x27;디에이치 반포124&#x27;(반포주공1단지 1·2·4주구 재건축, 총 5천7가구)가 5일 1순위 청약을 받는다. 분양가상한제가 적용돼 전용 84㎡ 분양가는 최고 34억7천710만원으로 책정됐다.</p>
+          <h3 class="sn-title">[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약</h3>
+          <p class="sn-summary">새해 첫 주 전국 6개 단지에서 2천83가구가 분양에 나선다. 서울에서만 4개 단지 1천921가구로 전체의 92.2%를 차지하며, 서초 &#x27;디에이치 반포124&#x27;가 5일 1순위 청약을 받는다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">분양 · 청약</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261230162100003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/2 06:05</span><span class="sn-ticker">분양 · 청약</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261230162100003" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="kr30" data-region="kr" data-groups="" data-search="“진짜 짜장자로 나온다”…‘덜 투약 더 효과’ 中비만약 한국 노크 jw중외제약이 중국 간앤리의 비만치료제 후보 &#x27;보팡글루타이드&#x27;로 국내 임상 3상 계획을 승인받았고, hk이노엔은 사이윈드의 &#x27;에크노글루타이드&#x27;가 식약처 글로벌 혁신제품 신속심사(gift) 대상으로 지정됐다. 보팡글루타이드는 2주에 한 번 맞는 제형으로 중국 3상에서 48㎎ 투여군의 체중이 52주 만에 평균 18.54% 줄었다. 비만 치료용 마운자로 5㎎ 4주분 약값이 약 39만원인 만큼 저렴하고 효과 좋은 치료제에 대한 기대가 크다. #비만약 jw중외제약 · hk이노엔 매일경제 한국 증시 bio">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-kr30.webp" alt="“진짜 짜장자로 나온다”…‘덜 투약 더 효과’ 中비만약 한국 노크" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">30 / 30</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">“진짜 짜장자로 나온다”…‘덜 투약 더 효과’ 中비만약 한국 노크</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-02 07:03</span><span class="sn-tag kr">#비만약</span></div>
+      </article>
+      <article class="sn-card" data-id="kr30" data-region="kr" data-groups="" data-search="“진짜 짜장자로 나온다”…‘덜 투약 더 효과’ 中비만약 한국 노크 jw중외제약이 중국 간앤리의 비만치료제 후보 &#x27;보팡글루타이드&#x27;로 국내 임상 3상 계획을 승인받았고, hk이노엔의 &#x27;에크노글루타이드&#x27;는 식약처 글로벌 혁신제품 신속심사(gift) 대상으로 지정됐다. 보팡글루타이드는 중국 3상에서 52주 체중 18.54% 감소를 보였다. #비만약 jw중외제약 · hk이노엔 매일경제 한국 증시 bio">
+        <div class="sn-media"><img src="img/sn-kr30.webp" alt="“진짜 짜장자로 나온다”…‘덜 투약 더 효과’ 中비만약 한국 노크" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot kr"></span><span class="sn-cat">한국 증시</span><span class="sn-idx">30 / 30</span><span class="sn-tag kr">#비만약</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">JW중외제약이 중국 간앤리의 비만치료제 후보 &#x27;보팡글루타이드&#x27;로 국내 임상 3상 계획을 승인받았고, HK이노엔은 사이윈드의 &#x27;에크노글루타이드&#x27;가 식약처 글로벌 혁신제품 신속심사(GIFT) 대상으로 지정됐다. 보팡글루타이드는 2주에 한 번 맞는 제형으로 중국 3상에서 48㎎ 투여군의 체중이 52주 만에 평균 18.54% 줄었다. 비만 치료용 마운자로 5㎎ 4주분 약값이 약 39만원인 만큼 저렴하고 효과 좋은 치료제에 대한 기대가 크다.</p>
+          <h3 class="sn-title">“진짜 짜장자로 나온다”…‘덜 투약 더 효과’ 中비만약 한국 노크</h3>
+          <p class="sn-summary">JW중외제약이 중국 간앤리의 비만치료제 후보 &#x27;보팡글루타이드&#x27;로 국내 임상 3상 계획을 승인받았고, HK이노엔의 &#x27;에크노글루타이드&#x27;는 식약처 글로벌 혁신제품 신속심사(GIFT) 대상으로 지정됐다. 보팡글루타이드는 중국 3상에서 52주 체중 18.54% 감소를 보였다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">JW중외제약 · HK이노엔</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/it/12247902" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/2 07:03</span><span class="sn-ticker">JW중외제약 · HK이노엔</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/it/12247902" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us01" data-region="us" data-groups="" data-search="트럼프, 새해 첫날 이란 공습 재개…테헤란 등 주요도시 폭발음(종합) 도널드 트럼프 미국 대통령이 새해 첫날인 1일(현지시간) 이스라엘과 함께 이란 내 여러 목표물을 공습해 테헤란·마슈하드·이스파한 등 주요 도시에서 폭발음이 들렸다고 악시오스·afp가 보도했다. 공습은 쿠바 제한 공습 나흘 만이자 민주당이 상·하원 주도권을 쥔 새 의회 출범을 이틀 앞두고 이뤄졌다. 이란도 곧바로 반격에 나선 것으로 전해지며 중동 긴장이 정초부터 격화했다. #이란공습 wti · 방산 연합뉴스 미국 증시 global">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us01.webp" alt="트럼프, 새해 첫날 이란 공습 재개…테헤란 등 주요도시 폭발음(종합)" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">01 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">트럼프, 새해 첫날 이란 공습 재개…테헤란 등 주요도시 폭발음(종합)</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-02 08:29</span><span class="sn-tag us">#이란공습</span></div>
+      </article>
+      <article class="sn-card" data-id="us01" data-region="us" data-groups="" data-search="트럼프, 새해 첫날 이란 공습 재개…테헤란 등 주요도시 폭발음(종합) 트럼프 미국 대통령이 새해 첫날 이스라엘과 함께 이란 내 여러 목표물을 공습해 테헤란 등 주요 도시에서 폭발음이 들렸다고 악시오스·afp가 보도했다. 이란도 곧바로 반격에 나선 것으로 전해지며 중동 긴장이 정초부터 격화했다. #이란공습 wti · 방산 연합뉴스 미국 증시 global">
+        <div class="sn-media"><img src="img/sn-us01.webp" alt="트럼프, 새해 첫날 이란 공습 재개…테헤란 등 주요도시 폭발음(종합)" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">01 / 25</span><span class="sn-tag us">#이란공습</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">도널드 트럼프 미국 대통령이 새해 첫날인 1일(현지시간) 이스라엘과 함께 이란 내 여러 목표물을 공습해 테헤란·마슈하드·이스파한 등 주요 도시에서 폭발음이 들렸다고 악시오스·AFP가 보도했다. 공습은 쿠바 제한 공습 나흘 만이자 민주당이 상·하원 주도권을 쥔 새 의회 출범을 이틀 앞두고 이뤄졌다. 이란도 곧바로 반격에 나선 것으로 전해지며 중동 긴장이 정초부터 격화했다.</p>
+          <h3 class="sn-title">트럼프, 새해 첫날 이란 공습 재개…테헤란 등 주요도시 폭발음(종합)</h3>
+          <p class="sn-summary">트럼프 미국 대통령이 새해 첫날 이스라엘과 함께 이란 내 여러 목표물을 공습해 테헤란 등 주요 도시에서 폭발음이 들렸다고 악시오스·AFP가 보도했다. 이란도 곧바로 반격에 나선 것으로 전해지며 중동 긴장이 정초부터 격화했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">WTI · 방산</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270102013251071" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/2 08:29</span><span class="sn-ticker">WTI · 방산</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270102013251071" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us02" data-region="us" data-groups="" data-search="트럼프 &quot;현대전 사상 유례 찾기 힘든 규모로 이란 타격&quot; 트럼프 대통령이 트루스소셜 성명에서 &quot;오늘 저녁 미국은 현대 군사 역사상 유례를 찾기 힘든 규모의 미사일·공중·드론 공격으로 이란을 타격했다&quot;고 대이란 공격 재개를 공식 확인했다. 이란이 역내 에너지시설을 공격하면 에너지시설과 기타 기반시설·경제 부문을 동시에 초토화하겠다고 경고했다. 이란혁명수비대(irgc)를 &#x27;암 덩어리&#x27;로 규정하며 이란의 핵무기 보유 불가를 강조했다. #이란공습 유가 · 방산 연합뉴스 미국 증시 global">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us02.webp" alt="트럼프 &quot;현대전 사상 유례 찾기 힘든 규모로 이란 타격&quot;" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">02 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">트럼프 &quot;현대전 사상 유례 찾기 힘든 규모로 이란 타격&quot;</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-02 08:34</span><span class="sn-tag us">#이란공습</span></div>
+      </article>
+      <article class="sn-card" data-id="us02" data-region="us" data-groups="" data-search="트럼프 &quot;현대전 사상 유례 찾기 힘든 규모로 이란 타격&quot; 트럼프 대통령이 &quot;현대 군사 역사상 유례를 찾기 힘든 규모의 미사일·공중·드론 공격으로 이란을 타격했다&quot;고 공격 재개를 공식 확인했다. 이란이 역내 에너지시설을 공격하면 기반시설과 경제 부문을 초토화하겠다고 경고했다. #이란공습 유가 · 방산 연합뉴스 미국 증시 global">
+        <div class="sn-media"><img src="img/sn-us02.webp" alt="트럼프 &quot;현대전 사상 유례 찾기 힘든 규모로 이란 타격&quot;" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">02 / 25</span><span class="sn-tag us">#이란공습</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">트럼프 대통령이 트루스소셜 성명에서 &quot;오늘 저녁 미국은 현대 군사 역사상 유례를 찾기 힘든 규모의 미사일·공중·드론 공격으로 이란을 타격했다&quot;고 대이란 공격 재개를 공식 확인했다. 이란이 역내 에너지시설을 공격하면 에너지시설과 기타 기반시설·경제 부문을 동시에 초토화하겠다고 경고했다. 이란혁명수비대(IRGC)를 &#x27;암 덩어리&#x27;로 규정하며 이란의 핵무기 보유 불가를 강조했다.</p>
+          <h3 class="sn-title">트럼프 &quot;현대전 사상 유례 찾기 힘든 규모로 이란 타격&quot;</h3>
+          <p class="sn-summary">트럼프 대통령이 &quot;현대 군사 역사상 유례를 찾기 힘든 규모의 미사일·공중·드론 공격으로 이란을 타격했다&quot;고 공격 재개를 공식 확인했다. 이란이 역내 에너지시설을 공격하면 기반시설과 경제 부문을 초토화하겠다고 경고했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">유가 · 방산</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270102018400071" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/2 08:34</span><span class="sn-ticker">유가 · 방산</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270102018400071" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us03" data-region="us" data-groups="chip" data-search="월가, 올해 엔비디아 전망 &#x27;낙관&#x27;…&quot;자사주 확대 등 반전 조치&quot; 엔비디아 주가는 12-31 1.33% 하락한 134.85달러로 2026년을 마쳐 전년(186.50달러)보다 27.7% 내렸고, 10월 6일 고점(239.24달러) 대비 43.6% 낮아졌다. 한때 5조 달러였던 시가총액은 3조2천억 달러 수준으로 줄었다. 그럼에도 월가 애널리스트 72명 중 56명이 &#x27;매수&#x27; 의견을 유지했고 &#x27;매도&#x27;는 2명에 그쳐, 자사주 확대 등 반전 조치에 대한 기대가 남아 있다. #엔비디아 엔비디아 연합뉴스 미국 증시 chip">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us03.webp" alt="월가, 올해 엔비디아 전망 &#x27;낙관&#x27;…&quot;자사주 확대 등 반전 조치&quot;" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">03 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">월가, 올해 엔비디아 전망 &#x27;낙관&#x27;…&quot;자사주 확대 등 반전 조치&quot;</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-01 10:44</span><span class="sn-tag us">#엔비디아</span></div>
+      </article>
+      <article class="sn-card" data-id="us03" data-region="us" data-groups="chip" data-search="월가, 올해 엔비디아 전망 &#x27;낙관&#x27;…&quot;자사주 확대 등 반전 조치&quot; 엔비디아 주가는 12-31 1.33% 하락한 134.85달러로 2026년을 마쳐 전년보다 27.7% 내렸고, 시가총액은 한때 5조 달러에서 3조2천억 달러 수준으로 줄었다. 그럼에도 월가 애널리스트 72명 중 56명이 &#x27;매수&#x27; 의견을 유지했다. #엔비디아 엔비디아 연합뉴스 미국 증시 chip">
+        <div class="sn-media"><img src="img/sn-us03.webp" alt="월가, 올해 엔비디아 전망 &#x27;낙관&#x27;…&quot;자사주 확대 등 반전 조치&quot;" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">03 / 25</span><span class="sn-tag us">#엔비디아</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">엔비디아 주가는 12-31 1.33% 하락한 134.85달러로 2026년을 마쳐 전년(186.50달러)보다 27.7% 내렸고, 10월 6일 고점(239.24달러) 대비 43.6% 낮아졌다. 한때 5조 달러였던 시가총액은 3조2천억 달러 수준으로 줄었다. 그럼에도 월가 애널리스트 72명 중 56명이 &#x27;매수&#x27; 의견을 유지했고 &#x27;매도&#x27;는 2명에 그쳐, 자사주 확대 등 반전 조치에 대한 기대가 남아 있다.</p>
+          <h3 class="sn-title">월가, 올해 엔비디아 전망 &#x27;낙관&#x27;…&quot;자사주 확대 등 반전 조치&quot;</h3>
+          <p class="sn-summary">엔비디아 주가는 12-31 1.33% 하락한 134.85달러로 2026년을 마쳐 전년보다 27.7% 내렸고, 시가총액은 한때 5조 달러에서 3조2천억 달러 수준으로 줄었다. 그럼에도 월가 애널리스트 72명 중 56명이 &#x27;매수&#x27; 의견을 유지했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">엔비디아</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101033200009" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/1 10:44</span><span class="sn-ticker">엔비디아</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101033200009" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us04" data-region="us" data-groups="" data-search="유럽증시, 2년 연속 뉴욕 눌렀다…&quot;ai 영향 덜 받아&quot; 범유럽 stoxx600은 12-31 0.05% 내린 662.73으로 마감하며 연간 11.9% 올라 s&amp;p500(+6.1%)을 5.8%포인트 앞섰다. 2년 연속 뉴욕증시를 앞선 것은 40년 지수 역사상 네 번째다. 기술주 비중이 작아 ai 투자 과열 우려에 따른 조정을 덜 받았고, 고유가 덕에 에너지 업종이 40.8% 급등하며 상승을 이끌었다. #유럽증시 stoxx600 연합뉴스 미국 증시 index">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us04.webp" alt="유럽증시, 2년 연속 뉴욕 눌렀다…&quot;AI 영향 덜 받아&quot;" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">04 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">유럽증시, 2년 연속 뉴욕 눌렀다…&quot;AI 영향 덜 받아&quot;</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-01 10:46</span><span class="sn-tag us">#유럽증시</span></div>
+      </article>
+      <article class="sn-card" data-id="us04" data-region="us" data-groups="" data-search="유럽증시, 2년 연속 뉴욕 눌렀다…&quot;ai 영향 덜 받아&quot; 범유럽 stoxx600은 2026년 11.9% 올라 s&amp;p500(+6.1%)을 5.8%포인트 앞서며 2년 연속 뉴욕증시를 눌렀다. 기술주 비중이 작아 ai 과열 조정을 덜 받았고, 고유가 덕에 에너지 업종이 40.8% 급등했다. #유럽증시 stoxx600 연합뉴스 미국 증시 index">
+        <div class="sn-media"><img src="img/sn-us04.webp" alt="유럽증시, 2년 연속 뉴욕 눌렀다…&quot;AI 영향 덜 받아&quot;" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">04 / 25</span><span class="sn-tag us">#유럽증시</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">범유럽 STOXX600은 12-31 0.05% 내린 662.73으로 마감하며 연간 11.9% 올라 S&amp;P500(+6.1%)을 5.8%포인트 앞섰다. 2년 연속 뉴욕증시를 앞선 것은 40년 지수 역사상 네 번째다. 기술주 비중이 작아 AI 투자 과열 우려에 따른 조정을 덜 받았고, 고유가 덕에 에너지 업종이 40.8% 급등하며 상승을 이끌었다.</p>
+          <h3 class="sn-title">유럽증시, 2년 연속 뉴욕 눌렀다…&quot;AI 영향 덜 받아&quot;</h3>
+          <p class="sn-summary">범유럽 STOXX600은 2026년 11.9% 올라 S&amp;P500(+6.1%)을 5.8%포인트 앞서며 2년 연속 뉴욕증시를 눌렀다. 기술주 비중이 작아 AI 과열 조정을 덜 받았고, 고유가 덕에 에너지 업종이 40.8% 급등했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">STOXX600</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101033500009" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/1 10:46</span><span class="sn-ticker">STOXX600</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101033500009" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us05" data-region="us" data-groups="macro" data-search="올해 국제유가 82달러로 하락 전망…공급과잉 예고 로이터가 경제학자·애널리스트 29명을 설문한 결과 올해 브렌트유 평균 전망은 배럴당 82.33달러로 두 달 연속 낮아졌고, wti 전망도 78.54달러에서 76.90달러로 하향됐다. 중동 전쟁으로 막혔던 공급이 풀리면서 올해 세계 원유 공급이 수요를 하루 평균 250만배럴 웃돌 것이라는 전망이다. 이 전망이 나온 뒤 이란 공습 재개 소식이 전해지며 유가의 상방 위험이 다시 변수로 떠올랐다. #유가 브렌트유 · wti 연합뉴스 미국 증시 commodity">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us05.webp" alt="올해 국제유가 82달러로 하락 전망…공급과잉 예고" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">05 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">올해 국제유가 82달러로 하락 전망…공급과잉 예고</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-01 09:48</span><span class="sn-tag us">#유가</span></div>
+      </article>
+      <article class="sn-card" data-id="us05" data-region="us" data-groups="macro" data-search="올해 국제유가 82달러로 하락 전망…공급과잉 예고 로이터가 경제학자·애널리스트 29명을 설문한 결과 올해 브렌트유 평균 전망은 배럴당 82.33달러로 두 달 연속 낮아졌다. 중동 전쟁으로 막혔던 공급이 풀리며 세계 원유 공급이 수요를 하루 평균 250만배럴 웃돌 것이란 전망이다. #유가 브렌트유 · wti 연합뉴스 미국 증시 commodity">
+        <div class="sn-media"><img src="img/sn-us05.webp" alt="올해 국제유가 82달러로 하락 전망…공급과잉 예고" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">05 / 25</span><span class="sn-tag us">#유가</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">로이터가 경제학자·애널리스트 29명을 설문한 결과 올해 브렌트유 평균 전망은 배럴당 82.33달러로 두 달 연속 낮아졌고, WTI 전망도 78.54달러에서 76.90달러로 하향됐다. 중동 전쟁으로 막혔던 공급이 풀리면서 올해 세계 원유 공급이 수요를 하루 평균 250만배럴 웃돌 것이라는 전망이다. 이 전망이 나온 뒤 이란 공습 재개 소식이 전해지며 유가의 상방 위험이 다시 변수로 떠올랐다.</p>
+          <h3 class="sn-title">올해 국제유가 82달러로 하락 전망…공급과잉 예고</h3>
+          <p class="sn-summary">로이터가 경제학자·애널리스트 29명을 설문한 결과 올해 브렌트유 평균 전망은 배럴당 82.33달러로 두 달 연속 낮아졌다. 중동 전쟁으로 막혔던 공급이 풀리며 세계 원유 공급이 수요를 하루 평균 250만배럴 웃돌 것이란 전망이다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">브렌트유 · WTI</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101028100009" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/1 09:48</span><span class="sn-ticker">브렌트유 · WTI</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20270101028100009" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us06" data-region="us" data-groups="chip" data-search="“젠슨황 한대 쥐어박고 싶습니다”…빅테크 서학개미 성적표 까보니 매일경제가 금융투자업계 집계를 인용해 보도한 2026년 매그니피센트7(m7) 성적표는 애플(24.1%)·아마존(17.0%)·메타(6.5%) 3종목 상승, 나머지 4종목 하락으로 갈렸다. 엔비디아는 젠슨 황 ceo의 불륜 파문과 ai 이익 지속성 의구심으로 28% 급락했고, 테슬라는 스페이스x 상장으로 &#x27;머스크 프리미엄&#x27;이 분산되며 부진했다. 애플은 아이폰 판매 호조와 ai 방어주 성격으로 가장 강했다. #빅테크 매그니피센트7 매일경제 미국 증시 ai">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us06.webp" alt="“젠슨황 한대 쥐어박고 싶습니다”…빅테크 서학개미 성적표 까보니" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">06 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">“젠슨황 한대 쥐어박고 싶습니다”…빅테크 서학개미 성적표 까보니</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-02 07:04</span><span class="sn-tag us">#빅테크</span></div>
+      </article>
+      <article class="sn-card" data-id="us06" data-region="us" data-groups="chip" data-search="“젠슨황 한대 쥐어박고 싶습니다”…빅테크 서학개미 성적표 까보니 2026년 매그니피센트7 성적표는 애플(24.1%)·아마존(17.0%)·메타(6.5%) 3종목 상승, 나머지 4종목 하락으로 갈렸다. 엔비디아는 젠슨 황 ceo 불륜 파문과 ai 이익 지속성 의구심으로 28% 급락했고, 테슬라도 부진했다. #빅테크 매그니피센트7 매일경제 미국 증시 ai">
+        <div class="sn-media"><img src="img/sn-us06.webp" alt="“젠슨황 한대 쥐어박고 싶습니다”…빅테크 서학개미 성적표 까보니" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">06 / 25</span><span class="sn-tag us">#빅테크</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">매일경제가 금융투자업계 집계를 인용해 보도한 2026년 매그니피센트7(M7) 성적표는 애플(24.1%)·아마존(17.0%)·메타(6.5%) 3종목 상승, 나머지 4종목 하락으로 갈렸다. 엔비디아는 젠슨 황 CEO의 불륜 파문과 AI 이익 지속성 의구심으로 28% 급락했고, 테슬라는 스페이스X 상장으로 &#x27;머스크 프리미엄&#x27;이 분산되며 부진했다. 애플은 아이폰 판매 호조와 AI 방어주 성격으로 가장 강했다.</p>
+          <h3 class="sn-title">“젠슨황 한대 쥐어박고 싶습니다”…빅테크 서학개미 성적표 까보니</h3>
+          <p class="sn-summary">2026년 매그니피센트7 성적표는 애플(24.1%)·아마존(17.0%)·메타(6.5%) 3종목 상승, 나머지 4종목 하락으로 갈렸다. 엔비디아는 젠슨 황 CEO 불륜 파문과 AI 이익 지속성 의구심으로 28% 급락했고, 테슬라도 부진했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">매그니피센트7</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/stock/12247903" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/2 07:04</span><span class="sn-ticker">매그니피센트7</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/stock/12247903" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us07" data-region="us" data-groups="" data-search="[머니플로우] 서학개미, 2026년 마지막달 美 주식보다 채권 더 샀다 한국예탁결제원 세이브로에 따르면 12월 1~30일 서학개미가 순매수한 미국 채권은 7억7천311만달러(1조305억원)로 같은 기간 미국 주식 순매수액 7억6천859만달러를 넘었다. 월 기준으로 미국 주식보다 채권을 더 산 것은 지난 9월 이후 3개월 만이다. 미국 주식 순매수액은 10월 54억2천312만달러에서 11월 이후 큰 폭으로 줄어든 반면 채권 수요는 꾸준히 이어졌다. #서학개미 미국 채권 · 주식 연합뉴스 미국 증시 flow">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us07.webp" alt="[머니플로우] 서학개미, 2026년 마지막달 美 주식보다 채권 더 샀다" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">07 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">[머니플로우] 서학개미, 2026년 마지막달 美 주식보다 채권 더 샀다</h3>
-            <div class="sn-meta"><span class="sn-press">연합뉴스 · 2027-01-02 08:00</span><span class="sn-tag us">#서학개미</span></div>
+      </article>
+      <article class="sn-card" data-id="us07" data-region="us" data-groups="" data-search="[머니플로우] 서학개미, 2026년 마지막달 美 주식보다 채권 더 샀다 한국예탁결제원 세이브로에 따르면 12월 1~30일 서학개미가 순매수한 미국 채권은 7억7천311만달러로 같은 기간 미국 주식 순매수액(7억6천859만달러)을 넘었다. 미국 주식보다 채권을 더 산 것은 지난 9월 이후 3개월 만이다. #서학개미 미국 채권 · 주식 연합뉴스 미국 증시 flow">
+        <div class="sn-media"><img src="img/sn-us07.webp" alt="[머니플로우] 서학개미, 2026년 마지막달 美 주식보다 채권 더 샀다" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">07 / 25</span><span class="sn-tag us">#서학개미</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">한국예탁결제원 세이브로에 따르면 12월 1~30일 서학개미가 순매수한 미국 채권은 7억7천311만달러(1조305억원)로 같은 기간 미국 주식 순매수액 7억6천859만달러를 넘었다. 월 기준으로 미국 주식보다 채권을 더 산 것은 지난 9월 이후 3개월 만이다. 미국 주식 순매수액은 10월 54억2천312만달러에서 11월 이후 큰 폭으로 줄어든 반면 채권 수요는 꾸준히 이어졌다.</p>
+          <h3 class="sn-title">[머니플로우] 서학개미, 2026년 마지막달 美 주식보다 채권 더 샀다</h3>
+          <p class="sn-summary">한국예탁결제원 세이브로에 따르면 12월 1~30일 서학개미가 순매수한 미국 채권은 7억7천311만달러로 같은 기간 미국 주식 순매수액(7억6천859만달러)을 넘었다. 미국 주식보다 채권을 더 산 것은 지난 9월 이후 3개월 만이다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">미국 채권 · 주식</span>
-            <a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261231115200008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">연합뉴스 · 1/2 08:00</span><span class="sn-ticker">미국 채권 · 주식</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.yna.co.kr/view/AKR20261231115200008" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us08" data-region="us" data-groups="" data-search="“아이폰 전엔 스타텍이 왕이었소”…본업 망했는데 주가 폭등한 이유 휴대폰 시장에서 밀려난 블랙베리와 모토롤라솔루션스가 기업·정부용 소프트웨어·인프라 기업으로 변신해 뉴욕증시에서 재평가받았다. 블랙베리 주가는 지난해 277.4% 급등했고(연초 3.80달러→연말 14.34달러) 차량용 os &#x27;qnx&#x27; 매출이 전년 동기 대비 35% 늘며 7개 분기 연속 흑자를 냈다. 모토롤라솔루션스는 48.4% 올라 시가총액 943억달러를 기록했고, 3분기 수주잔액 166억달러로 사상 최대를 경신했다. #빅테크 블랙베리 · 모토롤라솔루션스 매일경제 미국 증시 industry">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us08.webp" alt="“아이폰 전엔 스타텍이 왕이었소”…본업 망했는데 주가 폭등한 이유" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">08 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">“아이폰 전엔 스타텍이 왕이었소”…본업 망했는데 주가 폭등한 이유</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-02 07:03</span><span class="sn-tag us">#빅테크</span></div>
+      </article>
+      <article class="sn-card" data-id="us08" data-region="us" data-groups="" data-search="“아이폰 전엔 스타텍이 왕이었소”…본업 망했는데 주가 폭등한 이유 블랙베리와 모토롤라솔루션스가 기업·정부용 소프트웨어·인프라 기업으로 변신해 재평가받았다. 블랙베리 주가는 지난해 277.4% 급등했고 차량용 os &#x27;qnx&#x27; 매출이 35% 늘며 7개 분기 연속 흑자를 냈다. #빅테크 블랙베리 · 모토롤라솔루션스 매일경제 미국 증시 industry">
+        <div class="sn-media"><img src="img/sn-us08.webp" alt="“아이폰 전엔 스타텍이 왕이었소”…본업 망했는데 주가 폭등한 이유" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">08 / 25</span><span class="sn-tag us">#빅테크</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">휴대폰 시장에서 밀려난 블랙베리와 모토롤라솔루션스가 기업·정부용 소프트웨어·인프라 기업으로 변신해 뉴욕증시에서 재평가받았다. 블랙베리 주가는 지난해 277.4% 급등했고(연초 3.80달러→연말 14.34달러) 차량용 OS &#x27;QNX&#x27; 매출이 전년 동기 대비 35% 늘며 7개 분기 연속 흑자를 냈다. 모토롤라솔루션스는 48.4% 올라 시가총액 943억달러를 기록했고, 3분기 수주잔액 166억달러로 사상 최대를 경신했다.</p>
+          <h3 class="sn-title">“아이폰 전엔 스타텍이 왕이었소”…본업 망했는데 주가 폭등한 이유</h3>
+          <p class="sn-summary">블랙베리와 모토롤라솔루션스가 기업·정부용 소프트웨어·인프라 기업으로 변신해 재평가받았다. 블랙베리 주가는 지난해 277.4% 급등했고 차량용 OS &#x27;QNX&#x27; 매출이 35% 늘며 7개 분기 연속 흑자를 냈다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">블랙베리 · 모토롤라솔루션스</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/stock/12247901" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/2 07:03</span><span class="sn-ticker">블랙베리 · 모토롤라솔루션스</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/stock/12247901" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us09" data-region="us" data-groups="macro" data-search="“항공권 안끊을수가 없네”…달러 1200원·엔화 700원대 전망 나왔다 매일경제가 전문가 7명과 국내외 기관 5곳을 조사한 결과 올해 달러당 원화값 전망은 1,200~1,500원대로 갈렸다. 해외 ib와 국내 전문가 다수는 상반기 1,300~1,350원에서 하반기 반도체 수출 호조로 1,200원대에 진입할 것으로 봤으나, 반도체 피크아웃·한미 금리차·해외 투자 확대를 들어 하반기 약세 재개를 경고하는 목소리도 있었다. 원·엔 재정환율은 800원대 초·중반에서 움직이고, 원화 강세가 뚜렷해지면 700원대까지 내려갈 가능성도 제기됐다. #환율 달러 · 엔화 매일경제 미국 증시 macro">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us09.webp" alt="“항공권 안끊을수가 없네”…달러 1200원·엔화 700원대 전망 나왔다" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">09 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">“항공권 안끊을수가 없네”…달러 1200원·엔화 700원대 전망 나왔다</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-01 21:12</span><span class="sn-tag us">#환율</span></div>
+      </article>
+      <article class="sn-card" data-id="us09" data-region="us" data-groups="macro" data-search="“항공권 안끊을수가 없네”…달러 1200원·엔화 700원대 전망 나왔다 매일경제가 전문가 7명과 기관 5곳을 조사한 결과 올해 원화값 전망은 1,200~1,500원대로 갈렸다. 다수는 하반기 반도체 수출 호조로 1,200원대 진입을 봤고, 원·엔 재정환율이 원화 강세가 뚜렷해지면 700원대까지 내려갈 수 있다는 전망도 나왔다. #환율 달러 · 엔화 매일경제 미국 증시 macro">
+        <div class="sn-media"><img src="img/sn-us09.webp" alt="“항공권 안끊을수가 없네”…달러 1200원·엔화 700원대 전망 나왔다" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">09 / 25</span><span class="sn-tag us">#환율</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">매일경제가 전문가 7명과 국내외 기관 5곳을 조사한 결과 올해 달러당 원화값 전망은 1,200~1,500원대로 갈렸다. 해외 IB와 국내 전문가 다수는 상반기 1,300~1,350원에서 하반기 반도체 수출 호조로 1,200원대에 진입할 것으로 봤으나, 반도체 피크아웃·한미 금리차·해외 투자 확대를 들어 하반기 약세 재개를 경고하는 목소리도 있었다. 원·엔 재정환율은 800원대 초·중반에서 움직이고, 원화 강세가 뚜렷해지면 700원대까지 내려갈 가능성도 제기됐다.</p>
+          <h3 class="sn-title">“항공권 안끊을수가 없네”…달러 1200원·엔화 700원대 전망 나왔다</h3>
+          <p class="sn-summary">매일경제가 전문가 7명과 기관 5곳을 조사한 결과 올해 원화값 전망은 1,200~1,500원대로 갈렸다. 다수는 하반기 반도체 수출 호조로 1,200원대 진입을 봤고, 원·엔 재정환율이 원화 강세가 뚜렷해지면 700원대까지 내려갈 수 있다는 전망도 나왔다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">달러 · 엔화</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247883" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/1 21:12</span><span class="sn-ticker">달러 · 엔화</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/economy/12247883" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us10" data-region="us" data-groups="" data-search="ai 활용 해킹 확산에 미국 5개 주 ‘사이버 비상사태’ 선포 ai를 활용한 사이버 공격이 미국 정부기관과 공공서비스를 겨냥하면서 버지니아·메릴랜드·미주리·캔자스·와이오밍 5개 주가 잇달아 비상사태를 선포했다. 버지니아주는 45일 비상사태와 최대 1천200만달러(약 160억원) 긴급 예산, 주방위군 사이버 작전 배치를 결정했고 약 40개 주 실업급여 시스템이 동시다발 해킹의 영향을 받았다. 마이크로소프트가 공개한 보안 취약점을 해커들이 악용해 이틀 만에 약 3천 개 기관을 공격한 사례도 나왔다. #사이버보안 사이버보안 매일경제 미국 증시 security">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us10.webp" alt="AI 활용 해킹 확산에 미국 5개 주 ‘사이버 비상사태’ 선포" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">10 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">AI 활용 해킹 확산에 미국 5개 주 ‘사이버 비상사태’ 선포</h3>
-            <div class="sn-meta"><span class="sn-press">매일경제 · 2027-01-02 07:50</span><span class="sn-tag us">#사이버보안</span></div>
+      </article>
+      <article class="sn-card" data-id="us10" data-region="us" data-groups="" data-search="ai 활용 해킹 확산에 미국 5개 주 ‘사이버 비상사태’ 선포 ai를 활용한 사이버 공격이 미국 정부기관과 공공서비스를 겨냥하면서 버지니아·메릴랜드·미주리·캔자스·와이오밍 5개 주가 잇달아 비상사태를 선포했다. 버지니아주는 45일 비상사태와 최대 1천200만달러 긴급 예산을 결정했다. #사이버보안 사이버보안 매일경제 미국 증시 security">
+        <div class="sn-media"><img src="img/sn-us10.webp" alt="AI 활용 해킹 확산에 미국 5개 주 ‘사이버 비상사태’ 선포" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">10 / 25</span><span class="sn-tag us">#사이버보안</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">AI를 활용한 사이버 공격이 미국 정부기관과 공공서비스를 겨냥하면서 버지니아·메릴랜드·미주리·캔자스·와이오밍 5개 주가 잇달아 비상사태를 선포했다. 버지니아주는 45일 비상사태와 최대 1천200만달러(약 160억원) 긴급 예산, 주방위군 사이버 작전 배치를 결정했고 약 40개 주 실업급여 시스템이 동시다발 해킹의 영향을 받았다. 마이크로소프트가 공개한 보안 취약점을 해커들이 악용해 이틀 만에 약 3천 개 기관을 공격한 사례도 나왔다.</p>
+          <h3 class="sn-title">AI 활용 해킹 확산에 미국 5개 주 ‘사이버 비상사태’ 선포</h3>
+          <p class="sn-summary">AI를 활용한 사이버 공격이 미국 정부기관과 공공서비스를 겨냥하면서 버지니아·메릴랜드·미주리·캔자스·와이오밍 5개 주가 잇달아 비상사태를 선포했다. 버지니아주는 45일 비상사태와 최대 1천200만달러 긴급 예산을 결정했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">사이버보안</span>
-            <a class="sn-link-btn" href="https://www.mk.co.kr/news/world/12247908" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
+            <div class="sn-meta"><span class="sn-press">매일경제 · 1/2 07:50</span><span class="sn-ticker">사이버보안</span></div>
+            <span class="sn-actions"><a class="sn-link-btn" href="https://www.mk.co.kr/news/world/12247908" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a></span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us11" data-region="us" data-groups="" data-search="트럼프 &quot;미국, 이란에 공습 단행&quot; 미국과 이스라엘이 1일(현지시간) 이란의 군 지휘관과 미사일 발사 기지 등을 겨냥한 대규모 전투 작전을 개시했다고 cnbc가 보도했다. 트럼프 대통령은 &quot;현대 군사 역사상 좀처럼 보기 힘든 미사일·공중·드론 공격&quot;이라고 밝혔고, 이란의 역내 에너지 자산 보복 때 기반시설을 초토화하겠다고 경고했다. 민주당이 의회를 장악하기 48시간도 남지 않은 시점에 단행돼, 민주당은 이른 다음 주 종전 법안을 추진하겠다고 밝혔다. #이란공습 wti · 방산 cnbc 미국 증시 global">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us11.webp" alt="트럼프 &quot;미국, 이란에 공습 단행&quot;" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">11 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">트럼프 &quot;미국, 이란에 공습 단행&quot;</h3>
-            <div class="sn-meta"><span class="sn-press">CNBC · 2027-01-02 09:05</span><span class="sn-tag us">#이란공습</span></div>
+      </article>
+      <article class="sn-card" data-id="us11" data-region="us" data-groups="" data-search="트럼프 &quot;미국, 이란에 공습 단행&quot; 미국과 이스라엘이 1일 이란의 군 지휘관과 미사일 발사 기지 등을 겨냥한 대규모 전투 작전을 개시했다고 cnbc가 보도했다. 트럼프 대통령은 &quot;현대 군사 역사상 좀처럼 보기 힘든 미사일·공중·드론 공격&quot;이라고 밝혔다. #이란공습 wti · 방산 cnbc 미국 증시 global">
+        <div class="sn-media"><img src="img/sn-us11.webp" alt="트럼프 &quot;미국, 이란에 공습 단행&quot;" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">11 / 25</span><span class="sn-tag us">#이란공습</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">미국과 이스라엘이 1일(현지시간) 이란의 군 지휘관과 미사일 발사 기지 등을 겨냥한 대규모 전투 작전을 개시했다고 CNBC가 보도했다. 트럼프 대통령은 &quot;현대 군사 역사상 좀처럼 보기 힘든 미사일·공중·드론 공격&quot;이라고 밝혔고, 이란의 역내 에너지 자산 보복 때 기반시설을 초토화하겠다고 경고했다. 민주당이 의회를 장악하기 48시간도 남지 않은 시점에 단행돼, 민주당은 이른 다음 주 종전 법안을 추진하겠다고 밝혔다.</p>
+          <h3 class="sn-title">트럼프 &quot;미국, 이란에 공습 단행&quot;</h3>
+          <p class="sn-summary">미국과 이스라엘이 1일 이란의 군 지휘관과 미사일 발사 기지 등을 겨냥한 대규모 전투 작전을 개시했다고 CNBC가 보도했다. 트럼프 대통령은 &quot;현대 군사 역사상 좀처럼 보기 힘든 미사일·공중·드론 공격&quot;이라고 밝혔다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">WTI · 방산</span>
+            <div class="sn-meta"><span class="sn-press">CNBC · 1/2 09:05</span><span class="sn-ticker">WTI · 방산</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us11" aria-haspopup="dialog" aria-label="트럼프 &quot;미국, 이란에 공습 단행&quot; 전문 번역 보기" data-tr-title="트럼프 &quot;미국, 이란에 공습 단행&quot;" data-tr-en="Trump says the U.S. has launched airstrikes against Iran" data-tr-meta="CNBC · 2027-01-02 09:05" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us12" data-region="us" data-groups="macro" data-search="미·이스라엘, 이란 공동 공습…호르무즈 해협·에너지 공급 위협 트럼프 대통령은 금요일 미국과 이스라엘이 이란에 대한 새로운 공습을 개시했다고 밝혔다. 상대적 평온이 이어지던 10개월째 전쟁에서 대규모 확전으로, 글로벌 에너지 공급이 위험에 빠졌다는 평가다. 전쟁 전 세계 석유·가스 교역량의 약 5분의 1이 지나던 호르무즈 해협의 통제권 다툼 속에, 이란은 걸프 전역의 표적을 위협하고 있다. #이란공습 uso · 원유 seeking alpha 미국 증시 commodity">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us12.webp" alt="미·이스라엘, 이란 공동 공습…호르무즈 해협·에너지 공급 위협" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">12 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">미·이스라엘, 이란 공동 공습…호르무즈 해협·에너지 공급 위협</h3>
-            <div class="sn-meta"><span class="sn-press">Seeking Alpha · 2027-01-02 08:52</span><span class="sn-tag us">#이란공습</span></div>
+      </article>
+      <article class="sn-card" data-id="us12" data-region="us" data-groups="macro" data-search="미·이스라엘, 이란 공동 공습…호르무즈 해협·에너지 공급 위협 트럼프 대통령은 금요일 미국과 이스라엘이 이란에 대한 새로운 공습을 개시했다고 밝혔다. 10개월째 이어진 전쟁의 대규모 확전으로, 세계 석유·가스 교역량의 약 5분의 1이 지나던 호르무즈 해협 통제권 다툼 속에 글로벌 에너지 공급이 위험에 빠졌다는 평가다. #이란공습 uso · 원유 seeking alpha 미국 증시 commodity">
+        <div class="sn-media"><img src="img/sn-us12.webp" alt="미·이스라엘, 이란 공동 공습…호르무즈 해협·에너지 공급 위협" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">12 / 25</span><span class="sn-tag us">#이란공습</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">트럼프 대통령은 금요일 미국과 이스라엘이 이란에 대한 새로운 공습을 개시했다고 밝혔다. 상대적 평온이 이어지던 10개월째 전쟁에서 대규모 확전으로, 글로벌 에너지 공급이 위험에 빠졌다는 평가다. 전쟁 전 세계 석유·가스 교역량의 약 5분의 1이 지나던 호르무즈 해협의 통제권 다툼 속에, 이란은 걸프 전역의 표적을 위협하고 있다.</p>
+          <h3 class="sn-title">미·이스라엘, 이란 공동 공습…호르무즈 해협·에너지 공급 위협</h3>
+          <p class="sn-summary">트럼프 대통령은 금요일 미국과 이스라엘이 이란에 대한 새로운 공습을 개시했다고 밝혔다. 10개월째 이어진 전쟁의 대규모 확전으로, 세계 석유·가스 교역량의 약 5분의 1이 지나던 호르무즈 해협 통제권 다툼 속에 글로벌 에너지 공급이 위험에 빠졌다는 평가다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">USO · 원유</span>
+            <div class="sn-meta"><span class="sn-press">Seeking Alpha · 1/2 08:52</span><span class="sn-ticker">USO · 원유</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us12" aria-haspopup="dialog" aria-label="미·이스라엘, 이란 공동 공습…호르무즈 해협·에너지 공급 위협 전문 번역 보기" data-tr-title="미·이스라엘, 이란 공동 공습…호르무즈 해협·에너지 공급 위협" data-tr-en="U.S., Israel launch joint strikes on Iran" data-tr-meta="Seeking Alpha · 2027-01-02 08:52" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://seekingalpha.com/news/4687971-us-israel-launch-joint-strikes-on-iran"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://seekingalpha.com/news/4687971-us-israel-launch-joint-strikes-on-iran" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us13" data-region="us" data-groups="" data-search="세금 손실 매도에 밀린 우량주 6종목, 1월 반등 매수 기회 매년 이맘때 반복되는 &#x27;세금 손실 매도(tax-loss selling)&#x27;가 우량주에 할인 매수 기회를 만든다는 marketwatch 기고다. 전략가 질 캐리 홀에 따르면 세금 손실 회수를 위한 매도로 12월은 개인 투자자 매도가 가장 많은 달이며, 1월은 품질 높은 주식을 건강한 할인가에 살 수 있는 시기다. 유료 구독 구간에 들어가기 전 공개된 도입부까지만 번역했다. #세금손실매도 미국 우량주 marketwatch 미국 증시 finance">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us13.webp" alt="세금 손실 매도에 밀린 우량주 6종목, 1월 반등 매수 기회" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">13 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">세금 손실 매도에 밀린 우량주 6종목, 1월 반등 매수 기회</h3>
-            <div class="sn-meta"><span class="sn-press">MarketWatch · 2027-01-02 03:04</span><span class="sn-tag us">#세금손실매도</span></div>
+      </article>
+      <article class="sn-card" data-id="us13" data-region="us" data-groups="" data-search="세금 손실 매도에 밀린 우량주 6종목, 1월 반등 매수 기회 세금 손실 매도(tax-loss selling)가 우량주에 할인 매수 기회를 만든다는 marketwatch 기고다. 12월은 개인 매도가 가장 많은 달이며, 1월은 품질 높은 주식을 건강한 할인가에 살 수 있는 시기라는 설명이다. (공개 도입부까지만 번역) #세금손실매도 미국 우량주 marketwatch 미국 증시 finance">
+        <div class="sn-media"><img src="img/sn-us13.webp" alt="세금 손실 매도에 밀린 우량주 6종목, 1월 반등 매수 기회" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">13 / 25</span><span class="sn-tag us">#세금손실매도</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">매년 이맘때 반복되는 &#x27;세금 손실 매도(tax-loss selling)&#x27;가 우량주에 할인 매수 기회를 만든다는 MarketWatch 기고다. 전략가 질 캐리 홀에 따르면 세금 손실 회수를 위한 매도로 12월은 개인 투자자 매도가 가장 많은 달이며, 1월은 품질 높은 주식을 건강한 할인가에 살 수 있는 시기다. 유료 구독 구간에 들어가기 전 공개된 도입부까지만 번역했다.</p>
+          <h3 class="sn-title">세금 손실 매도에 밀린 우량주 6종목, 1월 반등 매수 기회</h3>
+          <p class="sn-summary">세금 손실 매도(tax-loss selling)가 우량주에 할인 매수 기회를 만든다는 MarketWatch 기고다. 12월은 개인 매도가 가장 많은 달이며, 1월은 품질 높은 주식을 건강한 할인가에 살 수 있는 시기라는 설명이다. (공개 도입부까지만 번역)</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">미국 우량주</span>
+            <div class="sn-meta"><span class="sn-press">MarketWatch · 1/2 03:04</span><span class="sn-ticker">미국 우량주</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us13" aria-haspopup="dialog" aria-label="세금 손실 매도에 밀린 우량주 6종목, 1월 반등 매수 기회 전문 번역 보기" data-tr-title="세금 손실 매도에 밀린 우량주 6종목, 1월 반등 매수 기회" data-tr-en="6 stocks that look attractive because they are beaten down by tax-loss selling" data-tr-meta="MarketWatch · 2027-01-02 03:04" data-tr-scope="공개 구간 번역 (도입부 3문장)" data-tr-note="" data-tr-url="https://www.marketwatch.com/story/6-stocks-that-look-attractive-because-they-are-beaten-down-by-tax-loss-selling-4012b457"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://www.marketwatch.com/story/6-stocks-that-look-attractive-because-they-are-beaten-down-by-tax-loss-selling-4012b457" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us14" data-region="us" data-groups="chip" data-search="뉴욕주 raise법 시행…ai 기업들, 72시간 내 안전사고 보고 의무 뉴욕주 raise법과 일리노이주의 유사 법이 1일 동시에 시행되면서 주요 ai 모델 개발사는 치명적 안전 사고를 발견한 뒤 72시간 안에 뉴욕주 디지털혁신·거버넌스·무결성·신뢰국(digit)에 보고해야 한다. 앤트로픽·구글·메타·마이크로소프트·오픈ai·스페이스x 6개사가 이미 대형 프런티어 개발사로 등록했다. 일리노이주 법은 2028년까지 의무 제3자 감사와 위험 완화 계획 공개도 요구한다. #ai규제 오픈ai · 앤트로픽 cnbc 미국 증시 ai">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us14.webp" alt="뉴욕주 RAISE법 시행…AI 기업들, 72시간 내 안전사고 보고 의무" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">14 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">뉴욕주 RAISE법 시행…AI 기업들, 72시간 내 안전사고 보고 의무</h3>
-            <div class="sn-meta"><span class="sn-press">CNBC · 2027-01-02 02:22</span><span class="sn-tag us">#AI규제</span></div>
+      </article>
+      <article class="sn-card" data-id="us14" data-region="us" data-groups="chip" data-search="뉴욕주 raise법 시행…ai 기업들, 72시간 내 안전사고 보고 의무 뉴욕주 raise법과 일리노이주 유사 법이 1일 동시에 시행되면서 주요 ai 모델 개발사는 치명적 안전 사고를 발견한 뒤 72시간 안에 뉴욕주 digit에 보고해야 한다. 앤트로픽·구글·메타·마이크로소프트·오픈ai·스페이스x 6개사가 이미 등록했다. #ai규제 오픈ai · 앤트로픽 cnbc 미국 증시 ai">
+        <div class="sn-media"><img src="img/sn-us14.webp" alt="뉴욕주 RAISE법 시행…AI 기업들, 72시간 내 안전사고 보고 의무" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">14 / 25</span><span class="sn-tag us">#AI규제</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">뉴욕주 RAISE법과 일리노이주의 유사 법이 1일 동시에 시행되면서 주요 AI 모델 개발사는 치명적 안전 사고를 발견한 뒤 72시간 안에 뉴욕주 디지털혁신·거버넌스·무결성·신뢰국(DIGIT)에 보고해야 한다. 앤트로픽·구글·메타·마이크로소프트·오픈AI·스페이스X 6개사가 이미 대형 프런티어 개발사로 등록했다. 일리노이주 법은 2028년까지 의무 제3자 감사와 위험 완화 계획 공개도 요구한다.</p>
+          <h3 class="sn-title">뉴욕주 RAISE법 시행…AI 기업들, 72시간 내 안전사고 보고 의무</h3>
+          <p class="sn-summary">뉴욕주 RAISE법과 일리노이주 유사 법이 1일 동시에 시행되면서 주요 AI 모델 개발사는 치명적 안전 사고를 발견한 뒤 72시간 안에 뉴욕주 DIGIT에 보고해야 한다. 앤트로픽·구글·메타·마이크로소프트·오픈AI·스페이스X 6개사가 이미 등록했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">오픈AI · 앤트로픽</span>
+            <div class="sn-meta"><span class="sn-press">CNBC · 1/2 02:22</span><span class="sn-ticker">오픈AI · 앤트로픽</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us14" aria-haspopup="dialog" aria-label="뉴욕주 RAISE법 시행…AI 기업들, 72시간 내 안전사고 보고 의무 전문 번역 보기" data-tr-title="뉴욕주 RAISE법 시행…AI 기업들, 72시간 내 안전사고 보고 의무" data-tr-en="OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York&#x27;s RAISE Act, which goes into effect Jan. 1" data-tr-meta="CNBC · 2027-01-02 02:22" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us15" data-region="us" data-groups="macro" data-search="이번 주 캘린더: 12월 고용보고서·ces·예측시장 둘러싼 대법원 seeking alpha의 주간 캘린더다. 12월 고용보고서와 뉴욕 연준 소비자기대 서베이가 금요일 발표되며 경제학자들은 7만5천~10만 명 고용 증가와 실업률 4.0% 유지를 예상한다. 대법원은 예측시장의 스포츠 이벤트 계약을 심리 대상으로 할지 검토하며 kalshi·polymarket·draftkings·flutter·로빈후드에 영향이 갈 수 있다. 기업 일정으로는 kbr(트린직 분사)과 플렉스(액시옴 분사), 테슬라·니오·샤오펑·리비안 등 전기차 인도 실적 발표가 예정됐다. #주간캘린더 s&amp;p500 · spy seeking alpha 미국 증시 macro">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us15.webp" alt="이번 주 캘린더: 12월 고용보고서·CES·예측시장 둘러싼 대법원" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">15 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">이번 주 캘린더: 12월 고용보고서·CES·예측시장 둘러싼 대법원</h3>
-            <div class="sn-meta"><span class="sn-press">Seeking Alpha · 2027-01-02 02:00</span><span class="sn-tag us">#주간캘린더</span></div>
+      </article>
+      <article class="sn-card" data-id="us15" data-region="us" data-groups="macro" data-search="이번 주 캘린더: 12월 고용보고서·ces·예측시장 둘러싼 대법원 이번 주에는 12월 고용보고서와 ces가 예정됐고, 대법원은 예측시장의 스포츠 이벤트 계약을 심리 대상으로 할지 검토한다. 경제학자들은 12월 고용이 7만5천~10만 명 증가하고 실업률은 4.0%를 유지할 것으로 예상한다. #주간캘린더 s&amp;p500 · spy seeking alpha 미국 증시 macro">
+        <div class="sn-media"><img src="img/sn-us15.webp" alt="이번 주 캘린더: 12월 고용보고서·CES·예측시장 둘러싼 대법원" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">15 / 25</span><span class="sn-tag us">#주간캘린더</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">Seeking Alpha의 주간 캘린더다. 12월 고용보고서와 뉴욕 연준 소비자기대 서베이가 금요일 발표되며 경제학자들은 7만5천~10만 명 고용 증가와 실업률 4.0% 유지를 예상한다. 대법원은 예측시장의 스포츠 이벤트 계약을 심리 대상으로 할지 검토하며 Kalshi·Polymarket·DraftKings·Flutter·로빈후드에 영향이 갈 수 있다. 기업 일정으로는 KBR(트린직 분사)과 플렉스(액시옴 분사), 테슬라·니오·샤오펑·리비안 등 전기차 인도 실적 발표가 예정됐다.</p>
+          <h3 class="sn-title">이번 주 캘린더: 12월 고용보고서·CES·예측시장 둘러싼 대법원</h3>
+          <p class="sn-summary">이번 주에는 12월 고용보고서와 CES가 예정됐고, 대법원은 예측시장의 스포츠 이벤트 계약을 심리 대상으로 할지 검토한다. 경제학자들은 12월 고용이 7만5천~10만 명 증가하고 실업률은 4.0%를 유지할 것으로 예상한다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">S&amp;P500 · SPY</span>
+            <div class="sn-meta"><span class="sn-press">Seeking Alpha · 1/2 02:00</span><span class="sn-ticker">S&amp;P500 · SPY</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us15" aria-haspopup="dialog" aria-label="이번 주 캘린더: 12월 고용보고서·CES·예측시장 둘러싼 대법원 전문 번역 보기" data-tr-title="이번 주 캘린더: 12월 고용보고서·CES·예측시장 둘러싼 대법원" data-tr-en="Catalyst Watch: Jobs report, CES, and SCOTUS eyes prediction markets" data-tr-meta="Seeking Alpha · 2027-01-02 02:00" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://seekingalpha.com/news/4687624-catalyst-watch-jobs-report-ces-and-scotus-eyes-prediction-markets"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://seekingalpha.com/news/4687624-catalyst-watch-jobs-report-ces-and-scotus-eyes-prediction-markets" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us16" data-region="us" data-groups="macro" data-search="연준 경제학자 분석 &quot;주식은 소비 확대가 아닌 완충재&quot; 연준 경제학자 분석에 따르면 주식 자산이 많은 가계에서 주가 상승은 소비를 빠르게 늘리기보다 재정적 완충재 역할을 하고 있다. 주식 자산 상위 가계가 더 많이 소비하기는 하나 소비 증가 폭이나 지역 소매지출 증가율에서 유의미한 증거를 찾지 못했다. 2024년 양도차익을 실현한 투자자는 무담보 최근 차량 보유 확률이 약 7%포인트 높았고, 할부·리스 차량 보유 확률은 유의미한 차이가 없었다. #소비 가계 소비 · sp500 seeking alpha 미국 증시 macro">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us16.webp" alt="연준 경제학자 분석 &quot;주식은 소비 확대가 아닌 완충재&quot;" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">16 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">연준 경제학자 분석 &quot;주식은 소비 확대가 아닌 완충재&quot;</h3>
-            <div class="sn-meta"><span class="sn-press">Seeking Alpha · 2027-01-01 23:00</span><span class="sn-tag us">#소비</span></div>
+      </article>
+      <article class="sn-card" data-id="us16" data-region="us" data-groups="macro" data-search="연준 경제학자 분석 &quot;주식은 소비 확대가 아닌 완충재&quot; 연준 경제학자 분석에 따르면 주식 자산이 많은 가계에서도 주가 상승은 소비를 빠르게 늘리기보다 재정적 완충재 역할을 하고 있다. 소비 증가 폭이나 지역 소매지출 증가율에서 뚜렷한 증거를 찾지 못했다. #소비 가계 소비 · sp500 seeking alpha 미국 증시 macro">
+        <div class="sn-media"><img src="img/sn-us16.webp" alt="연준 경제학자 분석 &quot;주식은 소비 확대가 아닌 완충재&quot;" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">16 / 25</span><span class="sn-tag us">#소비</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">연준 경제학자 분석에 따르면 주식 자산이 많은 가계에서 주가 상승은 소비를 빠르게 늘리기보다 재정적 완충재 역할을 하고 있다. 주식 자산 상위 가계가 더 많이 소비하기는 하나 소비 증가 폭이나 지역 소매지출 증가율에서 유의미한 증거를 찾지 못했다. 2024년 양도차익을 실현한 투자자는 무담보 최근 차량 보유 확률이 약 7%포인트 높았고, 할부·리스 차량 보유 확률은 유의미한 차이가 없었다.</p>
+          <h3 class="sn-title">연준 경제학자 분석 &quot;주식은 소비 확대가 아닌 완충재&quot;</h3>
+          <p class="sn-summary">연준 경제학자 분석에 따르면 주식 자산이 많은 가계에서도 주가 상승은 소비를 빠르게 늘리기보다 재정적 완충재 역할을 하고 있다. 소비 증가 폭이나 지역 소매지출 증가율에서 뚜렷한 증거를 찾지 못했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">가계 소비 · SP500</span>
+            <div class="sn-meta"><span class="sn-press">Seeking Alpha · 1/1 23:00</span><span class="sn-ticker">가계 소비 · SP500</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us16" aria-haspopup="dialog" aria-label="연준 경제학자 분석 &quot;주식은 소비 확대가 아닌 완충재&quot; 전문 번역 보기" data-tr-title="연준 경제학자 분석 &quot;주식은 소비 확대가 아닌 완충재&quot;" data-tr-en="Stocks are a cushion, not a spending spree, Fed economist finds" data-tr-meta="Seeking Alpha · 2027-01-01 23:00" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://seekingalpha.com/news/4687834-stocks-are-a-cushion-not-a-spending-spree-fed-economist-finds"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://seekingalpha.com/news/4687834-stocks-are-a-cushion-not-a-spending-spree-fed-economist-finds" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us17" data-region="us" data-groups="macro" data-search="월요일(1/4) 美 제조업 pmi·연준 밸러 부의장 발언 주목 1월 4일(월) 미국에서 제조업 pmi(예상 52.2, 이전 53.8)와 마이클 밸러 연준 감독 부의장 발언이 예정돼 있다. 같은 날 건설지출(예상 0.5%)과 애틀랜타 연준 gdpnow(예상 0.8%), 리사 쿡 연준 이사 발언, 3·6개월물 국채 입찰, cftc 주간 포지션(나스닥100·원유·금·s&amp;p500)도 나온다. 새해 첫 거래 주간의 통화정책·달러 방향을 가늠할 지표들이다. #경제지표 美 제조업 pmi investing.com 미국 증시 macro">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us17.webp" alt="월요일(1/4) 美 제조업 PMI·연준 밸러 부의장 발언 주목" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">17 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">월요일(1/4) 美 제조업 PMI·연준 밸러 부의장 발언 주목</h3>
-            <div class="sn-meta"><span class="sn-press">Investing.com · 2027-01-01 20:00</span><span class="sn-tag us">#경제지표</span></div>
+      </article>
+      <article class="sn-card" data-id="us17" data-region="us" data-groups="macro" data-search="월요일(1/4) 美 제조업 pmi·연준 밸러 부의장 발언 주목 1월 4일(월) 미국에서 제조업 pmi(예상 52.2, 이전 53.8)와 마이클 밸러 연준 감독 부의장 발언이 예정돼 있다. 같은 날 건설지출과 애틀랜타 연준 gdpnow, 리사 쿡 이사 발언, 국채 입찰도 나온다. #경제지표 美 제조업 pmi investing.com 미국 증시 macro">
+        <div class="sn-media"><img src="img/sn-us17.webp" alt="월요일(1/4) 美 제조업 PMI·연준 밸러 부의장 발언 주목" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">17 / 25</span><span class="sn-tag us">#경제지표</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">1월 4일(월) 미국에서 제조업 PMI(예상 52.2, 이전 53.8)와 마이클 밸러 연준 감독 부의장 발언이 예정돼 있다. 같은 날 건설지출(예상 0.5%)과 애틀랜타 연준 GDPNow(예상 0.8%), 리사 쿡 연준 이사 발언, 3·6개월물 국채 입찰, CFTC 주간 포지션(나스닥100·원유·금·S&amp;P500)도 나온다. 새해 첫 거래 주간의 통화정책·달러 방향을 가늠할 지표들이다.</p>
+          <h3 class="sn-title">월요일(1/4) 美 제조업 PMI·연준 밸러 부의장 발언 주목</h3>
+          <p class="sn-summary">1월 4일(월) 미국에서 제조업 PMI(예상 52.2, 이전 53.8)와 마이클 밸러 연준 감독 부의장 발언이 예정돼 있다. 같은 날 건설지출과 애틀랜타 연준 GDPNow, 리사 쿡 이사 발언, 국채 입찰도 나온다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">美 제조업 PMI</span>
+            <div class="sn-meta"><span class="sn-press">Investing.com · 1/1 20:00</span><span class="sn-ticker">美 제조업 PMI</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us17" aria-haspopup="dialog" aria-label="월요일(1/4) 美 제조업 PMI·연준 밸러 부의장 발언 주목 전문 번역 보기" data-tr-title="월요일(1/4) 美 제조업 PMI·연준 밸러 부의장 발언 주목" data-tr-en="Manufacturing PMI and Fed’s Barr among economic events due Monday" data-tr-meta="Investing.com · 2027-01-01 20:00" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://www.investing.com/news/stock-market-news/manufacturing-pmi-and-feds-barr-among-economic-events-due-monday-93CH-5109714"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://www.investing.com/news/stock-market-news/manufacturing-pmi-and-feds-barr-among-economic-events-due-monday-93CH-5109714" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us18" data-region="us" data-groups="" data-search="2026년 다우 최고 종목은 시스코 +74.4%…최악은 나이키 −49.1% 다우존스 평균은 12-31 2026년을 3% 상승으로 마감해 1994년 이후 가장 작은 연간 상승률을 기록했다. ai 거래가 4분기 급락하며 8월 초 사상 최고 이후 13% 넘던 상승분을 반납한 결과다. 2026년 다우 최고 종목은 시스코(+74.4%)였고, 나이키(−49.1%)·세일즈포스(−42.4%)·엔비디아(−27.7%)·보잉(−26.8%)·아멕스(−19.2%)가 최하위 5종목에 들었다. #다우 시스코 · 나이키 investing.com 미국 증시 index">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us18.webp" alt="2026년 다우 최고 종목은 시스코 +74.4%…최악은 나이키 −49.1%" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">18 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">2026년 다우 최고 종목은 시스코 +74.4%…최악은 나이키 −49.1%</h3>
-            <div class="sn-meta"><span class="sn-press">Investing.com · 2027-01-01 18:54</span><span class="sn-tag us">#다우</span></div>
+      </article>
+      <article class="sn-card" data-id="us18" data-region="us" data-groups="" data-search="2026년 다우 최고 종목은 시스코 +74.4%…최악은 나이키 −49.1% 다우존스 평균은 2026년 3% 상승으로 마감해 1994년 이후 가장 작은 연간 상승률을 기록했다. 다우 최고 종목은 시스코(+74.4%)였고, 나이키(−49.1%)·세일즈포스(−42.4%)·엔비디아(−27.7%)가 최하위에 들었다. #다우 시스코 · 나이키 investing.com 미국 증시 index">
+        <div class="sn-media"><img src="img/sn-us18.webp" alt="2026년 다우 최고 종목은 시스코 +74.4%…최악은 나이키 −49.1%" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">18 / 25</span><span class="sn-tag us">#다우</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">다우존스 평균은 12-31 2026년을 3% 상승으로 마감해 1994년 이후 가장 작은 연간 상승률을 기록했다. AI 거래가 4분기 급락하며 8월 초 사상 최고 이후 13% 넘던 상승분을 반납한 결과다. 2026년 다우 최고 종목은 시스코(+74.4%)였고, 나이키(−49.1%)·세일즈포스(−42.4%)·엔비디아(−27.7%)·보잉(−26.8%)·아멕스(−19.2%)가 최하위 5종목에 들었다.</p>
+          <h3 class="sn-title">2026년 다우 최고 종목은 시스코 +74.4%…최악은 나이키 −49.1%</h3>
+          <p class="sn-summary">다우존스 평균은 2026년 3% 상승으로 마감해 1994년 이후 가장 작은 연간 상승률을 기록했다. 다우 최고 종목은 시스코(+74.4%)였고, 나이키(−49.1%)·세일즈포스(−42.4%)·엔비디아(−27.7%)가 최하위에 들었다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">시스코 · 나이키</span>
+            <div class="sn-meta"><span class="sn-press">Investing.com · 1/1 18:54</span><span class="sn-ticker">시스코 · 나이키</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us18" aria-haspopup="dialog" aria-label="2026년 다우 최고 종목은 시스코 +74.4%…최악은 나이키 −49.1% 전문 번역 보기" data-tr-title="2026년 다우 최고 종목은 시스코 +74.4%…최악은 나이키 −49.1%" data-tr-en="Cisco best performing Dow 30 stock of 2026, while Nike is the worst" data-tr-meta="Investing.com · 2027-01-01 18:54" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://www.investing.com/news/stock-market-news/cisco-best-performing-dow-30-stock-of-2026-while-nike-is-the-worst-5109708"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://www.investing.com/news/stock-market-news/cisco-best-performing-dow-30-stock-of-2026-while-nike-is-the-worst-5109708" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us19" data-region="us" data-groups="" data-search="byd, 2026년 브라질 4위 자동차업체로 마감…점유율 8.4% 중국 전기차업체 byd가 2026년 브라질 판매 4위 자동차업체로 마감하며 점유율을 8.4%로 거의 두 배 늘렸다. 지난해 브라질 등록 대수는 24만3천972대로 전년의 두 배를 넘었고, 피아트·폭스바겐·gm에 이어 현대차·토요타·르노를 앞섰다. byd는 2030년 브라질 1위 브랜드 목표를 제시했지만, 같은 날 발표한 글로벌 판매는 6년 만에 가장 약한 성장을 기록했다. #byd byd reuters 미국 증시 industry">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us19.webp" alt="BYD, 2026년 브라질 4위 자동차업체로 마감…점유율 8.4%" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">19 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">BYD, 2026년 브라질 4위 자동차업체로 마감…점유율 8.4%</h3>
-            <div class="sn-meta"><span class="sn-press">Reuters · 2027-01-01 17:42</span><span class="sn-tag us">#BYD</span></div>
+      </article>
+      <article class="sn-card" data-id="us19" data-region="us" data-groups="" data-search="byd, 2026년 브라질 4위 자동차업체로 마감…점유율 8.4% byd가 2026년 브라질에서 24만3천972대를 팔아 점유율 8.4%로 4위 자동차업체에 올랐다. 피아트·폭스바겐·gm에 이어 현대차·토요타·르노를 앞섰고, 2030년 브라질 1위 목표를 제시했다. #byd byd reuters 미국 증시 industry">
+        <div class="sn-media"><img src="img/sn-us19.webp" alt="BYD, 2026년 브라질 4위 자동차업체로 마감…점유율 8.4%" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">19 / 25</span><span class="sn-tag us">#BYD</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">중국 전기차업체 BYD가 2026년 브라질 판매 4위 자동차업체로 마감하며 점유율을 8.4%로 거의 두 배 늘렸다. 지난해 브라질 등록 대수는 24만3천972대로 전년의 두 배를 넘었고, 피아트·폭스바겐·GM에 이어 현대차·토요타·르노를 앞섰다. BYD는 2030년 브라질 1위 브랜드 목표를 제시했지만, 같은 날 발표한 글로벌 판매는 6년 만에 가장 약한 성장을 기록했다.</p>
+          <h3 class="sn-title">BYD, 2026년 브라질 4위 자동차업체로 마감…점유율 8.4%</h3>
+          <p class="sn-summary">BYD가 2026년 브라질에서 24만3천972대를 팔아 점유율 8.4%로 4위 자동차업체에 올랐다. 피아트·폭스바겐·GM에 이어 현대차·토요타·르노를 앞섰고, 2030년 브라질 1위 목표를 제시했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">BYD</span>
+            <div class="sn-meta"><span class="sn-press">Reuters · 1/1 17:42</span><span class="sn-ticker">BYD</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us19" aria-haspopup="dialog" aria-label="BYD, 2026년 브라질 4위 자동차업체로 마감…점유율 8.4% 전문 번역 보기" data-tr-title="BYD, 2026년 브라질 4위 자동차업체로 마감…점유율 8.4%" data-tr-en="BYD ends 2026 as Brazil’s fourth-largest automaker, nearly doubling market share" data-tr-meta="Reuters · 2027-01-01 17:42" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://www.investing.com/news/stock-market-news/byd-ends-2026-as-brazils-fourthlargest-automaker-nearly-doubling-market-share-5109707"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://www.investing.com/news/stock-market-news/byd-ends-2026-as-brazils-fourthlargest-automaker-nearly-doubling-market-share-5109707" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us20" data-region="us" data-groups="" data-search="2026년 s&amp;p500 최고 종목은 모더나 +767.7%…최악은 페어아이작 −64.6% s&amp;p500은 12-31 2026년을 약 6% 상승으로 마감해 3년 연속 두 자릿수 상승 뒤 완만한 성적을 냈다. 2026년 최고 종목은 모더나(+767.7%)로, 항암 후보 &#x27;인티스메란&#x27;과 머크 키트루다 병용이 흑색종 재발·사망 위험을 42% 줄였다는 8월 발표가 상승을 이끌었다. 최악은 페어아이작(−64.6%, fico)·피델리티내셔널인포메이션(−63.9%)·인튜이트(−58.5%)·코인베이스(−58.2%)·레딧(−54.4%) 순이다. #s&amp;p500 모더나 · 페어아이작 investing.com 미국 증시 index">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us20.webp" alt="2026년 S&amp;P500 최고 종목은 모더나 +767.7%…최악은 페어아이작 −64.6%" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">20 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">2026년 S&amp;P500 최고 종목은 모더나 +767.7%…최악은 페어아이작 −64.6%</h3>
-            <div class="sn-meta"><span class="sn-press">Investing.com · 2027-01-01 17:36</span><span class="sn-tag us">#S&amp;P500</span></div>
+      </article>
+      <article class="sn-card" data-id="us20" data-region="us" data-groups="" data-search="2026년 s&amp;p500 최고 종목은 모더나 +767.7%…최악은 페어아이작 −64.6% s&amp;p500은 2026년 약 6% 상승으로 마감했고, 최고 종목은 모더나(+767.7%)였다. 항암 후보 &#x27;인티스메란&#x27;과 머크 키트루다 병용이 흑색종 재발·사망 위험을 42% 줄였다는 발표가 상승을 이끌었고, 최악은 페어아이작(−64.6%)이었다. #s&amp;p500 모더나 · 페어아이작 investing.com 미국 증시 index">
+        <div class="sn-media"><img src="img/sn-us20.webp" alt="2026년 S&amp;P500 최고 종목은 모더나 +767.7%…최악은 페어아이작 −64.6%" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">20 / 25</span><span class="sn-tag us">#S&amp;P500</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">S&amp;P500은 12-31 2026년을 약 6% 상승으로 마감해 3년 연속 두 자릿수 상승 뒤 완만한 성적을 냈다. 2026년 최고 종목은 모더나(+767.7%)로, 항암 후보 &#x27;인티스메란&#x27;과 머크 키트루다 병용이 흑색종 재발·사망 위험을 42% 줄였다는 8월 발표가 상승을 이끌었다. 최악은 페어아이작(−64.6%, FICO)·피델리티내셔널인포메이션(−63.9%)·인튜이트(−58.5%)·코인베이스(−58.2%)·레딧(−54.4%) 순이다.</p>
+          <h3 class="sn-title">2026년 S&amp;P500 최고 종목은 모더나 +767.7%…최악은 페어아이작 −64.6%</h3>
+          <p class="sn-summary">S&amp;P500은 2026년 약 6% 상승으로 마감했고, 최고 종목은 모더나(+767.7%)였다. 항암 후보 &#x27;인티스메란&#x27;과 머크 키트루다 병용이 흑색종 재발·사망 위험을 42% 줄였다는 발표가 상승을 이끌었고, 최악은 페어아이작(−64.6%)이었다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">모더나 · 페어아이작</span>
+            <div class="sn-meta"><span class="sn-press">Investing.com · 1/1 17:36</span><span class="sn-ticker">모더나 · 페어아이작</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us20" aria-haspopup="dialog" aria-label="2026년 S&amp;P500 최고 종목은 모더나 +767.7%…최악은 페어아이작 −64.6% 전문 번역 보기" data-tr-title="2026년 S&amp;P500 최고 종목은 모더나 +767.7%…최악은 페어아이작 −64.6%" data-tr-en="Moderna easily the best S&amp;P 500 stock performer of 2026, Fair Isaac tops losers" data-tr-meta="Investing.com · 2027-01-01 17:36" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://www.investing.com/news/stock-market-news/moderna-easily-the-best-sp-500-stock-performer-of-2026-fair-isaac-tops-losers-5109706"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://www.investing.com/news/stock-market-news/moderna-easily-the-best-sp-500-stock-performer-of-2026-fair-isaac-tops-losers-5109706" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us21" data-region="us" data-groups="" data-search="이스라엘 증시 소폭 하락 마감…ta-35 −0.09% 이스라엘 텔아비브 증시는 1일(현지시간) 보험·통신·기술 업종 약세로 소폭 하락 마감해 ta-35가 0.09% 내렸다. 은행주(레우미은행 +3.45%, 미즈라히 테파홋 +2.95%)가 강했던 반면 노바(−2.89%)·엘빗 시스템스(−2.50%)·opc 에너지(−2.05%)가 약했다. 상승 종목이 375개로 하락(93개)을 크게 앞섰고, wti 2월물은 5.61% 오른 80.64달러, 브렌트유 3월물은 6.91% 오른 90.15달러를 기록했다. #이스라엘증시 ta-35 investing.com 미국 증시 global">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us21.webp" alt="이스라엘 증시 소폭 하락 마감…TA-35 −0.09%" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">21 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">이스라엘 증시 소폭 하락 마감…TA-35 −0.09%</h3>
-            <div class="sn-meta"><span class="sn-press">Investing.com · 2027-01-01 16:55</span><span class="sn-tag us">#이스라엘증시</span></div>
+      </article>
+      <article class="sn-card" data-id="us21" data-region="us" data-groups="" data-search="이스라엘 증시 소폭 하락 마감…ta-35 −0.09% 이스라엘 텔아비브 증시는 1일 보험·통신·기술 업종 약세로 ta-35가 0.09% 내리며 소폭 하락 마감했다. 은행주가 강했던 반면 노바·엘빗 시스템스가 약했고, wti 2월물은 5.61% 오른 80.64달러를 기록했다. #이스라엘증시 ta-35 investing.com 미국 증시 global">
+        <div class="sn-media"><img src="img/sn-us21.webp" alt="이스라엘 증시 소폭 하락 마감…TA-35 −0.09%" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">21 / 25</span><span class="sn-tag us">#이스라엘증시</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">이스라엘 텔아비브 증시는 1일(현지시간) 보험·통신·기술 업종 약세로 소폭 하락 마감해 TA-35가 0.09% 내렸다. 은행주(레우미은행 +3.45%, 미즈라히 테파홋 +2.95%)가 강했던 반면 노바(−2.89%)·엘빗 시스템스(−2.50%)·OPC 에너지(−2.05%)가 약했다. 상승 종목이 375개로 하락(93개)을 크게 앞섰고, WTI 2월물은 5.61% 오른 80.64달러, 브렌트유 3월물은 6.91% 오른 90.15달러를 기록했다.</p>
+          <h3 class="sn-title">이스라엘 증시 소폭 하락 마감…TA-35 −0.09%</h3>
+          <p class="sn-summary">이스라엘 텔아비브 증시는 1일 보험·통신·기술 업종 약세로 TA-35가 0.09% 내리며 소폭 하락 마감했다. 은행주가 강했던 반면 노바·엘빗 시스템스가 약했고, WTI 2월물은 5.61% 오른 80.64달러를 기록했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">TA-35</span>
+            <div class="sn-meta"><span class="sn-press">Investing.com · 1/1 16:55</span><span class="sn-ticker">TA-35</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us21" aria-haspopup="dialog" aria-label="이스라엘 증시 소폭 하락 마감…TA-35 −0.09% 전문 번역 보기" data-tr-title="이스라엘 증시 소폭 하락 마감…TA-35 −0.09%" data-tr-en="Israel stocks lower at close of trade; TA 35 down 0.09%" data-tr-meta="Investing.com · 2027-01-01 16:55" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://www.investing.com/news/stock-market-news/israel-stocks-lower-at-close-of-trade-ta-35-down-009-5109703"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://www.investing.com/news/stock-market-news/israel-stocks-lower-at-close-of-trade-ta-35-down-009-5109703" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us22" data-region="us" data-groups="chip" data-search="앤트로픽, 프라이버시 사고 후 데이터 관행·협력사 전면 감사 앤트로픽이 지난주 두 건의 프라이버시 사고를 공개한 뒤 데이터 수집 관행과 협력사 관계를 감사하기로 했다고 최고기술책임자 라훌 파틸이 밝혔다. 앤트로픽은 클로드 ai의 채팅·프로젝트·아티팩트 제목을 제3자 사기 방지 업체 시프트와 공유했고, 제한적 경우 모바일 위치 데이터도 공유했다고 공지했다. 전체 대화는 공유되지 않았으며 회사는 불필요한 데이터 수집을 없애고 인력·인프라 투자를 늘리겠다고 했다. #앤트로픽 앤트로픽 reuters 미국 증시 ai">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us22.webp" alt="앤트로픽, 프라이버시 사고 후 데이터 관행·협력사 전면 감사" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">22 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">앤트로픽, 프라이버시 사고 후 데이터 관행·협력사 전면 감사</h3>
-            <div class="sn-meta"><span class="sn-press">Reuters · 2027-01-01 15:12</span><span class="sn-tag us">#앤트로픽</span></div>
+      </article>
+      <article class="sn-card" data-id="us22" data-region="us" data-groups="chip" data-search="앤트로픽, 프라이버시 사고 후 데이터 관행·협력사 전면 감사 앤트로픽이 프라이버시 사고 두 건을 공개한 뒤 데이터 수집 관행과 협력사 관계를 감사하기로 했다고 최고기술책임자가 밝혔다. 클로드의 채팅·프로젝트 제목을 제3자 사기 방지 업체와 공유했고, 제한적 경우 모바일 위치 데이터도 공유했다. #앤트로픽 앤트로픽 reuters 미국 증시 ai">
+        <div class="sn-media"><img src="img/sn-us22.webp" alt="앤트로픽, 프라이버시 사고 후 데이터 관행·협력사 전면 감사" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">22 / 25</span><span class="sn-tag us">#앤트로픽</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">앤트로픽이 지난주 두 건의 프라이버시 사고를 공개한 뒤 데이터 수집 관행과 협력사 관계를 감사하기로 했다고 최고기술책임자 라훌 파틸이 밝혔다. 앤트로픽은 클로드 AI의 채팅·프로젝트·아티팩트 제목을 제3자 사기 방지 업체 시프트와 공유했고, 제한적 경우 모바일 위치 데이터도 공유했다고 공지했다. 전체 대화는 공유되지 않았으며 회사는 불필요한 데이터 수집을 없애고 인력·인프라 투자를 늘리겠다고 했다.</p>
+          <h3 class="sn-title">앤트로픽, 프라이버시 사고 후 데이터 관행·협력사 전면 감사</h3>
+          <p class="sn-summary">앤트로픽이 프라이버시 사고 두 건을 공개한 뒤 데이터 수집 관행과 협력사 관계를 감사하기로 했다고 최고기술책임자가 밝혔다. 클로드의 채팅·프로젝트 제목을 제3자 사기 방지 업체와 공유했고, 제한적 경우 모바일 위치 데이터도 공유했다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">앤트로픽</span>
+            <div class="sn-meta"><span class="sn-press">Reuters · 1/1 15:12</span><span class="sn-ticker">앤트로픽</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us22" aria-haspopup="dialog" aria-label="앤트로픽, 프라이버시 사고 후 데이터 관행·협력사 전면 감사 전문 번역 보기" data-tr-title="앤트로픽, 프라이버시 사고 후 데이터 관행·협력사 전면 감사" data-tr-en="Anthropic to audit data practices, vendor ties after privacy incidents" data-tr-meta="Reuters · 2027-01-01 15:12" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://www.investing.com/news/stock-market-news/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents-5109633"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://www.investing.com/news/stock-market-news/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents-5109633" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us23" data-region="us" data-groups="macro" data-search="수십 년 만의 최강 엘니뇨, 2027년 해운비·식료품값 밀어올린다 세계기상기구(wmo)는 1950년 현대 관측 이래 가장 강한 엘니뇨가 2027년 3월까지 이어지고 열·강우 영향은 정점 뒤에도 남을 것으로 본다. 파나마 운하 통항 제한 시 선박당 최대 300만달러의 우회 비용이 들 수 있고, 뱅크오브아메리카는 높은 연료·비료비로 2026~27 작황 시즌이 사상 최고 수준의 비용 부담을 안을 수 있다고 봤다. 엘니뇨는 겨울 의류·자동차부품 등 업종 주가에도 영향을 줄 수 있다는 분석이다. #엘니뇨 해운 · 곡물 cnbc 미국 증시 commodity">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us23.webp" alt="수십 년 만의 최강 엘니뇨, 2027년 해운비·식료품값 밀어올린다" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">23 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">수십 년 만의 최강 엘니뇨, 2027년 해운비·식료품값 밀어올린다</h3>
-            <div class="sn-meta"><span class="sn-press">CNBC · 2027-01-01 14:01</span><span class="sn-tag us">#엘니뇨</span></div>
+      </article>
+      <article class="sn-card" data-id="us23" data-region="us" data-groups="macro" data-search="수십 년 만의 최강 엘니뇨, 2027년 해운비·식료품값 밀어올린다 세계기상기구(wmo)는 1950년 관측 이래 가장 강한 엘니뇨가 2027년 3월까지 이어질 것으로 본다. 파나마 운하 통항 제한 시 선박당 최대 300만달러의 우회 비용이 들 수 있고, 높은 연료·비료비로 식료품값과 해운비가 밀려오를 수 있다. #엘니뇨 해운 · 곡물 cnbc 미국 증시 commodity">
+        <div class="sn-media"><img src="img/sn-us23.webp" alt="수십 년 만의 최강 엘니뇨, 2027년 해운비·식료품값 밀어올린다" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">23 / 25</span><span class="sn-tag us">#엘니뇨</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">세계기상기구(WMO)는 1950년 현대 관측 이래 가장 강한 엘니뇨가 2027년 3월까지 이어지고 열·강우 영향은 정점 뒤에도 남을 것으로 본다. 파나마 운하 통항 제한 시 선박당 최대 300만달러의 우회 비용이 들 수 있고, 뱅크오브아메리카는 높은 연료·비료비로 2026~27 작황 시즌이 사상 최고 수준의 비용 부담을 안을 수 있다고 봤다. 엘니뇨는 겨울 의류·자동차부품 등 업종 주가에도 영향을 줄 수 있다는 분석이다.</p>
+          <h3 class="sn-title">수십 년 만의 최강 엘니뇨, 2027년 해운비·식료품값 밀어올린다</h3>
+          <p class="sn-summary">세계기상기구(WMO)는 1950년 관측 이래 가장 강한 엘니뇨가 2027년 3월까지 이어질 것으로 본다. 파나마 운하 통항 제한 시 선박당 최대 300만달러의 우회 비용이 들 수 있고, 높은 연료·비료비로 식료품값과 해운비가 밀려오를 수 있다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">해운 · 곡물</span>
+            <div class="sn-meta"><span class="sn-press">CNBC · 1/1 14:01</span><span class="sn-ticker">해운 · 곡물</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us23" aria-haspopup="dialog" aria-label="수십 년 만의 최강 엘니뇨, 2027년 해운비·식료품값 밀어올린다 전문 번역 보기" data-tr-title="수십 년 만의 최강 엘니뇨, 2027년 해운비·식료품값 밀어올린다" data-tr-en="The strongest El Niño in decades is set to push up shipping and food prices in 2027" data-tr-meta="CNBC · 2027-01-01 14:01" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://www.cnbc.com/2027/01/01/el-nino-shipping-costs-food-prices-2027.html"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://www.cnbc.com/2027/01/01/el-nino-shipping-costs-food-prices-2027.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us24" data-region="us" data-groups="" data-search="byd, 2026년 글로벌 판매 460만대…6년 만에 최약 성장 byd의 2026년 글로벌 판매는 460만대로 전년과 거의 같아 6년 만에 가장 약한 성장률을 기록했다. 12월 판매는 48만3천860대로 15.1% 늘며 11월(+4.2%)에서 반등했지만 연간 성장률은 전년의 7.7%를 넘지 못했고 수출 증가율은 150.7%에서 76.5%로 거의 반토막 났다. 트럼프 대통령이 중국산 차량의 미국 판매를 최소 2042년까지 금지하는 법안에 서명한 것도 새 악재로 꼽혔다. #byd byd · 지리 reuters 미국 증시 industry">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us24.webp" alt="BYD, 2026년 글로벌 판매 460만대…6년 만에 최약 성장" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">24 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">BYD, 2026년 글로벌 판매 460만대…6년 만에 최약 성장</h3>
-            <div class="sn-meta"><span class="sn-press">Reuters · 2027-01-01 12:36</span><span class="sn-tag us">#BYD</span></div>
+      </article>
+      <article class="sn-card" data-id="us24" data-region="us" data-groups="" data-search="byd, 2026년 글로벌 판매 460만대…6년 만에 최약 성장 byd의 2026년 글로벌 판매는 460만대로 전년과 거의 같아 6년 만에 가장 약한 성장률을 기록했다. 12월 판매는 15.1% 늘며 반등했지만 수출 증가율은 150.7%에서 76.5%로 거의 반토막 났다. #byd byd · 지리 reuters 미국 증시 industry">
+        <div class="sn-media"><img src="img/sn-us24.webp" alt="BYD, 2026년 글로벌 판매 460만대…6년 만에 최약 성장" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">24 / 25</span><span class="sn-tag us">#BYD</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">BYD의 2026년 글로벌 판매는 460만대로 전년과 거의 같아 6년 만에 가장 약한 성장률을 기록했다. 12월 판매는 48만3천860대로 15.1% 늘며 11월(+4.2%)에서 반등했지만 연간 성장률은 전년의 7.7%를 넘지 못했고 수출 증가율은 150.7%에서 76.5%로 거의 반토막 났다. 트럼프 대통령이 중국산 차량의 미국 판매를 최소 2042년까지 금지하는 법안에 서명한 것도 새 악재로 꼽혔다.</p>
+          <h3 class="sn-title">BYD, 2026년 글로벌 판매 460만대…6년 만에 최약 성장</h3>
+          <p class="sn-summary">BYD의 2026년 글로벌 판매는 460만대로 전년과 거의 같아 6년 만에 가장 약한 성장률을 기록했다. 12월 판매는 15.1% 늘며 반등했지만 수출 증가율은 150.7%에서 76.5%로 거의 반토막 났다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">BYD · 지리</span>
+            <div class="sn-meta"><span class="sn-press">Reuters · 1/1 12:36</span><span class="sn-ticker">BYD · 지리</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us24" aria-haspopup="dialog" aria-label="BYD, 2026년 글로벌 판매 460만대…6년 만에 최약 성장 전문 번역 보기" data-tr-title="BYD, 2026년 글로벌 판매 460만대…6년 만에 최약 성장" data-tr-en="BYD posts weakest sales growth in six years as competition intensifies" data-tr-meta="Reuters · 2027-01-01 12:36" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://www.investing.com/news/stock-market-news/byd-sells-46-million-vehicles-in-2026-as-growth-stays-flat-5109669"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://www.investing.com/news/stock-market-news/byd-sells-46-million-vehicles-in-2026-as-growth-stays-flat-5109669" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
-      <details class="sn-card" data-id="us25" data-region="us" data-groups="" data-search="나이키, &#x27;사지 말고 싸게 사라&#x27;…현금담보 풋 매도 전략 cnbc 옵션 칼럼니스트 마이크 카우는 2026년 약 47% 하락해 33.42달러에 마감한 나이키에 대해 당장 주식을 사기보다 현금담보 풋 매도로 더 싸게 담는 전략을 제시했다. 2021년 4분기 이후 나이키는 리비안에 이어 대형주 최악의 성적이며, 2027회계연도 2분기 매출은 11% 줄어 110억달러, 주당순이익은 30% 줄어 0.37달러였다. 32년 경력의 엘리엇 힐 ceo가 도매 관계 복원에 나섰지만 회복은 길어질 수 있다는 판단이다. #나이키 nke cnbc 미국 증시 industry">
-        <summary class="sn-sum">
-          <div class="sn-media"><img src="img/sn-us25.webp" alt="나이키, &#x27;사지 말고 싸게 사라&#x27;…현금담보 풋 매도 전략" loading="lazy" width="480" height="320"></div>
-          <div class="sn-body">
-            <div class="sn-top">
-              <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">25 / 25</span><span class="sn-chev" aria-hidden="true">▾</span>
-            </div>
-            <h3 class="sn-title">나이키, &#x27;사지 말고 싸게 사라&#x27;…현금담보 풋 매도 전략</h3>
-            <div class="sn-meta"><span class="sn-press">CNBC · 2026-12-31 22:28</span><span class="sn-tag us">#나이키</span></div>
+      </article>
+      <article class="sn-card" data-id="us25" data-region="us" data-groups="" data-search="나이키, &#x27;사지 말고 싸게 사라&#x27;…현금담보 풋 매도 전략 cnbc 옵션 칼럼니스트 마이크 카우는 2026년 약 47% 하락해 33.42달러에 마감한 나이키에 대해 당장 사기보다 현금담보 풋 매도로 더 싸게 담는 전략을 제시했다. 2027회계연도 2분기 매출은 11% 줄어 110억달러였다. #나이키 nke cnbc 미국 증시 industry">
+        <div class="sn-media"><img src="img/sn-us25.webp" alt="나이키, &#x27;사지 말고 싸게 사라&#x27;…현금담보 풋 매도 전략" loading="lazy" width="480" height="320"></div>
+        <div class="sn-body">
+          <div class="sn-top">
+            <span class="sn-dot us"></span><span class="sn-cat">미국 증시</span><span class="sn-idx">25 / 25</span><span class="sn-tag us">#나이키</span>
           </div>
-        </summary>
-        <div class="sn-detail">
-          <p class="sn-summary">CNBC 옵션 칼럼니스트 마이크 카우는 2026년 약 47% 하락해 33.42달러에 마감한 나이키에 대해 당장 주식을 사기보다 현금담보 풋 매도로 더 싸게 담는 전략을 제시했다. 2021년 4분기 이후 나이키는 리비안에 이어 대형주 최악의 성적이며, 2027회계연도 2분기 매출은 11% 줄어 110억달러, 주당순이익은 30% 줄어 0.37달러였다. 32년 경력의 엘리엇 힐 CEO가 도매 관계 복원에 나섰지만 회복은 길어질 수 있다는 판단이다.</p>
+          <h3 class="sn-title">나이키, &#x27;사지 말고 싸게 사라&#x27;…현금담보 풋 매도 전략</h3>
+          <p class="sn-summary">CNBC 옵션 칼럼니스트 마이크 카우는 2026년 약 47% 하락해 33.42달러에 마감한 나이키에 대해 당장 사기보다 현금담보 풋 매도로 더 싸게 담는 전략을 제시했다. 2027회계연도 2분기 매출은 11% 줄어 110억달러였다.</p>
           <div class="sn-bottom">
-            <span class="sn-ticker">NKE</span>
+            <div class="sn-meta"><span class="sn-press">CNBC · 12/31 22:28</span><span class="sn-ticker">NKE</span></div>
             <span class="sn-actions">
               <button type="button" class="sn-tr-btn" data-sn-tr="us25" aria-haspopup="dialog" aria-label="나이키, &#x27;사지 말고 싸게 사라&#x27;…현금담보 풋 매도 전략 전문 번역 보기" data-tr-title="나이키, &#x27;사지 말고 싸게 사라&#x27;…현금담보 풋 매도 전략" data-tr-en="Nike: Just buy it — for less, says Mike Khouw" data-tr-meta="CNBC · 2026-12-31 22:28" data-tr-scope="전문 번역" data-tr-note="" data-tr-url="https://www.cnbc.com/2026/12/31/nike-just-buy-it-for-less-says-mike-khouw.html"><span aria-hidden="true">📄</span>전문 번역</button>
               <a class="sn-link-btn" href="https://www.cnbc.com/2026/12/31/nike-just-buy-it-for-less-says-mike-khouw.html" target="_blank" rel="noopener noreferrer">원문 보기 <span class="sn-arrow" aria-hidden="true">↗</span></a>
             </span>
           </div>
         </div>
-      </details>
+      </article>
     </div>
     <p class="sn-foot">각 항목은 RSS·공개 기사 페이지에서 실제 확인한 기사 원문 링크로 연결됩니다. 지어낸 URL·제목 없음. 미국 현지 언론 기사는 제목·요약·본문을 한국어로 번역했습니다. · 2026-12-30 국내 마감 확정 종가(12-31 연말 휴장) · 2026-12-31 미국장 확정 마감(16:00 ET) · 2027-01-02(토) 주말 휴장 · 2027-01-02 오전 기준 최근 1~2일 기사 · 각 기사 원문은 해당 언론사 페이지로 연결됩니다.</p>
   </div>
@@ -7671,7 +7387,7 @@ body.news-on .v9-cover{display:none!important}
      종전의 radar_news_active 플래그·가로채기 클릭 리스너는 제거 — showTab 이 data-tab 1~8 모두 처리. */
   if (!root) return;
 
-  var cards = qall('details.sn-card', root);
+  var cards = qall('article.sn-card', root);
   var STATE = { region: 'all', group: 'all', q: '' };
   var resultEl = document.getElementById('snResult');
   var emptyEl = document.getElementById('snEmpty');
@@ -7715,12 +7431,6 @@ body.news-on .v9-cover{display:none!important}
   });
   if (input) input.addEventListener('input', function(){ STATE.q = String(input.value || '').trim().toLowerCase(); apply(); });
   if (clearBtn) clearBtn.addEventListener('click', function(){ if (input) input.value = ''; STATE.q = ''; apply(); try { if (input) input.focus(); } catch(e){} });
-  qall('[data-sn-all]', root).forEach(function(b){
-    b.addEventListener('click', function(){
-      var open = b.getAttribute('data-sn-all') === 'open';
-      cards.forEach(function(c){ if (open) c.setAttribute('open', ''); else c.removeAttribute('open'); });
-    });
-  });
 
   var toast = document.getElementById('snToast');
   function showToast(msg){
@@ -7799,7 +7509,7 @@ body.news-on .v9-cover{display:none!important}
    · 페이지 열기 → pv-total +1, pv-YYYY-MM-DD +1 (KST 날짜)
    · 일일 방문자 uv-YYYY-MM-DD — 이 브라우저에서 그날 처음 열었을 때만 1회
    · 앱 설치(홈 화면 설치·standalone 실행) install-total / install-YYYY-MM-DD — 기기당 최초 1회
-   · 뉴스 기사 카드(55건) 펼침/원문·전문 번역 클릭 → click-YYYY-MM-DD-{kr01…us25}
+   · 뉴스 기사 카드(55건) 원문 보기·전문 번역 클릭 → click-YYYY-MM-DD-{kr01…us25}
    · 종목 카드 2depth 상세(모달) 클릭 → click-YYYY-MM-DD-stk-{티커}
    · HTTPS 웹·PWA에서만 동작. 오프라인·로컬 파일(file:)·로컬 검증 서버(127.0.0.1/localhost)에서는 조용히 건너뜁니다. */
 (function () {
@@ -7875,17 +7585,11 @@ body.news-on .v9-cover{display:none!important}
       try {
         var t = e && e.target;
         if (!t) return;
-        /* 1) 뉴스 기사 카드 — 요약(펼침) 클릭 또는 카드 안 링크·전문 번역 버튼 클릭 */
-        var card = closest(t, "details.sn-card[data-id]");
+        /* 1) 뉴스 기사 카드 — 카드 안 링크(원문 보기) 또는 전문 번역 버튼 클릭 (v26: article.sn-card 상시 노출) */
+        var card = closest(t, ".sn-card[data-id]");
         if (card) {
           var cid = card.getAttribute("data-id") || "";
           if (!cid) return;
-          var sum = closest(t, "summary");
-          if (sum) {
-            /* 클릭 기본동작으로 토글되기 전 상태: 닫혀 있으면 이번 클릭이 '펼침' */
-            if (!card.open) countClick(cid);
-            return;
-          }
           if (closest(t, "a, .sn-tr-btn")) countClick(cid);
           return;
         }
