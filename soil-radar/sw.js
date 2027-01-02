@@ -1,9 +1,9 @@
 /* 비투텍 토취원·사토 레이더 — /b2tech-brief/soil-radar/ 전용 Service Worker
-   · 캐시 이름 "b2tech-soil-v28" (2027-01-02 13:52 점심 보완(클로드 점심 회차) — 신규 0·정정 0 · SR-0033 호남 반도체 산단 북측 배후도시 용지별 면적·SR-0125~0127 형산강 공고 시기 1월 중 변경 확인 비고 · 뮤즈(5자) 1/2 배너 유지 · 143건 · 기본 43건) — b2tech-brief/ 아래 다른 하위 경로(bid·home·redev·stock-radar·friday-cinema 등) 캐시와 섞이지 않습니다.
+   · 캐시 이름 "b2tech-soil-v29" (2027-01-02 15:53 오후 보완(클로드 오후 회차) — 신규 0·물량 정정 1 · SR-0125 경주1지구 하도정비 약 592만㎥·SR-0126 경주2지구 약 389만㎥(토목신문 11-28) · SR-0127 포항 미공개 유지 · 뮤즈(5자) 1/2 배너 유지 · 143건 · 기본 43건) — b2tech-brief/ 아래 다른 하위 경로(bid·home·redev·stock-radar·friday-cinema 등) 캐시와 섞이지 않습니다.
    · 이 스코프(/b2tech-brief/soil-radar/) 안의 GET 요청만 다룹니다.
    · 네트워크 우선: 온라인이면 항상 최신(index.html·manifest), 오프라인이면 마지막 캐시로 엽니다.
    · 새 버전을 배포하면 index.html 은 항상 네트워크에서 새로 받아 자동으로 최신이 됩니다. */
-var CACHE = "b2tech-soil-v28";
+var CACHE = "b2tech-soil-v29";
 var CORE = [
   "./",
   "./index.html",
