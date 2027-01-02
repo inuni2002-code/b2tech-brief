@@ -1,9 +1,9 @@
 /* 비투텍 도기본·SH 영업 현황판 — /b2tech-brief/dogibon/ 전용 Service Worker
-   · 캐시 이름 "b2tech-dogibon-v17" (2027-01-02 07시 AI 3사 취합 — 노들섬 동부건설 계약 완료·용두1구역(6지구) 사업시행계획인가 비고 보강 · 도기본 65건·SH 42건 유지 · 뮤즈 배너 1/2) — b2tech-brief/ 아래 다른 하위 경로(bid·home·redev·stock-radar·soil-radar·friday-cinema 등) 캐시와 섞이지 않습니다.
+   · 캐시 이름 "b2tech-dogibon-v18" (2027-01-02 대표님 지시 — 노들섬(dg-65)·우이신설 연장선(dg-07) '선정 후' 분류(선정 전 63·선정 후 2, 도기본 65건·SH 42건 유지) · 뮤즈 배너 1/2) — b2tech-brief/ 아래 다른 하위 경로(bid·home·redev·stock-radar·soil-radar·friday-cinema 등) 캐시와 섞이지 않습니다.
    · 이 스코프(/b2tech-brief/dogibon/) 안의 GET 요청만 다룹니다.
    · 네트워크 우선: 온라인이면 항상 최신(index.html·manifest), 오프라인이면 마지막 캐시로 엽니다.
    · 새 버전을 배포하면 index.html 은 항상 네트워크에서 새로 받아 자동으로 최신이 됩니다. */
-var CACHE = "b2tech-dogibon-v17";
+var CACHE = "b2tech-dogibon-v18";
 var CORE = [
   "./",
   "./index.html",
