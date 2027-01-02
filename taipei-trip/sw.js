@@ -1,9 +1,9 @@
 /* 대만 가족여행 — /b2tech-brief/taipei-trip/ 전용 Service Worker
-   · 캐시 이름 "taipei-trip-v11" — 최종 일정(2026-12-26) 반영 · 폴더화 기본정보 · 일자별 관광지 상세 가이드 · 식사 추천 · daily-guide.html 포함 · 일자 탭 통합(v8) · 표지·표 줄바꿈·글씨 굵기 통일(v10) · 표지 사진 슬라이드쇼(스펀 철길 손하트 실사 단체사진 + 이전 타이베이 101 표지, 4.5초 크로스페이드, v11).
+   · 캐시 이름 "taipei-trip-v12" — 최종 일정(2026-12-26) 반영 · 폴더화 기본정보 · 일자별 관광지 상세 가이드 · 식사 추천 · daily-guide.html 포함 · 일자 탭 통합(v8) · 표지·표 줄바꿈·글씨 굵기 통일(v10) · 표지 사진 슬라이드쇼 25장(2초 크로스페이드·1/25 카운터·진행 바, v12).
    · 이 스코프(/b2tech-brief/taipei-trip/) 안의 GET 요청만 다룹니다.
    · 화면(document)은 네트워크 우선(온라인이면 항상 최신), 오프라인이면 마지막 캐시로 엽니다(경로별).
    · 이미지·폰트·아이콘은 캐시 우선(빠름) + 뒤에서 조용히 새로 받아 둡니다. */
-var CACHE = "taipei-trip-v11";
+var CACHE = "taipei-trip-v12";
 var CORE = [
   "./",
   "./index.html",
@@ -47,8 +47,31 @@ var CORE = [
   "./assets/gift06.webp",
   "./assets/gift07.webp",
   "./assets/gift08.webp",
-  "./assets/cover_01_shifen.webp",
-  "./assets/group_7family.webp",
+  "./assets/covers/cover_01.webp",
+  "./assets/covers/cover_02.webp",
+  "./assets/covers/cover_03.webp",
+  "./assets/covers/cover_04.webp",
+  "./assets/covers/cover_05.webp",
+  "./assets/covers/cover_06.webp",
+  "./assets/covers/cover_07.webp",
+  "./assets/covers/cover_08.webp",
+  "./assets/covers/cover_09.webp",
+  "./assets/covers/cover_10.webp",
+  "./assets/covers/cover_11.webp",
+  "./assets/covers/cover_12.webp",
+  "./assets/covers/cover_13.webp",
+  "./assets/covers/cover_14.webp",
+  "./assets/covers/cover_15.webp",
+  "./assets/covers/cover_16.webp",
+  "./assets/covers/cover_17.webp",
+  "./assets/covers/cover_18.webp",
+  "./assets/covers/cover_19.webp",
+  "./assets/covers/cover_20.webp",
+  "./assets/covers/cover_21.webp",
+  "./assets/covers/cover_22.webp",
+  "./assets/covers/cover_23.webp",
+  "./assets/covers/cover_24.webp",
+  "./assets/covers/cover_25.webp",
   "./assets/og_cover.jpg",
   "./assets/morning23.webp",
   "./assets/morning24.webp",

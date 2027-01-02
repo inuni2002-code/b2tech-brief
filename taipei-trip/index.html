@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="이봉운 · 이승운 형제 가족 환갑 기념 대만 여행 2026.12.31–2027.01.03 · 3박 4일 · 7명 최종 일정(v11) — 일정·일자별 관광지 상세 가이드·식사 추천·먹거리·맛집·핫플·기념품·준비 정보 (가족 전용 비공개 앱)">
+<meta name="description" content="이봉운 · 이승운 형제 가족 환갑 기념 대만 여행 2026.12.31–2027.01.03 · 3박 4일 · 7명 최종 일정(v12) — 일정·일자별 관광지 상세 가이드·식사 추천·먹거리·맛집·핫플·기념품·준비 정보 (가족 전용 비공개 앱)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="대만 가족여행">
 <meta property="og:title" content="이봉운 · 이승운 형제 가족 환갑 기념 대만 여행">
@@ -65,21 +65,28 @@ button{font-family:inherit}
 .madeby{margin-top:7px;padding-right:3px;text-align:right;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.01em;line-height:1.3}
 .badge{display:inline-block;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800}
 .badge.red{border-color:#E4B7AD;background:var(--accent-soft);color:var(--accent)}
-/* v11: 표지 사진 슬라이드쇼 — 사진 목록은 스크립트의 COVER_SLIDES 배열. 크로스페이드 0.9초 · 4.5초마다 자동 전환 */
+/* v12: 표지 사진 슬라이드쇼 — 사진 목록은 스크립트의 COVER_SLIDES 배열(25장). 2초마다 크로스페이드 자동 전환 · 1 / 25 카운터 · 좌우 화살표·탭·스와이프 · 2초 진행 바 */
 .cover{margin:14px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
-.cover-stage{position:relative;aspect-ratio:16/10;background:#EDEFF2;overflow:hidden;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cover-stage{position:relative;aspect-ratio:16/10;background:#EDEFF2;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .cover-stage>img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
-.cover-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
+.cover-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease}
 .cover-slide.is-on{opacity:1;z-index:1}
 .cover-slide img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;pointer-events:none}
-/* 아래쪽 점 가독성용 스크림 — 사진 아랫부분(무릎·자갈)만 살짝 어둡게, 얼굴·가슴은 그대로 */
-.cover-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50px;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(17,24,39,.46),rgba(17,24,39,.20) 48%,rgba(17,24,39,0))}
-.cover-dots{position:absolute;left:0;right:0;bottom:4px;z-index:3;display:flex;justify-content:center;gap:2px}
-.cover-dot{width:34px;height:34px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.cover-dot i{display:block;width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:0 1px 3px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.35);transition:width .35s ease,background .35s ease}
-.cover-dot.is-on i{width:22px;background:#fff}
+/* 아래쪽 스크림 — 카운터·진행 바 가독성용. 사진 아랫부분만 살짝 어둡게 하고 얼굴은 건드리지 않는다 */
+.cover-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(17,24,39,.52),rgba(17,24,39,.22) 50%,rgba(17,24,39,0))}
+.cover-nav{position:absolute;top:50%;z-index:4;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:999px;background:rgba(17,24,39,.42);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.cover-nav.prev{left:8px}
+.cover-nav.next{right:8px}
+.cover-nav svg{width:22px;height:22px;display:block}
+.cover-nav:active{background:rgba(17,24,39,.7)}
+.cover-count{position:absolute;right:10px;bottom:12px;z-index:4;padding:3px 10px;border-radius:999px;background:rgba(17,24,39,.55);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;font-variant-numeric:tabular-nums;pointer-events:none}
+.cover-prog{position:absolute;left:0;right:0;bottom:0;z-index:4;height:3px;background:rgba(17,24,39,.35);pointer-events:none}
+.cover-prog i{display:block;height:100%;width:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.cover-prog i.run{animation:coverbar 2s linear forwards}
+.cover-prog.paused i{animation-play-state:paused}
+@keyframes coverbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .cover figcaption{padding:9px 12px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line2);word-break:keep-all}
-@media (prefers-reduced-motion: reduce){.cover-slide,.cover-dot i{transition:none}}
+@media (prefers-reduced-motion: reduce){.cover-slide{transition:none}.cover-prog{display:none}}
 .facts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
 .fact{display:flex;gap:10px;align-items:baseline;border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#fff}
 .fact .lb{flex:none;font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:.04em;min-width:38px}
@@ -483,7 +490,7 @@ details.gd-more .gd-body{padding:9px 13px 13px}
     <div class="madeby">제작 : 이봉운</div>
     <figure class="cover" id="cover" aria-roledescription="사진 슬라이드쇼" aria-label="대만 가족여행 표지 사진">
       <div class="cover-stage" id="coverStage">
-        <img src="assets/cover_01_shifen.webp" width="1536" height="960" alt="스펀 철길에서 이봉운 가족 3명과 이승운 가족 4명, 총 7명이 나란히 서서 손하트를 하고 찍은 단체 사진" decoding="async">
+        <img src="assets/covers/cover_01.webp" width="1080" height="675" alt="스펀 철길에서 이봉운 가족 3명과 이승운 가족 4명, 총 7명이 나란히 서서 손하트를 하고 찍은 단체 사진" decoding="async">
       </div>
       <figcaption id="coverCap">스펀 철길 손하트 — 이봉운 가족 3명 · 이승운 가족 4명</figcaption>
     </figure>
@@ -500,7 +507,7 @@ details.gd-more .gd-body{padding:9px 13px 13px}
   </header>
   <main>
 <section class="tabsec active" id="tab-itinerary" role="tabpanel" aria-labelledby="tabbtn-itinerary">
-  <div class="sec-head"><h2>일정</h2><span class="en">ITINERARY · FINAL v11</span><span class="ln"></span></div>
+  <div class="sec-head"><h2>일정</h2><span class="en">ITINERARY · FINAL v12</span><span class="ln"></span></div>
   <p class="lead">최종 일정(2026-12-26) 그대로 — 2026.12.31(목)~2027.01.03(일) · 3박 4일 · 7명 · KE2021/KE2022 · Just Palace Hotel</p>
   <div class="day-chips" role="tablist" aria-label="일자 선택"><button class="day-chip active" type="button" data-day="1" role="tab" aria-selected="true"><b>DAY 1</b><span>12/31</span><small>도착 · 시내 서쪽</small></button><button class="day-chip" type="button" data-day="2" role="tab" aria-selected="false"><b>DAY 2</b><span>1/1</span><small>예스진지 밴투어</small></button><button class="day-chip" type="button" data-day="3" role="tab" aria-selected="false"><b>DAY 3</b><span>1/2</span><small>시내 핵심 관광</small></button><button class="day-chip" type="button" data-day="4" role="tab" aria-selected="false"><b>DAY 4</b><span>1/3</span><small>귀국</small></button></div>
   <div class="day-panel active" data-day-panel="1" role="tabpanel" aria-label="DAY 1 12/31 (목)">
@@ -1490,25 +1497,46 @@ details.gd-more .gd-body{padding:9px 13px 13px}
   /* Service worker */
   try { if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); } } catch (e) {}
 
-  /* v11: 표지 사진 슬라이드쇼 — 사진을 더 받으면 아래 COVER_SLIDES 배열에 한 줄만 추가하면 된다.
-     · 1번 = 스펀 철길 손하트 실사 단체사진(2027-01-02 원본 1536×2048에서 16:10로 크롭한 1536×960, 얼굴·손하트 그대로)
-     · 2번 = 이전 표지(타이베이 101 단체사진 · 2026-12-25) — 유지/삭제 확정 전이라 한 장으로 남겨 둠
-     사진 추가 순서: ① assets/에 16:10 사진(권장 1536×960) 넣기 → ② 이 배열에 {src,w,h,alt,cap} 한 줄 추가
-                    → ③ sw.js CORE에 "./assets/파일명" 추가 + CACHE 버전 올리기 → 커밋·푸시
-     동작: 2장 이상이면 4.5초마다 크로스페이드 자동 전환, 한 장이면 정지. 좌우 스와이프·탭·아래 점으로 전환.
-           prefers-reduced-motion이면 자동 전환·페이드 없음. */
+  /* v12: 표지 사진 슬라이드쇼(대표님 지시 2027-01-02) — 25장, 2초마다 크로스페이드 자동 전환.
+     · 사진 추가: assets/covers/ 에 16:10 사진(1080×675 권장)을 넣고 → 아래 COVER_SLIDES 배열에 {src, alt, cap} 한 줄 추가
+                  → sw.js CORE에 "./assets/covers/파일명" 추가 + CACHE 버전 올리기 → 커밋·푸시
+     · 1번 = 스펀 철길 손하트 7인 단체(2027-01-02). og:image(assets/og_cover.jpg)도 이 사진.
+       이전 합성 표지(타이베이 101)는 대표님 지시로 제외.
+     · 자르기: 사진마다 16:10 창을 정해 얼굴·머리가 잘리지 않게 크롭 — work/taipei_pdf/make_cover_slides.py 의 CR 표.
+       가로 사진은 좌우·위아래를 조금, 세로 사진은 위아래만 잘라 16:10으로 맞췄다. 사진을 AI로 편집하지 않음(원본 얼굴 그대로).
+     · 동작: 2초 자동 전환 + 하단 진행 바, 1 / 25 카운터, 좌우 화살표·사진 좌우 탭·스와이프. 한 장이면 정지.
+             prefers-reduced-motion이면 자동 전환·페이드·진행 바 없음(수동 전환만). */
   var COVER_SLIDES = [
-    { src: "assets/cover_01_shifen.webp", w: 1536, h: 960,
-      alt: "스펀 철길에서 이봉운 가족 3명과 이승운 가족 4명, 총 7명이 나란히 서서 손하트를 하고 찍은 단체 사진",
-      cap: "스펀 철길 손하트 — 이봉운 가족 3명 · 이승운 가족 4명" },
-    { src: "assets/group_7family.webp", w: 1280, h: 800,
-      alt: "이봉운 가족 3명과 이승운 가족 4명, 총 7명이 타이베이 101을 배경으로 함께 찍은 단체 사진",
-      cap: "타이베이 101 — 이봉운 가족 3명 · 이승운 가족 4명" }
+    { src: "assets/covers/cover_01.webp", alt: "스펀 철길에서 이봉운 가족 3명과 이승운 가족 4명, 총 7명이 나란히 서서 손하트를 하고 찍은 단체 사진", cap: "스펀 철길 손하트 — 이봉운 가족 3명 · 이승운 가족 4명" },
+    { src: "assets/covers/cover_02.webp", alt: "구펀 계단에서 일곱 명이 모여 찍은 단체 사진", cap: "구펀 계단 — 7명 단체" },
+    { src: "assets/covers/cover_03.webp", alt: "바닷가 산책로에서 일곱 명이 모여 찍은 단체 사진", cap: "바닷가 산책로 — 7명 단체" },
+    { src: "assets/covers/cover_04.webp", alt: "구펀 홍등 골목에서 네 명이 나란히 찍은 사진", cap: "구펀 홍등 골목 — 4명" },
+    { src: "assets/covers/cover_05.webp", alt: "구펀 홍등 아래 세 명이 모여 찍은 사진", cap: "구펀 홍등 아래 — 3명" },
+    { src: "assets/covers/cover_06.webp", alt: "구펀 홍등 골목에서 찍은 사진", cap: "구펀 홍등 골목 — 밤 산책" },
+    { src: "assets/covers/cover_07.webp", alt: "구펀 골목 계단 위에서 찍은 사진", cap: "구펀 골목 — 계단 위에서" },
+    { src: "assets/covers/cover_08.webp", alt: "구펀 홍등 아래 두 사람이 함께 찍은 사진", cap: "구펀 홍등 아래 — 투샷" },
+    { src: "assets/covers/cover_09.webp", alt: "구펀 홍등 골목 밤 풍경 속에서 찍은 사진", cap: "구펀 홍등 골목 — 밤" },
+    { src: "assets/covers/cover_10.webp", alt: "구펀 홍등 아래 세 사람이 함께 찍은 사진", cap: "구펀 홍등 아래 — 셋이서" },
+    { src: "assets/covers/cover_11.webp", alt: "구펀 홍등 골목에서 웃으며 찍은 사진", cap: "구펀 홍등 골목 — 미소" },
+    { src: "assets/covers/cover_12.webp", alt: "구펀 홍등 골목에서 브이를 하고 찍은 사진", cap: "구펀 홍등 골목 — 브이" },
+    { src: "assets/covers/cover_13.webp", alt: "구펀 홍등 골목에서 돌아보며 찍은 사진", cap: "구펀 홍등 골목 — 돌아보기" },
+    { src: "assets/covers/cover_14.webp", alt: "구펀 찻집 九份茶坊 앞에서 찍은 사진", cap: "구펀 찻집 九份茶坊 앞" },
+    { src: "assets/covers/cover_15.webp", alt: "창가에 앉아 차를 마시며 찍은 사진", cap: "창가에서 차 한 잔" },
+    { src: "assets/covers/cover_16.webp", alt: "출렁다리에서 우산을 쓰고 찍은 사진", cap: "출렁다리 — 우산 쓰고" },
+    { src: "assets/covers/cover_17.webp", alt: "출렁다리에서 네 명이 함께 찍은 사진", cap: "출렁다리 — 4명" },
+    { src: "assets/covers/cover_18.webp", alt: "예류 지질공원 버섯바위 앞에서 찍은 사진", cap: "예류 지질공원 — 버섯바위" },
+    { src: "assets/covers/cover_19.webp", alt: "예류 지질공원 여왕머리 앞에서 여섯 명이 함께 찍은 단체 사진", cap: "예류 지질공원 — 여왕머리 앞 단체" },
+    { src: "assets/covers/cover_20.webp", alt: "연못가 공원 나무 아래에서 두 사람이 찍은 사진", cap: "연못가 공원 — 나무 아래 투샷" },
+    { src: "assets/covers/cover_21.webp", alt: "연못가 공원 나무 아래에서 다섯 명이 찍은 단체 사진", cap: "연못가 공원 — 나무 아래 단체" },
+    { src: "assets/covers/cover_22.webp", alt: "골목길에서 다섯 명이 손을 흔들며 찍은 단체 사진", cap: "골목길 — 5명" },
+    { src: "assets/covers/cover_23.webp", alt: "등대가 보이는 바닷가 언덕에서 네 명이 함께 찍은 사진", cap: "바닷가 언덕 — 4명" },
+    { src: "assets/covers/cover_24.webp", alt: "폭포를 배경으로 손하트를 하고 찍은 사진", cap: "폭포 앞 — 손하트" },
+    { src: "assets/covers/cover_25.webp", alt: "국립 중정기념당 앞 광장에서 세 명이 손을 들고 찍은 사진", cap: "중정기념당 앞 — 3명" }
   ];
   (function coverSlides() {
     var stage = $("coverStage"), capEl = $("coverCap");
     if (!stage || !COVER_SLIDES.length) return;
-    var n = COVER_SLIDES.length, cur = 0, timer = null, INTERVAL = 4500;
+    var n = COVER_SLIDES.length, cur = 0, timer = null, INTERVAL = 2000;
     var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     stage.innerHTML = "";
     var slides = COVER_SLIDES.map(function (s, i) {
@@ -1516,40 +1544,53 @@ details.gd-more .gd-body{padding:9px 13px 13px}
       fig.className = "cover-slide" + (i === 0 ? " is-on" : "");
       fig.setAttribute("aria-hidden", i === 0 ? "false" : "true");
       var img = document.createElement("img");
-      img.src = s.src; img.width = s.w; img.height = s.h; img.alt = s.alt;
-      img.decoding = "async"; if (i > 0) img.loading = "lazy";
+      img.alt = s.alt; img.width = 1080; img.height = 675; img.decoding = "async";
+      if (i === 0) img.src = s.src;  /* 나머지는 load()로 앞당겨 불러온다 */
       fig.appendChild(img); stage.appendChild(fig);
       return fig;
     });
+    function load(k) {
+      var j = ((k % n) + n) % n, img = slides[j].querySelector("img");
+      if (img && !img.getAttribute("src")) img.src = COVER_SLIDES[j].src;
+    }
+    var prog = document.createElement("div"); prog.className = "cover-prog"; prog.setAttribute("aria-hidden", "true");
+    var bar = document.createElement("i"); prog.appendChild(bar); stage.appendChild(prog);
+    var counter = document.createElement("div"); counter.className = "cover-count"; counter.setAttribute("aria-hidden", "true"); stage.appendChild(counter);
     function setCap() { if (capEl && COVER_SLIDES[cur].cap) capEl.textContent = COVER_SLIDES[cur].cap; }
-    setCap();
-    if (n < 2) return;  /* 한 장이면 정지 — 자동 전환·점·스와이프 없음 */
-    var dotsWrap = document.createElement("div");
-    dotsWrap.className = "cover-dots"; dotsWrap.setAttribute("role", "tablist"); dotsWrap.setAttribute("aria-label", "표지 사진 선택");
-    var dots = COVER_SLIDES.map(function (s, i) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "cover-dot" + (i === 0 ? " is-on" : "");
-      b.setAttribute("role", "tab"); b.setAttribute("aria-selected", i === 0 ? "true" : "false");
-      b.setAttribute("aria-label", (i + 1) + "번째 사진 보기");
-      b.innerHTML = "<i></i>";
-      b.addEventListener("click", function (e) { e.stopPropagation(); go(i); });
-      dotsWrap.appendChild(b);
-      return b;
-    });
-    stage.appendChild(dotsWrap);
+    function barRestart() { if (reduce || n < 2) return; prog.classList.remove("paused"); bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run"); }
     function show(i) {
-      cur = (i + n) % n;
+      cur = ((i % n) + n) % n;
       slides.forEach(function (el, k) { el.classList.toggle("is-on", k === cur); el.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
-      dots.forEach(function (b, k) { b.classList.toggle("is-on", k === cur); b.setAttribute("aria-selected", k === cur ? "true" : "false"); });
+      counter.textContent = (cur + 1) + " / " + n;
       setCap();
+      load(cur); load(cur + 1); load(cur + 2); load(cur + 3);
+      barRestart();
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    function restart() { stop(); if (!reduce && !document.hidden) timer = setInterval(function () { show(cur + 1); }, INTERVAL); }
-    function go(i) { show(i); restart(); }
-    restart();
-    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else restart(); });
-    /* 좌우 스와이프·살짝 탭 = 다음 사진(오른쪽으로 밀면 이전) */
+    function start() { stop(); if (!reduce && !document.hidden && n > 1) timer = setInterval(function () { show(cur + 1); }, INTERVAL); }
+    function go(i) { show(i); start(); }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { stop(); prog.classList.add("paused"); }
+      else { show(cur); start(); }
+    });
+    show(0);
+    if (n < 2) return;  /* 한 장이면 정지 — 자동 전환·화살표·스와이프 없음 */
+    start();
+    /* 좌우 화살표 */
+    function nav(cls, label, d) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "cover-nav " + cls; b.setAttribute("aria-label", label);
+      b.innerHTML = cls === "prev"
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"></path></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"></path></svg>';
+      b.addEventListener("click", function (e) { e.stopPropagation(); go(cur + d); });
+      stage.appendChild(b);
+    }
+    nav("prev", "이전 사진", -1);
+    nav("next", "다음 사진", 1);
+    /* 스와이프(왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전) · 사진 좌/우 반쪽 탭 */
     var sx = null, sy = null, moved = false, lastTouch = 0;
+    function sideGo(x) { var r = stage.getBoundingClientRect(); go(cur + (x - r.left < r.width / 2 ? -1 : 1)); }
     stage.addEventListener("touchstart", function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; moved = false; }, { passive: true });
     stage.addEventListener("touchmove", function (e) { if (sx === null) return; var t = e.touches[0]; if (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) moved = true; }, { passive: true });
     stage.addEventListener("touchend", function (e) {
@@ -1557,14 +1598,14 @@ details.gd-more .gd-body{padding:9px 13px 13px}
       lastTouch = Date.now();
       var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
       sx = sy = null;
-      if (e.target && e.target.closest && e.target.closest(".cover-dot")) return;
+      if (e.target && e.target.closest && e.target.closest(".cover-nav")) return;
       if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
-      else if (!moved) go(cur + 1);
+      else if (!moved) sideGo(t.clientX);
     }, { passive: true });
     stage.addEventListener("click", function (e) {
-      if (e.target && e.target.closest && e.target.closest(".cover-dot")) return;
+      if (e.target && e.target.closest && e.target.closest(".cover-nav")) return;
       if (Date.now() - lastTouch < 700) return;  /* 터치 탭은 touchend에서 이미 처리 */
-      go(cur + 1);
+      sideGo(e.clientX);
     });
   })();
 
